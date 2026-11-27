@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "project": "src/isimpa/resources/doc/tutorial/tutorial 1/tutorial_1.proj",
+  "source_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+  "engine_sha256": "9bb465f6312df84f2bc40a285feca311c92c4dfcb9c0783943ca89bf39611cb3",
+  "exit_code": 0,
+  "duration_seconds": 1.1382582149817608,
+  "path_adaptations": [
+    "workingdirectory",
+    "Windows separators in simulation paths"
+  ],
+  "comparisons": [
+    {
+      "path": "Main results.gabe",
+      "status": "pass",
+      "samples": 196,
+      "max_absolute_error": 0.0
+    },
+    {
+      "path": "Punctual receivers/Receiver 1.gabe",
+      "status": "pass",
+      "samples": 112,
+      "max_absolute_error": 0.0
+    },
+    {
+      "path": "Punctual receivers/Receiver 2.gabe",
+      "status": "pass",
+      "samples": 112,
+      "max_absolute_error": 0.0
+    }
+  ],
+  "status": "pass"
+}

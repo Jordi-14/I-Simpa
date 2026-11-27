@@ -750,9 +750,9 @@ endif ()
 #######################################################################
 # Prepare install commands for CPack builder
 if(APPLE)
-    set(  "" CACHE STRING "The development team ID for code signing")
+    set(TEAM_ID "" CACHE STRING "The development team ID for code signing")
 
-    if(TEAM_ID STREQUAL "")
+    if("${TEAM_ID}" STREQUAL "")
         message(WARNING "Please set the TEAM_ID variable when generating the project")
     else ()
         set(CMAKE_MACOSX_BUNDLE YES)
@@ -762,7 +762,7 @@ if(APPLE)
         set(XCODE_ATTRIBUTE_CODE_SIGN_IDENTITY "Developer ID Application")
         set(XCODE_ATTRIBUTE_CODE_SIGNING_REQUIRED TRUE)
 
-        set_target_properties(${APP_NAME} PROPERTIES
+        set_target_properties(isimpa PROPERTIES
                 XCODE_ATTRIBUTE_CODE_SIGN_STYLE ${XCODE_ATTRIBUTE_CODE_SIGN_STYLE}
                 XCODE_ATTRIBUTE_DEVELOPMENT_TEAM ${XCODE_ATTRIBUTE_DEVELOPMENT_TEAM}
                 XCODE_ATTRIBUTE_CODE_SIGN_IDENTITY ${XCODE_ATTRIBUTE_CODE_SIGN_IDENTITY}

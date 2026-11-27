@@ -1,0 +1,380 @@
+"""Bounded legacy result readers and one catalog for every analysis view.
+
+Binary layouts are preserved from lib_interface/input_output/{gabe,
+exportRecepteurSurf}. Parsing does not launch calculations or infer missing
+provenance. Exact export always writes the underlying samples.
+"""
+from __future__ import annotations
+
+import csv
+from dataclasses import asdict, dataclass, replace
+import hashlib
+import json
+import math
+import os
+from pathlib import Path, PurePosixPath
+import struct
+import tempfile
+from typing import Mapping, TYPE_CHECKING
+import xml.etree.ElementTree as ET
+
+from .contracts import Quantity, ResultColumn, ResultDataset, ValidationError
+
+if TYPE_CHECKING:
+    from .model import ProjectDocument
+
+
+def file_hash(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def _decode(raw: bytes) -> str:
+    raw = raw.split(b"\0", 1)[0]
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252")
+
+
+def _quantity(label: str, domain: str = "unknown") -> Quantity:
+    """Recognize explicit native labels, keeping everything else unknown."""
+    normalized = label.replace("\r", " ").replace("\n", " ").strip()
+    low = normalized.casefold()
+    unit, reference = "unknown", None
+    weighting = "unknown"
+    if "db spl" in low:
+        unit, reference = "dB SPL", "20 µPa"
+    elif "db(a)" in low:
+        unit, reference, weighting = "dB(A)", "20 µPa", "A"
+    elif "db" in low:
+        unit = "dB"
+    elif low.endswith((" m²", " m2")):
+        unit = "m²"
+    elif low.endswith(" s"):
+        unit = "s"
+    elif low.endswith(" hz"):
+        unit = "Hz"
+    key = hashlib.sha256(normalized.encode()).hexdigest()[:16]
+    return Quantity(key, normalized, unit, reference, weighting=weighting,
+                    receiver_domain=domain)
+
+
+def read_gabe(path: Path | str, run_id: str = "historical", *,
+              receiver_id: str | None = None,
+              position: tuple[float, float, float] | None = None,
+              quantity_overrides: Mapping[str, Quantity] | None = None) -> ResultDataset:
+    path = Path(path)
+    data = path.read_bytes()
+    if len(data) < 20:
+        raise ValidationError("Truncated GABE file header")
+    version, header, column_header, count, _ = struct.unpack_from("<iiiiB", data)
+    if version != 2 or header not in (0, 20) or column_header not in (0, 280):
+        raise ValidationError(f"Unsupported GABE layout/version {version}")
+    if count < 0 or count > (len(data) - 20) // 280:
+        raise ValidationError("Invalid GABE column count")
+    offset, unavailable = 20, False
+    columns = []
+    for _ in range(count):
+        if offset + 280 > len(data):
+            raise ValidationError("Truncated GABE column header")
+        kind, rows, size, extra = struct.unpack_from("<H2xiqq", data, offset)
+        label = _decode(data[offset + 24:offset + 279])
+        offset += 280
+        if min(rows, size, extra) < 0 or extra > len(data) - offset:
+            raise ValidationError("Invalid GABE column size")
+        start, end = offset + extra, offset + extra + size
+        if end > len(data):
+            raise ValidationError("Truncated GABE column payload")
+        raw = data[start:end]
+        if kind in (50, 51):
+            if size != rows * 4:
+                raise ValidationError("Inconsistent GABE numeric row count")
+            values = struct.unpack("<" + str(rows) + ("f" if kind == 50 else "i"), raw)
+            values = tuple(value if not isinstance(value, float) or math.isfinite(value)
+                           else None for value in values)
+            unavailable |= None in values
+            domain = "point" if receiver_id is not None else "unknown"
+            quantity = (quantity_overrides or {}).get(label, _quantity(label, domain))
+        elif kind == 52:
+            if size != rows * 50:
+                raise ValidationError("Inconsistent GABE text row count")
+            values = tuple(_decode(raw[i * 50:(i + 1) * 50]) for i in range(rows))
+            quantity = None
+        else:
+            raise ValidationError(f"Unsupported GABE column type {kind}; raw file is preserved")
+        columns.append(ResultColumn(label, values, quantity))
+        offset = end
+    if offset != len(data):
+        raise ValidationError("Unaccounted trailing bytes in GABE output")
+    identity = hashlib.sha256((run_id + "\0" + str(path.resolve())).encode()).hexdigest()
+    return ResultDataset(identity, run_id, path, tuple(columns),
+                         hashlib.sha256(data).hexdigest(), receiver_id=receiver_id,
+                         position=position,
+                         validity="contains unavailable values" if unavailable else "valid")
+
+
+def export_csv(dataset: ResultDataset, destination: Path | str) -> Path:
+    """Export native samples with lossless float text and a semantic sidecar."""
+    destination = Path(destination)
+    if not destination.parent.is_dir():
+        raise ValidationError("Export destination directory does not exist")
+    rows = max((len(column.values) for column in dataset.columns), default=0)
+    fd, temporary = tempfile.mkstemp(prefix=".isimpa-export-", dir=destination.parent)
+    try:
+        with os.fdopen(fd, "w", newline="", encoding="utf-8") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(column.label for column in dataset.columns)
+            for index in range(rows):
+                writer.writerow(column.values[index] if index < len(column.values) and
+                                column.values[index] is not None else ""
+                                for column in dataset.columns)
+            stream.flush()
+            os.fsync(stream.fileno())
+        metadata = {
+            "schema": 1, "run_id": dataset.run_id, "dataset_id": dataset.dataset_id,
+            "source_sha256": dataset.integrity_sha256, "provenance": dataset.provenance,
+            "receiver_id": dataset.receiver_id, "position_m": dataset.position,
+            "validity": dataset.validity, "interpolation": "none",
+            "missing_value_representation": "empty field",
+            "columns": [{"label": col.label,
+                         "quantity": asdict(col.quantity) if col.quantity else None,
+                         "unavailable_rows": [i for i, v in enumerate(col.values) if v is None]}
+                        for col in dataset.columns],
+        }
+        sidecar = destination.with_suffix(destination.suffix + ".metadata.json")
+        sidecar.write_text(json.dumps(metadata, indent=2, ensure_ascii=False,
+                                     allow_nan=False) + "\n", encoding="utf-8")
+        os.replace(temporary, destination)
+    except BaseException:
+        Path(temporary).unlink(missing_ok=True)
+        raise
+    return destination
+
+
+@dataclass(frozen=True)
+class SurfaceFace:
+    receiver_id: str
+    receiver_name: str
+    vertices: tuple[int, int, int]
+    records: tuple[tuple[int, float | None], ...]
+
+
+@dataclass(frozen=True)
+class SurfaceDataset:
+    path: Path
+    run_id: str
+    nodes: tuple[tuple[float, float, float], ...]
+    faces: tuple[SurfaceFace, ...]
+    time_step_s: float
+    time_count: int
+    record_type: int
+    integrity_sha256: str
+
+
+def read_csbin(path: Path | str, run_id: str = "historical") -> SurfaceDataset:
+    """Read exact v3 samples; raw receiver energy is not relabeled as dB."""
+    path = Path(path)
+    data = path.read_bytes()
+    if len(data) < 44:
+        raise ValidationError("Truncated surface-receiver header")
+    version, header, node_size, receiver_size, face_size, value_size, nodes, receivers, times, step, kind = \
+        struct.unpack_from("<9ifi", data)
+    if version != 3 or (header, node_size, receiver_size, face_size, value_size) != (44, 12, 264, 16, 8):
+        raise ValidationError("Unsupported surface-receiver version or structure sizes")
+    if min(nodes, receivers, times) < 0 or not math.isfinite(step) or step <= 0:
+        raise ValidationError("Invalid surface-receiver dimensions")
+    if nodes > (len(data) - header) // node_size:
+        raise ValidationError("Truncated surface-receiver nodes")
+    offset = header
+    positions = []
+    for _ in range(nodes):
+        point = struct.unpack_from("<3f", data, offset)
+        if not all(math.isfinite(v) for v in point):
+            raise ValidationError("Invalid surface-receiver position")
+        positions.append(point)
+        offset += node_size
+    faces = []
+    for _ in range(receivers):
+        if offset + receiver_size > len(data):
+            raise ValidationError("Truncated surface-receiver definition")
+        receiver_id, count = struct.unpack_from("<ii", data, offset)
+        name = _decode(data[offset + 8:offset + 263])
+        offset += receiver_size
+        if count < 0 or count > (len(data) - offset) // face_size:
+            raise ValidationError("Invalid surface-receiver face count")
+        for _ in range(count):
+            if offset + face_size > len(data):
+                raise ValidationError("Truncated surface-receiver face")
+            a, b, c, records = struct.unpack_from("<4i", data, offset)
+            offset += face_size
+            if any(i < 0 or i >= nodes for i in (a, b, c)) or records < 0 or records > (len(data) - offset) // value_size:
+                raise ValidationError("Invalid surface-receiver face or records")
+            samples = []
+            for _ in range(records):
+                index, value = struct.unpack_from("<H2xf", data, offset)
+                offset += value_size
+                if index >= times:
+                    raise ValidationError("Surface-receiver time index outside declared axis")
+                samples.append((index, value if math.isfinite(value) else None))
+            faces.append(SurfaceFace(str(receiver_id), name, (a, b, c), tuple(samples)))
+    if offset != len(data):
+        raise ValidationError("Unaccounted trailing surface-receiver data")
+    return SurfaceDataset(path, run_id, tuple(positions), tuple(faces), step, times,
+                          kind, hashlib.sha256(data).hexdigest())
+
+
+def validate_result_file(path: Path | str) -> None:
+    """Process completion must be followed by actual expected-output parsing."""
+    path = Path(path)
+    if not path.is_file() or path.stat().st_size == 0:
+        raise ValidationError(f"Expected output is missing or empty: {path.name}")
+    if path.suffix.casefold() in (".gabe", ".recp", ".gap"):
+        read_gabe(path)
+    elif path.suffix.casefold() == ".csbin":
+        read_csbin(path)
+
+
+@dataclass(frozen=True)
+class CatalogEntry:
+    dataset_id: str
+    run_id: str
+    path: Path
+    label: str
+    run_label: str
+    kind: str
+    integrity: str
+    sha256: str
+    receiver_id: str | None = None
+    position: tuple[float, float, float] | None = None
+    provenance: str = "unknown"
+
+
+class ResultCatalog:
+    def __init__(self, root: Path | str) -> None:
+        self.root = Path(root)
+        self._entries: dict[str, CatalogEntry] = {}
+        if self.root.is_dir():
+            self.add_run(self.root)
+
+    @property
+    def entries(self) -> tuple[CatalogEntry, ...]:
+        return tuple(self._entries.values())
+
+    @classmethod
+    def from_document(cls, document: ProjectDocument, cache_dir: Path | str) -> ResultCatalog:
+        members = document.archive_members()
+        historical = {name: value for name, value in members.items()
+                      if "/report/" in name.replace("\\", "/")}
+        digest = hashlib.sha256()
+        for name, value in sorted(historical.items()):
+            digest.update(name.encode())
+            digest.update(hashlib.sha256(value).digest())
+        root = Path(cache_dir) / digest.hexdigest()
+        root.mkdir(parents=True, exist_ok=True)
+        for name, value in historical.items():
+            parts = PurePosixPath(name.replace("\\", "/"))
+            if parts.is_absolute() or ".." in parts.parts:
+                raise ValidationError("Unsafe historical-result archive path")
+            target = root.joinpath(*parts.parts)
+            if target.is_symlink() or not target.resolve().is_relative_to(root.resolve()):
+                raise ValidationError("Historical-result path escapes cache")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if not target.exists():
+                target.write_bytes(value)
+            elif not target.is_file():
+                raise ValidationError("Historical-result cache path is not a regular file")
+        catalog = cls(root)
+        # Compare against source archive, not whatever was left in the cache.
+        for key, entry in tuple(catalog._entries.items()):
+            relative = entry.path.relative_to(root).as_posix()
+            expected = hashlib.sha256(historical[relative]).hexdigest()
+            catalog._entries[key] = replace(entry, sha256=expected,
+                integrity="verified" if entry.sha256 == expected else "modified")
+        return catalog
+
+    def add_run(self, directory: Path | str, run_id: str | None = None) -> None:
+        directory = Path(directory)
+        for path in sorted(directory.rglob("*")):
+            if path.is_symlink() or not path.is_file() or path.suffix.casefold() not in (".gabe", ".recp", ".gap", ".csbin"):
+                continue
+            config_dir = next((parent for parent in (path.parent, *path.parents)
+                               if parent.is_relative_to(directory) and (parent / "config.xml").is_file()), directory)
+            rid = run_id or hashlib.sha256(str(config_dir.resolve()).encode()).hexdigest()[:24]
+            identity = hashlib.sha256((rid + "\0" + str(path.resolve())).encode()).hexdigest()
+            receiver_id, position = self._receiver_context(config_dir, path.stem)
+            checksum = file_hash(path)
+            previous = self._entries.get(identity)
+            if previous:
+                checksum = previous.sha256
+            self._entries[identity] = CatalogEntry(identity, rid, path, path.name,
+                config_dir.name, "surface" if path.suffix.casefold() == ".csbin" else "table",
+                "verified" if file_hash(path) == checksum else "modified", checksum,
+                receiver_id, position)
+
+    @staticmethod
+    def _receiver_context(config_dir: Path, name: str) -> tuple[str | None, tuple[float, float, float] | None]:
+        try:
+            root = ET.parse(config_dir / "config.xml").getroot()
+            matches = [node for node in root.findall("recepteursp/recepteur_ponctuel")
+                       if node.get("name") == name]
+            if len(matches) == 1:
+                match = matches[0]
+                position = tuple(float(match.attrib[axis]) for axis in "xyz")
+                if all(math.isfinite(v) for v in position):
+                    return match.get("id"), position
+        except (OSError, ET.ParseError, ValueError, KeyError):
+            pass
+        return None, None
+
+    def refresh(self) -> None:
+        for key, entry in tuple(self._entries.items()):
+            integrity = "unavailable" if not entry.path.is_file() else \
+                "verified" if file_hash(entry.path) == entry.sha256 else "modified"
+            self._entries[key] = replace(entry, integrity=integrity)
+
+    def load(self, dataset_id: str) -> ResultDataset:
+        self.refresh()
+        entry = self._entries[dataset_id]
+        if entry.integrity == "unavailable":
+            raise ValidationError("Result file is unavailable")
+        if entry.kind != "table":
+            raise ValidationError("Use read_csbin for exact surface-receiver samples")
+        result = read_gabe(entry.path, entry.run_id, receiver_id=entry.receiver_id,
+                           position=entry.position)
+        return replace(result, dataset_id=entry.dataset_id, provenance=entry.provenance,
+                       validity="modified" if entry.integrity == "modified" else result.validity)
+
+
+def comparison_issues(left: ResultDataset, right: ResultDataset,
+                      correspondence: Mapping[str, str] | None = None) -> tuple[str, ...]:
+    """Conservative prerequisites before any pointwise result differences."""
+    issues = []
+    if left.validity == "modified" or right.validity == "modified":
+        issues.append("A result file has changed since it was cataloged")
+    if left.position is None or right.position is None:
+        issues.append("Receiver positions are unknown")
+    elif left.position != right.position:
+        issues.append("Receiver positions differ")
+    if not left.receiver_id or not right.receiver_id or not correspondence or \
+            correspondence.get(left.receiver_id) != right.receiver_id:
+        issues.append("Explicit receiver correspondence is required")
+    if len(left.columns) != len(right.columns):
+        issues.append("Result column counts differ")
+    for lcol, rcol in zip(left.columns, right.columns):
+        if len(lcol.values) != len(rcol.values):
+            issues.append("Result axes have different lengths")
+        if lcol.quantity is None or rcol.quantity is None:
+            if lcol.values != rcol.values:
+                issues.append("Frequency or row axes differ")
+            continue
+        lq, rq = lcol.quantity, rcol.quantity
+        for key in ("quantity_id", "unit", "reference", "weighting", "bandwidth",
+                    "source_basis", "receiver_domain", "temporal_convention",
+                    "derivation", "aggregation"):
+            lv, rv = getattr(lq, key), getattr(rq, key)
+            if lv is None or rv is None or lv == "unknown" or rv == "unknown":
+                issues.append(f"Unknown {key.replace('_', ' ')} for {lcol.label}")
+            elif lv != rv:
+                issues.append(f"Incompatible {key.replace('_', ' ')} for {lcol.label}")
+    return tuple(dict.fromkeys(issues))

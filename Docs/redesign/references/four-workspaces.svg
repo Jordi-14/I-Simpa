@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1200" viewBox="0 0 1560 1200" role="img" aria-labelledby="title desc">
+<title id="title">I-Simpa four-workspace desktop interaction reference</title>
+<desc id="desc">Proposed native docked desktop windows for Model, Simulate, Results and Compare. Layout content, colors and curves are illustrative, not evidence from calculated outputs.</desc>
+<style>text{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#172c40} .muted{fill:#586c7d} .tiny{font-size:10px} .small{font-size:11px} .normal{font-size:12px} .bold{font-weight:650} .title{font-size:17px;font-weight:650} .paneltitle{font-size:12px;font-weight:650} .accent{fill:#145fba} .white{fill:white} .line{stroke:#ccd6df;stroke-width:1} .chart{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="1560" height="1200" fill="#edf1f4"/>
+<text x="32" y="38" font-size="24" font-weight="700">I-Simpa · a coherent acoustic study</text>
+<text x="32" y="63" class="normal muted">A02 interaction reference · Native desktop panels · Proposed behavior · Data and curves are illustrative</text>
+<g transform="translate(32,92)">
+<rect x="0" y="0" width="732" height="488" rx="7" fill="#fff" stroke="#aab9c5"/>
+<rect x="0" y="0" width="732" height="28" rx="7" fill="#dfe6ec" stroke="#aab9c5"/>
+<text x="12" y="19" class="small bold">I-Simpa — Teaching room</text>
+<text x="634" y="19" class="small muted">−     □     ×</text>
+<text x="12" y="47" class="small">File    Edit    View    Study    Actions    Help</text>
+<rect x="12" y="58" width="94" height="29" rx="4" fill="#e9f1fd" stroke="#bbcbd9"/>
+<text x="24" y="77" class="normal bold accent">Model</text>
+<rect x="114" y="58" width="94" height="29" rx="4" fill="#f3f6f8" stroke="#e0e7ed"/>
+<text x="126" y="77" class="normal">Simulate</text>
+<rect x="216" y="58" width="94" height="29" rx="4" fill="#f3f6f8" stroke="#e0e7ed"/>
+<text x="228" y="77" class="normal">Results</text>
+<rect x="318" y="58" width="94" height="29" rx="4" fill="#f3f6f8" stroke="#e0e7ed"/>
+<text x="330" y="77" class="normal">Compare</text>
+<text x="444" y="76" class="small muted">No active calculation</text>
+<rect x="0" y="95" width="732" height="43" rx="0" fill="#f7f9fb" stroke="#d4dee6"/>
+<text x="12" y="112" class="small bold">Editing: Teaching room / Treatment • Unsaved</text>
+<text x="12" y="129" class="small muted">Viewing: Baseline / Run 04</text>
+<text x="578" y="119" class="small accent">Save upgraded copy</text>
+<line x1="174" y1="138" x2="174" y2="448" stroke="#ccd6df" stroke-width="1"/>
+<line x1="548" y1="138" x2="548" y2="448" stroke="#ccd6df" stroke-width="1"/>
+<rect x="0" y="448" width="732" height="40" rx="0" fill="#f7f9fb" stroke="#d4dee6"/>
+<text x="12" y="464" class="tiny muted">Activity  ▸  Messages / Jobs</text>
+<text x="12" y="481" class="tiny muted">Metres · Scientific settings preserved</text>
+<text x="505" y="481" class="tiny muted">F6: regions    Actions: searchable</text>
+<text x="12" y="159" class="paneltitle">MODEL OBJECTS</text>
+<rect x="10" y="170" width="152" height="24" rx="4" fill="#fff" stroke="#cbd6df"/>
+<text x="18" y="186" class="small muted">Search objects…</text>
+<rect x="9" y="218" width="154" height="49" rx="3" fill="#e9f1fd" stroke="#c1d3e8"/>
+<text x="16" y="211" class="small">▾ Geometry</text>
+<text x="16" y="234" class="small">   Floor · 2 faces</text>
+<text x="16" y="257" class="small">   Walls · 8 faces</text>
+<text x="16" y="280" class="small">   Ceiling · 2 faces</text>
+<text x="16" y="307" class="small">Materials</text>
+<text x="16" y="330" class="small">Sources · 1</text>
+<text x="16" y="353" class="small">Point receivers · 2</text>
+<text x="16" y="376" class="small">Surface receivers · 1</text>
+<text x="16" y="399" class="small">Fitting zones · 0</text>
+<text x="16" y="422" class="small">Volumes</text>
+<text x="186" y="159" class="small bold">Face / Coplanar / Group</text>
+<text x="186" y="180" class="tiny accent">Frame selection   Frame all   Top ▾</text>
+<rect x="185" y="192" width="352" height="213" rx="3" fill="#f0f4f7" stroke="#d3dfe9"/>
+<path d="M220 337 L374 390 L503 295 L350 249 Z" fill="#d4e4f9" stroke="#216cba" stroke-width="2"/>
+<path d="M220 337 L220 234 L350 170 L503 214 L503 295 M220 234 L374 287 L503 214 M374 287 L374 390 M350 249 L350 170" fill="none" stroke="#7d94a8" stroke-width="1.5"/>
+<line x1="220" y1="337" x2="503" y2="295" stroke="#9ab4d0" stroke-width="1"/>
+<text x="196" y="393" class="small bold accent">Selection: 10 faces</text>
+<text x="196" y="426" class="tiny muted">Visible: on       Included in calculation: on</text>
+<text x="561" y="159" class="paneltitle">10 FACES SELECTED</text>
+<text x="561" y="185" class="small muted">Material</text>
+<rect x="560" y="193" width="158" height="28" rx="4" fill="#fff" stroke="#acbdcb"/>
+<text x="569" y="212" class="normal">Mixed          ▾</text>
+<rect x="560" y="232" width="158" height="24" rx="4" fill="#145fba" stroke="#145fba"/>
+<text x="569" y="248" class="small bold white">Assign material…</text>
+<text x="561" y="281" class="small muted">Area</text>
+<text x="561" y="301" class="small">Shared property / Mixed</text>
+<text x="561" y="327" class="small bold">Atomic operation</text>
+<text x="561" y="347" class="tiny muted">Validate all 10 targets</text>
+<text x="561" y="365" class="tiny muted">One undo step</text>
+<text x="561" y="405" class="tiny accent">Undo: Assign material</text>
+<text x="561" y="421" class="tiny accent">to 10 surfaces</text>
+</g>
+<g transform="translate(796,92)">
+<rect x="0" y="0" width="732" height="488" rx="7" fill="#fff" stroke="#aab9c5"/>
+<rect x="0" y="0" width="732" height="28" rx="7" fill="#dfe6ec" stroke="#aab9c5"/>
+<text x="12" y="19" class="small bold">I-Simpa — Teaching room</text>
+<text x="634" y="19" class="small muted">−     □     ×</text>
+<text x="12" y="47" class="small">File    Edit    View    Study    Actions    Help</text>
+<rect x="12" y="58" width="94" height="29" rx="4" fill="#f3f6f8" stroke="#e0e7ed"/>
+<text x="24" y="77" class="normal">Model</text>
+<rect x="114" y="58" width="94" height="29" rx="4" fill="#e9f1fd" stroke="#bbcbd9"/>
+<text x="126" y="77" class="normal bold accent">Simulate</text>
+<rect x="216" y="58" width="94" height="29" rx="4" fill="#f3f6f8" stroke="#e0e7ed"/>
+<text x="228" y="77" class="normal">Results</text>
+<rect x="318" y="58" width="94" height="29" rx="4" fill="#f3f6f8" stroke="#e0e7ed"/>
+<text x="330" y="77" class="normal">Compare</text>
+<text x="444" y="76" class="small muted">● Run 05 · Meshing</text>
+<rect x="0" y="95" width="732" height="43" rx="0" fill="#f7f9fb" stroke="#d4dee6"/>
+<text x="12" y="112" class="small bold">Editing: Teaching room / Treatment • Saved</text>
+<text x="12" y="129" class="small muted">Viewing: Treatment / Run 05</text>
+<text x="578" y="119" class="small accent">Save upgraded copy</text>
+<line x1="174" y1="138" x2="174" y2="448" stroke="#ccd6df" stroke-width="1"/>
+<line x1="548" y1="138" x2="548" y2="448" stroke="#ccd6df" stroke-width="1"/>
+<rect x="0" y="448" width="732" height="40" rx="0" fill="#f7f9fb" stroke="#d4dee6"/>
+<text x="12" y="464" class="tiny muted">Activity  ▸  Messages / Jobs</text>
+<text x="12" y="481" class="tiny muted">Metres · Scientific settings preserved</text>
+<text x="505" y="481" class="tiny muted">F6: regions    Actions: searchable</text>
+<text x="12" y="159" class="paneltitle">SCENARIOS &amp; RUNS</text>
+<text x="14" y="190" class="small muted">Editable scenarios</text>
+<text x="20" y="214" class="small">Baseline</text>
+<rect x="9" y="223" width="154" height="25" rx="3" fill="#e9f1fd" stroke="#c1d3e8"/>
+<text x="20" y="240" class="small bold accent">Treatment</text>
+<text x="14" y="278" class="small muted">Captured runs</text>
+<text x="20" y="304" class="small">04  Baseline ✓</text>
+<text x="20" y="330" class="small bold">05  Treatment ◌</text>
+<text x="20" y="348" class="tiny muted">      Meshing…</text>
+<text x="14" y="394" class="tiny muted">Queue: 1 active job</text>
+<text x="14" y="413" class="tiny muted">Inputs frozen at queue</text>
+<text x="186" y="160" class="paneltitle">STUDY SETUP</text>
+<text x="186" y="185" class="small muted">Method</text>
+<rect x="267" y="168" width="267" height="25" rx="3" fill="#fff" stroke="#c2ceda"/>
+<text x="279" y="185" class="small">SPPS · existing engine</text>
+<text x="186" y="216" class="small muted">Scenario</text>
+<text x="267" y="216" class="small">Treatment / editable</text>
+<text x="186" y="247" class="small muted">Bands</text>
+<text x="267" y="247" class="small">125–4000 Hz · octave</text>
+<text x="186" y="278" class="small muted">Objects</text>
+<text x="267" y="278" class="small">1 source · 2 point receivers</text>
+<text x="186" y="309" class="small muted">Environment</text>
+<text x="267" y="309" class="small">Project settings   Edit…</text>
+<text x="186" y="340" class="small muted">Outputs</text>
+<text x="267" y="340" class="small">Point response + surface maps</text>
+<line x1="186" y1="356" x2="535" y2="356" stroke="#ccd6df" stroke-width="1"/>
+<rect x="186" y="369" width="108" height="24" rx="4" fill="#fff" stroke="#b9c8d5"/>
+<text x="195" y="385" class="small">Validate study</text>
+<rect x="307" y="369" width="112" height="24" rx="4" fill="#145fba" stroke="#145fba"/>
+<text x="316" y="385" class="small bold white">Queue run</text>
+<text x="186" y="420" class="tiny muted">Basic / Advanced edit the same properties</text>
+<text x="561" y="159" class="paneltitle">RUN 05 · CAPTURED</text>
+<text x="561" y="186" class="normal bold">◌ Meshing</text>
+<rect x="560" y="200" width="158" height="6" rx="3" fill="#e2eaf1" stroke="#e2eaf1"/>
+<rect x="560" y="200" width="58" height="6" rx="3" fill="#145fba" stroke="#145fba"/>
+<text x="561" y="230" class="tiny muted">Progress unavailable</text>
+<text x="561" y="254" class="small bold">Captured input context</text>
+<text x="561" y="276" class="tiny muted">Geometry · materials</text>
+<text x="561" y="295" class="tiny muted">Sources · receivers</text>
+<text x="561" y="314" class="tiny muted">Settings · assets</text>
+<text x="561" y="333" class="tiny muted">Engine hash · runtime</text>
+<rect x="560" y="356" width="74" height="24" rx="4" fill="#fff" stroke="#b9c8d5"/>
+<text x="569" y="372" class="small">Logs</text>
+<rect x="642" y="356" width="76" height="24" rx="4" fill="#fff" stroke="#b9c8d5"/>
+<text x="651" y="372" class="small">Cancel</text>
+<text x="561" y="405" class="tiny muted">Success requires exit</text>
+<text x="561" y="421" class="tiny muted">and validated outputs</text>
+</g>
+<g transform="translate(32,612)">
+<rect x="0" y="0" width="732" height="488" rx="7" fill="#fff" stroke="#aab9c5"/>
+<rect x="0" y="0" width="732" height="28" rx="7" fill="#dfe6ec" stroke="#aab9c5"/>
+<text x="12" y="19" class="small bold">I-Simpa — Teaching room</text>
+<text x="634" y="19" class="small muted">−     □     ×</text>
+<text x="12" y="47" class="small">File    Edit    View    Study    Actions    Help</text>
+<rect x="12" y="58" width="94" height="29" rx="4" fill="#f3f6f8" stroke="#e0e7ed"/>
+<text x="24" y="77" class="normal">Model</text>
+<rect x="114" y="58" width="94" height="29" rx="4" fill="#f3f6f8" stroke="#e0e7ed"/>
+<text x="126" y="77" class="normal">Simulate</text>
+<rect x="216" y="58" width="94" height="29" rx="4" fill="#e9f1fd" stroke="#bbcbd9"/>
+<text x="228" y="77" class="normal bold accent">Results</text>
+<rect x="318" y="58" width="94" height="29" rx="4" fill="#f3f6f8" stroke="#e0e7ed"/>
+<text x="330" y="77" class="normal">Compare</text>
+<text x="444" y="76" class="small muted">No active calculation</text>
+<rect x="0" y="95" width="732" height="43" rx="0" fill="#f7f9fb" stroke="#d4dee6"/>
+<text x="12" y="112" class="small bold">Editing: Teaching room / Treatment • Unsaved</text>
+<text x="12" y="129" class="small muted">Viewing: Baseline / Run 04</text>
+<text x="578" y="119" class="small accent">Save upgraded copy</text>
+<line x1="174" y1="138" x2="174" y2="448" stroke="#ccd6df" stroke-width="1"/>
+<line x1="548" y1="138" x2="548" y2="448" stroke="#ccd6df" stroke-width="1"/>
+<rect x="0" y="448" width="732" height="40" rx="0" fill="#f7f9fb" stroke="#d4dee6"/>
+<text x="12" y="464" class="tiny muted">Activity  ▸  Messages / Jobs</text>
+<text x="12" y="481" class="tiny muted">Metres · Scientific settings preserved</text>
+<text x="505" y="481" class="tiny muted">F6: regions    Actions: searchable</text>
+<text x="12" y="159" class="paneltitle">RUN CATALOG</text>
+<rect x="9" y="178" width="154" height="57" rx="3" fill="#e9f1fd" stroke="#c1d3e8"/>
+<text x="17" y="198" class="small bold accent">Run 04 · Baseline</text>
+<text x="17" y="217" class="tiny">SPPS · Succeeded</text>
+<text x="17" y="258" class="small bold">Raw output integrity</text>
+<text x="17" y="279" class="tiny muted">Verified / Unknown /</text>
+<text x="17" y="294" class="tiny muted">Modified / Unavailable</text>
+<text x="17" y="333" class="small muted">Receiver domain</text>
+<text x="17" y="355" class="small">Point receivers</text>
+<text x="17" y="388" class="tiny muted">Source basis: all</text>
+<text x="186" y="159" class="small bold">Sound level   500 Hz ▾   Unweighted</text>
+<text x="186" y="179" class="tiny muted">dB re 20 µPa · Octave band · All sources</text>
+<rect x="186" y="190" width="164" height="126" rx="3" fill="#eff3f6" stroke="#d3dce4"/>
+<path d="M201 272 L271 299 L334 255 L265 230 Z" fill="#b9d9df" stroke="#6a8fa0"/>
+<rect x="221" y="266" width="7" height="7" rx="1" fill="#3e94b1" stroke="#fff"/>
+<rect x="241" y="274" width="7" height="7" rx="1" fill="#3e94b1" stroke="#fff"/>
+<rect x="261" y="282" width="7" height="7" rx="1" fill="#3e94b1" stroke="#fff"/>
+<rect x="281" y="275" width="7" height="7" rx="1" fill="#3e94b1" stroke="#fff"/>
+<rect x="301" y="261" width="7" height="7" rx="1" fill="#3e94b1" stroke="#fff"/>
+<rect x="321" y="251" width="7" height="7" rx="1" fill="#3e94b1" stroke="#fff"/>
+<circle cx="261" cy="282" r="8" fill="none" stroke="#192f45" stroke-width="2"/>
+<text x="194" y="307" class="tiny muted">Calculated sample points</text>
+<rect x="363" y="190" width="172" height="126" rx="3" fill="#fff" stroke="#d3dce4"/>
+<line x1="386" y1="287" x2="523" y2="287" stroke="#ccd6df" stroke-width="1"/>
+<line x1="386" y1="287" x2="386" y2="211" stroke="#ccd6df" stroke-width="1"/>
+<path class="chart" stroke="#145fba" d="M386 219 L403 226 L422 238 L438 242 L456 260 L474 265 L491 274 L520 281"/>
+<text x="373" y="306" class="tiny muted">Response · receiver R02</text>
+<rect x="186" y="330" width="349" height="91" rx="3" fill="#fff" stroke="#cbd7e1"/>
+<rect x="186" y="330" width="349" height="25" rx="0" fill="#edf2f6" stroke="#cbd7e1"/>
+<text x="196" y="347" class="tiny bold">Receiver</text>
+<text x="301" y="347" class="tiny bold">500 Hz / dB</text>
+<text x="431" y="347" class="tiny bold">Validity</text>
+<text x="196" y="374" class="small">R01</text>
+<text x="301" y="374" class="tiny">Underlying sample</text>
+<text x="431" y="374" class="tiny">Valid</text>
+<rect x="187" y="384" width="347" height="26" rx="0" fill="#e9f1fd" stroke="#e9f1fd"/>
+<text x="196" y="402" class="small bold accent">R02 selected</text>
+<text x="301" y="402" class="tiny">Underlying sample</text>
+<text x="431" y="402" class="tiny">Valid</text>
+<text x="561" y="159" class="paneltitle">DISPLAY / EXPORT</text>
+<text x="561" y="187" class="small bold">One shared query</text>
+<text x="561" y="209" class="tiny muted">Run · band · source</text>
+<text x="561" y="226" class="tiny muted">receiver · quantity</text>
+<text x="561" y="262" class="small bold">Legend limits</text>
+<text x="561" y="283" class="tiny muted">Explicit min / max</text>
+<text x="561" y="305" class="tiny muted">Interpolation: off</text>
+<rect x="560" y="333" width="158" height="24" rx="4" fill="#145fba" stroke="#145fba"/>
+<text x="569" y="349" class="small bold white">Export numerical data</text>
+<text x="561" y="382" class="small bold">Missing ≠ zero</text>
+<text x="561" y="403" class="tiny muted">Older query responses</text>
+<text x="561" y="420" class="tiny muted">cannot replace this view</text>
+</g>
+<g transform="translate(796,612)">
+<rect x="0" y="0" width="732" height="488" rx="7" fill="#fff" stroke="#aab9c5"/>
+<rect x="0" y="0" width="732" height="28" rx="7" fill="#dfe6ec" stroke="#aab9c5"/>
+<text x="12" y="19" class="small bold">I-Simpa — Teaching room</text>
+<text x="634" y="19" class="small muted">−     □     ×</text>
+<text x="12" y="47" class="small">File    Edit    View    Study    Actions    Help</text>
+<rect x="12" y="58" width="94" height="29" rx="4" fill="#f3f6f8" stroke="#e0e7ed"/>
+<text x="24" y="77" class="normal">Model</text>
+<rect x="114" y="58" width="94" height="29" rx="4" fill="#f3f6f8" stroke="#e0e7ed"/>
+<text x="126" y="77" class="normal">Simulate</text>
+<rect x="216" y="58" width="94" height="29" rx="4" fill="#f3f6f8" stroke="#e0e7ed"/>
+<text x="228" y="77" class="normal">Results</text>
+<rect x="318" y="58" width="94" height="29" rx="4" fill="#e9f1fd" stroke="#bbcbd9"/>
+<text x="330" y="77" class="normal bold accent">Compare</text>
+<text x="444" y="76" class="small muted">No active calculation</text>
+<rect x="0" y="95" width="732" height="43" rx="0" fill="#f7f9fb" stroke="#d4dee6"/>
+<text x="12" y="112" class="small bold">Editing: Teaching room / Treatment • Saved</text>
+<text x="12" y="129" class="small muted">Viewing: Baseline 04 ↔ Treatment 05</text>
+<text x="578" y="119" class="small accent">Save upgraded copy</text>
+<line x1="174" y1="138" x2="174" y2="448" stroke="#ccd6df" stroke-width="1"/>
+<line x1="548" y1="138" x2="548" y2="448" stroke="#ccd6df" stroke-width="1"/>
+<rect x="0" y="448" width="732" height="40" rx="0" fill="#f7f9fb" stroke="#d4dee6"/>
+<text x="12" y="464" class="tiny muted">Activity  ▸  Messages / Jobs</text>
+<text x="12" y="481" class="tiny muted">Metres · Scientific settings preserved</text>
+<text x="505" y="481" class="tiny muted">F6: regions    Actions: searchable</text>
+<text x="12" y="159" class="paneltitle">COMPARE RUNS</text>
+<text x="14" y="188" class="small muted">Baseline</text>
+<rect x="12" y="198" width="150" height="28" rx="3" fill="#fff" stroke="#b5c5d1"/>
+<text x="20" y="217" class="small">04 · Baseline   ▾</text>
+<text x="14" y="256" class="small muted">Candidate</text>
+<rect x="12" y="266" width="150" height="28" rx="3" fill="#fff" stroke="#b5c5d1"/>
+<text x="20" y="285" class="small">05 · Treatment  ▾</text>
+<text x="14" y="328" class="tiny muted">Compare captured runs</text>
+<text x="14" y="347" class="tiny muted">Inputs remain immutable</text>
+<text x="14" y="390" class="tiny bold">Δ = Candidate − Baseline</text>
+<text x="186" y="159" class="paneltitle">CHANGED INPUTS</text>
+<text x="186" y="183" class="small">Walls material → treatment material</text>
+<text x="186" y="204" class="tiny muted">Geometry / sources / receivers unchanged</text>
+<rect x="186" y="220" width="349" height="38" rx="4" fill="#edf6f2" stroke="#abcabd"/>
+<text x="197" y="236" class="small bold">✓ Compatible quantity and correspondence</text>
+<text x="197" y="251" class="tiny muted">Bands · units · source basis · positions · derivation</text>
+<rect x="186" y="269" width="349" height="112" rx="3" fill="#fff" stroke="#d3dce4"/>
+<line x1="212" y1="354" x2="517" y2="354" stroke="#ccd6df" stroke-width="1"/>
+<line x1="212" y1="354" x2="212" y2="286" stroke="#ccd6df" stroke-width="1"/>
+<path class="chart" stroke="#145fba" d="M213 298 L261 304 L309 316 L358 317 L407 328 L456 331 L513 344"/>
+<path class="chart" stroke="#288879" stroke-dasharray="6 4" d="M213 309 L261 319 L309 334 L358 331 L407 344 L456 345 L513 350"/>
+<text x="221" y="286" class="tiny accent">Baseline</text>
+<text x="393" y="286" class="tiny muted">Candidate - -</text>
+<text x="186" y="404" class="tiny muted">Maps: synchronized cameras · shared legend limits</text>
+<text x="186" y="424" class="tiny bold">No numerical difference for incompatible data</text>
+<text x="561" y="159" class="paneltitle">STUDY DELIVERABLES</text>
+<rect x="560" y="178" width="158" height="24" rx="4" fill="#145fba" stroke="#145fba"/>
+<text x="569" y="194" class="small bold white">Create report…</text>
+<rect x="560" y="215" width="158" height="24" rx="4" fill="#fff" stroke="#b9c8d5"/>
+<text x="569" y="231" class="small">Portable study…</text>
+<rect x="560" y="252" width="158" height="24" rx="4" fill="#fff" stroke="#b9c8d5"/>
+<text x="569" y="268" class="small">Parameter study…</text>
+<text x="561" y="300" class="small bold">Report binds to runs</text>
+<text x="561" y="322" class="tiny muted">Settings · derivations</text>
+<text x="561" y="341" class="tiny muted">Units · context · provenance</text>
+<text x="561" y="383" class="small bold">Reference data imports</text>
+<text x="561" y="404" class="tiny muted">Preview units, bands and</text>
+<text x="561" y="422" class="tiny muted">spatial correspondence</text>
+</g>
+<text x="32" y="1142" class="normal bold">Prototype gate: open real project → select → assign → undo/redo → run → inspect actual result → save copy → reopen</text>
+<text x="32" y="1168" class="small muted">Compare wxWidgets and Qt 6 using this same workflow. A visual reference does not establish scientific parity, accessible operation or a passing release gate.</text>
+</svg>

@@ -1,0 +1,740 @@
+{
+  "schema": 1,
+  "integration_branch": "redesign/1.4",
+  "tasks": [
+    {
+      "id": "A01",
+      "title": "Repository/build/architecture audit",
+      "state": "complete",
+      "dependencies": [],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for A01",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "A02",
+      "title": "Interaction specification and visual references",
+      "state": "complete",
+      "dependencies": [],
+      "owner": "ux",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for A02",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "A03",
+      "title": "Baseline corpus and evidence",
+      "state": "complete",
+      "dependencies": [],
+      "owner": "fixtures",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for A03",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "A04",
+      "title": "Shared contracts and ownership",
+      "state": "complete",
+      "dependencies": [
+        "A01",
+        "A02",
+        "A03"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for A04",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "A05",
+      "title": "Functioning real integration prototype",
+      "state": "in_progress",
+      "dependencies": [
+        "A04"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for A05",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "A06",
+      "title": "Toolkit and hosting decision",
+      "state": "pending",
+      "dependencies": [
+        "A05"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for A06",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B1-01",
+      "title": "Authoritative document, commands, identities, selection",
+      "state": "pending",
+      "dependencies": [
+        "A06"
+      ],
+      "owner": "core",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B1-01",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B1-02",
+      "title": "Workspace shell and context",
+      "state": "pending",
+      "dependencies": [
+        "A06"
+      ],
+      "owner": "ux",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B1-02",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B1-03",
+      "title": "Persistence, migration, assets, recovery",
+      "state": "pending",
+      "dependencies": [
+        "B1-01"
+      ],
+      "owner": "core",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B1-03",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B1-04",
+      "title": "Shared controls, units, mixed values, validation, focus",
+      "state": "pending",
+      "dependencies": [
+        "A06"
+      ],
+      "owner": "ux",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B1-04",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B1-05",
+      "title": "Beta 1 integration gate",
+      "state": "pending",
+      "dependencies": [
+        "B1-01",
+        "B1-02",
+        "B1-03",
+        "B1-04"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B1-05",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B2-01",
+      "title": "Viewport interaction and rendering",
+      "state": "pending",
+      "dependencies": [
+        "A06",
+        "B1-01",
+        "B1-04"
+      ],
+      "owner": "ux",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B2-01",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B2-02",
+      "title": "Import preview and diagnostics",
+      "state": "pending",
+      "dependencies": [
+        "B1-01",
+        "B1-03",
+        "B1-04",
+        "B2-01"
+      ],
+      "owner": "core",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B2-02",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B2-03",
+      "title": "Materials workflows",
+      "state": "pending",
+      "dependencies": [
+        "B1-01",
+        "B1-04"
+      ],
+      "owner": "core",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B2-03",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B2-04",
+      "title": "Acoustic object editors",
+      "state": "pending",
+      "dependencies": [
+        "B1-01",
+        "B1-04",
+        "B2-01"
+      ],
+      "owner": "core",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B2-04",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B2-05",
+      "title": "Focused geometry and safe reimport",
+      "state": "pending",
+      "dependencies": [
+        "B2-01",
+        "B2-02",
+        "B2-03",
+        "B1-03"
+      ],
+      "owner": "core",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B2-05",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B2-06",
+      "title": "Beta 2 integration gate",
+      "state": "pending",
+      "dependencies": [
+        "B1-05",
+        "B2-01",
+        "B2-02",
+        "B2-03",
+        "B2-04",
+        "B2-05"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B2-06",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B3-01",
+      "title": "Setup, capabilities, presets, preflight",
+      "state": "pending",
+      "dependencies": [
+        "B1-01",
+        "B1-04"
+      ],
+      "owner": "execution",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B3-01",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B3-02",
+      "title": "Frozen inputs and isolated context",
+      "state": "pending",
+      "dependencies": [
+        "B1-03"
+      ],
+      "owner": "execution",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B3-02",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B3-03",
+      "title": "Async supervisor and queue",
+      "state": "in_progress",
+      "dependencies": [
+        "A04",
+        "B3-02"
+      ],
+      "owner": "execution",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B3-03",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B3-04",
+      "title": "Provenance, rerun and storage",
+      "state": "pending",
+      "dependencies": [
+        "B1-01",
+        "B3-02"
+      ],
+      "owner": "execution",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B3-04",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B3-05",
+      "title": "Beta 3 integration gate",
+      "state": "pending",
+      "dependencies": [
+        "B2-06",
+        "B3-01",
+        "B3-02",
+        "B3-03",
+        "B3-04"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B3-05",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B4-01",
+      "title": "Result adapters, semantics and shared query",
+      "state": "in_progress",
+      "dependencies": [
+        "A04"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B4-01",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B4-02",
+      "title": "Plots, tables, metrics and exact export",
+      "state": "pending",
+      "dependencies": [
+        "B4-01",
+        "B1-02",
+        "B1-04",
+        "B3-02"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B4-02",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B4-03",
+      "title": "Maps, spatial context and linked selection",
+      "state": "pending",
+      "dependencies": [
+        "B4-01",
+        "B2-01",
+        "B1-02",
+        "B1-01",
+        "B3-02"
+      ],
+      "owner": "ux",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B4-03",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B4-04",
+      "title": "Beta 4 integration gate",
+      "state": "pending",
+      "dependencies": [
+        "B3-05",
+        "B4-01",
+        "B4-02",
+        "B4-03"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B4-04",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B5-01",
+      "title": "Scenarios and changed inputs",
+      "state": "pending",
+      "dependencies": [
+        "B1-03",
+        "B3-02",
+        "B3-04"
+      ],
+      "owner": "core",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B5-01",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B5-02",
+      "title": "Comparison workspace",
+      "state": "pending",
+      "dependencies": [
+        "B5-01",
+        "B4-02",
+        "B4-03"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B5-02",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B5-03",
+      "title": "Reports, figures and portable studies",
+      "state": "pending",
+      "dependencies": [
+        "B4-02",
+        "B4-03",
+        "B3-04",
+        "B5-02"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B5-03",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B5-04",
+      "title": "Parameter studies and reference data",
+      "state": "pending",
+      "dependencies": [
+        "B5-01",
+        "B3-02",
+        "B3-03",
+        "B4-01",
+        "B5-02"
+      ],
+      "owner": "execution",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B5-04",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B5-05",
+      "title": "Expert actions and extensions",
+      "state": "pending",
+      "dependencies": [
+        "B1-01",
+        "B3-02",
+        "B4-01",
+        "B2-04"
+      ],
+      "owner": "core",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B5-05",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B5-06",
+      "title": "Beta 5 integration gate",
+      "state": "pending",
+      "dependencies": [
+        "B4-04",
+        "B5-01",
+        "B5-02",
+        "B5-03",
+        "B5-04",
+        "B5-05"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B5-06",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B6-01",
+      "title": "Performance qualification",
+      "state": "pending",
+      "dependencies": [
+        "B5-06"
+      ],
+      "owner": "fixtures",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B6-01",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B6-02",
+      "title": "Accessibility and usability qualification",
+      "state": "pending",
+      "dependencies": [
+        "B5-06"
+      ],
+      "owner": "ux",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B6-02",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B6-03",
+      "title": "Compatibility qualification",
+      "state": "pending",
+      "dependencies": [
+        "B5-06"
+      ],
+      "owner": "fixtures",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B6-03",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B6-04",
+      "title": "Packaging and documentation",
+      "state": "pending",
+      "dependencies": [
+        "B5-06"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B6-04",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "B6-05",
+      "title": "Beta 6 integration gate",
+      "state": "pending",
+      "dependencies": [
+        "B6-01",
+        "B6-02",
+        "B6-03",
+        "B6-04"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for B6-05",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "R01",
+      "title": "Stabilization and parity audit",
+      "state": "pending",
+      "dependencies": [
+        "B6-05"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for R01",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "R02",
+      "title": "Release candidate packages/evidence",
+      "state": "pending",
+      "dependencies": [
+        "R01"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for R02",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    },
+    {
+      "id": "R03",
+      "title": "Stable readiness handoff",
+      "state": "pending",
+      "dependencies": [
+        "R02"
+      ],
+      "owner": "integration",
+      "branch": "redesign/1.4",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "owned_modules": [],
+      "acceptance_criteria": "See plan.md section for R03",
+      "validation": [],
+      "limitations": [],
+      "next_action": "Reconcile dependencies and verify real bindings before completion"
+    }
+  ]
+}
