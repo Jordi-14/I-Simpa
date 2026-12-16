@@ -33,7 +33,7 @@ Current planning/scientific task states are not advanced by this documentation c
 
 Use one issue per deliverable phase, with linked child issues when distinct changes need separate PRs. Keep each issue's acceptance checklist current. Do not duplicate every implementation detail in a separate tracker.
 
-Issues were disabled on this fork during the audit. Until enabled, use the integration draft PR's checklist as the temporary catch-up tracker. Documenting this policy does not complete the integration milestone.
+Issues were disabled on this fork during the audit and have now been enabled. [Issue #1](https://github.com/Jordi-14/I-Simpa/issues/1) tracks the integration milestone. Keep that issue open until its source, reproducibility and CI acceptance criteria are met; documenting this policy does not complete the milestone.
 
 Use the repository plan for the full dependency graph and scientific qualification requirements; use issues and PRs for the work currently being delivered.
 
