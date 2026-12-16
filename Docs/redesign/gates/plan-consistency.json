@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-03",
+  "scope": "Planning consistency only; no runtime, scientific, human or platform qualification",
+  "work_packages": 70,
+  "workstreams": {
+    "application": 41,
+    "scientific": 24,
+    "upstream": 5
+  },
+  "task_states": {
+    "complete": 1,
+    "in_progress": 6,
+    "pending": 63
+  },
+  "acceptance_stages": {
+    "S16-A": "pending",
+    "S16-B": "pending",
+    "S16-C": "pending"
+  },
+  "qualification_gates": {
+    "FP-01": "pending"
+  },
+  "graph_scopes": [
+    "application_base",
+    "delivery_i_q0",
+    "full_physical",
+    "full_with_exchange"
+  ],
+  "reconciliation_audit": false,
+  "checks_passed": 787,
+  "errors": [],
+  "file_sha256": {
+    "plan.md": "2a1943714f1a3d8cf69eafc733ba1882b535a81f5e94ed3724a0d8d054583c1d",
+    "tasks.yaml": "bc63047da301349826104bf81c1d8c84a5b5de987aee53613f19b1b53c7443b9",
+    "status.md": "53d84d805e52eb7160a6f0ad05817f2db10c6d40a8fe2cef8e5d9c3013358be6",
+    "contracts.md": "382474f770777a20b6959592789b807af3ebb135ebeb55662489046929e0fb15",
+    "interactions.md": "cc406c388592917f8537686affb4b4438f96a6e33e8225c84a658e56b665bc90",
+    "gates/design-readiness.md": "439f1fe55218b599e644b3ba8eecd808628ff7266ec98bcf2299dcfeb6b32342",
+    "gates/platform-qualification.md": "3e6fd8f206fb74af940052a096062c2448ba260af39a1899e7e7a24d179844a3",
+    "gates/legacy-compatibility.md": "5703dfb4fd70a37b823d8a29e7350dce818e4327a5c7d18bfb1b90a930e77e7a",
+    "gates/finite-reflector-feasibility.md": "bce8531e821bc9781d13ed2eeb7843d6aa58fb3e0ab65c4068dc27cd71ed250b",
+    "decisions/0010-expanded-scope-staging-and-geometry.md": "d3e8281e225687b3dccbd9d4ea03f8c958008c5d612f0b8a40869dce785cb6ad",
+    "decisions/0036-isimpa-project-format.md": "8513614b69e2b549965ab197e63eac80ae5401124da1ba972dd839f0377c820a",
+    "decisions/0037-spps-polygon-aware-receiver-sampling.md": "8b4e521064764413e2034747d9c8eb343a6359f5273bae22dd9fbd1d2c3bb0f9"
+  }
+}

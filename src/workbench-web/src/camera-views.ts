@@ -1,0 +1,4 @@
+import type {Vec3} from './domain';
+export interface CameraPose {position:Vec3;target:Vec3;up:Vec3;projection:'perspective'|'orthographic';height:number;navigation:'orbit'|'look'}
+export interface NamedView {id:string;name:string;pose:CameraPose}
+export function validateCameraPose(p:CameraPose){if(!p||![p.position,p.target,p.up].every(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite))||!['perspective','orthographic'].includes(p.projection)||!['orbit','look'].includes(p.navigation)||!Number.isFinite(p.height)||p.height<=0)throw Error('Invalid saved camera view.');const d=p.target.map((n,i)=>n-p.position[i]),cross=[d[1]*p.up[2]-d[2]*p.up[1],d[2]*p.up[0]-d[0]*p.up[2],d[0]*p.up[1]-d[1]*p.up[0]];if(Math.hypot(...cross)<1e-8)throw Error('Camera direction and up must define a valid view.');}

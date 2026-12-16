@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<projet appversion="1.4">
+  <Report name="Results" eid="1" wxid="28">
+    </Report>
+  <Scene name="Scène" eid="2" wxid="1460">
+    <donnees name="Data" eid="64" wxid="1461" exp="1">
+      <sgroupes name="Surfaces" eid="4" wxid="1462" exp="1">
+        </sgroupes>
+      <recepteursp name="Punctual receivers" eid="7" wxid="1472" exp="1">
+        </recepteursp>
+      <recepteurss name="Surface receivers" eid="11" wxid="1791" exp="1">
+        </recepteurss>
+      <sources name="Sound sources" eid="15" wxid="1798" exp="1">
+        </sources>
+      <encombrements name="Fitting zone" eid="53" wxid="1958" />
+      <volumes name="Volumes" eid="85" wxid="1959" />
+    </donnees>
+    <projet name="Project" eid="61" wxid="1960" exp="1">
+      <bdd name="Project database" eid="30" wxid="1961">
+        <spectrums name="Spectrum" eid="31" wxid="1962">
+          <userspectre name="User" eid="32" wxid="1963" />
+          <appspectre name="Reference" eid="33" wxid="1964" />
+        </spectrums>
+        <materiaux name="Materials" eid="34" wxid="2645">
+          <usermaterial name="User" eid="38" wxid="2646" />
+          <appmateriaux name="Reference materials" eid="35" wxid="2647" />
+        </materiaux>
+        <directivities name="Directivities" eid="104" wxid="4714">
+          <appdirectivities name="Reference" eid="105" wxid="4715" />
+          <userdirectivities name="User" eid="106" wxid="4725" />
+        </directivities>
+      </bdd>
+      <Configuration name="Configuration" eid="3" wxid="4726">
+        <p name="urlmodel" eid="20" readonly="1" label="Fichier de modèle" textValue="sceneMesh.bin" wxid="4727" />
+        <p name="urlsave" eid="20" readonly="1" label="Fichier de sauvegarde" textValue="" wxid="4728" />
+      </Configuration>
+      <rendu name="Display" eid="27" wxid="4729" exp="1">
+        <origine name="XYZ axis" eid="28" wxid="4730">
+          <p name="couleurx" eid="21" label="Arrow color (x)" r="255" g="0" b="0" wxid="4731" />
+          <p name="couleury" eid="21" label="Arrow color (y)" r="0" g="255" b="0" wxid="4732" />
+          <p name="couleurz" eid="21" label="Arrow color (z)" r="0" g="0" b="255" wxid="4733" />
+          <p name="arrowsize" eid="25" label="Arrow length" value="0.15" pr="4" wxid="4734" />
+          <p name="arrowwidth" eid="25" label="Arrow width" value="0.008" pr="4" wxid="4735" />
+          <p name="show" eid="26" label="Show XYZ axis" value="1" wxid="4736" />
+          <p name="showgxy" eid="26" label="XY Grid" value="1" wxid="4737" />
+          <p name="showgxz" eid="26" label="XZ Grid" value="0" wxid="4738" />
+          <p name="showgyz" eid="26" label="YZ Grid" value="0" wxid="4739" />
+          <p name="couleurgrille" eid="21" label="Grid color" r="90" g="90" b="90" wxid="4740" />
+          <p name="echellegrille" eid="24" label="Grid scale" value="1" wxid="4741" />
+        </origine>
+      </rendu>
+      <Configuration name="Configuration" eid="62" wxid="4742">
+        <p name="projectname" eid="20" label="Project name" textValue="New project" wxid="4743" />
+        <p name="projectdesc" eid="20" label="Project description" textValue="" wxid="4744" />
+        <p name="projectuser" eid="20" label="Author" textValue="" wxid="4745" />
+        <p name="projectdate" eid="20" label="Date" textValue="07-06-2019 11h46m" wxid="4746" />
+      </Configuration>
+      <atmoconfig name="Environment" eid="66" wxid="4747">
+        <p name="z0" eid="25" label="Roughness - z0 (m)" ex="1" value="0.02" pr="4" minValue="0.0001" wxid="4748" />
+        <p name="alog" eid="25" label="Meteorological effect - Celerity gradient a_log" ex="1" value="0" pr="4" wxid="4749" />
+        <p name="blin" eid="25" label="Meteorological effect - Celerity gradient b_lin" ex="1" value="0" pr="4" wxid="4750" />
+        <p name="temperature" eid="25" label="Temperature (°C)" ex="1" value="20" pr="2" wxid="4751" />
+        <p name="humidite" eid="25" label="Relative humidity (%)" ex="1" value="50" pr="0" minValue="0" maxValue="100" wxid="4752" />
+        <p name="pression" eid="25" label="Atmospheric pressure (Pa)" ex="1" value="101325" pr="1" wxid="4753" />
+        <p name="lst_meteoeffect" eid="23" label="Meteorology effects - Profiles" nb="5" choice="2" wxid="4754">
+          <enumeration id="0" value="Very favorable" />
+          <enumeration id="1" value="Favorable" />
+          <enumeration id="2" value="Homogeneous" />
+          <enumeration id="3" value="Unfavorable" />
+          <enumeration id="4" value="Very unfavorable" />
+        </p>
+        <p name="lst_soltype" eid="23" label="Rugosity - Ground type" ex="1" nb="9" choice="1" wxid="4755">
+          <enumeration id="0" value="Water" />
+          <enumeration id="1" value="Ground" />
+          <enumeration id="2" value="Short Lawn" />
+          <enumeration id="3" value="Dense Lawn" />
+          <enumeration id="4" value="Wheat (1m height)" />
+          <enumeration id="5" value="Sparse habitat (farm, trees, hedges)" />
+          <enumeration id="7" value="Low concentration Suburb (residential areas, gardens)" />
+          <enumeration id="6" value="Dense Suburb" />
+          <enumeration id="8" value="Dense urban" />
+        </p>
+        <p name="disable_absatmo_computation" eid="26" label="Set user defined atmospheric absorption" ex="1" value="0" wxid="4756" />
+        <p name="absatmo" eid="25" readonly="1" label="Atmospheric absorption" ex="1" value="0" pr="5" minValue="0" wxid="4757" />
+      </atmoconfig>
+      <info name="Information" eid="77" wxid="4758">
+        <p name="nbfacemodel" eid="24" readonly="1" label="Model face count" value="0" wxid="4759" />
+        <p name="nbencombrement" eid="24" readonly="1" label="Number of fitting zones" value="0" wxid="4760" />
+        <p name="nbrecepteurp" eid="24" readonly="1" label="Number of punctual receivers" value="0" wxid="4761" />
+        <p name="nbrecepteurs" eid="24" readonly="1" label="Number of surfaces receivers" value="0" wxid="4762" />
+        <p name="nbsources" eid="24" readonly="1" label="Number of sound sources" value="0" wxid="4763" />
+        <p name="nbsurfacegroup" eid="24" readonly="1" label="Number of surface groups" value="0" wxid="4764" />
+        <p name="volmodel" eid="25" readonly="1" label="Scene volume (m3)" value="0" pr="1" wxid="4765" />
+        <p name="surfscene" eid="25" readonly="1" label="Scene surface (m2)" value="0" pr="1" wxid="4766" />
+        <p name="nbencombrementenable" eid="24" readonly="1" label="Number of active fitting zones" value="0" wxid="4767" />
+        <p name="nbsourcesenable" eid="24" readonly="1" label="Number of active sound sources" value="0" wxid="4768" />
+      </info>
+    </projet>
+  </Scene>
+  <Core name="Code de calcul" eid="0" wxid="4769" exp="1">
+    <spps name="SPPS" eid="58" wxid="4821" exp="1">
+      <p name="stats_filename" eid="20" hid="1" readonly="1" label="stats" ex="1" textValue="SPPS particle statistics.gabe" wxid="4822" />
+      <p name="intensity_folder" eid="20" hid="1" readonly="1" label="intensity_folder" ex="1" textValue="Intensity animation" wxid="4823" />
+      <p name="intensity_filename" eid="20" hid="1" readonly="1" label="intensity_filename" ex="1" textValue="Intensity vector.rpi" wxid="4824" />
+      <p name="intensity_rp_filename" eid="20" hid="1" readonly="1" label="intensity_rp_filename" ex="1" textValue="Receiver intensity.gabe" wxid="4825" />
+      <mesh_conf name="Meshing" eid="60" wxid="4830">
+        <p name="maxvol" eid="25" label="Volume constraint (m3)" value="100" pr="4" wxid="4831" />
+        <p name="minratio" eid="25" label="Radius/Edge ratio" value="2" pr="2" minValue="1" wxid="4832" />
+        <p name="appendparams" eid="20" label="Additional parameters" textValue="" wxid="4833" />
+        <p name="userdefineparams" eid="20" label="User-defined parameters" textValue="" wxid="4834" />
+        <p name="constraintrecepteurss" eid="25" label="Surface receivers constraint (m²)" value="0.1" pr="3" minValue="0.001" wxid="4835" />
+        <p name="isareaconstraint" eid="26" label="Surface receivers constraint" value="1" wxid="4836" />
+        <p name="ismaxvol" eid="26" label="Volume constraint" value="0" wxid="4837" />
+        <p name="preprocess" eid="26" label="Scene correction before meshing" value="1" wxid="4838" />
+        <p name="debugmode" eid="26" label="Test mesh topology" value="0" wxid="4839" />
+      </mesh_conf>
+      <p name="modelName" eid="20" hid="1" readonly="1" label="" ex="1" textValue="mesh.cbin" wxid="4826" />
+      <p name="exeName" eid="20" hid="1" label="" textValue="spps" wxid="4827" />
+      <p name="corePath" eid="20" hid="1" label="" textValue="spps\" wxid="4828" />
+      <p name="tetrameshFileName" eid="20" hid="1" readonly="1" label="" ex="1" textValue="tetramesh.mbin" wxid="4829" />
+      <configuration name="Properties" eid="59" wxid="4840">
+        <p name="duree_simulation" eid="25" label="Simulation length (s)" ex="1" value="2" pr="8" minValue="0.0001" wxid="4841" />
+        <p name="pasdetemps" eid="25" label="Time step (s)" ex="1" value="0.01" pr="8" wxid="4842" />
+        <p name="output_recs_byfreq" eid="26" label="Export surface receivers for each frequency band" ex="1" value="1" wxid="4843" />
+        <p name="surf_receiv_method" eid="23" label="Surface receiver export" ex="1" nb="2" choice="0" wxid="4844">
+          <enumeration id="1" value="Soundmap: SPL" />
+          <enumeration id="0" value="Soundmap: intensity" />
+        </p>
+        <p name="output_recp_bysource" eid="26" label="Echogram per source" ex="1" value="0" wxid="4845" />
+        <p name="random_seed" eid="24" label="Random initialization number" ex="1" value="0" minValue="0" wxid="4846" />
+        <p name="nbparticules" eid="24" label="Number of sound particles per source" ex="1" value="150000" minValue="1" wxid="4847" />
+        <p name="nbparticules_rendu" eid="24" label="Number of sound particles per source (display)" ex="1" value="0" minValue="0" wxid="4848" />
+        <p name="abs_atmo_calc" eid="26" label="Active calculation of atmospheric absorption" ex="1" value="1" wxid="4849" />
+        <p name="enc_calc" eid="26" label="Active calculation of diffusion by fitting objects" ex="1" value="1" wxid="4850" />
+        <p name="direct_calc" eid="26" label="Active calculation of direct field only" ex="1" value="0" wxid="4851" />
+        <p name="computation_method" eid="23" label="Calculation method" ex="1" nb="2" choice="0" wxid="4852">
+          <enumeration id="1" value="Energetic" />
+          <enumeration id="0" value="Random" />
+        </p>
+        <p name="trans_epsilon" eid="25" readonly="1" label="Limit value of the particle extinction (Energetic method) : ratio 10^n" ex="1" value="5" pr="1" minValue="0" maxValue="10" wxid="4853" />
+        <p name="trans_calc" eid="26" label="Active calculation of transmission" ex="1" value="1" wxid="4854" />
+        <p name="rayon_recepteurp" eid="25" label="Receiver radius (m)" ex="1" value="0.31" pr="5" minValue="1e-06" wxid="4855" />
+      </configuration>
+      <core_conf_bfreq name="Frequency bands" eid="68" wxid="4856">
+        <p name="50" eid="69" label="50 Hz" value="1" wxid="4857" />
+        <p name="63" eid="69" label="63 Hz" value="1" wxid="4858" />
+        <p name="80" eid="69" label="80 Hz" value="1" wxid="4859" />
+        <p name="100" eid="69" label="100 Hz" value="1" wxid="4860" />
+        <p name="125" eid="69" label="125 Hz" value="1" wxid="4861" />
+        <p name="160" eid="69" label="160 Hz" value="1" wxid="4862" />
+        <p name="200" eid="69" label="200 Hz" value="1" wxid="4863" />
+        <p name="250" eid="69" label="250 Hz" value="1" wxid="4864" />
+        <p name="315" eid="69" label="315 Hz" value="1" wxid="4865" />
+        <p name="400" eid="69" label="400 Hz" value="1" wxid="4866" />
+        <p name="500" eid="69" label="500 Hz" value="1" wxid="4867" />
+        <p name="630" eid="69" label="630 Hz" value="1" wxid="4868" />
+        <p name="800" eid="69" label="800 Hz" value="1" wxid="4869" />
+        <p name="1000" eid="69" label="1000 Hz" value="1" wxid="4870" />
+        <p name="1250" eid="69" label="1250 Hz" value="1" wxid="4871" />
+        <p name="1600" eid="69" label="1600 Hz" value="1" wxid="4872" />
+        <p name="2000" eid="69" label="2000 Hz" value="1" wxid="4873" />
+        <p name="2500" eid="69" label="2500 Hz" value="1" wxid="4874" />
+        <p name="3150" eid="69" label="3150 Hz" value="1" wxid="4875" />
+        <p name="4000" eid="69" label="4000 Hz" value="1" wxid="4876" />
+        <p name="5000" eid="69" label="5000 Hz" value="1" wxid="4877" />
+        <p name="6300" eid="69" label="6300 Hz" value="1" wxid="4878" />
+        <p name="8000" eid="69" label="8000 Hz" value="1" wxid="4879" />
+        <p name="10000" eid="69" label="10000 Hz" value="1" wxid="4880" />
+        <p name="12500" eid="69" label="12500 Hz" value="1" wxid="4881" />
+        <p name="16000" eid="69" label="16000 Hz" value="1" wxid="4882" />
+        <p name="20000" eid="69" label="20000 Hz" value="1" wxid="4883" />
+      </core_conf_bfreq>
+    </spps>
+    </Core>
+</projet>

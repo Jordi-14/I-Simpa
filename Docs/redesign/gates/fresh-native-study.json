@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-01",
+  "scope": "Real native fresh-mesh/input/result integration on this Mac, with code-traced units and analytical controls. No measured/convergence, stock GUI, A07 or four-platform release qualification.",
+  "checks": {
+    "fresh_browser_workflow": 17,
+    "native_layout": 9,
+    "independent_copy_reopen": 7,
+    "fresh_study_tests": 3,
+    "analysis_tests": 6,
+    "native_service_tests": 8,
+    "python_wire": 18,
+    "typescript_wire": 14,
+    "existing_model": 32,
+    "existing_execution": 20,
+    "native_spps": 3,
+    "report_contracts": 19,
+    "reflection_contracts": 20,
+    "maintained_native_workflow_smoke": 8
+  },
+  "observations": {
+    "teaching": {
+      "runId": "28ef7d9a-9eeb-42d9-bda5-ef33ce93c9e0",
+      "mesh": {
+        "nodes": 771,
+        "tetrahedra": 2157,
+        "surfaceTriangles": 1404,
+        "volumeM3": 180.00000000000037,
+        "strategy": "fresh_tetgen",
+        "mesherSha256": "4198b2e2c2e8179af1b66f7a463f199f21a31ed9db8e08eeb74c24cb53c53462",
+        "settings": [
+          "-pq2.0",
+          "-A",
+          "-n",
+          "-f"
+        ],
+        "geometryCorrection": "none; current geometry unchanged"
+      },
+      "pointDatasets": 2,
+      "mappingDatasets": 1,
+      "mapTriangleCounts": [
+        1137
+      ],
+      "metrics": [
+        {
+          "id": "total_spl",
+          "label": "Total SPL",
+          "unit": "dB re 20 µPa",
+          "value": 53.64125090185447,
+          "status": "available",
+          "reason": "Sum of native Pa² bin contributions; no extra time-step multiplier.",
+          "fitStartS": null,
+          "fitEndS": null,
+          "rSquared": null
+        },
+        {
+          "id": "edt",
+          "label": "EDT",
+          "unit": "s",
+          "value": 0.64590690300406,
+          "status": "caution",
+          "reason": null,
+          "fitStartS": 0.03,
+          "fitEndS": 0.13,
+          "rSquared": 0.9819706692957205
+        },
+        {
+          "id": "t20",
+          "label": "T20",
+          "unit": "s",
+          "value": 0.8607575683918027,
+          "status": "caution",
+          "reason": null,
+          "fitStartS": 0.075,
+          "fitEndS": 0.35000000000000003,
+          "rSquared": 0.9939525691691621
+        },
+        {
+          "id": "t30",
+          "label": "T30",
+          "unit": "s",
+          "value": 0.8049464037727275,
+          "status": "caution",
+          "reason": null,
+          "fitStartS": 0.075,
+          "fitEndS": 0.48,
+          "rSquared": 0.9946946717337086
+        },
+        {
+          "id": "c50",
+          "label": "C50",
+          "unit": "dB",
+          "value": 4.252263220508304,
+          "status": "available",
+          "reason": null,
+          "fitStartS": null,
+          "fitEndS": null,
+          "rSquared": null
+        },
+        {
+          "id": "c80",
+          "label": "C80",
+          "unit": "dB",
+          "value": 7.143935398836265,
+          "status": "available",
+          "reason": null,
+          "fitStartS": null,
+          "fitEndS": null,
+          "rSquared": null
+        }
+      ],
+      "project": "/Users/jordialbaredafortuny/Desktop/iSimpa/Native workflow review/fresh-1796148131306/isimpa-native-1796148174445.proj",
+      "sha256": "7c775e6e31a902e63946c9463f203f26b9b4f26c20543710b55ea6fae451ea33",
+      "executableSha256": "64440c4b8112c0504418366efa46089614ed09df354634c38f663b0d0c2a9620"
+    },
+    "elmia": {
+      "runId": "1db48c65-70bb-4e8e-a0f3-a8134e7103b3",
+      "mesh": {
+        "nodes": 29738,
+        "tetrahedra": 125009,
+        "surfaceTriangles": 37020,
+        "volumeM3": 10389.09641984534,
+        "strategy": "fresh_tetgen",
+        "mesherSha256": "4198b2e2c2e8179af1b66f7a463f199f21a31ed9db8e08eeb74c24cb53c53462",
+        "settings": [
+          "-pq2.0",
+          "-A",
+          "-n",
+          "-f"
+        ],
+        "geometryCorrection": "none; current geometry unchanged"
+      },
+      "pointDatasets": 6,
+      "mappingDatasets": 2,
+      "mapTriangleCounts": [
+        1702,
+        1156
+      ],
+      "metrics": [
+        {
+          "id": "total_spl",
+          "label": "Total SPL",
+          "unit": "dB re 20 µPa",
+          "value": 42.15134588015297,
+          "status": "available",
+          "reason": "Sum of native Pa² bin contributions; no extra time-step multiplier.",
+          "fitStartS": null,
+          "fitEndS": null,
+          "rSquared": null
+        },
+        {
+          "id": "edt",
+          "label": "EDT",
+          "unit": "s",
+          "value": null,
+          "status": "unavailable",
+          "reason": "Too many empty arrival bins in the fitting interval; increase particle count or use Energetic mode.",
+          "fitStartS": null,
+          "fitEndS": null,
+          "rSquared": null
+        },
+        {
+          "id": "t20",
+          "label": "T20",
+          "unit": "s",
+          "value": null,
+          "status": "unavailable",
+          "reason": "Too many empty arrival bins in the fitting interval; increase particle count or use Energetic mode.",
+          "fitStartS": null,
+          "fitEndS": null,
+          "rSquared": null
+        },
+        {
+          "id": "t30",
+          "label": "T30",
+          "unit": "s",
+          "value": null,
+          "status": "unavailable",
+          "reason": "Too many empty arrival bins in the fitting interval; increase particle count or use Energetic mode.",
+          "fitStartS": null,
+          "fitEndS": null,
+          "rSquared": null
+        },
+        {
+          "id": "c50",
+          "label": "C50",
+          "unit": "dB",
+          "value": -2.3470968626378568,
+          "status": "available",
+          "reason": null,
+          "fitStartS": null,
+          "fitEndS": null,
+          "rSquared": null
+        },
+        {
+          "id": "c80",
+          "label": "C80",
+          "unit": "dB",
+          "value": 0.5190796270045577,
+          "status": "available",
+          "reason": null,
+          "fitStartS": null,
+          "fitEndS": null,
+          "rSquared": null
+        }
+      ],
+      "project": "/Users/jordialbaredafortuny/Desktop/iSimpa/Native workflow review/fresh-1796148131306/isimpa-native-1796148227192.proj",
+      "sha256": "c6bac569ee63c701b5d75d134152ee5618559e730fa86a98f302275452fee1a6",
+      "executableSha256": "64440c4b8112c0504418366efa46089614ed09df354634c38f663b0d0c2a9620"
+    }
+  },
+  "frontend_source_tree_sha256": "7349bb1c20a1a7f1a26e7e5c88844cadac033329ff6ff63f9cf64b59dd5db808",
+  "standalone_sha256": "812bd3524ff59952e3f93817d80442050ed4e2fb072484a2e9ef76fd88769bed",
+  "file_sha256": {
+    "src/workbench/isimpa_workbench/fresh_preparation.py": "8f0c2e68566a06f000acd29451b23c50655cb1389ee1bd6611ad901c2a1e000a",
+    "src/workbench/isimpa_workbench/native_edit.py": "0a03b4fc8e5cfccc5f3dda3ee14b5a685fae4bdf028f4bbf4a61a8fa1b28117f",
+    "src/workbench/isimpa_workbench/acoustic_analysis.py": "0c6cf6d8f2273287a1e8c1973fa3fd0510b8f1ba8567ddf17f9501fe2c8e6d04",
+    "src/workbench/isimpa_workbench/native_service.py": "fef3ea7a8f03279a0045a4d117239e2d0a605f6dbbe13f47ddfc70bc0879b89d",
+    "src/workbench/isimpa_workbench/native_http.py": "62c18520bbbef80c689d4256f7a5d95e5905abe839a23f001a3fc314814b8c41",
+    "src/workbench/isimpa_workbench/model.py": "9ecfb53ad864b72f8396ed73beba0dd9333614e021debbbf38bb17f5b2bf604d",
+    "src/workbench/isimpa_workbench/wire_contract.py": "2290cbeb94c3d32929cf0d48dc1af7801a00a14f3605268f3afce5bc44f049c4",
+    "src/workbench/isimpa_workbench/schemas/workbench-wire-v1.schema.json": "4cb3dcd962f4413e757ca234d002ba1888e9420c15bb21f0cfd713a63f330a82",
+    "src/lib_interface/coreinitialisation.cpp": "9419e003c4d9f1cb65b4c99fa1a98a239889e040a0b1e32e51cb85126cc488db",
+    "src/lib_interface/input_output/baseReportManager.cpp": "9b714c5dcbf25ada3a0e63a4273e1800a348f58040267d096bfe5b648761e8a2",
+    "src/spps/sppsNantes.cpp": "ba59d719f5959270db88131d356aea9899759ed888dc1abd08a78028e80d6434",
+    "src/spps/input_output/reportmanager.cpp": "6a3ea72b5575c18282499262299711e180be4c8628576efee06889c3d3eac4d9",
+    "src/spps/input_output/receiver_incidence.h": "08be785a22bf00a330c3c88036b8dd37a1da27bbbeca9bffb136a40e935b62ef",
+    "src/spps/tests/spps_core_test.cpp": "31dfdff7f93587c1102d18062eb5096d6c87005cbc56c0d7bab70f3938949c81",
+    "tests/workbench/test_fresh_study.py": "00a10343860fe59a6ffe47bf4066d33a0ff35138a5fc40a813347ad92826932f",
+    "tests/workbench/test_acoustic_analysis.py": "493c872e5896957e07f8c12d4e398b7c38e402f317bf26fea9db6df13784eb0d",
+    "tests/workbench/test_native_service.py": "852ae302e4ce317d912b74aa62c9aea2455c5e597b436d4d50ca189367d01709",
+    "scripts/check_fresh_study_copy.py": "6b76a83202285610c782f10babe0eae4e8574e8f91e7d4f44e2dc8246fd1c681",
+    "scripts/generate_wire_contracts.py": "865c2b1b995fab68d283cd4ff71b2c11b6fdd8809fb2edcf532431efa4c55fc5",
+    "Docs/redesign/fresh-native-study.md": "1fc2e4a1aeeba9518137c547cd87bcf35908aa2f10015983775e01a0b4c85c95",
+    "Docs/redesign/decisions/0027-fresh-native-study.md": "d7587a58abc326d1f7e6d9d2bae0d2c3a6294d190f831e07a7d93172e0da3a6d"
+  },
+  "browser_evidence": "../web-prototype-v2/qa/fresh-workflow-browser-results.json",
+  "layout_evidence": "../web-prototype-v2/qa/native-workbench-layout-results.json",
+  "fresh_copy_evidence": "build/native-web/fresh-study-copy-evidence.json",
+  "gallery": "../Native workflow review/Fresh native study/review.html",
+  "preserved_user_copy_sha256": "b9d0d7f48015ed3f547bad47cb31cc4d748e3ffbcc020f2729743ca630af20c0",
+  "standalone_is_current": true,
+  "task_gate_states_unchanged": true,
+  "remaining": [
+    "Full native binding of remaining prototype commands and creation/import paths",
+    "Specialized acoustic volumes, fitting zones, balloons and arbitrary mesh arguments",
+    "Full native draft/recovery and cancellable preparation lifecycle",
+    "Stock legacy-GUI, representative-user and four-platform qualification",
+    "Reference input reconciliation, convergence and measured comparisons"
+  ],
+  "smoke_evidence": "build/native-web/fresh-original-smoke-evidence.json"
+}

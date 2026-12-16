@@ -1,0 +1,3747 @@
+{
+  "schema": 1,
+  "scope": "Checked-in menu/context/property declarations, with dynamic gaps explicit. No runtime stock-GUI/plugin discovery or per-action parity claim.",
+  "files": {
+    "src/isimpa/IHM/AboutDialog.cpp": "b21858cdc7d45ed92c2bf24aa04375adbf9e2f3509ed6d6a70f800f3ab692bcb",
+    "src/isimpa/IHM/ComboTreeCtrl.cpp": "2286d832bddd9b78cfc5705eeec5ead224e369e2d0e4bc80fbe67d73c22da425",
+    "src/isimpa/IHM/ComboTreeCtrl.h": "a32f5e8bbdc7518c2f58911584e8e5f9b0a6fbcca4057504caa597bf5cbff7af",
+    "src/isimpa/IHM/DataWindow.cpp": "1e17f1bc06fd57652b83e1660c46d276c4670fd839e93432fde615a38a3b3242",
+    "src/isimpa/IHM/DataWindow.h": "0d2e439b531b1ef81a47dce8cab0cc199306695e47010673cdeb17664f16ac94",
+    "src/isimpa/IHM/DialogDiagramCreator.cpp": "882ee581bba2fa2b56cc5a2a877c207581d608fe9b7fc899a899c3c6b84019b9",
+    "src/isimpa/IHM/DialogDiagramCreator.h": "b43d3d20707431a45637f242a7d08667c5894ccb6fd1780244cf6a29136a7975",
+    "src/isimpa/IHM/GabeDataGrid.cpp": "9fcb85fb41bd9ca88230943ffc7559482118f4d192e6ad347b99a727a07502bd",
+    "src/isimpa/IHM/MainPropGrid.cpp": "ba94dfe427b34374da03fb73d8e1f44659d4d928e7e5f712f74a40814df6d4cb",
+    "src/isimpa/IHM/MainPropGrid.h": "1065b2218afe01e3edc561e9cb3ac5d65f8edb4bc1a89c775b22fc399c033058",
+    "src/isimpa/IHM/PropGrid.cpp": "7d9e6beef07d913f3f26980ace91703131980471ab33a329a959eb297781522b",
+    "src/isimpa/IHM/PropGrid.h": "fc5bdde294e7c5ee2d386b53b3e2a508c5d678e656ea2a2c82d1a364b5f4332d",
+    "src/isimpa/IHM/ProprieteFrame.cpp": "2b214606d76bde58a03d16cfd6c2450bfbe0d055268bd4c0cd9d407951e3f22d",
+    "src/isimpa/IHM/ProprieteFrame.h": "2b214606d76bde58a03d16cfd6c2450bfbe0d055268bd4c0cd9d407951e3f22d",
+    "src/isimpa/IHM/ProprieteFrame_grid.cpp": "2b214606d76bde58a03d16cfd6c2450bfbe0d055268bd4c0cd9d407951e3f22d",
+    "src/isimpa/IHM/ProprieteFrame_grid.h": "2b214606d76bde58a03d16cfd6c2450bfbe0d055268bd4c0cd9d407951e3f22d",
+    "src/isimpa/IHM/ProprieteFrame_rendu.cpp": "2b214606d76bde58a03d16cfd6c2450bfbe0d055268bd4c0cd9d407951e3f22d",
+    "src/isimpa/IHM/ProprieteFrame_rendu.h": "2b214606d76bde58a03d16cfd6c2450bfbe0d055268bd4c0cd9d407951e3f22d",
+    "src/isimpa/IHM/RecepteurSOperationDialog.cpp": "ad3793265f5e79b0673c2aeb5c13f5f50137619e365a214babd15313476a8a7d",
+    "src/isimpa/IHM/RecepteurSOperationDialog.h": "228cfeb7fec6b476eecd404007473f072e2841bcaa543ea247ac1b46fb768a32",
+    "src/isimpa/IHM/WizardRemeshModel.cpp": "aa066463ac87abcce2789baa4753adf7b8c2b67361d9036c521c31dcccf2895d",
+    "src/isimpa/IHM/base64.cpp": "7774684c47990ddc8f652c44f8068599605c02f66ed98ef25be20e4a10185ffc",
+    "src/isimpa/IHM/base64.h": "49250e3ac3447deeb89299cca6c314087bb2ced50757dfd2816071076f7ad6ca",
+    "src/isimpa/IHM/customItem/uimenuitem.cpp": "4ca0003662e3766cdbe6eebf90d68a433f27159b0ba88677ec6027cfff787bcf",
+    "src/isimpa/IHM/customRenderer/gridcellgabefloatrenderer.cpp": "7688e1e507fcf2ccb87987cb0a25d0c044f57c317567b62d9eef042b2193cfd9",
+    "src/isimpa/IHM/customdialog/customdlg.cpp": "c379b693abab6d64b778fb8d47ca423cc20f041a72177e573ff4f7ba4affe02c",
+    "src/isimpa/IHM/customdialog/customdlg.h": "c6eabbef1658e4bc6c6ee16de6d61664c215b7c1408f8b47981ef68fbb2ed95f",
+    "src/isimpa/IHM/foldpaneltree.cpp": "2b214606d76bde58a03d16cfd6c2450bfbe0d055268bd4c0cd9d407951e3f22d",
+    "src/isimpa/IHM/foldpaneltree.h": "274d38c861b8f1a88bec2d8caa62529ec50be609b970e52c879a2949a4ada616",
+    "src/isimpa/IHM/languageSelection.cpp": "b152e4a0c9c52f0c90168ee39984f784111a0816eda5667418e126a87efb542f",
+    "src/isimpa/IHM/loadingSceneDialog.cpp": "e999d1aad1d4b0a9d921e098b8f3cb1a131c0c320ad784a8d7a3feb28859679a",
+    "src/isimpa/IHM/pyConsole.cpp": "cd12febfc7c050971547a33af81cdbdd2e159fd2018599428c478cb22bbc5146",
+    "src/isimpa/IHM/simpleGraph.cpp": "730a3cb5a7a637a6c563b777c65e1ae1c39391501d1b8e9a71f5ab8dfa41a589",
+    "src/isimpa/IHM/simpleGraph.h": "ef4e753f1ad2a20405663535e408dbd372107ae83b33bbb187cb99b60aec8b83",
+    "src/isimpa/IHM/simpleGraphArrays.h": "b350b027364d9290cffcf16db990e2b62f3d3d9e7d93a5321e7617bead3fec78",
+    "src/isimpa/IHM/simpleGraphDialogs.cpp": "dcba28f5fa36aa1f74db6f524f346a3c3e927c72b755f58404f10cfc168085cd",
+    "src/isimpa/IHM/simpleGraphDialogs.h": "bf97601797bccfed1c1095f180afb33f7719b99db6c957fb4de32855b89ce3ee",
+    "src/isimpa/IHM/simpleGraphEnumerators.cpp": "45c7967364437fc7f75e344a69b40e4da110b0ee40af075fc288efb35a6e7ddf",
+    "src/isimpa/IHM/simpleGraphEnumerators.h": "b5fcf5618e713858349cba7f294fdf786c75e6ef7e5c7aab0190c9dd471f9b56",
+    "src/isimpa/IHM/simpleGraphManager.cpp": "9f1be4b8af6d5ddc2023b022bcc903c77f9a90817f5cf8f564aa4713451eb32c",
+    "src/isimpa/IHM/simpleGraphManager.h": "8128372cb91eb1f0685ec7f52bda8b59160564b684126f7581f5ce1ed992cb1c",
+    "src/isimpa/IHM/uiTreeCtrl.cpp": "3204b67de34bb3b99bdc3e72bf8bfb0b2e1be2d88ed63f78cb891a6e6d23ca98",
+    "src/isimpa/IHM/uiTreeCtrl.h": "fda2d8d554b19c7efdccfb6237c303975c31803199a5b574f8ede76668f19e4b",
+    "src/isimpa/data_manager/element.cpp": "d9393046f46359317e849f6b7358fad61cad1dd3b990a8316ffe30387004bcac",
+    "src/isimpa/data_manager/tree_core/e_core.h": "4d27ecb10ab282146ebb4b0739ad9645afc8d8fd618bda96f9444e114e763d80",
+    "src/isimpa/data_manager/tree_core/e_core_core.h": "002d5643cc64892f4c2c10441cef1411ab97a0281aa4f10c7468cc5a254649bc",
+    "src/isimpa/data_manager/tree_core/e_core_core_bfreqselection.h": "30411662b2e50885e511b0c9a64a0bb1d8fec4828a02acab0a16c72178650f7c",
+    "src/isimpa/data_manager/tree_core/e_core_core_config.h": "06fc69357f95c2166dfb6be007b65e8620a41fcddaac3a1d18a1736671984d47",
+    "src/isimpa/data_manager/tree_core/e_core_core_tetconf.h": "6b08f5c4f53d189013b39083fbd3f4350429f94ab03529724fb847eaa309f278",
+    "src/isimpa/data_manager/tree_core/e_core_sppscore.h": "b54c728c37bdd45fdfdb76cab587074d1ffa702e1ad0a1bccfce90df6df40475",
+    "src/isimpa/data_manager/tree_core/e_core_tccore.h": "1d96d7e32cc26116573af416e51bfc00ca0421466a2373b8ea5fc7764f67d5e8",
+    "src/isimpa/data_manager/tree_core/e_core_tlmcore.h": "c3dc7c15f8894f5d2bcea16ba60a51fa6a2a1e1c94101e55bab825f37e2cd0a9",
+    "src/isimpa/data_manager/tree_rapport/e_report.h": "15af15cb902fd02915d82c70122358c2f5be4df3da762b9505119adab1c5896d",
+    "src/isimpa/data_manager/tree_rapport/e_report_file.cpp": "bed7d1c626512d5a9d6431e86168f27837f637d00cbccde8ba2f178cd65e297c",
+    "src/isimpa/data_manager/tree_rapport/e_report_file.h": "ce60531b2026a6b52c0bd354f3ccd173ef59647728259a0d3db3bed65cbe55b3",
+    "src/isimpa/data_manager/tree_rapport/e_report_folder.h": "ab2e236a41458145cbdc6c0a13e15cd7bd7fb916d17894288eb7e426fecb93da",
+    "src/isimpa/data_manager/tree_rapport/e_report_gabe.cpp": "4b4ab11cb798bc57c7819338ae5cfc1ddde016d13be3491429b45f3c8e1865a0",
+    "src/isimpa/data_manager/tree_rapport/e_report_gabe.h": "f7c6867e7032b0f6fc6307ab8eaace3b06a4ebb732ccf1b78d8e43c1b16913bb",
+    "src/isimpa/data_manager/tree_rapport/e_report_gabe_gap.cpp": "bc9514752b264c3cff3f66075d64435492ee9618734291c9d628d16d8a9a4766",
+    "src/isimpa/data_manager/tree_rapport/e_report_gabe_gap.h": "d281d2837253ef2010c5526cbcef9f947fe939d1ad05f5fb7c98b636d575a049",
+    "src/isimpa/data_manager/tree_rapport/e_report_gabe_recp.cpp": "d7aae67992f51bfc6c7c03056a2a859b63ec72381eea96f952878a5ff1106a54",
+    "src/isimpa/data_manager/tree_rapport/e_report_gabe_recp.h": "869bb1dfb5020cfb4fb0e626be7476d64fdd63400ba9f5baa8ebf96dbbff7e43",
+    "src/isimpa/data_manager/tree_rapport/e_report_gabe_recps.cpp": "b12275449f4f7e3fe775b7cb7e8b2a0c4b5bf3d3855d2066e7fafb618a51269c",
+    "src/isimpa/data_manager/tree_rapport/e_report_gabe_recps.h": "f9a18d2ca98f4f7b19d6c32cecdbf88490bee6c67ae4a8619c83ea22f4b52c4a",
+    "src/isimpa/data_manager/tree_rapport/e_report_partvisualisation.h": "06c0bbe58061f3e0616fefbfc1e3727aaa9e4444114a397e0bf1d61c19bcce61",
+    "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h": "ef6680860dfed947ac8cc349f6e8d6d721b78dc57075f01793fe36ca9f07bc7c",
+    "src/isimpa/data_manager/tree_rapport/e_report_rpi.h": "483813e2c385be116eeed5fdf8224f123aa550d45cf0e53d68b59fcc8bef894c",
+    "src/isimpa/data_manager/tree_rapport/e_report_unknown_file.cpp": "faf3ee18b8cddb21c9c300b69e3c02f7fbfa282dee15d988f1f2b4f7edc5915f",
+    "src/isimpa/data_manager/tree_rapport/e_report_unknown_file.h": "183a33da54f9e22405689b4a9cf33ae871aa8fe5caaf6dbb3d08df2b53fdb6da",
+    "src/isimpa/data_manager/tree_scene/e_scene.cpp": "db7292aab459b30a164f0780aa4aacfc7e1394861c6dc93a05e7e4cb3747baa9",
+    "src/isimpa/data_manager/tree_scene/e_scene.h": "475d6e770ebb430b654eb4b31b55c25b40e4df7fc4edaaeef18002a6de0db45b",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd.h": "89906dbd701087b09605ea6bca97838a7553782a10fc971c51622cb017369cad",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_directivities.h": "64d5e118fbb573db04057a898f139017886cb31292d3ee62233aef610c92bc92",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_directivities_app.h": "dcfcd82e656330b30ef3fffdfd424567be01850155fdb2cc75581223f916332d",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_directivities_user.h": "04da38a35af4da158a25a38dd2f98a3a33078dfa7bbb6ef8dd5d313dfb2cc637",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux.h": "6e1454c69d1f5d9bce17e9ef66ed15f4bb8fcf4224f2e33e3272cfc32e72c45c",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_app.h": "5e6267b87d8bc6d4117162934428a1dc8b98caa7554d41efa680821a440807a9",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_app_group.h": "1c074b295fc7caf914a761e5f34bb3560580940188694bbe4b823b3e699254d5",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_app_materiau.h": "ba0dad832b1099a537515bf35304ccc8a21a6d8541969dfa813ba4f8558c327d",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_propmateriau.h": "7cd73911c4314f8358602fe907b655e156c34e013c50c7e74a93b9543d5bf985",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_rendermateriau.h": "ca96c035eb8b865929a07dc10e484575ca633dc0ac9111df612564fff58a7e6d",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_user.h": "7c8ddae46705ac9ca4ab10869e42eb5c807dfcf16aad6f41c119007489ee6c45",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_user_group.h": "54f5b98ce41b94678e70bf5134c7f1d64110757cca59fda6d936562edbb74d2c",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_user_materiau.h": "5378a16d9b8394e9296f6766732711b8ff88478df11774b4fb3d851057ed0650",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_spectrums.h": "dc545650466905c07338e5e6c185a435162a4f89f60a71c82cb9877bfc1b09f4",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_spectrums_app.h": "b2c0b2037a671785b1dc6d3e497c4803d000c11ea245f0737a2715a14388ff1a",
+    "src/isimpa/data_manager/tree_scene/e_scene_bdd_spectrums_user.h": "00874d3c5be6ffb5c65d8f97be71e00313aed8ce682725d0577a1030dba6a55c",
+    "src/isimpa/data_manager/tree_scene/e_scene_donnees.h": "cf9a68151c31081e8efdc8895810b75af6d068ecd0e130e8afa8df003eda504a",
+    "src/isimpa/data_manager/tree_scene/e_scene_encombrements.h": "ac5955d953b66467a9d562a93e11def5509349483a7d3f2c905248741e7aa00d",
+    "src/isimpa/data_manager/tree_scene/e_scene_encombrements_encombrement_cuboide.h": "9d649fd9d67c884be0dec556951d8d704a6dd05e4132f4bf1e276df39434349e",
+    "src/isimpa/data_manager/tree_scene/e_scene_encombrements_encombrement_model.h": "0fb54e2ceea355a6cd5b026b469fda5e14ac3bd0ddd0188823035147fa9f1281",
+    "src/isimpa/data_manager/tree_scene/e_scene_encombrements_encombrement_proprietes.h": "0f7bcc896db10f0d80319bdfe5bddfd5ff2635cabbd59474a7571772b5d8adac",
+    "src/isimpa/data_manager/tree_scene/e_scene_encombrements_encombrement_rendu.h": "62ffeae779880cbea0359d34024605e8c68fe1cf7579a36d8d38fd855395cdd0",
+    "src/isimpa/data_manager/tree_scene/e_scene_groupesurfaces.h": "33cbe1052b03dc78958c2017ddbedfa85aeb33783becf3b36531b0409a25f167",
+    "src/isimpa/data_manager/tree_scene/e_scene_groupesurfaces_groupe.cpp": "b61c7316cea71a5aa3784f3e198802ef901d0b35126567c46f46efb83d06331a",
+    "src/isimpa/data_manager/tree_scene/e_scene_groupesurfaces_groupe.h": "ae77791ae5e1ad88894ac0fe78f91dbc0a610bf1bf28ab402c6f6d41f40d4149",
+    "src/isimpa/data_manager/tree_scene/e_scene_groupesurfaces_groupe_vertex.h": "39ef1d5dcb25482dc7da0546ab36b75d76baf154ad8c47de50d9107d0028711b",
+    "src/isimpa/data_manager/tree_scene/e_scene_projet.h": "78f3849f3c9cd07f1cac06a3599f54cb7bc6a9974cf2fcce13353b3035631c60",
+    "src/isimpa/data_manager/tree_scene/e_scene_projet_configuration.h": "b23107d9d9e6f2631deb69140ee300dbd53f524686ca5f8a51fc3afc72225716",
+    "src/isimpa/data_manager/tree_scene/e_scene_projet_environnement.h": "d38e7f789120584d9c415e55e2376710175be586278cbce67bc2ec00b963e109",
+    "src/isimpa/data_manager/tree_scene/e_scene_projet_informations.h": "b8d858411c948e874d4b76b2ee55f33374a6727a0a5a1bc6cdaea17b3f921e8e",
+    "src/isimpa/data_manager/tree_scene/e_scene_projet_rendu.h": "c3a3018aeda474a0d0672d57865c1ef39e4d108fd2c462a95eeffa3bd078edec",
+    "src/isimpa/data_manager/tree_scene/e_scene_projet_rendu_origine.h": "e567ec5636002a5826f73c0fac5409a87de56bcc5770c28e620c10ac7b3f8c83",
+    "src/isimpa/data_manager/tree_scene/e_scene_projet_userconfiguration.h": "3c4516d7c363fbc73d4ba8d6b1f757ef0a6433ea493db099c7e88dcdadadfec0",
+    "src/isimpa/data_manager/tree_scene/e_scene_recepteursp.h": "bddaf35bc413be8b4ebbc2de5307c89eb7d255ca3d927542bd263f5a4cda9fe5",
+    "src/isimpa/data_manager/tree_scene/e_scene_recepteursp_recepteur.h": "11dd5e66b51f53c092c070fdcdb67d600c443ded1f942f3572754625dd3c5ac0",
+    "src/isimpa/data_manager/tree_scene/e_scene_recepteursp_recepteur_proprietes.h": "a1d8d7d9332ff2b74f973b15d0cba04ef44ffc3122714ec10615b9d3b69cec01",
+    "src/isimpa/data_manager/tree_scene/e_scene_recepteursp_recepteur_rendu.h": "5a46d2e62be4c65895f39ca7b2de474e09402efc5986caa9efb3b651a7d8eb35",
+    "src/isimpa/data_manager/tree_scene/e_scene_recepteurss.h": "22a66320812ce81b206ab45ee2ee1d773d7177a80e67c6ed669d35b8b1d1bda8",
+    "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteur.h": "b96923a4e28237b28b4470140685f32b35dcac23ac9bc09c7dee45ed1d90c98f",
+    "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteur_proprietes.h": "ec0db02c7b4f9b234b1f0e05a31c37ee66d55083066f06d63be93bee680b45a7",
+    "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteur_rendu.h": "4fdcb8d5e24fa3a049383fba49008bf254bcb192881cf4649e81bfcc3f5756b5",
+    "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteurcoupe.h": "a6824b0db7b81538ec7ef130d3c4a2453db57c8741536551c7005c2841d34563",
+    "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteurcoupe_proprietes.h": "4b4e0563bd737c2e350d42d1f5adf7d070b17b7f8af14001acdaab61aca46bdc",
+    "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteurcoupe_rendu.h": "d75abd7888ea204268de5308eeb27020cd4cca69256ad2f23d0afa4c724bceb3",
+    "src/isimpa/data_manager/tree_scene/e_scene_sources.h": "8ba1954c0e00a1e9f98e6cce881885ba0d44167d2476d8ccc02a23db19b203c3",
+    "src/isimpa/data_manager/tree_scene/e_scene_sources_source.h": "0fa922b3eba200d1e7cb9e96b4275621f793a6a377b8d474296f50aec23c5c2a",
+    "src/isimpa/data_manager/tree_scene/e_scene_sources_source_properties.h": "76a909d8b7aa6b090ef161f39baed7370d06e44cb267ec30952e83fe957d5994",
+    "src/isimpa/data_manager/tree_scene/e_scene_sources_source_rendu.h": "1a21c2feb343fb0840a6f3cc20da6bfa1971ca996b242535e1be3fbdf9265caa",
+    "src/isimpa/data_manager/tree_scene/e_scene_volumes.cpp": "91958833dbe96ee25b8585d304f7666d11a1c3830cac05e230023743750a0c84",
+    "src/isimpa/data_manager/tree_scene/e_scene_volumes.h": "21d007ef0af565dabbeb40093e68e5c7f3be238cdd98565e63f3717d7c1862f1",
+    "src/isimpa/data_manager/tree_scene/e_scene_volumes_volume.h": "baaeb7fdc24e844ff65bab986e5aa0486f9e7a39467d6bbbd95cc29918432870",
+    "src/isimpa/data_manager/tree_scene/e_scene_volumes_volume_proprietes.h": "4bbaf0c41912e3911f847e44c7b07e38d0a080938d46ee5025cea3570c81c6c8",
+    "src/isimpa/data_manager/tree_scene/e_scene_volumes_volume_rendu.h": "5a50868ab535d04717435d9582b513f7558d7a3f8b1d755a538e89713f196d02",
+    "src/isimpa/main/i_simpa_main.cpp": "7d3c8c09cb6bc173845784505a810ce4bf6dfe823f0d6fb632513af83f05d022"
+  },
+  "entries": [
+    {
+      "id": "LEG-ce1047d46bcd5c39d188",
+      "family": "P01",
+      "kind": "menu_action",
+      "token": "ID_nouveau_projet",
+      "label": "New project · Ctrl+N",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        184
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-118485c36f625f2c01f4",
+      "family": "P01",
+      "kind": "menu_action",
+      "token": "ID_generer",
+      "label": "New scene",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        189
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-77228eefc9917ac17e3a",
+      "family": "P02",
+      "kind": "menu_action",
+      "token": "ID_ouvrir",
+      "label": "Open project · Ctrl+O",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        185
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-2ead435f2c487b9f7b3a",
+      "family": "P02",
+      "kind": "menu_action",
+      "token": "ID_enregistrer",
+      "label": "Save project · Ctrl+S",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        191
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-4ec7e28d224c3ef280ea",
+      "family": "P02",
+      "kind": "menu_action",
+      "token": "ID_enregistrer_sous",
+      "label": "Save project as...",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        192
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-1fa5a792e5b78d353580",
+      "family": "P02",
+      "kind": "menu_action",
+      "token": "ID_enregistrer_copie",
+      "label": "Save copy of project",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        193
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-03f1017f9a6f166448ec",
+      "family": "P02",
+      "kind": "menu_action",
+      "token": "ID_projets_recent",
+      "label": "Recent projects",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        196
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-9c4c1a93908c3b6bc7e5",
+      "family": "P03",
+      "kind": "menu_action",
+      "token": "ID_annuler",
+      "label": "Undo · Ctrl+Z",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        214
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-942cbaa5ecbd085351b6",
+      "family": "P03",
+      "kind": "menu_action",
+      "token": "ID_retablir",
+      "label": "Redo · Ctrl+Y",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        215
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-f9898d75c514336d4d89",
+      "family": "P04",
+      "kind": "menu_action",
+      "token": "ID_importer",
+      "label": "Import new scene",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        187
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-2af00fefd9f1e86025c5",
+      "family": "P05",
+      "kind": "menu_action",
+      "token": "ID_exporter",
+      "label": "Export scene",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        188
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-35834401d63aeecc3cfb",
+      "family": "P07",
+      "kind": "context_action",
+      "token": "IDEVENT_COPIER",
+      "label": "Copy",
+      "source": "src/isimpa/data_manager/element.cpp",
+      "lines": [
+        931
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-d3dccfbca8ba1765772d",
+      "family": "P07",
+      "kind": "context_action",
+      "token": "IDEVENT_COLLER",
+      "label": "Paste",
+      "source": "src/isimpa/data_manager/element.cpp",
+      "lines": [
+        932
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-eb96fc793d2853ccf95d",
+      "family": "P07",
+      "kind": "context_action",
+      "token": "IDEVENT_RENAME_ELEMENT",
+      "label": "Rename",
+      "source": "src/isimpa/data_manager/element.cpp",
+      "lines": [
+        941
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-f54ea33f35148213d09a",
+      "family": "P07",
+      "kind": "context_action",
+      "token": "IDEVENT_DELETE_ELEMENT",
+      "label": "Delete",
+      "source": "src/isimpa/data_manager/element.cpp",
+      "lines": [
+        944
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-8a84d84c4f7e35ff18cd",
+      "family": "P07",
+      "kind": "context_action",
+      "token": "IDEVENT_GETPROPERTIES",
+      "label": "Properties",
+      "source": "src/isimpa/data_manager/element.cpp",
+      "lines": [
+        952
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-642050b09e84168f2ad9",
+      "family": "P07",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_SURFACE_GROUP",
+      "label": "Add a group",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_groupesurfaces.h",
+      "lines": [
+        199
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-224c3afe0b1c470bf520",
+      "family": "P07",
+      "kind": "property",
+      "token": "aire",
+      "label": "Surface area (m2)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_groupesurfaces_groupe.cpp",
+      "lines": [
+        109
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-704f91723838dbabdba6",
+      "family": "P07",
+      "kind": "context_action",
+      "token": "IDEVENT_EMPTY_POINTER_VERTEX_GROUP",
+      "label": "Clean",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_groupesurfaces_groupe.cpp",
+      "lines": [
+        452
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-17edbbf9124de7429678",
+      "family": "P07",
+      "kind": "property",
+      "token": "aire",
+      "label": "Surface area (m2)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_groupesurfaces_groupe_vertex.h",
+      "lines": [
+        59
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-d81ee30ea5948d74203a",
+      "family": "P07",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_SURFACE_GROUP_FROM_SELECTION",
+      "label": "Send to a new surface group",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_groupesurfaces_groupe_vertex.h",
+      "lines": [
+        76
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-0b70acd62c77cab2484c",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_outil_resultpostprocess",
+      "label": "File results process",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        227
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-c10f5860c9df1d2cbc90",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_flat",
+      "label": "Outside",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        238
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-7ce7e804b45891bbfb97",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_flat_inside",
+      "label": "Inside",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        239
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b14bc6c2a8869f708569",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_flat_none",
+      "label": "None",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        240
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-5e47a8b97245b09f5d1e",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_fold_face",
+      "label": "Faces",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        242
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-11e69c6615bac794e9b7",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_ModelMaterial",
+      "label": "Original",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        246
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-9f208ed8652081c2599e",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_SoundMaterial",
+      "label": "Material",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        247
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-0d9f756098fac7ecdc34",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_fold_material",
+      "label": "Material color",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        248
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-f5a141a0c5cd632855c6",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_wireframe_all",
+      "label": "All",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        252
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b0534d1bd027ef0605c7",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_wireframe_shape",
+      "label": "Contour",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        253
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-5f8861bab334bdc069a1",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_wireframe_none",
+      "label": "None",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        254
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-d1bcaf83fb7dc7f5b4d1",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_fold_wireframe",
+      "label": "Lines",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        256
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-82fc50408e3261aaffe9",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_ShowHideMailler",
+      "label": "Hide meshing",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        260
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-5238942665217ae19ff8",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_InitCamera",
+      "label": "Reinitialize camera",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        264
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b423428c175b0f7eb332",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_camera_firstperson",
+      "label": "First person",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        266
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-4bcca41587da4f856d02",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_camera_rotate",
+      "label": "Rotation / Zoom",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        267
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-191c0beaec6d0bc9eb0e",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_fold_camera",
+      "label": "Camera",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        269
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-65f074dc9a2abf39407c",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_grid_xy",
+      "label": "XY Grid",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        274
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-5cd61fdd04c9731151b7",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_grid_xz",
+      "label": "XZ Grid",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        277
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-966c8dbc4f18d48e0993",
+      "family": "P08",
+      "kind": "menu_action",
+      "token": "ID_grid_yz",
+      "label": "YZ Grid",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        280
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-18f0aa2e70610794b128",
+      "family": "P09",
+      "kind": "menu_action",
+      "token": "ID_copygl_tofile",
+      "label": "Copy 3D View",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        289
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-5d6c64e1f7b1eac845ea",
+      "family": "P10",
+      "kind": "context_action",
+      "token": "IDEVENT_INVERT_FACE_ORIENTATION",
+      "label": "Invert face normal",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_groupesurfaces_groupe.cpp",
+      "lines": [
+        455
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-7a8b109b9af91c25abb1",
+      "family": "P10",
+      "kind": "context_action",
+      "token": "IDEVENT_INVERT_FACE_ORIENTATION",
+      "label": "Invert face normal",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_groupesurfaces_groupe_vertex.h",
+      "lines": [
+        77
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-65640e1854b45da687b6",
+      "family": "P12",
+      "kind": "property",
+      "token": "side_material",
+      "label": "Side of material effect",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_propmateriau.h",
+      "lines": [
+        51
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-1467fb16cdcda6f48b9c",
+      "family": "P12",
+      "kind": "property",
+      "token": "masse_volumique",
+      "label": "Mass density (kg/m3)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_propmateriau.h",
+      "lines": [
+        71
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-c9cc2f00edea938c6358",
+      "family": "P12",
+      "kind": "property",
+      "token": "resistivite",
+      "label": "Resistivity (cgs)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_propmateriau.h",
+      "lines": [
+        72
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-bc0d34258f6f394717b0",
+      "family": "P12",
+      "kind": "property",
+      "token": "description",
+      "label": "Description",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_propmateriau.h",
+      "lines": [
+        73
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-63632173959a59d4d6fe",
+      "family": "P12",
+      "kind": "property",
+      "token": "reference",
+      "label": "Reference",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_propmateriau.h",
+      "lines": [
+        74
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-2cc43198d7f36ff5b01d",
+      "family": "P12",
+      "kind": "property",
+      "token": "mat_color",
+      "label": "Color",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_rendermateriau.h",
+      "lines": [
+        56
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-c9bf33e61b9bfcfa4dcd",
+      "family": "P12",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_USERMAT",
+      "label": "New material",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_user.h",
+      "lines": [
+        142
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-0ff86c09522f3ac22986",
+      "family": "P12",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_MATERIAL_GROUP",
+      "label": "Create group",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_user.h",
+      "lines": [
+        143
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-621dd986390654588fea",
+      "family": "P12",
+      "kind": "context_action",
+      "token": "IDEVENT_IMPORT_MATERIAL",
+      "label": "Import from file",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_user.h",
+      "lines": [
+        145
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-12107cde9aa734b68f98",
+      "family": "P12",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_USERMAT",
+      "label": "New material",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_user_group.h",
+      "lines": [
+        195
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-e250222cea5e2c50b11c",
+      "family": "P12",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_MATERIAL_GROUP",
+      "label": "Create group",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_bdd_materiaux_user_group.h",
+      "lines": [
+        196
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-159fd665cd3d8da8b34d",
+      "family": "P12",
+      "kind": "property",
+      "token": "idmat",
+      "label": "idmateriau",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_groupesurfaces_groupe.cpp",
+      "lines": [
+        92
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-ad9f6e1e6c79c3996cd5",
+      "family": "P13",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_USERFREQ",
+      "label": "New spectrum",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_bdd_spectrums_user.h",
+      "lines": [
+        71
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-8a34402d0ebd551959d8",
+      "family": "P14",
+      "kind": "property",
+      "token": "nbsourcesenable",
+      "label": "Number of active sound sources",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_informations.h",
+      "lines": [
+        66
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-22e1f38d560f211642ba",
+      "family": "P14",
+      "kind": "property",
+      "token": "nbsources",
+      "label": "Number of sound sources",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_informations.h",
+      "lines": [
+        77
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-2aae7381a136a9c89214",
+      "family": "P14",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_SOURCE",
+      "label": "New source",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_sources.h",
+      "lines": [
+        221
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-a2c5a53f437a1e8e7646",
+      "family": "P14",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_SOURCE_GROUP",
+      "label": "New group",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_sources.h",
+      "lines": [
+        222
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-61270453dafb1310db69",
+      "family": "P14",
+      "kind": "property",
+      "token": "pos_source",
+      "label": "Position",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_sources_source.h",
+      "lines": [
+        96
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b5eb0d5968fafeccec30",
+      "family": "P14",
+      "kind": "property",
+      "token": "couleur",
+      "label": "Color",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_sources_source_rendu.h",
+      "lines": [
+        46
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-860d15fc966e745064a6",
+      "family": "P14",
+      "kind": "property",
+      "token": "showlabel",
+      "label": "Show name",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_sources_source_rendu.h",
+      "lines": [
+        48
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-d6651cb1f7309cc20ea2",
+      "family": "P15",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_USERDIRECTIV",
+      "label": "New directivity",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_bdd_directivities_user.h",
+      "lines": [
+        123
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-e41fdfd382526ed06611",
+      "family": "P15",
+      "kind": "property",
+      "token": "typereception",
+      "label": "Directivity",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteursp_recepteur_proprietes.h",
+      "lines": [
+        54
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-cb0f1cc31b866a7fda43",
+      "family": "P15",
+      "kind": "property",
+      "token": "enable",
+      "label": "Active source",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_sources_source_properties.h",
+      "lines": [
+        49
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b9132daa6de218371a55",
+      "family": "P15",
+      "kind": "property",
+      "token": "iddirectivity",
+      "label": "iddirectivity",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_sources_source_properties.h",
+      "lines": [
+        53
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-bdc88be3141ec6622272",
+      "family": "P15",
+      "kind": "property",
+      "token": "description",
+      "label": "Description",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_sources_source_properties.h",
+      "lines": [
+        58
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-5757963ea8e74191123d",
+      "family": "P15",
+      "kind": "property",
+      "token": "directivite",
+      "label": "Directivity",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_sources_source_properties.h",
+      "lines": [
+        68
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-907084901ff0c87f1a0c",
+      "family": "P15",
+      "kind": "property",
+      "token": "u",
+      "label": "Direction X",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_sources_source_properties.h",
+      "lines": [
+        70
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-58dd9905b4b5b5e92219",
+      "family": "P15",
+      "kind": "property",
+      "token": "v",
+      "label": "Direction Y",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_sources_source_properties.h",
+      "lines": [
+        71
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b2082b0da438023adf18",
+      "family": "P15",
+      "kind": "property",
+      "token": "w",
+      "label": "Direction Z",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_sources_source_properties.h",
+      "lines": [
+        72
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-d7ea04a72a9e5d6db6d5",
+      "family": "P15",
+      "kind": "property",
+      "token": "delay",
+      "label": "Time delay (s)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_sources_source_properties.h",
+      "lines": [
+        73
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-5dc7fedd9f4068d25316",
+      "family": "P16",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_RECEPTEUR_P",
+      "label": "New receiver",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteursp.h",
+      "lines": [
+        192
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-7fbe78be01a907be45c4",
+      "family": "P16",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_RECEPTEURP_GROUP",
+      "label": "New group",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteursp.h",
+      "lines": [
+        193
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-d93fbdea5a5c6f9b5ad8",
+      "family": "P16",
+      "kind": "property",
+      "token": "pos_recepteur",
+      "label": "Position",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteursp_recepteur.h",
+      "lines": [
+        138
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-a36936ccafa24495775f",
+      "family": "P16",
+      "kind": "property",
+      "token": "description",
+      "label": "Description",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteursp_recepteur_proprietes.h",
+      "lines": [
+        55
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-52beb755e5006e00311e",
+      "family": "P16",
+      "kind": "property",
+      "token": "couleur",
+      "label": "Color",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteursp_recepteur_rendu.h",
+      "lines": [
+        46
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-125d5e20a759ecc6c909",
+      "family": "P16",
+      "kind": "property",
+      "token": "showlabel",
+      "label": "Show name",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteursp_recepteur_rendu.h",
+      "lines": [
+        48
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b6c8a466cd8b3c9dad6f",
+      "family": "P17",
+      "kind": "property",
+      "token": "direction_dot",
+      "label": "Orientation point",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteursp_recepteur.h",
+      "lines": [
+        55
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-71bc2e9be4029a1de9d7",
+      "family": "P17",
+      "kind": "property",
+      "token": "u",
+      "label": "Direction X",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteursp_recepteur_proprietes.h",
+      "lines": [
+        46
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-4e85eb722660c65c3863",
+      "family": "P17",
+      "kind": "property",
+      "token": "v",
+      "label": "Direction Y",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteursp_recepteur_proprietes.h",
+      "lines": [
+        47
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-fa7de18b6071ecc8df83",
+      "family": "P17",
+      "kind": "property",
+      "token": "w",
+      "label": "Direction Z",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteursp_recepteur_proprietes.h",
+      "lines": [
+        48
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-32441c64977743c59c84",
+      "family": "P18",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_RECEPTEUR_S",
+      "label": "New scene receiver",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteurss.h",
+      "lines": [
+        136
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-44ec932a83df90aee750",
+      "family": "P18",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_RECEPTEUR_S_COUPE",
+      "label": "New plane receiver",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteurss.h",
+      "lines": [
+        137
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-f6171012bdca8bd79c65",
+      "family": "P18",
+      "kind": "property",
+      "token": "enabled",
+      "label": "Enable",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteur_proprietes.h",
+      "lines": [
+        46
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-5581d265e029c9ef1a0f",
+      "family": "P18",
+      "kind": "property",
+      "token": "description",
+      "label": "Description",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteur_proprietes.h",
+      "lines": [
+        50
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-f604005da7a61a396763",
+      "family": "P18",
+      "kind": "property",
+      "token": "verta",
+      "label": "Vertex A",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteurcoupe.h",
+      "lines": [
+        100
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-46cdcb32a350b4f51bbd",
+      "family": "P18",
+      "kind": "property",
+      "token": "vertb",
+      "label": "Vertex B",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteurcoupe.h",
+      "lines": [
+        101
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-e820efda09fa897977ad",
+      "family": "P18",
+      "kind": "property",
+      "token": "vertc",
+      "label": "Vertex C",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteurcoupe.h",
+      "lines": [
+        102
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-1403c6299116d5ff1cc4",
+      "family": "P18",
+      "kind": "property",
+      "token": "enabled",
+      "label": "Enable",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteurcoupe_proprietes.h",
+      "lines": [
+        46
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-32de3e4d2a6d81a78abb",
+      "family": "P18",
+      "kind": "property",
+      "token": "description",
+      "label": "Description",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteurcoupe_proprietes.h",
+      "lines": [
+        50
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-441f541ef96cd4b29295",
+      "family": "P18",
+      "kind": "property",
+      "token": "resolution",
+      "label": "Grid resolution (m)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteurcoupe_proprietes.h",
+      "lines": [
+        51
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-aadef5e1140d3ef0183c",
+      "family": "P18",
+      "kind": "property",
+      "token": "showplane",
+      "label": "Show the grid",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteurcoupe_rendu.h",
+      "lines": [
+        54
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-322afc762966e5d8ded2",
+      "family": "P18",
+      "kind": "property",
+      "token": "showlabels",
+      "label": "Show vertices name",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteurcoupe_rendu.h",
+      "lines": [
+        55
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-8c79922608ab75b920e0",
+      "family": "P18",
+      "kind": "property",
+      "token": "planecolor",
+      "label": "Cut color",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_recepteurss_recepteurcoupe_rendu.h",
+      "lines": [
+        56
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-728692e47276e769592c",
+      "family": "P19",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_ENCOMBREMENT",
+      "label": "Define scene fitted zone ",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_encombrements.h",
+      "lines": [
+        108
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-075303acdd314a018411",
+      "family": "P19",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_ENCOMBREMENT_CUBOIDE",
+      "label": "Define rectangular fitted zone",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_encombrements.h",
+      "lines": [
+        109
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-0148f801a65a8286e61e",
+      "family": "P19",
+      "kind": "property",
+      "token": "ba",
+      "label": "Origin volume",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_encombrements_encombrement_cuboide.h",
+      "lines": [
+        104
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-f49f8c60b3d935496c3b",
+      "family": "P19",
+      "kind": "property",
+      "token": "hc",
+      "label": "Destination volume",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_encombrements_encombrement_cuboide.h",
+      "lines": [
+        105
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-f565cdd03ce77f9c9b03",
+      "family": "P19",
+      "kind": "property",
+      "token": "volpos",
+      "label": "Inside position",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_encombrements_encombrement_model.h",
+      "lines": [
+        110,
+        125
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-7c9d60262b31d34a2bb1",
+      "family": "P19",
+      "kind": "property",
+      "token": "description",
+      "label": "Description",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_encombrements_encombrement_proprietes.h",
+      "lines": [
+        52
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b676c7bba67736fb9411",
+      "family": "P19",
+      "kind": "property",
+      "token": "useforcalculation",
+      "label": "Active fitting zone",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_encombrements_encombrement_proprietes.h",
+      "lines": [
+        54
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-590f1bd07df97dce517a",
+      "family": "P19",
+      "kind": "property",
+      "token": "rendermode",
+      "label": "Render mode",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_encombrements_encombrement_rendu.h",
+      "lines": [
+        50
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-369036509819398a113a",
+      "family": "P19",
+      "kind": "property",
+      "token": "couleur",
+      "label": "Color",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_encombrements_encombrement_rendu.h",
+      "lines": [
+        57
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-5b5092f6b596cf6d6aa9",
+      "family": "P19",
+      "kind": "property",
+      "token": "showlabel",
+      "label": "Show name",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_encombrements_encombrement_rendu.h",
+      "lines": [
+        59
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-67e9f600bd83120ed1f2",
+      "family": "P19",
+      "kind": "property",
+      "token": "obj_transp",
+      "label": "Opacity",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_encombrements_encombrement_rendu.h",
+      "lines": [
+        63
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-15b910fe3bb9cb237e40",
+      "family": "P19",
+      "kind": "property",
+      "token": "nbencombrementenable",
+      "label": "Number of active fitting zones",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_informations.h",
+      "lines": [
+        65
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-a088ada84914f18a4f8f",
+      "family": "P19",
+      "kind": "property",
+      "token": "nbencombrement",
+      "label": "Number of fitting zones",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_informations.h",
+      "lines": [
+        74
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-ff56beda98dbfdc2706c",
+      "family": "P20",
+      "kind": "context_action",
+      "token": "IDEVENT_NEW_VOLUME",
+      "label": "Create a volume",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_volumes.cpp",
+      "lines": [
+        96
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-711bb78cf6399c0a0bf7",
+      "family": "P20",
+      "kind": "context_action",
+      "token": "IDEVENT_BUILD_VOLUMES_FROM_TRIMESH",
+      "label": "Volume auto-detect",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_volumes.cpp",
+      "lines": [
+        97
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b60f04a0c6d18f4585cf",
+      "family": "P20",
+      "kind": "property",
+      "token": "volpos",
+      "label": "Inside position",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_volumes_volume.h",
+      "lines": [
+        105
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-c6a54d1bb65bc3e8f085",
+      "family": "P20",
+      "kind": "property",
+      "token": "idvol",
+      "label": "idvol",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_volumes_volume.h",
+      "lines": [
+        106
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-16e1bebff31bdbff489b",
+      "family": "P20",
+      "kind": "context_action",
+      "token": "IDEVENT_CONVERT_VOL_TO_FITTING",
+      "label": "Convert to fitting",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_volumes_volume.h",
+      "lines": [
+        194
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-9def8fb99af3c4b9fddb",
+      "family": "P20",
+      "kind": "property",
+      "token": "description",
+      "label": "Description",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_volumes_volume_proprietes.h",
+      "lines": [
+        60,
+        68
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-96e963a7530a4f86f55e",
+      "family": "P20",
+      "kind": "property",
+      "token": "volcolor",
+      "label": "Domain color",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_volumes_volume_rendu.h",
+      "lines": [
+        53
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-bd520c4144857f0f3dba",
+      "family": "P21",
+      "kind": "property",
+      "token": "z0",
+      "label": "Roughness - z0 (m)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_environnement.h",
+      "lines": [
+        117
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-c22fc18363fd6de72c15",
+      "family": "P21",
+      "kind": "property",
+      "token": "alog",
+      "label": "Meteorological effect - Celerity gradient a_log",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_environnement.h",
+      "lines": [
+        119
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-afbb7767955fb27bba86",
+      "family": "P21",
+      "kind": "property",
+      "token": "blin",
+      "label": "Meteorological effect - Celerity gradient b_lin",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_environnement.h",
+      "lines": [
+        121
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-6378bf1fae74be1b23f6",
+      "family": "P21",
+      "kind": "property",
+      "token": "temperature",
+      "label": "Temperature (°C)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_environnement.h",
+      "lines": [
+        123
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-c3a6df0227c5276c7ed7",
+      "family": "P21",
+      "kind": "property",
+      "token": "humidite",
+      "label": "Relative humidity (%)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_environnement.h",
+      "lines": [
+        125
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-488c4a1c2c8c94567188",
+      "family": "P21",
+      "kind": "property",
+      "token": "pression",
+      "label": "Atmospheric pressure (Pa)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_environnement.h",
+      "lines": [
+        127
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-780aedf885eab35750e9",
+      "family": "P21",
+      "kind": "property",
+      "token": "lst_meteoeffect",
+      "label": "Meteorology effects - Profiles",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_environnement.h",
+      "lines": [
+        142
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b20ecf39efd5b1a651dd",
+      "family": "P21",
+      "kind": "property",
+      "token": "lst_soltype",
+      "label": "Rugosity - Ground type",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_environnement.h",
+      "lines": [
+        165
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-2be01edfc881419ea6ca",
+      "family": "P21",
+      "kind": "property",
+      "token": "disable_absatmo_computation",
+      "label": "Set user defined atmospheric absorption",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_environnement.h",
+      "lines": [
+        171
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-3e42d329fa000a0e0b63",
+      "family": "P21",
+      "kind": "property",
+      "token": "absatmo",
+      "label": "Atmospheric absorption",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_environnement.h",
+      "lines": [
+        173
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-df50575d82040f314e28",
+      "family": "P22",
+      "kind": "property",
+      "token": "duree_simulation",
+      "label": "Simulation length (s)",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_config.h",
+      "lines": [
+        73
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-3b9a375e6265f4a4476c",
+      "family": "P22",
+      "kind": "property",
+      "token": "pasdetemps",
+      "label": "Time step (s)",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_config.h",
+      "lines": [
+        74
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-80ba14e69542f4dbf754",
+      "family": "P22",
+      "kind": "property",
+      "token": "debugmode",
+      "label": "Test mesh topology",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_tetconf.h",
+      "lines": [
+        52,
+        109
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-f6386eae1be4a8cae1a4",
+      "family": "P22",
+      "kind": "property",
+      "token": "maxvol",
+      "label": "Volume constraint (m3)",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_tetconf.h",
+      "lines": [
+        99
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-4bd19495568b4bcba050",
+      "family": "P22",
+      "kind": "property",
+      "token": "minratio",
+      "label": "Radius/Edge ratio",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_tetconf.h",
+      "lines": [
+        100
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-fbb37dca1ab13634ed26",
+      "family": "P22",
+      "kind": "property",
+      "token": "appendparams",
+      "label": "Additional parameters",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_tetconf.h",
+      "lines": [
+        103
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-62b071865e2e0de66ed9",
+      "family": "P22",
+      "kind": "property",
+      "token": "userdefineparams",
+      "label": "User-defined parameters",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_tetconf.h",
+      "lines": [
+        104
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-191fb4e6da1a37fb301f",
+      "family": "P22",
+      "kind": "property",
+      "token": "constraintrecepteurss",
+      "label": "Surface receivers constraint (m²)",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_tetconf.h",
+      "lines": [
+        105
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-128b47e3a5d96b13a455",
+      "family": "P22",
+      "kind": "property",
+      "token": "isareaconstraint",
+      "label": "Surface receivers constraint",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_tetconf.h",
+      "lines": [
+        106
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-29362c4e7710a6644ee4",
+      "family": "P22",
+      "kind": "property",
+      "token": "ismaxvol",
+      "label": "Volume constraint",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_tetconf.h",
+      "lines": [
+        107
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-7ca7eab57cb3d5d222d2",
+      "family": "P22",
+      "kind": "property",
+      "token": "trans_epsilon",
+      "label": "Limit value of the particle extinction (Energetic method) : ratio 10^n",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        52
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-1498b6174eb682b61317",
+      "family": "P22",
+      "kind": "property",
+      "token": "trans_calc",
+      "label": "Active calculation of transmission",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        53
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-c90f24001564d1481818",
+      "family": "P22",
+      "kind": "property",
+      "token": "rayon_recepteurp",
+      "label": "Receiver radius (m)",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        54
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-006c41daca174f956f86",
+      "family": "P22",
+      "kind": "property",
+      "token": "surf_receiv_method",
+      "label": "Surface receiver export",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        64
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-d484338df50443be6289",
+      "family": "P22",
+      "kind": "property",
+      "token": "stats_filename",
+      "label": "stats",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        68
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-0a76fe9db096a6a56306",
+      "family": "P22",
+      "kind": "property",
+      "token": "intensity_folder",
+      "label": "intensity_folder",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        69
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-73a8b5fd9095435c1704",
+      "family": "P22",
+      "kind": "property",
+      "token": "intensity_filename",
+      "label": "intensity_filename",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        70
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-0eec993315750cffc414",
+      "family": "P22",
+      "kind": "property",
+      "token": "intensity_rp_filename",
+      "label": "intensity_rp_filename",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        71
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-7d52598f6e3fdda642e3",
+      "family": "P22",
+      "kind": "property",
+      "token": "output_recp_bysource",
+      "label": "Echogram per source",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        82
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-2eeecac7c8866e4e8175",
+      "family": "P22",
+      "kind": "property",
+      "token": "random_seed",
+      "label": "Random initialization number",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        85
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-2a17a241383b146f29b2",
+      "family": "P22",
+      "kind": "property",
+      "token": "nbparticules",
+      "label": "Number of sound particles per source",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        158
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-6f4560e04e640e517ee4",
+      "family": "P22",
+      "kind": "property",
+      "token": "nbparticules_rendu",
+      "label": "Number of sound particles per source (display)",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        159
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-4254b73dfb5522dae4f6",
+      "family": "P22",
+      "kind": "property",
+      "token": "abs_atmo_calc",
+      "label": "Active calculation of atmospheric absorption",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        160
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-6ffc2940c1d9877c0861",
+      "family": "P22",
+      "kind": "property",
+      "token": "enc_calc",
+      "label": "Active calculation of diffusion by fitting objects",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        161
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-476f13b206e1f31cd62c",
+      "family": "P22",
+      "kind": "property",
+      "token": "direct_calc",
+      "label": "Active calculation of direct field only",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        162
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-615bb68df7e28d1561c4",
+      "family": "P22",
+      "kind": "property",
+      "token": "computation_method",
+      "label": "Calculation method",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        163
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-0922d60f9021c0bf5274",
+      "family": "P22",
+      "kind": "property",
+      "token": "modelName",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        169
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-0794a0af717ddf310251",
+      "family": "P22",
+      "kind": "property",
+      "token": "exeName",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        170
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-4af5b073d39b9bf95e32",
+      "family": "P22",
+      "kind": "property",
+      "token": "corePath",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        171
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-d3a44f13451a8df4a325",
+      "family": "P22",
+      "kind": "property",
+      "token": "tetrameshFileName",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        172
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-9d1f838d9c2faa4f60c7",
+      "family": "P22",
+      "kind": "property",
+      "token": "abs_atmo_calc",
+      "label": "Active calculation of atmospheric absorption",
+      "source": "src/isimpa/data_manager/tree_core/e_core_tccore.h",
+      "lines": [
+        57
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-f5af628b1361dddbc655",
+      "family": "P22",
+      "kind": "property",
+      "token": "direct_recepteurSOutputName",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_tccore.h",
+      "lines": [
+        91
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-454b1c88c533ef56dfbc",
+      "family": "P22",
+      "kind": "property",
+      "token": "sabine_recepteurSOutputName",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_tccore.h",
+      "lines": [
+        92
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-4d261dd3e4082bcfd775",
+      "family": "P22",
+      "kind": "property",
+      "token": "eyring_recepteurSOutputName",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_tccore.h",
+      "lines": [
+        93
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-029b337756bd13082792",
+      "family": "P22",
+      "kind": "property",
+      "token": "modelName",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_tccore.h",
+      "lines": [
+        95
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b31dbd11b6baba12957b",
+      "family": "P22",
+      "kind": "property",
+      "token": "exeName",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_tccore.h",
+      "lines": [
+        96
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-e62f3abb7d72ca2f74ee",
+      "family": "P22",
+      "kind": "property",
+      "token": "corePath",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_tccore.h",
+      "lines": [
+        97
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-ea2aba14c2a05a9a14f2",
+      "family": "P22",
+      "kind": "property",
+      "token": "tetrameshFileName",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_tccore.h",
+      "lines": [
+        98
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-27bc6a3af403d99331b4",
+      "family": "P22",
+      "kind": "property",
+      "token": "modelName",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_tlmcore.h",
+      "lines": [
+        64
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-70e6db9ac53467a64d20",
+      "family": "P22",
+      "kind": "property",
+      "token": "exeName",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_tlmcore.h",
+      "lines": [
+        65
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-beb43901e49c655bb659",
+      "family": "P22",
+      "kind": "property",
+      "token": "corePath",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_tlmcore.h",
+      "lines": [
+        66
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-ad3aa9095c1145532e93",
+      "family": "P22",
+      "kind": "property",
+      "token": "tetrameshFileName",
+      "label": "",
+      "source": "src/isimpa/data_manager/tree_core/e_core_tlmcore.h",
+      "lines": [
+        67
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-ab7365f522a435489216",
+      "family": "P23",
+      "kind": "context_action",
+      "token": "IDEVENT_BFREQ_PRESELECTION_NONE",
+      "label": "Unselect all",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_bfreqselection.h",
+      "lines": [
+        129
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-440f2840d5479b3704aa",
+      "family": "P23",
+      "kind": "context_action",
+      "token": "IDEVENT_BFREQ_PRESELECTION_ALL",
+      "label": "Select all",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_bfreqselection.h",
+      "lines": [
+        130
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-dcb6ab2ffd4c714b7d43",
+      "family": "P23",
+      "kind": "context_action",
+      "token": "IDEVENT_BFREQ_PRESELECTION_BAND",
+      "label": "All [63-16000] Hz",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_bfreqselection.h",
+      "lines": [
+        132
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b13ec8fdf26107c56457",
+      "family": "P23",
+      "kind": "context_action",
+      "token": "IDEVENT_BFREQ_PRESELECTION_BUILDING_BAND",
+      "label": "Building/Road [125-4000] Hz",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_bfreqselection.h",
+      "lines": [
+        133
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b3bab00435dc2c8906be",
+      "family": "P23",
+      "kind": "context_action",
+      "token": "IDEVENT_BFREQ_PRESELECTION_THIRD_BAND",
+      "label": "All [50-20000] Hz",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_bfreqselection.h",
+      "lines": [
+        135
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-d6c5d80cc33022cbff11",
+      "family": "P23",
+      "kind": "context_action",
+      "token": "IDEVENT_BFREQ_PRESELECTION_BUILDING_THIRD_BAND",
+      "label": "Building/Road [100-5000] Hz",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_bfreqselection.h",
+      "lines": [
+        136
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-5f2e9af40bdaa82e0dc8",
+      "family": "P23",
+      "kind": "property",
+      "token": "output_recs_byfreq",
+      "label": "Export surface receivers for each frequency band",
+      "source": "src/isimpa/data_manager/tree_core/e_core_sppscore.h",
+      "lines": [
+        79
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-83363dc040dd1d6ede4b",
+      "family": "P23",
+      "kind": "property",
+      "token": "output_recs_byfreq",
+      "label": "Export surface receivers for each frequency band",
+      "source": "src/isimpa/data_manager/tree_core/e_core_tccore.h",
+      "lines": [
+        48
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-78c675463cb896c0feca",
+      "family": "P24",
+      "kind": "property",
+      "token": "preprocess",
+      "label": "Scene correction before meshing",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core_tetconf.h",
+      "lines": [
+        108
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-ee53f13de1cabcf72b48",
+      "family": "P24",
+      "kind": "menu_action",
+      "token": "ID_Mailler",
+      "label": "Meshing",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        222
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-e2b6b805f06ada3840f9",
+      "family": "P25",
+      "kind": "context_action",
+      "token": "IDEVENT_RUN_CALCULATION",
+      "label": "Run calculation",
+      "source": "src/isimpa/data_manager/tree_core/e_core_core.h",
+      "lines": [
+        116
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-ff6325e2c2591296c089",
+      "family": "P26",
+      "kind": "context_action",
+      "token": "IDEVENT_RELOAD_FOLDER",
+      "label": "Refresh folder",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_file.cpp",
+      "lines": [
+        375
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-e3264a139119868baced",
+      "family": "P26",
+      "kind": "context_action",
+      "token": "IDEVENT_OPEN_FOLDER",
+      "label": "Open folder",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_folder.h",
+      "lines": [
+        83
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-8e1c3a5099e100e5eb2c",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_CREATE_DIAGRAM",
+      "label": "New diagram",
+      "source": "src/isimpa/IHM/GabeDataGrid.cpp",
+      "lines": [
+        520
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-8ca105edf2344e5d6722",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_CREATE_DOCUMENT",
+      "label": "Export to an editing spreadsheet",
+      "source": "src/isimpa/IHM/GabeDataGrid.cpp",
+      "lines": [
+        521
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-e2bc89e8a457144a28e7",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_INSERT_NEW_ROW_BEFORE",
+      "label": "Before",
+      "source": "src/isimpa/IHM/GabeDataGrid.cpp",
+      "lines": [
+        530
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-0681122162178d13beb6",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_INSERT_NEW_ROW_AFTER",
+      "label": "After",
+      "source": "src/isimpa/IHM/GabeDataGrid.cpp",
+      "lines": [
+        531
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-9dad0cf202c577967dbe",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_DELETE_ROW",
+      "label": "Delete line",
+      "source": "src/isimpa/IHM/GabeDataGrid.cpp",
+      "lines": [
+        533
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-d5d78b867c228699882c",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_RENAME_ROW_LABEL",
+      "label": "Edit line properties",
+      "source": "src/isimpa/IHM/GabeDataGrid.cpp",
+      "lines": [
+        534
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-1e2db7769560a2869cbf",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_INSERT_NEW_COL_BEFORE",
+      "label": "Before",
+      "source": "src/isimpa/IHM/GabeDataGrid.cpp",
+      "lines": [
+        541
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-d33cf6f4da897a24ed17",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_INSERT_NEW_COL_AFTER",
+      "label": "After",
+      "source": "src/isimpa/IHM/GabeDataGrid.cpp",
+      "lines": [
+        542
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-bc3cbd5c2d6f03ce912e",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_DELETE_COL",
+      "label": "Delete column",
+      "source": "src/isimpa/IHM/GabeDataGrid.cpp",
+      "lines": [
+        544
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-c28e160646033db286d4",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_RENAME_COL_LABEL",
+      "label": "Edit column properties",
+      "source": "src/isimpa/IHM/GabeDataGrid.cpp",
+      "lines": [
+        545
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-cebdf141c51fb4d4886d",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_SAVE",
+      "label": "Save data",
+      "source": "src/isimpa/IHM/GabeDataGrid.cpp",
+      "lines": [
+        550
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-5bcb1d1ac7900e12abf3",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_SAVE_AS",
+      "label": "Save data as...",
+      "source": "src/isimpa/IHM/GabeDataGrid.cpp",
+      "lines": [
+        551
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-e8d831bc9d9d8d345084",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_CREATE_DIAGRAM",
+      "label": "New diagram",
+      "source": "src/isimpa/IHM/MainPropGrid.cpp",
+      "lines": [
+        203
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-35bde883be838580e50f",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_COPIER",
+      "label": "Copy",
+      "source": "src/isimpa/IHM/PropGrid.cpp",
+      "lines": [
+        248
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-25828090642f14e530ce",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_COLLER",
+      "label": "Paste",
+      "source": "src/isimpa/IHM/PropGrid.cpp",
+      "lines": [
+        267
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-12223fcc2c51e0215916",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_COPY_ON_COLUMN",
+      "label": "to the column",
+      "source": "src/isimpa/IHM/PropGrid.cpp",
+      "lines": [
+        270
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-a5b5b7ce377ee551ec45",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_COPY_ON_ROW",
+      "label": "to the row",
+      "source": "src/isimpa/IHM/PropGrid.cpp",
+      "lines": [
+        273
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-d1afeb018d216d691e86",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_MSGW_ZOOMFIT",
+      "label": "Original zoom",
+      "source": "src/isimpa/IHM/simpleGraphManager.cpp",
+      "lines": [
+        156
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-ff907e7099fb59a2d843",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_MSGW_EXPORT_SAVE_AS",
+      "label": "Export to image file",
+      "source": "src/isimpa/IHM/simpleGraphManager.cpp",
+      "lines": [
+        160
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-83dec7393d6cf8218ba9",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_MSGW_EXPORT_TO_CLIPBOARD",
+      "label": "Export to clipboard",
+      "source": "src/isimpa/IHM/simpleGraphManager.cpp",
+      "lines": [
+        162
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-59dd0d319839c08dae47",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_MSGW_EXPORT",
+      "label": "Export",
+      "source": "src/isimpa/IHM/simpleGraphManager.cpp",
+      "lines": [
+        164
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-9135d16889b8f4b5c0b8",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_MSGW_FILTER_SELECT_ALL",
+      "label": "Show all",
+      "source": "src/isimpa/IHM/simpleGraphManager.cpp",
+      "lines": [
+        169
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b64448ff31e6e5893679",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_MSGW_FILTER_UNSELECT_ALL",
+      "label": "Hide all",
+      "source": "src/isimpa/IHM/simpleGraphManager.cpp",
+      "lines": [
+        170
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-db726f89416b4d0fd2f4",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_MSGW_FILTER",
+      "label": "Show/Hide curves",
+      "source": "src/isimpa/IHM/simpleGraphManager.cpp",
+      "lines": [
+        182
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-a3976de2e237f649e82e",
+      "family": "P28",
+      "kind": "menu_action",
+      "token": "ID_MSGW_CONFIGURATION",
+      "label": "Display parameters",
+      "source": "src/isimpa/IHM/simpleGraphManager.cpp",
+      "lines": [
+        185
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-172430ff0962628cd597",
+      "family": "P28",
+      "kind": "property",
+      "token": "showgxy",
+      "label": "XY Grid",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_rendu_origine.h",
+      "lines": [
+        55
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-254b6245ea85bf7616f0",
+      "family": "P28",
+      "kind": "property",
+      "token": "showgxz",
+      "label": "XZ Grid",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_rendu_origine.h",
+      "lines": [
+        56
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-7eb8648548baa0d1779b",
+      "family": "P28",
+      "kind": "property",
+      "token": "showgyz",
+      "label": "YZ Grid",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_rendu_origine.h",
+      "lines": [
+        57
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-8687ea0f84782646ddc9",
+      "family": "P28",
+      "kind": "property",
+      "token": "couleurgrille",
+      "label": "Grid color",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_rendu_origine.h",
+      "lines": [
+        58
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-c9be81102c3108169992",
+      "family": "P28",
+      "kind": "property",
+      "token": "echellegrille",
+      "label": "Grid scale",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_rendu_origine.h",
+      "lines": [
+        59
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-4b3ca48214b2ce7effec",
+      "family": "P29",
+      "kind": "context_action",
+      "token": "IDEVENT_RECP_COMPUTE_ADVANCED_ACOUSTIC_PARAMETERS",
+      "label": "Calculate acoustic parameters",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_gabe_gap.cpp",
+      "lines": [
+        50
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-00878488aa9830aed0e8",
+      "family": "P29",
+      "kind": "context_action",
+      "token": "IDEVENT_RECP_COMPUTE_ACOUSTIC_PARAMETERS",
+      "label": "Calculate acoustic parameters",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_gabe_recp.cpp",
+      "lines": [
+        49
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-93c0972176c9ab2a9922",
+      "family": "P29",
+      "kind": "context_action",
+      "token": "IDEVENT_RECP_COMPUTE_ACOUSTIC_PARAMETERS",
+      "label": "Calculate acoustic parameters",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_gabe_recps.cpp",
+      "lines": [
+        49
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-f58878f5d837b91b7900",
+      "family": "P29",
+      "kind": "context_action",
+      "token": "IDEVENT_RECEPTEURS_COMPUTE_TR",
+      "label": "RT computation",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        187
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-403bb45f0a75457a2ad3",
+      "family": "P29",
+      "kind": "context_action",
+      "token": "IDEVENT_RECEPTEURS_COMPUTE_EDT",
+      "label": "EDT calculation",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        188
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-abde4ac285f201a7cf3f",
+      "family": "P29",
+      "kind": "context_action",
+      "token": "IDEVENT_RECEPTEURS_COMPUTE_CLARITY",
+      "label": "Clarity computation",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        189
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-0f0d31f1562c87507ec9",
+      "family": "P29",
+      "kind": "context_action",
+      "token": "IDEVENT_RECEPTEURS_COMPUTE_DEFINITION",
+      "label": "D50 computation",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        190
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-678fe60d951afad3c072",
+      "family": "P29",
+      "kind": "context_action",
+      "token": "IDEVENT_RECEPTEURS_COMPUTE_TS",
+      "label": "TS computation",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        191
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-8da245a3e5214ae3f25e",
+      "family": "P29",
+      "kind": "context_action",
+      "token": "IDEVENT_RECEPTEURS_COMPUTE_ST",
+      "label": "ST computation",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        192
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-a4c5430e85cc18a73ccd",
+      "family": "P29",
+      "kind": "context_action",
+      "token": "IDEVENT_RECEPTEURS_COMPUTE_STI",
+      "label": "STI computation",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        193
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-4e45d3bd6562072263c1",
+      "family": "P30",
+      "kind": "context_action",
+      "token": "IDEVENT_LOAD_PARTICLE_SIMULATION",
+      "label": "Particles",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_partvisualisation.h",
+      "lines": [
+        82
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-4d24ad43c9d1908762b6",
+      "family": "P30",
+      "kind": "context_action",
+      "token": "IDEVENT_LOAD_PARTICLE_SIMULATION_PATH",
+      "label": "Rays",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_partvisualisation.h",
+      "lines": [
+        83
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-9197db9c4900f6658bba",
+      "family": "P30",
+      "kind": "property",
+      "token": "surfacetransparency",
+      "label": "Face opacity",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        63
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-a8da66556edeb8e0547a",
+      "family": "P30",
+      "kind": "property",
+      "token": "rendersideone",
+      "label": "Display front",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        64
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-e84fa2ddf56e723762ff",
+      "family": "P30",
+      "kind": "property",
+      "token": "rendersidetwo",
+      "label": "Display back",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        65
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-accb71646bf6ec4dbde7",
+      "family": "P30",
+      "kind": "property",
+      "token": "rstype",
+      "label": "rs",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        100
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-75ed331d4b1fd3cc52ea",
+      "family": "P30",
+      "kind": "property",
+      "token": "smooth_color",
+      "label": "Smooth colors",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        101
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-e16dd2199b79c08da986",
+      "family": "P30",
+      "kind": "property",
+      "token": "maxinterval",
+      "label": "maxinterval",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        102
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-9cb52bcac47bb2c6473f",
+      "family": "P30",
+      "kind": "property",
+      "token": "mininterval",
+      "label": "mininterval",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        103
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-faf23e61a3d84a8bf9b8",
+      "family": "P30",
+      "kind": "property",
+      "token": "showisolvl",
+      "label": "Show iso-curves",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        139
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-a0977d29a0c96b8f504b",
+      "family": "P30",
+      "kind": "property",
+      "token": "isolvllist",
+      "label": "Iso level list",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        140
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-0be5809239f170a1a6ff",
+      "family": "P30",
+      "kind": "property",
+      "token": "isosmoothlvl",
+      "label": "Smooth level",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        141
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-f63db57c3dcb5dfe824e",
+      "family": "P30",
+      "kind": "context_action",
+      "token": "IDEVENT_LOAD_RECEPTEURSS_SIMULATION_BY_TIMESTEP",
+      "label": "Instantaneous sound level",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        172
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-ae6398805aa09837cefe",
+      "family": "P30",
+      "kind": "context_action",
+      "token": "IDEVENT_LOAD_RECEPTEURSS_SIMULATION_BY_TIMESTEP_SUM",
+      "label": "Cumulative instantaneous sound level",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "lines": [
+        173
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-61a887d79121dc2ce162",
+      "family": "P30",
+      "kind": "context_action",
+      "token": "IDEVENT_LOAD_RECEPTEURSP_SIMULATION",
+      "label": "Load animation",
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_rpi.h",
+      "lines": [
+        72
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-1585048a5b360c759780",
+      "family": "P30",
+      "kind": "menu_action",
+      "token": "ID_start_simulation",
+      "label": "Play",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        218
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-901460ee0f72d67101b4",
+      "family": "P30",
+      "kind": "menu_action",
+      "token": "ID_pause_simulation",
+      "label": "Pause",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        219
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-f542251fc88c135420a6",
+      "family": "P30",
+      "kind": "menu_action",
+      "token": "ID_stop_simulation",
+      "label": "Stop",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        220
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-a915f2308b512e189555",
+      "family": "P31",
+      "kind": "menu_action",
+      "token": "ID_outil_resultpostprocess_substract_recepteursurf",
+      "label": "Compare surface receivers",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        226
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-5228a6f4a3f9ff2545e2",
+      "family": "P32",
+      "kind": "menu_action",
+      "token": "ID_Console_SaveToFile",
+      "label": "Export to file",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        292
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-71bf25c3e080a28ffd6b",
+      "family": "P32",
+      "kind": "menu_action",
+      "token": "ID_Console_ClearLog",
+      "label": "Delete windows",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        294
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-918133cd1139dbb9becd",
+      "family": "P33",
+      "kind": "menu_action",
+      "token": "ID_clearwindowmanager",
+      "label": "Reinitialize interface",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        235
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-7ee2fdfc8500e7f09d2b",
+      "family": "P33",
+      "kind": "menu_action",
+      "token": "ID_Dock3Dwindow",
+      "label": "Set 3D View as main window",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        287
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-20f60ab113dfa10d3e21",
+      "family": "P33",
+      "kind": "menu_action",
+      "token": "ID_Float3Dwindow",
+      "label": "Floating 3D View",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        288
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-009960a5c16cf6856391",
+      "family": "P34",
+      "kind": "property",
+      "token": "urlmodel",
+      "label": "Fichier de modèle",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_configuration.h",
+      "lines": [
+        61
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-e6ba54e6d75922fd4472",
+      "family": "P34",
+      "kind": "property",
+      "token": "urlsave",
+      "label": "Fichier de sauvegarde",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_configuration.h",
+      "lines": [
+        63
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-883ce3e92c42c49ba395",
+      "family": "P34",
+      "kind": "property",
+      "token": "nbfacemodel",
+      "label": "Model face count",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_informations.h",
+      "lines": [
+        73
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-ff8831695f694e2b9d1a",
+      "family": "P34",
+      "kind": "property",
+      "token": "nbrecepteurp",
+      "label": "Number of punctual receivers",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_informations.h",
+      "lines": [
+        75
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-87699a8bb0790467a398",
+      "family": "P34",
+      "kind": "property",
+      "token": "nbrecepteurs",
+      "label": "Number of surfaces receivers",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_informations.h",
+      "lines": [
+        76
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-8fc0f7f3290f11383666",
+      "family": "P34",
+      "kind": "property",
+      "token": "nbsurfacegroup",
+      "label": "Number of surface groups",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_informations.h",
+      "lines": [
+        78
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-82db03ee71739d5fbd32",
+      "family": "P34",
+      "kind": "property",
+      "token": "volmodel",
+      "label": "Scene volume (m3)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_informations.h",
+      "lines": [
+        79
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-4fa90612488359a3bb4e",
+      "family": "P34",
+      "kind": "property",
+      "token": "surfscene",
+      "label": "Scene surface (m2)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_informations.h",
+      "lines": [
+        80
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-a59afd0b910beb34df97",
+      "family": "P34",
+      "kind": "property",
+      "token": "couleurx",
+      "label": "Arrow color (x)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_rendu_origine.h",
+      "lines": [
+        49
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-e29c0186341b6ce79cd0",
+      "family": "P34",
+      "kind": "property",
+      "token": "couleury",
+      "label": "Arrow color (y)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_rendu_origine.h",
+      "lines": [
+        50
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-c3b6a2de530243689312",
+      "family": "P34",
+      "kind": "property",
+      "token": "couleurz",
+      "label": "Arrow color (z)",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_rendu_origine.h",
+      "lines": [
+        51
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-19b0c96f738a1b46e5cb",
+      "family": "P34",
+      "kind": "property",
+      "token": "arrowsize",
+      "label": "Arrow length",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_rendu_origine.h",
+      "lines": [
+        52
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-a904f3edb4b1cb827a4a",
+      "family": "P34",
+      "kind": "property",
+      "token": "arrowwidth",
+      "label": "Arrow width",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_rendu_origine.h",
+      "lines": [
+        53
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-6fb7373d7df253251fda",
+      "family": "P34",
+      "kind": "property",
+      "token": "show",
+      "label": "Show XYZ axis",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_rendu_origine.h",
+      "lines": [
+        54
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-b5532d83cd9fabe75b8d",
+      "family": "P34",
+      "kind": "property",
+      "token": "projectname",
+      "label": "Project name",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_userconfiguration.h",
+      "lines": [
+        50
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-655ddbfc913ae2b2f890",
+      "family": "P34",
+      "kind": "property",
+      "token": "projectdesc",
+      "label": "Project description",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_userconfiguration.h",
+      "lines": [
+        51
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-2fcd8aed5ccd8a582621",
+      "family": "P34",
+      "kind": "property",
+      "token": "projectuser",
+      "label": "Author",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_userconfiguration.h",
+      "lines": [
+        52
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-5dcc228f6e5baa93f7d8",
+      "family": "P34",
+      "kind": "property",
+      "token": "projectdate",
+      "label": "Date",
+      "source": "src/isimpa/data_manager/tree_scene/e_scene_projet_userconfiguration.h",
+      "lines": [
+        55
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-7f41bcb138ef6f051c10",
+      "family": "P34",
+      "kind": "menu_action",
+      "token": "ID_preferences_options",
+      "label": "Options",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        205
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-85ff050ca78fd175a528",
+      "family": "P34",
+      "kind": "menu_action",
+      "token": "ID_preferences_lang",
+      "label": "Language",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        206
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-2b90cfa3ed96f6b4ee96",
+      "family": "P34",
+      "kind": "menu_action",
+      "token": "ID_preferences_appdata",
+      "label": "Change application data folder",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        207
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-4bf1f08e746cdbbbad56",
+      "family": "P34",
+      "kind": "menu_action",
+      "token": "ID_preferences",
+      "label": "Settings",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        208
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-fc614ad4698b6b382428",
+      "family": "P34",
+      "kind": "menu_action",
+      "token": "ID_fermer",
+      "label": "Exit",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        211
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-482f3136313928f551c1",
+      "family": "P34",
+      "kind": "menu_action",
+      "token": "ID_Help_Web",
+      "label": "Website",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        300
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-c51b61ae9daee8392bb4",
+      "family": "P34",
+      "kind": "menu_action",
+      "token": "ID_Help_Doc",
+      "label": "Online documentation",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        301
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-a75de0f3da1f26827544",
+      "family": "P34",
+      "kind": "menu_action",
+      "token": "ID_Help_Offline_Doc",
+      "label": "Offline documentation",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        302
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    },
+    {
+      "id": "LEG-7dbb6795ca175cf935ca",
+      "family": "P34",
+      "kind": "menu_action",
+      "token": "ID_Help_About",
+      "label": "About ",
+      "source": "src/isimpa/main/i_simpa_main.cpp",
+      "lines": [
+        304
+      ],
+      "retention": "required",
+      "qualification": "not_run"
+    }
+  ],
+  "unresolved": [
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1371,
+      "declaration": "Element* Element::AppendPropertyText(wxString propertyName,wxString propertyLabel,wxString propertyDefaultValue,bool readOnly,bool exportToCore)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1384,
+      "declaration": "Element* Element::AppendPropertyPosition(wxString propertyName,wxString propertyLabel,vec3 propertyDefaultValue,bool exportToCore)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1395,
+      "declaration": "Element* Element::AppendPropertyList(wxString propertyName,wxString propertyLabel,const std::vector<wxString> &values,long defaultValue, bool asTitle, int hSize,const std::vector<int> indiceValues,bool exportToCore)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1416,
+      "declaration": "Element* Element::AppendPropertyColor(wxString propertyName,wxString propertyLabel,long defaultRed,long defaultGreen,long defaultBlue)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1425,
+      "declaration": "Element* Element::AppendPropertyFile(wxString propertyName, wxString propertyLabel, wxString storageFolder, wxString _dialogTitle, wxString _fileExtension)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1434,
+      "declaration": "Element* Element::AppendPropertyInteger(wxString propertyName,wxString propertyLabel,int propertyDefaultValue,bool exportToCore,bool isMaxValue,bool isMinValue,int maxValue,int minValue)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1450,
+      "declaration": "Element* Element::AppendPropertyDecimal(wxString propertyName,wxString propertyLabel,float propertyDefaultValue,bool readOnly,int precision,bool isMaxValue,bool isMinValue,float maxValue,float minValue,bool exportToCore)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1468,
+      "declaration": "Element* Element::AppendPropertyBool(wxString propertyName,wxString propertyLabel,bool propertyDefaultValue,bool exportToCore)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1483,
+      "declaration": "Element* Element::AppendPropertyFont(wxString propertyName,wxString propertyLabel,wxFont propertyDefaultValue)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection."
+    },
+    {
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "line": 182,
+      "declaration": "subMenuSimu->Append(Element::GetMenuItem(subMenuSimu,IDEVENT_LOAD_RECEPTEURSS_SIMULATION_SUM,libelCumul));",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection."
+    }
+  ]
+}

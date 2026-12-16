@@ -29,10 +29,53 @@
 #include "base_core_configuration.h"
 #include <iostream>
 #include <string.h>
+#include <map>
+#include <memory>
+#include <stdexcept>
+#include <sstream>
+#include <cstdlib>
 #include "input_output/directivity/directivityParser.h"
 
 using namespace CalculsGenerauxThermodynamique;
 using namespace CGTconst;
+
+namespace
+{
+double PolygonNumber(CXmlNode* node,const char* key) {
+    CoreString text=node->GetProperty(key);char* end=NULL;
+    double value=std::strtod(text.c_str(),&end);
+    if(text.empty() || !end || *end || !std::isfinite(value))throw std::runtime_error(std::string("Invalid polygon sampling number: ")+key);
+    return value;
+}
+// All native per-band arrays use the simulation frequency index. XML tables may
+// be sparse, reordered, or contain extra bands; their row positions are not IDs.
+std::vector<CXmlNode*> FrequencyRows(CXmlNode* owner,
+                                    const std::vector<t_FreqUsage*>& frequencies,
+                                    const char* kind, bool requireActive = true)
+{
+    std::map<int, CXmlNode*> byFrequency;
+    for (std::vector<CXmlNode*>::iterator row = owner->GetFirstChild(); row != owner->GetLastChild(); ++row)
+    {
+        if ((*row)->GetName() != "bfreq") continue;
+        const int hz = (*row)->GetProperty("freq").ToInt();
+        if (hz <= 0 || !byFrequency.insert(std::make_pair(hz, *row)).second)
+            throw std::runtime_error(std::string("Invalid or duplicate frequency in ") + kind);
+    }
+    std::vector<CXmlNode*> aligned(frequencies.size(), NULL);
+    for (std::size_t index = 0; index < frequencies.size(); ++index)
+    {
+        std::map<int, CXmlNode*>::iterator row = byFrequency.find(frequencies[index]->freqValue);
+        if (row != byFrequency.end()) aligned[index] = row->second;
+        else if (requireActive && frequencies[index]->doCalculation)
+        {
+            std::ostringstream message;
+            message << kind << " lacks selected frequency " << frequencies[index]->freqValue << " Hz";
+            throw std::runtime_error(message.str());
+        }
+    }
+    return aligned;
+}
+}
 
 Base_Core_Configuration::Base_Core_Configuration( )
 {
@@ -106,7 +149,12 @@ bool Base_Core_Configuration::LoadCfgFile( CXml& fichierXml, bool verbose_mode)
 					(*nvFreq).doCalculation=((*iterateurNoeuds)->GetProperty("docalc")=="1");
 					if((*nvFreq).doCalculation)
 						SetConfigInformation(IPROP_QUANT_BFREQ_TO_CALCULATE,(*FastGetConfigValue(IPROP_QUANT_BFREQ_TO_CALCULATE))+1);
-					(*nvFreq).freqValue=(*iterateurNoeuds)->GetProperty("freq").ToInt();
+                    (*nvFreq).freqValue=(*iterateurNoeuds)->GetProperty("freq").ToInt();
+                    if (nvFreq->freqValue <= 0 || (!freqList.empty() && freqList.back()->freqValue >= nvFreq->freqValue))
+                    {
+                        delete nvFreq;
+                        throw std::runtime_error("Invalid or duplicate simulation frequency");
+                    }
 					(*nvFreq).freqIndex=freqList.size();
 					if(force_abs_atmo)
 						(*nvFreq).absorption_atmospherique=abs_atmo;
@@ -127,7 +175,8 @@ bool Base_Core_Configuration::LoadCfgFile( CXml& fichierXml, bool verbose_mode)
 			for (iterateurNoeuds = srcNode->GetFirstChild(); iterateurNoeuds != srcNode->GetLastChild(); iterateurNoeuds++)
 			{
 
-				t_Source *nvSource=new t_Source;
+				std::unique_ptr<t_Source> nvSourceOwner(new t_Source());
+                t_Source* nvSource = nvSourceOwner.get();
 				(*nvSource).Position.set((*iterateurNoeuds)->GetProperty("x").ToFloat(),(*iterateurNoeuds)->GetProperty("y").ToFloat(),(*iterateurNoeuds)->GetProperty("z").ToFloat());
 				(*nvSource).type=(SOURCE_TYPE)(*iterateurNoeuds)->GetProperty("directivite").ToInt();
 				(*nvSource).sourceDelay=(*iterateurNoeuds)->GetProperty("delay").ToFloat();
@@ -137,19 +186,14 @@ bool Base_Core_Configuration::LoadCfgFile( CXml& fichierXml, bool verbose_mode)
 					vec3 uvwSrc((*iterateurNoeuds)->GetProperty("u").ToFloat(),(*iterateurNoeuds)->GetProperty("v").ToFloat(),(*iterateurNoeuds)->GetProperty("w").ToFloat());
 					(*nvSource).Direction=(uvwSrc/uvwSrc.length());
 				}
-				(*iterateurNoeuds)->OrderChildsByProperty("freq");
-				nvSource->bandeFreqSource=new t_Source_Freq[(*iterateurNoeuds)->CountChildrens()];
-				std::size_t idfrq=0;
-				for (std::vector<CXmlNode*>::iterator iterateurFreqNoeuds = (*iterateurNoeuds)->GetFirstChild(); iterateurFreqNoeuds != (*iterateurNoeuds)->GetLastChild(); iterateurFreqNoeuds++)
-				{
-					if(idfrq<freqList.size())
-					{
-						nvSource->bandeFreqSource[idfrq].db=(*iterateurFreqNoeuds)->GetProperty("db").ToFloat();
-						//Calcul de la puissance W
-						nvSource->bandeFreqSource[idfrq].w_j=_REF_W0_*pow(10,nvSource->bandeFreqSource[idfrq].db/10);
-						idfrq++;
-					}
-				}
+                const std::vector<CXmlNode*> sourceRows = FrequencyRows(*iterateurNoeuds, freqList, "Source");
+                nvSource->bandeFreqSource = new t_Source_Freq[freqList.size()]();
+                for (std::size_t index = 0; index < sourceRows.size(); ++index)
+                {
+                    if (!sourceRows[index]) continue; // inactive, unavailable band
+                    nvSource->bandeFreqSource[index].db = sourceRows[index]->GetProperty("db").ToFloat();
+                    nvSource->bandeFreqSource[index].w_j = _REF_W0_ * pow(10, nvSource->bandeFreqSource[index].db / 10);
+                }
 				nvSource->idsource=srcList.size();
 
 				if ((*nvSource).type == SOURCE_TYPE_DIRECTION)
@@ -178,7 +222,7 @@ bool Base_Core_Configuration::LoadCfgFile( CXml& fichierXml, bool verbose_mode)
 					}
 				}
 
-				srcList.push_back(nvSource);
+				srcList.push_back(nvSourceOwner.release());
 			}
 		}
 		if (verbose_mode) { cout << srcList.size() << " emitters has been loaded." << endl; }
@@ -192,37 +236,31 @@ bool Base_Core_Configuration::LoadCfgFile( CXml& fichierXml, bool verbose_mode)
 			for (iterateurNoeuds = surfacesNode->GetFirstChild(); iterateurNoeuds != surfacesNode->GetLastChild(); iterateurNoeuds++)
 			{
 
-				t_Material* nvMaterial= new t_Material;
+				std::unique_ptr<t_Material> nvMaterialOwner(new t_Material());
+                t_Material* nvMaterial = nvMaterialOwner.get();
 				nvMaterial->outsideMaterialIndice=(*iterateurNoeuds)->GetProperty("id").ToInt();
 				if((*iterateurNoeuds)->IsPropertyExist("side_material"))
 				{
 					nvMaterial->doubleSidedMaterialEffect=((*iterateurNoeuds)->GetProperty("side_material").ToInt()==1);
 				}
-				(*iterateurNoeuds)->OrderChildsByProperty("freq"); //trie des frequences par frequence croissante
-				nvMaterial->matSpectrumProperty= new t_Material_BFreq[(*iterateurNoeuds)->CountChildrens()];
-				uentier indice=0;
-				for (std::vector<CXmlNode*>::iterator iterateurBFreq = (*iterateurNoeuds)->GetFirstChild(); iterateurBFreq != (*iterateurNoeuds)->GetLastChild(); iterateurBFreq++)
-				{
-					if(indice<freqList.size())
-					{
-						nvMaterial->matSpectrumProperty[indice].absorption=(*iterateurBFreq)->GetProperty("absorb").ToFloat();
-						nvMaterial->matSpectrumProperty[indice].diffusion=(*iterateurBFreq)->GetProperty("diffusion").ToFloat();
-						if((*iterateurBFreq)->IsPropertyExist("affaiblissement"))
-						{
-							nvMaterial->matSpectrumProperty[indice].affaiblissement=(*iterateurBFreq)->GetProperty("affaiblissement").ToFloat();
-							nvMaterial->matSpectrumProperty[indice].tau=pow(10,-nvMaterial->matSpectrumProperty[indice].affaiblissement/10.);
-							nvMaterial->matSpectrumProperty[indice].dotransmission=true;
-						}else{
-							nvMaterial->matSpectrumProperty[indice].affaiblissement=0;
-							nvMaterial->matSpectrumProperty[indice].tau=0;
-							nvMaterial->matSpectrumProperty[indice].dotransmission=false;
-						}
-						uentier refLaw=(*iterateurBFreq)->GetProperty("loi").ToInt();
-						nvMaterial->matSpectrumProperty[indice].reflectionLaw=(REFLECTION_LAW)refLaw;
-						indice++;
-					}
-				}
-				materialList.push_back(nvMaterial);
+                const std::vector<CXmlNode*> materialRows = FrequencyRows(*iterateurNoeuds, freqList, "Material");
+                nvMaterial->matSpectrumProperty = new t_Material_BFreq[freqList.size()]();
+                for (std::size_t index = 0; index < materialRows.size(); ++index)
+                {
+                    CXmlNode* row = materialRows[index];
+                    if (!row) continue;
+                    t_Material_BFreq& band = nvMaterial->matSpectrumProperty[index];
+                    band.absorption = row->GetProperty("absorb").ToFloat();
+                    band.diffusion = row->GetProperty("diffusion").ToFloat();
+                    band.dotransmission = row->IsPropertyExist("affaiblissement");
+                    if (band.dotransmission)
+                    {
+                        band.affaiblissement = row->GetProperty("affaiblissement").ToFloat();
+                        band.tau = pow(10, -band.affaiblissement / 10.);
+                    }
+                    band.reflectionLaw = (REFLECTION_LAW)row->GetProperty("loi").ToInt();
+                }
+				materialList.push_back(nvMaterialOwner.release());
 			}
 		}
 		if (verbose_mode) { cout << materialList.size() << " materials has been loaded." << endl; }
@@ -236,7 +274,8 @@ bool Base_Core_Configuration::LoadCfgFile( CXml& fichierXml, bool verbose_mode)
 			const entier nbpasdetemps=*FastGetConfigValue(IPROP_QUANT_TIMESTEP);
 			for (iterateurNoeuds = recepteurspNode->GetFirstChild(); iterateurNoeuds != recepteurspNode->GetLastChild(); iterateurNoeuds++)
 			{
-				t_Recepteur_P *nvRecepteurp=new t_Recepteur_P(freqList.size(),nbpasdetemps);
+				std::unique_ptr<t_Recepteur_P> nvRecepteurpOwner(new t_Recepteur_P(freqList.size(),nbpasdetemps));
+                t_Recepteur_P* nvRecepteurp = nvRecepteurpOwner.get();
 				//Initialisation du tableau des pas de temps en fonction des bandes de fr�quences utilis�es
 				for(uentier idfreq=0;idfreq<freqList.size();idfreq++)
 					if(freqList[idfreq]->doCalculation)
@@ -247,17 +286,11 @@ bool Base_Core_Configuration::LoadCfgFile( CXml& fichierXml, bool verbose_mode)
 				(*nvRecepteurp).idrp=recepteur_p_List.size();
 				vec3 uvwRecp((*iterateurNoeuds)->GetProperty("u").ToFloat(),(*iterateurNoeuds)->GetProperty("v").ToFloat(),(*iterateurNoeuds)->GetProperty("w").ToFloat());
 				(*nvRecepteurp).orientation=(uvwRecp/uvwRecp.length());
-				(*iterateurNoeuds)->OrderChildsByProperty("freq");
-				uentier idfrq=0;
-				for (std::vector<CXmlNode*>::iterator iterateurFreqNoeuds = (*iterateurNoeuds)->GetFirstChild(); iterateurFreqNoeuds != (*iterateurNoeuds)->GetLastChild(); iterateurFreqNoeuds++)
-				{
-					if(idfrq<freqList.size())
-					{
-						nvRecepteurp->bruit_spectre[idfrq].db=(*iterateurFreqNoeuds)->GetProperty("db").ToFloat();
-						idfrq++;
-					}
-				}
-				recepteur_p_List.push_back(nvRecepteurp);
+                // Background noise is optional in configurations from external cores.
+                const std::vector<CXmlNode*> noiseRows = FrequencyRows(*iterateurNoeuds, freqList, "Receiver noise", false);
+                for (std::size_t index = 0; index < noiseRows.size(); ++index)
+                    nvRecepteurp->bruit_spectre[index].db = noiseRows[index] ? noiseRows[index]->GetProperty("db").ToFloat() : 0;
+				recepteur_p_List.push_back(nvRecepteurpOwner.release());
 			}
 		}
 		CXmlNode* recepteurssNode=root->GetChild("recepteurss");
@@ -286,6 +319,7 @@ bool Base_Core_Configuration::LoadCfgFile( CXml& fichierXml, bool verbose_mode)
 					(*nvRecepteurs).Cvert.set((*iterateurNoeuds)->GetProperty("cx").ToFloat(),(*iterateurNoeuds)->GetProperty("cy").ToFloat(),(*iterateurNoeuds)->GetProperty("cz").ToFloat());
 					(*nvRecepteurs).planeNormal=FaceNormal((*nvRecepteurs).Avert,(*nvRecepteurs).Bvert,(*nvRecepteurs).Cvert);
 					decimal resolution=(*iterateurNoeuds)->GetProperty("resolution").ToFloat();
+					if(!std::isfinite(resolution) || resolution<=0)throw std::runtime_error("Surface receiver resolution must be finite and positive");
 					vec3 BC=(*nvRecepteurs).Cvert-(*nvRecepteurs).Bvert;
 					vec3 BA=(*nvRecepteurs).Avert-(*nvRecepteurs).Bvert;
 					uentier NbCellU=(uentier)ceilf(BC.length()/resolution);
@@ -296,6 +330,42 @@ bool Base_Core_Configuration::LoadCfgFile( CXml& fichierXml, bool verbose_mode)
 					(*nvRecepteurs).NbCellV=NbCellV;
 					(*nvRecepteurs).UCellSize=Ucell_size;
 					(*nvRecepteurs).VCellSize=Vcell_size;
+					CoreString estimator=(*iterateurNoeuds)->GetProperty("estimator");
+					if(!estimator.empty() && estimator!="legacy-cover-grid-clipped-v2" && estimator!="spps-polygon-area-v1")
+						throw std::runtime_error("Unsupported surface receiver estimator");
+					CXmlNode* sampling=(*iterateurNoeuds)->GetChild("polygon_sampling");
+					if(estimator=="spps-polygon-area-v1") {
+						if(!sampling || sampling->GetProperty("version")!="1")throw std::runtime_error("Missing polygon sampling v1 definition");
+						int nu=sampling->GetProperty("grid_u").ToInt(),nv=sampling->GetProperty("grid_v").ToInt();
+						if(nu<=0 || nv<=0 || (double)nu*nv>100000)throw std::runtime_error("Invalid polygon sampling grid");
+						nvRecepteurs->NbCellU=nu;nvRecepteurs->NbCellV=nv;nvRecepteurs->UCellSize=BC.length()/nu;nvRecepteurs->VCellSize=BA.length()/nv;
+						nvRecepteurs->polygonAware=true;nvRecepteurs->polygonCells.resize(nu*nv);
+						vec3 areaNormal;areaNormal.cross(BC,BA);
+						double scale=(double)areaNormal.length(),total=0;size_t triangles=0;
+						for(auto cell=sampling->GetFirstChild();cell!=sampling->GetLastChild();++cell) {
+							if((*cell)->GetName()!="cell")throw std::runtime_error("Unknown polygon sampling entry");
+							int row=(*cell)->GetProperty("row").ToInt(),col=(*cell)->GetProperty("col").ToInt();
+							if(row<0 || row>=nu || col<0 || col>=nv)throw std::runtime_error("Invalid polygon cell index");
+							auto& target=nvRecepteurs->polygonCells[row*nv+col];
+							if(!target.triangles.empty())throw std::runtime_error("Duplicate polygon measurement cell");
+							target.area=PolygonNumber(*cell,"area");double area=0;
+							for(auto piece=(*cell)->GetFirstChild();piece!=(*cell)->GetLastChild();++piece) {
+								if((*piece)->GetName()!="triangle" || ++triangles>100000)throw std::runtime_error("Invalid polygon triangle list");
+								PolygonReceiverTriangle tri;
+								for(int k=0;k<3;++k) {
+									tri.u[k]=PolygonNumber(*piece,(std::string("u")+char('0'+k)).c_str());
+									tri.v[k]=PolygonNumber(*piece,(std::string("v")+char('0'+k)).c_str());
+									if(!std::isfinite(tri.u[k]) || !std::isfinite(tri.v[k]) || tri.u[k]<(double)row/nu-1e-8 || tri.u[k]>(double)(row+1)/nu+1e-8 || tri.v[k]<(double)col/nv-1e-8 || tri.v[k]>(double)(col+1)/nv+1e-8)throw std::runtime_error("Polygon triangle lies outside its measurement cell");
+								}
+								if(tri.areaUV()<=0)throw std::runtime_error("Degenerate polygon measurement triangle");
+								area+=tri.areaUV()*scale;target.triangles.push_back(tri);
+							}
+							if(target.triangles.empty() || !std::isfinite(target.area) || target.area<=0 || std::abs(area-target.area)>std::max(1e-8,target.area*2e-5))throw std::runtime_error("Polygon measurement area mismatch");
+							total+=target.area;
+						}
+						double expected=PolygonNumber(sampling,"area");
+						if(total<=0 || !std::isfinite(expected) || std::abs(total-expected)>std::max(1e-8,total*1e-8))throw std::runtime_error("Polygon domain area mismatch");
+					} else if(sampling)throw std::runtime_error("Polygon definition requires its declared estimator");
 					recepteur_scut_List.push_back(nvRecepteurs);
 				}
 			}
@@ -309,23 +379,21 @@ bool Base_Core_Configuration::LoadCfgFile( CXml& fichierXml, bool verbose_mode)
 			std::vector<CXmlNode*>::iterator iterateurNoeuds;
 			for (iterateurNoeuds = encombrementNode->GetFirstChild(); iterateurNoeuds != encombrementNode->GetLastChild(); iterateurNoeuds++)
 			{
-				t_Encombrement *nvEncombrement=new t_Encombrement(freqList.size());
+				std::unique_ptr<t_Encombrement> nvEncombrementOwner(new t_Encombrement(freqList.size()));
+                t_Encombrement* nvEncombrement = nvEncombrementOwner.get();
 				(*nvEncombrement).idEncombrement=(*iterateurNoeuds)->GetProperty("id").ToInt();
-				(*iterateurNoeuds)->OrderChildsByProperty("freq"); //trie des frequences par frequence croissante
-				//Pour chaque bande de fr�quence
-				uentier indice=0;
-				for (std::vector<CXmlNode*>::iterator iterateurBFreq = (*iterateurNoeuds)->GetFirstChild(); iterateurBFreq != (*iterateurNoeuds)->GetLastChild(); iterateurBFreq++)
-				{
-					if(indice<freqList.size())
-					{
-						nvEncombrement->encSpectrumProperty[indice].alpha =(*iterateurBFreq)->GetProperty("alpha").ToFloat();
-						nvEncombrement->encSpectrumProperty[indice].lambda =(*iterateurBFreq)->GetProperty("lambda").ToFloat();
-						nvEncombrement->encSpectrumProperty[indice].law_diffusion =(DIFFUSION_LAW)(*iterateurBFreq)->GetProperty("loi_diff").ToInt();
-						indice++;
-					}
-				}
+                const std::vector<CXmlNode*> fittingRows = FrequencyRows(*iterateurNoeuds, freqList, "Fitting");
+                for (std::size_t index = 0; index < fittingRows.size(); ++index)
+                {
+                    nvEncombrement->encSpectrumProperty[index] = t_Encombrement_BFreq();
+                    CXmlNode* row = fittingRows[index];
+                    if (!row) continue;
+                    nvEncombrement->encSpectrumProperty[index].alpha = row->GetProperty("alpha").ToFloat();
+                    nvEncombrement->encSpectrumProperty[index].lambda = row->GetProperty("lambda").ToFloat();
+                    nvEncombrement->encSpectrumProperty[index].law_diffusion = (DIFFUSION_LAW)row->GetProperty("loi_diff").ToInt();
+                }
 
-				encombrement_List.push_back(nvEncombrement);
+				encombrement_List.push_back(nvEncombrementOwner.release());
 			}
 		}
 	}

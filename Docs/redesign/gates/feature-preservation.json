@@ -1,0 +1,463 @@
+{
+  "date": "2026-12-03",
+  "candidate": "WB-A07-PRESERVATION-2026-12-03",
+  "status": "passed_scoped_step_1_review",
+  "scope": "Feature-preservation review and bounded UI regressions only. No desktop packaging, native solver or broad feature implementation.",
+  "review": "../reviews/2026-12-03-feature-preservation.md",
+  "ledger": "../reviews/2026-12-03-feature-preservation.json",
+  "sourceInventory": "../reviews/2026-12-03-legacy-ui-inventory.json",
+  "families": 35,
+  "requiredChildChecks": 246,
+  "registeredSourceDeclarations": 273,
+  "sourceFilesInspected": 125,
+  "knownDynamicRegistrationsNotRun": 10,
+  "approvedFeatureRemovals": 0,
+  "frontend": {
+    "sha256": "f57c9ec0b73850dc05890c16da56c87b2d91ed1d7d39d3cfa9e2210ec52facf0",
+    "sourceManifest": "../../../../web-prototype-v2/qa/ui-preservation-build-inputs.json",
+    "sourceFiles": 134,
+    "typeScriptAndProductionBuild": "passed"
+  },
+  "backend": {
+    "changed": false,
+    "verifiedAgainstPreviousPhaseManifest": true,
+    "files": 35,
+    "wireChanged": false,
+    "newSolversLaunched": 0,
+    "tests": "No backend suite rerun; backend/schema hashes match the prior native-study phase. Fresh corpus preservation checks are separate."
+  },
+  "browserChecks": 27,
+  "contractChecks": 51,
+  "checks": {
+    "ui-preservation-review": {
+      "artifact": "../../../../web-prototype-v2/qa/ui-preservation-review-results.json",
+      "sha256": "c2c230a740e8f76a6364e89c15fe98333e5d80d7e5278191f09ab550eaccea56",
+      "passed": 17,
+      "checks": [
+        "Empty-project Save and Save as do not advertise usable actions",
+        "Reopened demonstration retains two scenarios and all run controls",
+        "Typing Undo does not execute a project Undo",
+        "Project Undo protects unapplied input drafts",
+        "Context Copy and Delete use the existing actor command bindings",
+        "Imported receiver fields remain inspectable as stored values",
+        "Assigning a material cannot discard unapplied coefficient edits",
+        "Closing a material panel protects its owned draft",
+        "Selection, context review and draft cancellation leave all native inputs unchanged",
+        "Switching saved reports protects unapplied report edits",
+        "Report review leaves saved definitions and captured runs unchanged",
+        "Imported fitting zones and acoustic volumes have visible native categories",
+        "Unsupported fitting editor shows retained properties without false editable fields",
+        "Inherited advanced SPPS options are inspectable without silently changing them",
+        "Unsupported industrial calculation is blocked with an actual reason",
+        "Historical-result gap is explicit rather than implying the project never had results",
+        "No runtime exceptions in the feature-preservation review"
+      ],
+      "menus": {
+        "File": [
+          {
+            "id": "new-project",
+            "label": "New project…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "native-project",
+            "label": "Open native I-Simpa project…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "open",
+            "label": "Open project file…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "projects",
+            "label": "Recent projects…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "save",
+            "label": "Save project file",
+            "disabled": false,
+            "reason": "Save a separate native copy; the original file stays unchanged."
+          },
+          {
+            "id": "save-as",
+            "label": "Save project file as…",
+            "disabled": false,
+            "reason": "Save a separate native copy; the original file stays unchanged."
+          },
+          {
+            "id": "import-geometry",
+            "label": "Import CAD groups & receiving areas…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "update-geometry",
+            "label": "Update geometry…",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "scenarios",
+            "label": "Scenarios…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "original-imports",
+            "label": "Original imports…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "recovery",
+            "label": "Recovery…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "examples",
+            "label": "Examples & lifecycle demo…",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "export-legacy",
+            "label": "Export legacy .proj…",
+            "disabled": false,
+            "reason": ""
+          }
+        ],
+        "Create": [
+          {
+            "id": "new-source",
+            "label": "Source…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "point-receiver",
+            "label": "Point receiver…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "plan-receiver",
+            "label": "Mapping surface…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "mapping-from-surfaces",
+            "label": "Mappings from surfaces…",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "fitting-zone",
+            "label": "Fitting zone…",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "create-room",
+            "label": "Rectangular room…",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "array",
+            "label": "Point receiver array…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "source-line",
+            "label": "Source line…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "import-sources",
+            "label": "Import sources / models…",
+            "disabled": false,
+            "reason": ""
+          }
+        ],
+        "View": [
+          {
+            "id": "fit",
+            "label": "Zoom Extents",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "fit-selection",
+            "label": "Zoom Selection",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "properties",
+            "label": "Show Properties",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "project-panel",
+            "label": "Project structure",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "named-views",
+            "label": "Named views & interior inspection…",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "reset-panels",
+            "label": "Restore panel layout",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "viewport-panel",
+            "label": "Float 3D model",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "probe-panel",
+            "label": "Receiver plot and values",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "job-panel",
+            "label": "Calculations",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "dock-left",
+            "label": "Dock Properties left",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "dock-right",
+            "label": "Dock Properties right",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "table",
+            "label": "Hide selection worksheet",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "screenshot",
+            "label": "Save model image",
+            "disabled": false,
+            "reason": ""
+          }
+        ],
+        "Tools": [
+          {
+            "id": "groups",
+            "label": "Groups…",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "geometry-tools",
+            "label": "Geometry tools…",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "receiver-properties",
+            "label": "Receiver properties…",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "scene-binding",
+            "label": "Scene bindings…",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "signals",
+            "label": "Signal routing & processing…",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "source",
+            "label": "Source editor…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "measure",
+            "label": "Measure distance",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "checks",
+            "label": "Check model setup…",
+            "disabled": false,
+            "reason": ""
+          },
+          {
+            "id": "store-set",
+            "label": "Store selection set…",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "extensions",
+            "label": "Console & extensions…",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          },
+          {
+            "id": "preferences",
+            "label": "Preferences…",
+            "disabled": true,
+            "reason": "This action is not connected to the native project service yet."
+          }
+        ]
+      },
+      "errors": [],
+      "targetId": "5F9DD9DAE8D16F499E7839A5EE921C52",
+      "scope": "Isolated review, no new solver runs, no original project writes"
+    },
+    "ui-preservation-final-checks": {
+      "artifact": "../../../../web-prototype-v2/qa/ui-preservation-final-checks-results.json",
+      "sha256": "0a414eba634b1c52ba9954b55f0c2cb32feb6369864c277198202932543d6e13",
+      "passed": 7,
+      "checks": [
+        "Layout reset keeps the owner panel and unapplied material values",
+        "Explicit draft discard closes the panel without applying coefficients",
+        "All industrial native inputs remain unchanged after panel draft review",
+        "Retained project settings are inspectable without an unsupported Apply action",
+        "Unsupported fitting coordinates remain read-only in the worksheet",
+        "Narrow model review has no horizontal page overflow",
+        "No runtime exceptions in the final panel/layout checks"
+      ],
+      "errors": []
+    },
+    "ui-preservation-transform-check": {
+      "artifact": "../../../../web-prototype-v2/qa/ui-preservation-transform-check-results.json",
+      "sha256": "90fc81de1e403c3b579e92fdc35d33640f281bdac0a814cd041f24479abc9cfe",
+      "passed": 3,
+      "checks": [
+        "Unsupported fitting transforms remain disabled and worksheet coordinates read-only",
+        "Existing source position editing remains reachable after the guard correction",
+        "No runtime exceptions on the final build"
+      ],
+      "errors": []
+    },
+    "native-wire-contracts": {
+      "artifact": "../../../../web-prototype-v2/qa/native-wire-contracts-results.json",
+      "sha256": "91feac401e05560bd48b2ee7bef2aad95177d5fadce2dd3068e81631f9259499",
+      "passed": 14,
+      "checks": [
+        "Shared valid envelope 0",
+        "Shared valid envelope 1",
+        "Shared valid envelope 2",
+        "Shared valid envelope 3",
+        "Shared invalid envelope: unknown protocol",
+        "Shared invalid envelope: unknown fields",
+        "Shared invalid envelope: unknown command",
+        "Shared invalid envelope: missing revision",
+        "Shared invalid envelope: boolean revision",
+        "Shared invalid envelope: newline identity",
+        "Shared invalid envelope: fractional revision",
+        "Stale dataset/run/query generations cannot replace the active view",
+        "Missing values remain null; NaN/Infinity and fake valid zeros are rejected",
+        "Frontend verifies binary hash, length, dtype and shape before display"
+      ],
+      "scope": "Generated TypeScript structural decoding and frontend buffer/query guards using the same golden messages as Python; no native service binding"
+    },
+    "project-lifecycle-contracts": {
+      "artifact": "../../../../web-prototype-v2/qa/project-lifecycle-contracts-results.json",
+      "sha256": "a44ac69f153b2ce408dd5f9792cdc1909f2332b8a8e4be710826eea0fbf867fa",
+      "passed": 37,
+      "checks": [
+        "Blank and dimensioned rooms have real geometry, volume and exposed area without invented actors",
+        "Invalid room dimensions and empty names fail before project creation",
+        "Example scenarios and runs share a project identity and distinct captured scenario contexts",
+        "Opening another project isolates its run catalog and edit history",
+        "Scenario copies retain correspondence but isolate material and geometry inputs",
+        "Captured inputs remain immutable through later edits and Undo never removes completed runs",
+        "Scenario activation/removal and structural Undo keep historical evidence intact",
+        "Duplicate scenario names cannot produce ambiguous editing context",
+        "Independent project copies change editable identities while retaining original captured run provenance",
+        "Project rename is shared by editable scenarios without rewriting frozen labels",
+        "Portable ZIP round-trip preserves all scenarios, runs, binary imports and unknown project fields exactly",
+        "Tampered run bytes fail integrity before a document can be replaced",
+        "Unsupported future project schemas reject safely",
+        "Untracked archive members are rejected instead of silently discarded",
+        "A retained asset hash cannot silently acquire changed bytes",
+        "3DFACE adapter removes the parser’s trailing empty record without inventing an origin vertex",
+        "Declared millimetres transform geometry into equivalent metre coordinates",
+        "Missing units remain explicit and a reviewed override controls scale",
+        "Binary and 2D-only inputs never become fabricated rooms",
+        "Unsupported geometry is counted by type and layer before applying",
+        "Nested block translation, rotation, scale and instance identity match an independent coordinate oracle",
+        "Polyface meshes preserve face indices, including negative hidden-edge indices",
+        "The included revised CAD stages all 573 theatre faces with exactly one move and one new reflector",
+        "A new reflector remains unassigned and never inherits nearby wall data",
+        "Accepted CAD changes preserve actor inputs, method setup, retained assignments and the enclosed volume",
+        "A stale CAD preview cannot commit after intervening input edits",
+        "External CAD replacement cannot bypass locks on changed geometry",
+        "CAD Apply/Undo/Redo is one complete input transaction and original asset revisions remain recoverable",
+        "A reversed front/back orientation requires review even when the boundary vertices match",
+        "Removed surfaces retain their prior definitions and flag dependent saved selections instead of dropping them",
+        "Explicit split/merge lineage creates new identities with recorded parent references",
+        "Geometry-update reports, parent links, original CAD and assignments survive portable save/reopen",
+        "Reviewed Y-up conversion and metre offsets match an independent coordinate oracle without mutating source geometry",
+        "Stable CAD identities are reserved before geometric fallback, so a reordered coincident new face cannot steal an assignment",
+        "Duplicate geometry without reliable identities stays ambiguous for every candidate instead of selecting a row-order winner",
+        "Embedded source-model bytes are checked against their own declared hashes as well as the bundle manifest",
+        "Equivalent object property order never creates a false project-file conflict"
+      ],
+      "errors": [],
+      "scope": "Browser prototype contracts; not native/scientific/platform qualification"
+    }
+  },
+  "corpus": {
+    "artifact": "feature-preservation-corpus.json",
+    "sha256": "f4aa7d89d7f39f1b2dfb06de550b0d575ad49933a47bae4f4af85311a6e6408d",
+    "projectsOpened": 10,
+    "roundtrips": 2,
+    "originalsUnchanged": true,
+    "solversLaunched": 0
+  },
+  "primary": {
+    "inputsAndScopeUnchanged": true,
+    "dirtyBefore": true,
+    "dirtyAfter": true,
+    "retainedRuns": 11,
+    "backendRestarted": false
+  },
+  "walkthrough": "../../../../Native workflow review/Feature preservation/review.html",
+  "limits": [
+    "246 child checks and 273 source registrations are required/discovered scope, not executed parity tests.",
+    "Stock-GUI behavior, runtime Python/plugin tools, representative users and physical devices/monitors are not qualified by this review.",
+    "Native CAD/format/object/library/method/result/extension gaps remain required under existing task owners.",
+    "A07 acceptance, complete native parity, desktop A06 and production/scientific/platform gates remain open.",
+    "All 70 production task identities/states/dependencies unchanged."
+  ]
+}

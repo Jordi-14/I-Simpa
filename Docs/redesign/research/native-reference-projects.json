@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-01",
+  "publisher": "Universite Gustave Eiffel / I-Simpa official repository",
+  "notice": "Original project/tutorial/validation resources; retain upstream attribution and applicable repository/resource terms. No project data is relicensed by this manifest.",
+  "projects": [
+    {
+      "filename": "teaching-room.proj",
+      "name": "Teaching room",
+      "url": "https://raw.githubusercontent.com/Universite-Gustave-Eiffel/I-Simpa/main/src/isimpa/resources/doc/tutorial/tutorial%201/tutorial_1.proj",
+      "reference": "https://i-simpa-wiki.readthedocs.io/fr/latest/tutorial_teaching_room.html",
+      "sha256": "d778983d3f862b30877be39f4119857e10122e53249d88e5a68eb6be5d0a6a7e",
+      "bytes": 4467380,
+      "purpose": "Existing native results and verified archived mesh; runnable control."
+    },
+    {
+      "filename": "elmia-hall.proj",
+      "name": "Elmia Hall",
+      "url": "https://raw.githubusercontent.com/Universite-Gustave-Eiffel/I-Simpa/main/src/isimpa/resources/doc/tutorial/tutorial%202/tutorial_2.proj",
+      "reference": "https://i-simpa-wiki.readthedocs.io/fr/latest/tutorial_Elmia_hall.html",
+      "sha256": "937a6845b23689cf205105c8715498c39f1aa218be1a37b05cb51e35e0d8ea12",
+      "bytes": 6784033,
+      "purpose": "Round Robin II measurements and cross-software workbook; needs qualified mesh preparation before rerunning."
+    },
+    {
+      "filename": "clarity-1000m3.proj",
+      "name": "Clarity validation · 1,000 m³",
+      "url": "https://raw.githubusercontent.com/Universite-Gustave-Eiffel/I-Simpa/main/src/isimpa/resources/doc/validation/clarity_calculation/Clarity_room_1000_m3.proj",
+      "reference": "https://i-simpa.univ-gustave-eiffel.fr/support/resources/code-verification",
+      "sha256": "f613fb55ac915c22a5e948953e44384beb727cd5f82f685a9cd35b8374b93787",
+      "bytes": 11536,
+      "purpose": "Analytical clarity reference; needs qualified mesh preparation and derived-parameter adapter."
+    }
+  ]
+}

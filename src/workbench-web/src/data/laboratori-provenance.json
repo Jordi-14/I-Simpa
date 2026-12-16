@@ -1,0 +1,69 @@
+{
+  "source": "/Users/jordialbaredafortuny/Desktop/AE/Laboratori/AE Theatre for EASE - stepped sides restored.dxf",
+  "source_sha256": "12f6e21a72063bb6310bad04774d2668bd52bb796a1c01654efc4211d5a2fff6",
+  "units": "metres (documented in CAD architectural details.txt)",
+  "coordinate_system": "Original CAD XYZ, Z up. No translation/scale applied.",
+  "bounds": {
+    "min": [
+      -13.81997555804929,
+      2.984e-13,
+      0.0
+    ],
+    "max": [
+      13.81997555804857,
+      18.49999999999713,
+      11.9
+    ]
+  },
+  "surfaces": 572,
+  "visible_surfaces": 572,
+  "layers": {
+    "3D Terra": 186,
+    "3D Parets": 58,
+    "3D Escenari": 1,
+    "3D Públic": 44,
+    "3D Sostre": 21,
+    "3D Sostre Obertura": 20,
+    "3D Sostre Platea": 38,
+    "3D Sostre Inclinat": 4,
+    "3D Parets Escenari": 1,
+    "3D Parets Fons": 32,
+    "3D Obertures Escenari": 1,
+    "3D Obertures Fossat": 1,
+    "3D Public Costats": 158,
+    "3D Reflectors": 5,
+    "3D Absorbidors Laterals Escenari": 2
+  },
+  "entities_excluded_from_physical_geometry": {
+    "EASE-AREAS": 66,
+    "3D Fossat Terra no EASE": 28,
+    "3D Fossat Pilars no EASE": 12,
+    "3D Fossat Parets no EASE": 53,
+    "3D Fossat Portes no EASE": 2,
+    "3D Fossat Sostre no EASE": 9,
+    "3D Sostre Gruix no EASE": 106
+  },
+  "listeners": {
+    "file": "01 Report and current figures/Listener coordinates.csv",
+    "count": 7,
+    "coordinate_source": "Original EASE listener coordinates verified in FST; report Z_EASE_m agrees",
+    "original_fst": "/Users/jordialbaredafortuny/Desktop/AE/Laboratori/I-Simpa/MAN NORM NEW/Supporting files/Source and receivers/Source originals/AE Theatre for EASE - stepped sides restored.fst",
+    "original_fst_sha256": "3ffc3d1b6d42bfa36c1176d092c6e5c86cc710c52bf73bb3d699a02080d53e1e"
+  },
+  "mapping_surfaces": {
+    "source": "/Users/jordialbaredafortuny/Desktop/AE/Laboratori/I-Simpa/MAN NORM NEW/Supporting files/Source and receivers/Source originals/AE Theatre for EASE - stepped sides restored.far",
+    "source_sha256": "ae724c7ca3191611ba2b8c9bd0317f1283b2bcc8c205723351a6d2397c1a5b31",
+    "geometry_file": "/Users/jordialbaredafortuny/Desktop/AE/Laboratori/I-Simpa/MAN NORM NEW/Supporting files/Source and receivers/Audience receiver grids.json",
+    "geometry_sha256": "d86510d06c49c2d3ecbdff03707142eaa8be811174ad20498846d7388201a761",
+    "max_dxf_vertex_difference_m": 9.759035630963127e-07,
+    "patches": 66,
+    "sample_count": 1328,
+    "spacing_m": 0.5,
+    "nominal_height_m": 1.2,
+    "sampling_description": "Global XY lattice at 0.5 m, clipped strictly inside each original EASE polygon; Z interpolated on its triangulated surface. A representative interior point is used for areas narrower than the grid spacing. Sampling differs from EASE native area meshing."
+  },
+  "materials": "Illustrative prototype materials mapped by CAD layer; not acoustic data imported from EASE/I-Simpa.",
+  "source_marker": "Demonstration source, not a validated loudspeaker model.",
+  "results": "Synthetic prototype output, not measured or simulated theatre results.",
+  "scope": "Only EASE model layers. Frozen no EASE architecture is excluded; audience areas are mapping receivers rather than physical boundaries. Embedded extraction of this DXF only. Does not implement a general CAD import workflow or read DWG."
+}

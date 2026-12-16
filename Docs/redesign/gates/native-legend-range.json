@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-02",
+  "scope": "Native map colour legend view state only; no native calculation, project edits or scientific qualification.",
+  "browser": {
+    "passed": 7,
+    "checks": [
+      "Editing one bound freezes both limits before changing frequency",
+      "Manual 54\u201362 dB limits persist when switching to broadband",
+      "Manual limits persist across mapping surfaces",
+      "Viewing a point response does not erase the manual map legend",
+      "Explicit Auto range restores adaptive limits when frequency changes",
+      "Auto mode remains active when changing surface",
+      "No browser runtime errors; no calculation or project-edit actions"
+    ],
+    "errors": [],
+    "scope": "Read-only live native results; regression of manual versus auto display state."
+  },
+  "frontend_source_tree_sha256": "ee6bf47d20aa4f54544276c6803de22f8c9bf326b1fe6e62eb57cb72f0a65ec3",
+  "standalone_sha256": "955556df8462f913c4d8485a209b942a5142be29ed2d50b81cbd6e41f7407c8b",
+  "source_sha256": {
+    "src/native-results.tsx": "c9bff060897b6585e81403ae1575b5296c1aec06f932c006d04ff11aaf45bba7",
+    "src/result-legend-range.ts": "aeee29c39bfa76e65dddf3b777b2116961aa9bd0ec03ba6d880b8b9e488bfba4"
+  }
+}

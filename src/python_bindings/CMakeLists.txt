@@ -53,6 +53,9 @@ add_custom_command(
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
         ${CMAKE_CURRENT_BINARY_DIR}/libsimpa.py
         "$<TARGET_FILE_DIR:libsimpa>/__init__.py"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_CURRENT_BINARY_DIR}/libsimpa.py
+        "$<TARGET_FILE_DIR:libsimpa>/libsimpa.py"
         COMMENT "Renaming libsimpa.py to __init__.py for Python package"
 )
 #--------------#
@@ -140,5 +143,5 @@ add_test(NAME check_retrocompat_recsurf
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/check_retrocompat_recsurf.py)
 
 set_property(TEST test_modelio check_retrocompat check_retrocompat_mesh check_retrocompat_gabe test_math check_retrocompat_recsurf
-        PROPERTY ENVIRONMENT "PYTHONPATH=${PYTHON_SITE_PACKAGES}"
+        PROPERTY ENVIRONMENT "PYTHONPATH=$<TARGET_FILE_DIR:libsimpa>"
 )

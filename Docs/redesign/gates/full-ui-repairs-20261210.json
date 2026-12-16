@@ -1,0 +1,1199 @@
+{
+  "date": "2026-12-10",
+  "scope": "Confirmed audit defect repairs with scoped UI/native regressions; this does not implement every future scientific/provider/native-host capability.",
+  "frontendSha256": "7c18c315f798698908a24e913d514a337e5d4b61ee25804d3156262d96704db9",
+  "releaseDelta": "Only the recorded-motion clock/reset and immediate stream unmount cleanup changed after integrated native/renderer proof; the dedicated recording suite tests those exact final source hashes.",
+  "releaseSmoke": {
+    "passed": true,
+    "frontendSha256": "7c18c315f798698908a24e913d514a337e5d4b61ee25804d3156262d96704db9",
+    "backendSha256": "6c22b65c18b2b4daaa7da84af2dcab8e6ae8e1723df1fa9ad33abf21f848a370",
+    "project": "Human acceptance study",
+    "physicalInputsPreserved": true,
+    "runsPreserved": 4,
+    "browserErrors": [],
+    "scope": "Final release integration smoke; extensive native/reader/editor checks carry their own per-action hashes and the exact recording-source regressions are separate"
+  },
+  "backendSha256": "6c22b65c18b2b4daaa7da84af2dcab8e6ae8e1723df1fa9ad33abf21f848a370",
+  "fixedFindings": [
+    "MODEL-D01",
+    "MODEL-D02",
+    "MODEL-D03",
+    "A01",
+    "A02",
+    "CALC-01",
+    "CALC-02",
+    "CALC-FU-01",
+    "REG-01",
+    "ROOT-01",
+    "ROOT-02"
+  ],
+  "rendererConcern": {
+    "id": "REG-02",
+    "status": "hardened_with_controlled_recovery_and_stress_proof",
+    "scope": "Idle frame work, resource disposal, stale geometry, context recovery and repeated workflow tests pass. The original Chrome process-specific freeze has no uniquely proven root cause."
+  },
+  "native": {
+    "findings": [
+      "ROOT-02",
+      "REG-01"
+    ],
+    "status": "fixed_with_native_proof",
+    "changedRepositoryFiles": [
+      "src/lib_interface/data_manager/base_core_configuration.cpp",
+      "src/spps/CMakeLists.txt",
+      "src/spps/tests/frequency_config_test.cpp",
+      "src/workbench/isimpa_workbench/fresh_preparation.py",
+      "src/workbench/isimpa_workbench/native_regions.py",
+      "tests/workbench/test_native_preparation_regressions.py"
+    ],
+    "implementation": [
+      "Map native source, material, receiver noise and fitting spectra by explicit numeric frequency; allocate every per-band array to the simulation axis, with active-band validation and safe unused slots.",
+      "Keep original sparse source bands and selected power unchanged for SPPS and classicalTheory.",
+      "Reuse scene-coincident fitting/volume constraints, including different triangulations; conform new shared boundary edges and preserve original material/receiver markers.",
+      "Retain interior fitting partitions and volume tetrahedron IDs; exclude virtual volume boundaries from acoustic walls.",
+      "Preserve original project geometry and archived inputs."
+    ],
+    "checks": [
+      {
+        "name": "Final native core tests",
+        "passed": 7,
+        "log": "native-frequency-tests.log"
+      },
+      {
+        "name": "Final preparation regressions with actual TetGen",
+        "passed": 7,
+        "log": "preparation-tests.log"
+      },
+      {
+        "name": "Broader preparation, spectrum, authoring, lifecycle and acceptance regressions",
+        "passed": 53,
+        "log": "python-regression-tests.log"
+      },
+      {
+        "name": "Native build: spps classicalTheory TEST_spps",
+        "status": "passed",
+        "log": "native-build-final.log"
+      },
+      {
+        "name": "SPPS/CTR native numerical and failed-region proof",
+        "status": "passed",
+        "evidence": "proof.json",
+        "reproduce": "run-proof.py"
+      }
+    ],
+    "qualification": "Actual compiled SPPS and classicalTheory executables; TetGen. Root owns merged UI and product-wide retests."
+  },
+  "editorUi": {
+    "session": {
+      "backendSha256": "74da835cb36be463447a8a2bf999af1952881867b580c67c4e9141a75ef92e06",
+      "frontendSha256": "63d618d33afd0763cb14055dc69bfd6c342abb8f6a5ede2ea9e74c5da3577661",
+      "protocol": "isimpa.workbench/1",
+      "schemaSha256": "31ad1de051ed6d6c74825e91729226e6337fa2999c20c4d71ebd9e4ad6d37a9e",
+      "sessionId": "8475b19c-42d9-41ca-8f07-87e144deeb6a"
+    },
+    "checks": [
+      {
+        "id": "MODEL-D03",
+        "status": "passed",
+        "result": {
+          "first": {
+            "tag": "BUTTON",
+            "id": "506b8c2e-c7cd-4b25-956b-426474a83951"
+          },
+          "second": {
+            "tag": "BUTTON",
+            "id": "56452f63-079f-425e-a250-55ad2293e91d"
+          }
+        },
+        "frontendSha256": "b8a7d551b1bb292f8015830f7de9a8b9dec3bfabf49d0bd4f83e572d3155a0ce",
+        "backendSha256": "f0ed283b4f8c006e6589b7939d6f07fefbe44bf97366d43ae07354502278b435"
+      },
+      {
+        "id": "MODEL-D01",
+        "status": "passed",
+        "result": {
+          "geometry": {
+            "class": "dockable-container floating panel",
+            "rect": {
+              "x": 255,
+              "y": 204,
+              "width": 760,
+              "height": 600
+            },
+            "buttons": [
+              {
+                "label": "Dock Materials",
+                "title": "Dock Materials"
+              },
+              {
+                "label": "Open Materials in a separate window",
+                "title": "Open Materials in a separate window"
+              },
+              {
+                "label": "Close Materials",
+                "title": "Close Materials"
+              }
+            ]
+          },
+          "points": [
+            {
+              "fraction": 0.25,
+              "label": "Discard",
+              "point": {
+                "x": 540.6171875,
+                "y": 761.5
+              }
+            },
+            {
+              "fraction": 0.25,
+              "label": "Apply changes",
+              "point": {
+                "x": 642.0625,
+                "y": 761.5
+              }
+            },
+            {
+              "fraction": 0.5,
+              "label": "Discard",
+              "point": {
+                "x": 540.6171875,
+                "y": 761.5
+              }
+            },
+            {
+              "fraction": 0.5,
+              "label": "Apply changes",
+              "point": {
+                "x": 642.0625,
+                "y": 761.5
+              }
+            },
+            {
+              "fraction": 0.75,
+              "label": "Discard",
+              "point": {
+                "x": 540.6171875,
+                "y": 761.5
+              }
+            },
+            {
+              "fraction": 0.75,
+              "label": "Apply changes",
+              "point": {
+                "x": 642.0625,
+                "y": 761.375
+              }
+            },
+            {
+              "fraction": 1,
+              "label": "Discard",
+              "point": {
+                "x": 540.6171875,
+                "y": 761.375
+              }
+            },
+            {
+              "fraction": 1,
+              "label": "Apply changes",
+              "point": {
+                "x": 642.0625,
+                "y": 761.375
+              }
+            }
+          ]
+        },
+        "frontendSha256": "b8a7d551b1bb292f8015830f7de9a8b9dec3bfabf49d0bd4f83e572d3155a0ce",
+        "backendSha256": "f0ed283b4f8c006e6589b7939d6f07fefbe44bf97366d43ae07354502278b435"
+      },
+      {
+        "id": "MODEL-D02",
+        "status": "passed",
+        "result": {
+          "during": {
+            "disabled": true,
+            "nameDisabled": true,
+            "status": [
+              "Opened original safely. Save creates a separate .isimpa study.×",
+              "Loading definition…"
+            ]
+          },
+          "retainedEdit": 123,
+          "staleReadAfterTabChange": "ignored"
+        },
+        "frontendSha256": "b8a7d551b1bb292f8015830f7de9a8b9dec3bfabf49d0bd4f83e572d3155a0ce",
+        "backendSha256": "f0ed283b4f8c006e6589b7939d6f07fefbe44bf97366d43ae07354502278b435"
+      },
+      {
+        "id": "AUTHOR-A01-A02",
+        "status": "passed",
+        "result": {
+          "revisionUnchanged": 0,
+          "validEditRetainedOnClose": 1.25,
+          "restoredAfterDiscard": "1",
+          "uncaughtErrors": []
+        },
+        "frontendSha256": "b8a7d551b1bb292f8015830f7de9a8b9dec3bfabf49d0bd4f83e572d3155a0ce",
+        "backendSha256": "f0ed283b4f8c006e6589b7939d6f07fefbe44bf97366d43ae07354502278b435"
+      },
+      {
+        "id": "REGION-DRAFT",
+        "status": "passed",
+        "result": {
+          "escapeRetainedNameAndCoordinates": true
+        },
+        "frontendSha256": "b8a7d551b1bb292f8015830f7de9a8b9dec3bfabf49d0bd4f83e572d3155a0ce",
+        "backendSha256": "f0ed283b4f8c006e6589b7939d6f07fefbe44bf97366d43ae07354502278b435"
+      },
+      {
+        "id": "ROOT-01",
+        "status": "passed",
+        "result": {
+          "recordCount": 1,
+          "columns": [
+            "Time",
+            "Name",
+            "Output",
+            "Status"
+          ],
+          "errorAndUnitsPreserved": true,
+          "afterClearCount": 0
+        },
+        "frontendSha256": "b8a7d551b1bb292f8015830f7de9a8b9dec3bfabf49d0bd4f83e572d3155a0ce",
+        "backendSha256": "f0ed283b4f8c006e6589b7939d6f07fefbe44bf97366d43ae07354502278b435"
+      },
+      {
+        "id": "POLYGON-VALID-APPLY",
+        "status": "passed",
+        "result": {
+          "beforeRevision": 0,
+          "afterRevision": 1,
+          "committedX": 1.25
+        },
+        "frontendSha256": "63d618d33afd0763cb14055dc69bfd6c342abb8f6a5ede2ea9e74c5da3577661",
+        "backendSha256": "74da835cb36be463447a8a2bf999af1952881867b580c67c4e9141a75ef92e06"
+      },
+      {
+        "id": "CLIPBOARD-ISOLATED",
+        "status": "passed",
+        "result": {
+          "width": 800,
+          "height": 500,
+          "type": "image/png",
+          "hash": "0deebe639f1edef27e4f21339eb573fcbac234e8c7a629abc4049e7e1e2ab192",
+          "types": [
+            "image/png"
+          ],
+          "clipboardWrite": "isolated stub; no OS clipboard writes",
+          "matchesDownloadedExportBytes": true,
+          "permissionAndUnsupportedErrorsVisible": true
+        },
+        "frontendSha256": "63d618d33afd0763cb14055dc69bfd6c342abb8f6a5ede2ea9e74c5da3577661",
+        "backendSha256": "74da835cb36be463447a8a2bf999af1952881867b580c67c4e9141a75ef92e06"
+      },
+      {
+        "id": "TREE-BUSY-TRAVERSAL",
+        "status": "passed",
+        "result": {
+          "first": {
+            "tag": "BUTTON",
+            "id": "b0294369-1e69-4ee8-94ed-b6f251708851",
+            "busy": "true"
+          },
+          "traversed": {
+            "tag": "BUTTON",
+            "id": "a175201b-70de-4e11-9fd1-7df72a944e97"
+          },
+          "selectedDuringWait": "b0294369-1e69-4ee8-94ed-b6f251708851",
+          "final": {
+            "tag": "BUTTON",
+            "id": "616f3bdd-f875-49fc-a6c4-ee7afa97c6a3"
+          },
+          "revisionUnchanged": 1
+        },
+        "frontendSha256": "63d618d33afd0763cb14055dc69bfd6c342abb8f6a5ede2ea9e74c5da3577661",
+        "backendSha256": "74da835cb36be463447a8a2bf999af1952881867b580c67c4e9141a75ef92e06"
+      },
+      {
+        "id": "MATERIAL-DOCK-WINDOW",
+        "status": "passed",
+        "result": {
+          "docked": {
+            "class": "dockable-container",
+            "width": 360,
+            "height": 792
+          },
+          "targets": [
+            {
+              "label": "Discard",
+              "point": {
+                "x": 1429.7421875,
+                "y": 863.5
+              }
+            },
+            {
+              "label": "Apply changes",
+              "point": {
+                "x": 1528.171875,
+                "y": 863.5
+              }
+            }
+          ],
+          "satellitePointerCommitted": 0.206
+        },
+        "frontendSha256": "63d618d33afd0763cb14055dc69bfd6c342abb8f6a5ede2ea9e74c5da3577661",
+        "backendSha256": "74da835cb36be463447a8a2bf999af1952881867b580c67c4e9141a75ef92e06"
+      }
+    ],
+    "browserErrors": [],
+    "scope": "Fresh isolated local native UI; CDP actual pointer and keyboard; controlled DOM input/select events. API GET state only supports observations. Clipboard writer was replaced with an isolated stub before the Copy image action; no OS clipboard writes."
+  },
+  "mergedUi": {
+    "session": "core-ui",
+    "started": "2026-12-10T18:09:48.642Z",
+    "updated": "2026-12-10T18:10:53.414Z",
+    "frontendSha256": "acaddf52267489c0a630c3bbd8dcd03affb4ee15648f8f10fa2519f4917896f5",
+    "backendSha256": "6c22b65c18b2b4daaa7da84af2dcab8e6ae8e1723df1fa9ad33abf21f848a370",
+    "checks": [
+      {
+        "id": "sparse-source",
+        "label": "Original UI-authored sparse imported source emits positive energy on final native/UI build",
+        "frontendSha256": "acaddf52267489c0a630c3bbd8dcd03affb4ee15648f8f10fa2519f4917896f5",
+        "backendSha256": "6c22b65c18b2b4daaa7da84af2dcab8e6ae8e1723df1fa9ad33abf21f848a370",
+        "status": "passed",
+        "observation": {
+          "run": "30bdbdbb-498a-4009-b8f1-db3bfa9ac923",
+          "total": "Total SPL72.44 dBReview fit",
+          "study": "/Users/jordialbaredafortuny/Desktop/iSimpa/web-prototype-v2/qa/fixes-20261210/integration/Fixed sparse source UI verification.isimpa"
+        },
+        "milliseconds": 32273
+      },
+      {
+        "id": "scene-regions",
+        "label": "Original failed region study prepares and calculates with all four definitions active",
+        "frontendSha256": "acaddf52267489c0a630c3bbd8dcd03affb4ee15648f8f10fa2519f4917896f5",
+        "backendSha256": "6c22b65c18b2b4daaa7da84af2dcab8e6ae8e1723df1fa9ad33abf21f848a370",
+        "status": "passed",
+        "observation": {
+          "run": "3308ad63-4311-4ba1-b30c-eb2cb392f052",
+          "state": "succeeded",
+          "regions": [
+            "Seat fittings",
+            "Audit cuboid",
+            "Audit scene fitting",
+            "Audit hall volume"
+          ],
+          "study": "/Users/jordialbaredafortuny/Desktop/iSimpa/web-prototype-v2/qa/fixes-20261210/integration/Fixed scene fitting UI verification.isimpa"
+        },
+        "milliseconds": 21230
+      },
+      {
+        "id": "topology-locator",
+        "label": "Model checks identify duplicate supports and select their original surface without repairing geometry",
+        "frontendSha256": "acaddf52267489c0a630c3bbd8dcd03affb4ee15648f8f10fa2519f4917896f5",
+        "backendSha256": "6c22b65c18b2b4daaa7da84af2dcab8e6ae8e1723df1fa9ad33abf21f848a370",
+        "status": "passed",
+        "observation": {
+          "selected": [
+            {
+              "entityId": "493fdd50-ac56-4a9c-852c-382252509f4f",
+              "kind": "surface",
+              "projectId": "070858f0-641d-4188-b8b4-b15b7aed7474",
+              "scenarioId": "348e190d-372c-5309-94fb-a443c6568e66"
+            }
+          ],
+          "geometryUnchanged": true,
+          "triangles": 2
+        },
+        "milliseconds": 11260
+      }
+    ],
+    "errors": [],
+    "humanAccepted": false
+  },
+  "renderer": {
+    "passed": true,
+    "checks": [
+      {
+        "id": "idle",
+        "label": "Idle renderer stops submitting frames while retaining an interactive model",
+        "frontendSha256": "acaddf52267489c0a630c3bbd8dcd03affb4ee15648f8f10fa2519f4917896f5",
+        "backendSha256": "6c22b65c18b2b4daaa7da84af2dcab8e6ae8e1723df1fa9ad33abf21f848a370",
+        "status": "passed",
+        "observation": {
+          "before": {
+            "created": 1,
+            "alive": 1,
+            "lost": 0,
+            "restored": 0,
+            "frames": 6
+          },
+          "after": {
+            "created": 1,
+            "alive": 1,
+            "lost": 0,
+            "restored": 0,
+            "frames": 6
+          }
+        },
+        "milliseconds": 3007
+      },
+      {
+        "id": "navigation",
+        "label": "Projection/cube/navigation still render after idle",
+        "frontendSha256": "acaddf52267489c0a630c3bbd8dcd03affb4ee15648f8f10fa2519f4917896f5",
+        "backendSha256": "6c22b65c18b2b4daaa7da84af2dcab8e6ae8e1723df1fa9ad33abf21f848a370",
+        "status": "passed",
+        "observation": {
+          "created": 1,
+          "alive": 1,
+          "lost": 0,
+          "restored": 0,
+          "frames": 10
+        },
+        "milliseconds": 2196
+      },
+      {
+        "id": "marker",
+        "label": "UI source edit and Undo invalidate the existing renderer",
+        "frontendSha256": "acaddf52267489c0a630c3bbd8dcd03affb4ee15648f8f10fa2519f4917896f5",
+        "backendSha256": "6c22b65c18b2b4daaa7da84af2dcab8e6ae8e1723df1fa9ad33abf21f848a370",
+        "status": "passed",
+        "observation": {
+          "redrawn": true,
+          "undone": true
+        },
+        "milliseconds": 6653
+      },
+      {
+        "id": "context",
+        "label": "Browser graphics loss/restoration recovers the existing scene",
+        "frontendSha256": "acaddf52267489c0a630c3bbd8dcd03affb4ee15648f8f10fa2519f4917896f5",
+        "backendSha256": "6c22b65c18b2b4daaa7da84af2dcab8e6ae8e1723df1fa9ad33abf21f848a370",
+        "status": "passed",
+        "observation": {
+          "created": 1,
+          "alive": 1,
+          "lost": 1,
+          "restored": 1,
+          "frames": 14
+        },
+        "milliseconds": 1256
+      },
+      {
+        "id": "lifecycle",
+        "label": "Repeated project/geometry changes remain responsive and release replaced contexts",
+        "frontendSha256": "acaddf52267489c0a630c3bbd8dcd03affb4ee15648f8f10fa2519f4917896f5",
+        "backendSha256": "6c22b65c18b2b4daaa7da84af2dcab8e6ae8e1723df1fa9ad33abf21f848a370",
+        "status": "passed",
+        "observation": {
+          "iterations": 8,
+          "metrics": {
+            "created": 1,
+            "alive": 1,
+            "lost": 1,
+            "restored": 1,
+            "frames": 56
+          }
+        },
+        "milliseconds": 57863
+      }
+    ],
+    "errors": [],
+    "scope": "Controlled context recovery, idle and repeated lifecycle tests; the old Chrome process-specific freeze is not asserted to have a uniquely proven cause"
+  },
+  "resultReaders": {
+    "summary": "results/report.md",
+    "ui": {
+      "session": {
+        "backendSha256": "74da835cb36be463447a8a2bf999af1952881867b580c67c4e9141a75ef92e06",
+        "frontendSha256": "1572581ba879c07c30b0a16ebeb10e155dd2cdc6e4406a73aec1719c6cb15a2d",
+        "protocol": "isimpa.workbench/1",
+        "schemaSha256": "31ad1de051ed6d6c74825e91729226e6337fa2999c20c4d71ebd9e4ad6d37a9e",
+        "sessionId": "f255934b-918e-4862-af0e-e81515e3362a"
+      },
+      "checks": [
+        {
+          "id": "CALC-01-c50",
+          "status": "passed",
+          "selection": "surface_samples:derived.spps.c50.d5276e36590194a9",
+          "details": "Mapping overview\n\nC50 · 500 Hz\n\nAll captured surfaces\n\n500 Hz\n\n3 mapping surfaces · 552 patches\n\nLegend limits\ndB\nAuto range\nMinimum\nMaximum\nAuto range\n\n0 unavailable cells · 0 zero-valued cells.\n\nEach triangle represents a patch of the receiving surface. Hover over the map for its level.\n\nDerive surface parameters\nParameter\nEDT\nT20\nT30\nC50\nC80\nD50\nTS\nSTEARLY\n\nChoose one captured band. Unreliable cells stay unavailable. Original energy files are unchanged.\n\nParameter settings\nDerive map\nDataset & method"
+        },
+        {
+          "id": "CALC-01-t20",
+          "status": "passed",
+          "selection": "surface_samples:derived.spps.t20.4c8060587432c3da",
+          "details": "Mapping overview\n\nT20 · 500 Hz\n\nAll captured surfaces\n\n500 Hz\n\n3 mapping surfaces · 552 patches\n\nLegend limits\ns\nAuto range\nMinimum\nMaximum\nAuto range\n\n251 unavailable cells · 0 zero-valued cells.\n\nEach triangle represents a patch of the receiving surface. Hover over the map for its level.\n\nDerive surface parameters\nParameter\nEDT\nT20\nT30\nC50\nC80\nD50\nTS\nSTEARLY\n\nChoose one captured band. Unreliable cells stay unavailable. Original energy files are unchanged.\n\nParameter settings\nDerive map\nDataset & method"
+        },
+        {
+          "id": "CALC-01-groups",
+          "status": "passed",
+          "group": "Balcony",
+          "receivers": []
+        },
+        {
+          "id": "CALC-02",
+          "status": "passed",
+          "source": [
+            "Advanced sound level.gap",
+            "report/spps/native-web/50066117-a127-4aba-a9ce-b0c59a792030/Punctual receivers/Hall listener-5696/Advanced sound level.gap",
+            "14866",
+            "ec1cb836265ae241294f4663b477d5fd30be7df2c435fb26b250c266afbb77e6",
+            "false"
+          ],
+          "headers": [
+            "Time · s",
+            "500 Hz · Total energy · Pa²",
+            "500 Hz · Lateral cos² energy · Pa²",
+            "500 Hz · Lateral |cos| energy · Pa²",
+            "1000 Hz · Total energy · Pa²",
+            "1000 Hz · Lateral cos² energy · Pa²",
+            "1000 Hz · Lateral |cos| energy · Pa²",
+            "2000 Hz · Total energy · Pa²",
+            "2000 Hz · Lateral cos² energy · Pa²",
+            "2000 Hz · Lateral |cos| energy · Pa²"
+          ],
+          "rows": 300,
+          "first": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "chart": "Pa² · 0.000 … 0.0000.0001.495",
+          "notices": [
+            "CSV columns: x,y,unit. X must use the same physical axis; the unit must match the selected result. Curves retain their own sampling.",
+            "STearly: reflected energy at 20–100 ms relative to 0–10 ms, from the recorded onset.",
+            "Native SPPS advanced response: 300 bins · step 0.00499999989 s · duration 1.5 s. Time is the start of each recorded bin.",
+            "Channel order follows SPPS SaveRecpAcousticParamsAdvance: total, cos² lateral, absolute-cosine lateral. Values are native mean-square-pressure energy contributions per bin, before any logarithm or time integration. Background levels and source references below are metadata, excluded from the plotted response.",
+            "500 Hz metadata: source ρcW = 0.00427842094 Pa²·m²; background = -22.859581 dB SPL (native declared spectrum).",
+            "1000 Hz metadata: source ρcW = 0.00853657536 Pa²·m²; background = -19.859581 dB SPL (native declared spectrum).",
+            "2000 Hz metadata: source ρcW = 0.0170327146 Pa²·m²; background = -16.859581 dB SPL (native declared spectrum)."
+          ]
+        },
+        {
+          "id": "CALC-FU-01",
+          "status": "passed",
+          "source": [
+            "QA archived configuration",
+            "report/spps/native-web/2063f53d-fbd7-49a3-854e-0763577f44c8/config.xml",
+            "6871",
+            "40834ea9c9a937c33fa4109f44ec23d74c046e00f1d6c564c8170be2c9a39ea9",
+            "true"
+          ],
+          "characters": 6871,
+          "sha256": "40834ea9c9a937c33fa4109f44ec23d74c046e00f1d6c564c8170be2c9a39ea9",
+          "viewer": "6,871 original bytes · 2 lines · UTF-8 · SHA-256 verified\n\n<?xml version='1.0' encoding='utf-8'?>\n<configuration workingdirectory=\"/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/native-web/p"
+        }
+      ],
+      "errors": []
+    },
+    "catalog": {
+      "session": {
+        "backendSha256": "6c22b65c18b2b4daaa7da84af2dcab8e6ae8e1723df1fa9ad33abf21f848a370",
+        "frontendSha256": "b04b59bbfc7306fef5250db3a0297ce5d7d410001eebaa8aa86fd5179a1aa89a",
+        "protocol": "isimpa.workbench/1",
+        "schemaSha256": "31ad1de051ed6d6c74825e91729226e6337fa2999c20c4d71ebd9e4ad6d37a9e",
+        "sessionId": "8f94f6fd-4250-45ce-8c3e-7e157b7e522d"
+      },
+      "checks": [
+        {
+          "id": "CALC-02",
+          "status": "passed",
+          "source": [
+            "Advanced sound level.gap",
+            "report/spps/native-web/50066117-a127-4aba-a9ce-b0c59a792030/Punctual receivers/Hall listener-5696/Advanced sound level.gap",
+            "14866",
+            "ec1cb836265ae241294f4663b477d5fd30be7df2c435fb26b250c266afbb77e6",
+            "false"
+          ],
+          "headers": [
+            "Time · s",
+            "500 Hz · Total energy · Pa²",
+            "500 Hz · Lateral cos² energy · Pa²",
+            "500 Hz · Lateral |cos| energy · Pa²",
+            "1000 Hz · Total energy · Pa²",
+            "1000 Hz · Lateral cos² energy · Pa²",
+            "1000 Hz · Lateral |cos| energy · Pa²",
+            "2000 Hz · Total energy · Pa²",
+            "2000 Hz · Lateral cos² energy · Pa²",
+            "2000 Hz · Lateral |cos| energy · Pa²"
+          ],
+          "rows": 300,
+          "first": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "chart": "Pa² · 0 … 1.811e-50.0001.495",
+          "notices": [
+            "CSV columns: x,y,unit. X must use the same physical axis; the unit must match the selected result. Curves retain their own sampling.",
+            "STearly: reflected energy at 20–100 ms relative to 0–10 ms, from the recorded onset.",
+            "Native SPPS advanced response: 300 bins · step 0.00499999989 s · duration 1.5 s. Time is the start of each recorded bin.",
+            "Channel order follows SPPS SaveRecpAcousticParamsAdvance: total, cos² lateral, absolute-cosine lateral. Values are native mean-square-pressure energy contributions per bin, before any logarithm or time integration. Background levels and source references below are metadata, excluded from the plotted response.",
+            "500 Hz metadata: source ρcW = 0.00427842094 Pa²·m²; background = -22.859581 dB SPL (native declared spectrum).",
+            "1000 Hz metadata: source ρcW = 0.00853657536 Pa²·m²; background = -19.859581 dB SPL (native declared spectrum).",
+            "2000 Hz metadata: source ρcW = 0.0170327146 Pa²·m²; background = -16.859581 dB SPL (native declared spectrum)."
+          ]
+        },
+        {
+          "id": "CALC-FU-01",
+          "status": "passed",
+          "source": [
+            "QA archived configuration",
+            "report/spps/native-web/2063f53d-fbd7-49a3-854e-0763577f44c8/config.xml",
+            "6871",
+            "40834ea9c9a937c33fa4109f44ec23d74c046e00f1d6c564c8170be2c9a39ea9",
+            "true"
+          ],
+          "characters": 6871,
+          "sha256": "40834ea9c9a937c33fa4109f44ec23d74c046e00f1d6c564c8170be2c9a39ea9",
+          "viewer": "6,871 original bytes · 2 lines · UTF-8 · SHA-256 verified\n\n<?xml version='1.0' encoding='utf-8'?>\n<configuration workingdirectory=\"/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/native-web/p"
+        }
+      ],
+      "errors": []
+    },
+    "archivedGeometry": {
+      "session": {
+        "backendSha256": "6c22b65c18b2b4daaa7da84af2dcab8e6ae8e1723df1fa9ad33abf21f848a370",
+        "frontendSha256": "cc685c8d2ebb81c48ba93142e38f8aaa09ec6561f6789fd547ff713092fc9288",
+        "protocol": "isimpa.workbench/1",
+        "schemaSha256": "31ad1de051ed6d6c74825e91729226e6337fa2999c20c4d71ebd9e4ad6d37a9e",
+        "sessionId": "1431e1c1-b66f-4c48-8c02-17488aaed128"
+      },
+      "checks": [
+        {
+          "id": "P26.05-core-geometry",
+          "status": "passed",
+          "source": [
+            "mesh.cbin",
+            "report/spps/native-web/2063f53d-fbd7-49a3-854e-0763577f44c8/mesh.cbin",
+            "680",
+            "136a22627a63ec8d52619cf7b2fcee0c43ad440c8d361b32b72d0f1436383583",
+            "true"
+          ],
+          "headers": [
+            "Native group",
+            "Vertex A",
+            "Vertex B",
+            "Vertex C",
+            "Material ID",
+            "Surface receiver ID",
+            "Fitting ID"
+          ],
+          "rows": 12,
+          "first": [
+            "Current geometry",
+            "4",
+            "5",
+            "7",
+            "26",
+            "-1",
+            "-1"
+          ],
+          "notices": [
+            "STearly: reflected energy at 20–100 ms relative to 0–10 ms, from the recorded onset.",
+            "Retained source: report/spps/native-web/2063f53d-fbd7-49a3-854e-0763577f44c8/mesh.cbin",
+            "Core BIN 1.0 · 8 vertices · 12 triangles. Original world XYZ in metres; original winding and native assignments are preserved.",
+            "Assignment IDs are from the captured binary. −1 means unassigned; current project objects/materials are not substituted. This is geometry, without an acoustic result quantity."
+          ],
+          "canvas": true,
+          "plot": false
+        }
+      ],
+      "errors": []
+    }
+  },
+  "additionalCapabilities": [
+    "Image PNG clipboard with explicit unsupported/permission errors; actual OS clipboard remains separate",
+    "Archived Core BIN geometry viewer preserving native assignments",
+    "Exact coincident/degenerate triangle diagnostics and original-surface locator"
+  ],
+  "humanAccepted": false,
+  "scientificallyQualified": false,
+  "installedHostQualified": false,
+  "historicalAuditUnchanged": true,
+  "recording": {
+    "scope": "QA-only synthetic reports and canvas; actual browser MediaRecorder except the explicitly labeled delayed encoder callback fixture. No native acoustic evidence.",
+    "sourceSha256": {
+      "src/native-recorded-motion.tsx": "46da3f15f17e11300752cf9e9c2975b4d3d5c537879ed0ffacad8e250305ff05",
+      "src/native-view-recording.tsx": "485b361403fb316480a168654c96829d6dbb0cdc4793acd3881fe499887b1fc7",
+      "src/scene.ts": "53694da65365c4baabf4c786ccd141156e8409014549831c8410d489c5ff26c4"
+    },
+    "checks": [
+      {
+        "id": "ACTUAL-A-TO-B",
+        "status": "passed",
+        "result": {
+          "beforeSwitch": {
+            "time": 0.5166,
+            "rangeTime": "0.5",
+            "recorders": 1
+          },
+          "oldPartial": {
+            "kind": "recorded_display_frames",
+            "start": {
+              "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "timeS": 0.5,
+              "speed": 0.25,
+              "unit": "Native particle energy; positions in m",
+              "vectorDisplayScale": null
+            },
+            "end": {
+              "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "timeS": 0.7958,
+              "speed": 0.25,
+              "unit": "Native particle energy; positions in m",
+              "vectorDisplayScale": null
+            },
+            "durationS": 2.3285,
+            "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "timeS": 0.7958,
+            "speed": 0.25,
+            "unit": "Native particle energy; positions in m",
+            "vectorDisplayScale": null,
+            "stopReason": "view_changed",
+            "exportedAt": "2026-12-10T18:20:01.105Z"
+          },
+          "newRecording": {
+            "kind": "recorded_display_frames",
+            "start": {
+              "sourceSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "timeS": 0,
+              "speed": 0.25,
+              "unit": "Native particle energy; positions in m",
+              "vectorDisplayScale": null
+            },
+            "end": {
+              "sourceSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "timeS": 0,
+              "speed": 0.25,
+              "unit": "Native particle energy; positions in m",
+              "vectorDisplayScale": null
+            },
+            "durationS": 0.7485,
+            "sourceSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "timeS": 0,
+            "speed": 0.25,
+            "unit": "Native particle energy; positions in m",
+            "vectorDisplayScale": null,
+            "stopReason": "user_or_limit",
+            "exportedAt": "2026-12-10T18:20:02.421Z"
+          },
+          "BTime": 0,
+          "BPointRender": {
+            "engine": 1,
+            "points": [
+              [
+                12,
+                3,
+                1
+              ]
+            ],
+            "brownPixels": 16,
+            "width": 1014,
+            "height": 400
+          },
+          "tracks": [
+            {
+              "id": 0,
+              "states": [
+                "ended"
+              ],
+              "width": 1014,
+              "height": 448
+            },
+            {
+              "id": 1,
+              "states": [
+                "ended"
+              ],
+              "width": 1014,
+              "height": 448
+            }
+          ]
+        }
+      },
+      {
+        "id": "ACTUAL-MOTION-UNMOUNT",
+        "status": "passed",
+        "result": {
+          "playingAtUnmountTime": 0.0959,
+          "tracks": [
+            {
+              "id": 0,
+              "states": [
+                "ended"
+              ],
+              "width": 1014,
+              "height": 448
+            },
+            {
+              "id": 1,
+              "states": [
+                "ended"
+              ],
+              "width": 1014,
+              "height": 448
+            },
+            {
+              "id": 2,
+              "states": [
+                "ended"
+              ],
+              "width": 1014,
+              "height": 448
+            }
+          ],
+          "callbackCountsStable": {
+            "motion": 32,
+            "scene": 5,
+            "recording": 110
+          },
+          "allEnginesDisposed": true
+        }
+      },
+      {
+        "id": "ACTUAL-LETTERBOX-AND-SOURCE",
+        "status": "passed",
+        "result": {
+          "resized": {
+            "width": 320,
+            "height": 208,
+            "sourceWidth": 160,
+            "sourceHeight": 320,
+            "left": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "center": [
+              197,
+              42,
+              35,
+              255
+            ],
+            "state": "recording"
+          },
+          "sameCanvasHashChange": {
+            "kind": "recorded_display_frames",
+            "start": {
+              "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "timeS": 0.125,
+              "unit": "SYNTHETIC QA red canvas",
+              "fixture": "synthetic-only"
+            },
+            "end": {
+              "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "timeS": 0.125,
+              "unit": "SYNTHETIC QA red canvas",
+              "fixture": "synthetic-only"
+            },
+            "durationS": 1.0088000000119208,
+            "sourceSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "timeS": 0.125,
+            "unit": "SYNTHETIC QA red canvas",
+            "fixture": "synthetic-only",
+            "stopReason": "view_changed",
+            "exportedAt": "2026-12-10T18:20:06.654Z"
+          },
+          "newCanvasSameHash": {
+            "kind": "recorded_display_frames",
+            "start": {
+              "sourceSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "timeS": 0.125,
+              "unit": "SYNTHETIC QA red canvas",
+              "fixture": "synthetic-only"
+            },
+            "end": {
+              "sourceSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "timeS": 0.125,
+              "unit": "SYNTHETIC QA red canvas",
+              "fixture": "synthetic-only"
+            },
+            "durationS": 0.651699999988079,
+            "sourceSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "timeS": 0.125,
+            "unit": "SYNTHETIC QA red canvas",
+            "fixture": "synthetic-only",
+            "stopReason": "view_changed",
+            "exportedAt": "2026-12-10T18:20:07.422Z"
+          },
+          "oldAMetadataStillFrozen": {
+            "kind": "recorded_display_frames",
+            "start": {
+              "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "timeS": 0.5,
+              "speed": 0.25,
+              "unit": "Native particle energy; positions in m",
+              "vectorDisplayScale": null
+            },
+            "end": {
+              "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "timeS": 0.7958,
+              "speed": 0.25,
+              "unit": "Native particle energy; positions in m",
+              "vectorDisplayScale": null
+            },
+            "durationS": 2.3285,
+            "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "timeS": 0.7958,
+            "speed": 0.25,
+            "unit": "Native particle energy; positions in m",
+            "vectorDisplayScale": null,
+            "stopReason": "view_changed",
+            "exportedAt": "2026-12-10T18:20:01.105Z"
+          }
+        }
+      },
+      {
+        "id": "ACTUAL-STANDALONE-UNMOUNT",
+        "status": "passed",
+        "result": {
+          "tracks": [
+            {
+              "id": 0,
+              "states": [
+                "ended"
+              ],
+              "width": 1014,
+              "height": 448
+            },
+            {
+              "id": 1,
+              "states": [
+                "ended"
+              ],
+              "width": 1014,
+              "height": 448
+            },
+            {
+              "id": 2,
+              "states": [
+                "ended"
+              ],
+              "width": 1014,
+              "height": 448
+            },
+            {
+              "id": 3,
+              "states": [
+                "ended"
+              ],
+              "width": 320,
+              "height": 208
+            },
+            {
+              "id": 4,
+              "states": [
+                "ended"
+              ],
+              "width": 160,
+              "height": 368
+            },
+            {
+              "id": 5,
+              "states": [
+                "ended"
+              ],
+              "width": 160,
+              "height": 368
+            }
+          ],
+          "callbackCountsStable": {
+            "motion": 32,
+            "scene": 5,
+            "recording": 242
+          },
+          "actualEncoder": "native browser MediaRecorder"
+        }
+      },
+      {
+        "id": "QA-DELAYED-OLD-ONSTOP",
+        "status": "passed",
+        "result": {
+          "mode": "QA delayed encoder fixture (not native video)",
+          "oldAStopMetadata": {
+            "kind": "recorded_display_frames",
+            "start": {
+              "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "timeS": 0.75,
+              "speed": 1,
+              "unit": "Native particle energy; positions in m",
+              "vectorDisplayScale": null
+            },
+            "end": {
+              "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "timeS": 0.75,
+              "speed": 1,
+              "unit": "Native particle energy; positions in m",
+              "vectorDisplayScale": null
+            },
+            "durationS": 0.9894000000357628,
+            "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "timeS": 0.75,
+            "speed": 1,
+            "unit": "Native particle energy; positions in m",
+            "vectorDisplayScale": null,
+            "stopReason": "view_changed",
+            "exportedAt": "2026-12-10T18:20:10.817Z"
+          },
+          "newBSessionSurvivedOldAStop": true,
+          "tracksAfterUnmountBeforeDelayedEncoderCallback": [
+            {
+              "id": 0,
+              "states": [
+                "ended"
+              ],
+              "width": 1014,
+              "height": 448
+            },
+            {
+              "id": 1,
+              "states": [
+                "ended"
+              ],
+              "width": 1014,
+              "height": 448
+            }
+          ],
+          "tracksAfterCallback": [
+            {
+              "id": 0,
+              "states": [
+                "ended"
+              ],
+              "width": 1014,
+              "height": 448
+            },
+            {
+              "id": 1,
+              "states": [
+                "ended"
+              ],
+              "width": 1014,
+              "height": 448
+            }
+          ],
+          "pendingComponentFrames": []
+        }
+      }
+    ],
+    "browserErrors": []
+  },
+  "preservation": {
+    "previews": {
+      "4199": {
+        "available": true,
+        "name": "Human acceptance study",
+        "dirty": true,
+        "projectId": "dbfd5456-648e-4b52-a43c-8b554ca0dfa0",
+        "scenarioId": "6c0f38fd-2d0f-466a-bbde-d7ff5b3a1f81",
+        "inputSha256": "397312a507e11977622728c580aeee37d2928ad2c3aaa8ed1f0de4c960dd482e",
+        "runIds": [
+          "d3309ce4-3ec6-49b9-94ba-2a93b28bee60",
+          "2063f53d-fbd7-49a3-854e-0763577f44c8",
+          "50066117-a127-4aba-a9ce-b0c59a792030",
+          "bd4413b4-51d9-4057-875e-681a04252913",
+          "4fb106a1-a159-4948-880f-aa402d44b0c5"
+        ],
+        "matchesBefore": true
+      },
+      "4207": {
+        "available": true,
+        "name": "AE Theatre - MAN NORM NEW - imported EASE inputs",
+        "dirty": false,
+        "projectId": "df62434d-ed09-5fd3-bda1-1b0fc753d539",
+        "scenarioId": "f53dda33-c971-4b88-bd21-563511b9c4ce",
+        "inputSha256": "d957e638c1535ea1a9d57fadd3b4296324ff9232cf8bb3c476ba5556e0b2d386",
+        "runIds": [
+          "a0b16a79-4560-4884-bc8c-990e950959c3",
+          "f3e541e0-5a7b-4976-9e1a-40e5dc16d7f4",
+          "0316f2cf-108e-43d3-b95b-0b41c5f3c1dc",
+          "4436c6b5-6624-4aa3-ac98-0965cf459ac3",
+          "73863657-b003-4313-bead-6010c71c86bd",
+          "a89be4cc-40ac-4457-8c25-8c6293aa6f7c",
+          "bc66e87f-ef11-433d-a655-5fde44d1b437",
+          "092fea42-729f-45fe-9648-ab4f02af6e0b",
+          "3a3e9b22-f231-4dfb-96e9-c5594bcb1c71",
+          "c0f6699d-3756-4629-a08c-123a016de619",
+          "d64bf076-8455-437f-a9ea-8c84e24e4322",
+          "dc7cb8c6-fe3d-4175-9e77-6879af781456",
+          "95471f10-6e34-4635-a62e-8de74d24328b",
+          "6e9f18aa-0af5-411a-aa0d-2cdabded938c",
+          "3ce94f6f-8db1-4aa1-9d15-8bcc160a2e46",
+          "6076f95d-a07b-494f-8d66-b16c44ddc844",
+          "67068370-57f0-4116-b1bf-1d803e25b813"
+        ],
+        "matchesBefore": true
+      }
+    },
+    "originalFixturesUnchanged": true,
+    "changedFixtures": [],
+    "productChangesIntentional": true
+  },
+  "artifacts": [
+    {
+      "label": "Fixed sparse source workflow",
+      "file": "artifacts/Fixed sparse source UI verification.isimpa",
+      "sha256": "73d148bf9a35f8b776239f2264b8cd5eefae344b5b902f9c74fc8e842afb19b8",
+      "bytes": 858418
+    },
+    {
+      "label": "Fixed original scene-fitting workflow",
+      "file": "artifacts/Fixed scene fitting UI verification.isimpa",
+      "sha256": "f00facb66c7b305b50e473acbe250ace29262c60df56d57c239a54a84ead69b5",
+      "bytes": 3463692
+    },
+    {
+      "label": "Native numerical and meshing controls",
+      "file": "artifacts/proof.json",
+      "sha256": "416826cc3cf656bde41b50ea6d349bbee7e742e1addf8e477f3fe25c1bbf98ee",
+      "bytes": 10425
+    },
+    {
+      "label": "Independent lifecycle code review",
+      "file": "artifacts/review.md",
+      "sha256": "d577b8ffdae96ef8d96d4418714ec832ef4a03ee0bfa182899338eea4e9f6f98",
+      "bytes": 2945
+    },
+    {
+      "label": "Final source manifest",
+      "file": "artifacts/final-manifest.json",
+      "sha256": "8505434cc7655431fef07a752d126e7de1be01da08c49938accf5c7f1a43f2e0",
+      "bytes": 29669
+    },
+    {
+      "label": "Editor repair report",
+      "file": "artifacts/agent-report.json",
+      "sha256": "c732c8b849a4904b3405c1794c05bd2872cd68c5888bd67b8357270a41d135a5",
+      "bytes": 2208
+    },
+    {
+      "label": "Result reader repair report",
+      "file": "artifacts/report.md",
+      "sha256": "bc8e19d41bcf563198a1bd1e886c30ad9fe5d969d8664aa1504afed503fb4ba1",
+      "bytes": 4345
+    },
+    {
+      "label": "Original-project preservation",
+      "file": "artifacts/preservation.json",
+      "sha256": "2c0ba2a2eb6cd15d27fd9aa366e0f513fda27c8f44b6729a8820c8ad5b507662",
+      "bytes": 1942
+    }
+  ],
+  "screenshots": 26
+}

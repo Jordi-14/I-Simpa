@@ -1,0 +1,1585 @@
+{
+  "date": "2026-12-16",
+  "status": "bounded_free_software_comparison_passed",
+  "decision": "Docs/redesign/decisions/0058-free-software-direct-reference.md",
+  "profile": "Docs/redesign/acceptance/free-reference-direct-v1.md",
+  "references": {
+    "pyroomacoustics": "0.11.0",
+    "numpy": "2.3.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "cases": 21,
+  "sample_rate_controls": 4,
+  "complex_source_samples": 1066538,
+  "atmosphere": {
+    "samples": 450,
+    "maxAbsoluteErrorDbM": 5.551115123125783e-17,
+    "passed": true
+  },
+  "maxNominalGroupLevelErrorDb": 0.010903857525058262,
+  "maxNominalGroupPhaseErrorDeg": 0.2067345907580158,
+  "productionUnmodified": true,
+  "productionKernelSha256": "a5f8d3145b2e766cee3235f72cb3f0b831b3c5612b570a8b23e1324c7a392a11",
+  "source": "Pyroomacoustics Room/compute_rir/simulate; unmodified Acoustic-Toolbox ISO standards module",
+  "manifest": {
+    "benchmarkScriptSha256": "ce33710d0e8d363e8ba0b03e9417a5ccd3acbf73869b0e49cf9b82468ecd4d87",
+    "python": "3.14.4 (v3.14.4:23116f998f6, Apr  7 2026, 09:45:22) [Clang 17.0.0 (clang-1700.6.4.2)]",
+    "versions": {
+      "pyroomacoustics": "0.11.0",
+      "numpy": "2.3.2",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2"
+    },
+    "productionKernelSha256": "a5f8d3145b2e766cee3235f72cb3f0b831b3c5612b570a8b23e1324c7a392a11",
+    "profileSha256": "3769657ec5d1497f85ef8495321908c9c4214a052bc0894c5a82da9c0fd99ff0",
+    "fixtureSha256": "351f1c004046346790ffdd38ee6231cde8a2473d26f9b909369de6c5c52ed558",
+    "referenceFiles": {
+      "acoustic-toolbox-reference/acoustic_toolbox/standards/iso_9613_1_1993.py": "820de2097a4b034a965c6b25c08295b42ec60177007fcaf976f1d1e6c709401f",
+      "env/lib/python3.14/site-packages/pyroomacoustics/simulation/ism.py": "6abbf6f17e9fdf03ecd9790bea05a4ef5117e479ba49203c173f0967fb4ac227",
+      "env/lib/python3.14/site-packages/pyroomacoustics/room.py": "b7a20a855e8d52ad3e78fe11fb8cd8d5b7a6817e67edcba27dfb42518d64e9a3"
+    },
+    "rirHighpassEnabled": false,
+    "normalization": "PRA direct RIR is attenuation/r. Fixed source impulse strength = declared RMS reference pressure \u00d7 reference distance; no output normalization.",
+    "clock": "Only the documented common fractional-delay-filter latency is removed; actual length and sample rate are retained per case.",
+    "referenceFilterLength": 321,
+    "referenceLutGranularity": 20,
+    "air": "Unmodified Acoustic-Toolbox ISO standards module: Kelvin, kPa and RH percent in low-level ISO equations.",
+    "tolerances": {
+      "levelDb": 0.05,
+      "phaseDeg": 0.5,
+      "complexFractionOfFixedReference": 0.01,
+      "relativeTestFloorFraction": 0.01,
+      "airRelative": 1e-09,
+      "airAbsoluteDbM": 1e-12
+    }
+  },
+  "caseEvidence": [
+    {
+      "name": "absolute-calibration-and-spreading",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 6,
+      "sources": 1,
+      "frequencies": 13,
+      "source": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0006859775889910871,
+        "maxComplexFractionOfFixedReference": 0.003429887944955435,
+        "maxLevelErrorDb": 0.0016561667444556477,
+        "maxPhaseErrorDeg": 0.2040500552705816,
+        "passed": true
+      },
+      "group": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0006859775889910871,
+        "maxComplexFractionOfFixedReference": 0.003429887944955435,
+        "maxLevelErrorDb": 0.0016561667444556477,
+        "maxPhaseErrorDeg": 0.2040500552705816,
+        "passed": true
+      },
+      "total": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 2.190642271243659e-05,
+        "maxComplexFractionOfFixedReference": 0.00010953211356218295,
+        "maxLevelErrorDb": 0.0016561667444556477,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.13923568499740213,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "reference-distance-2m",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 6,
+      "sources": 1,
+      "frequencies": 13,
+      "source": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0013719551779821741,
+        "maxComplexFractionOfFixedReference": 0.00685977588991087,
+        "maxLevelErrorDb": 0.0016561667444556477,
+        "maxPhaseErrorDeg": 0.2040500552705816,
+        "passed": true
+      },
+      "group": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0013719551779821741,
+        "maxComplexFractionOfFixedReference": 0.00685977588991087,
+        "maxLevelErrorDb": 0.0016561667444556477,
+        "maxPhaseErrorDeg": 0.2040500552705816,
+        "passed": true
+      },
+      "total": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 4.381284542487318e-05,
+        "maxComplexFractionOfFixedReference": 0.0002190642271243659,
+        "maxLevelErrorDb": 0.0016561667444556477,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.14578821198665537,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "coherent-colocated-pair",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 6,
+      "sources": 2,
+      "frequencies": 13,
+      "source": {
+        "samples": 156,
+        "relativeSamples": 156,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0006859775889910871,
+        "maxComplexFractionOfFixedReference": 0.003429887944955435,
+        "maxLevelErrorDb": 0.0016561667444556477,
+        "maxPhaseErrorDeg": 0.2040500552705816,
+        "passed": true
+      },
+      "group": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0013719551779821741,
+        "maxComplexFractionOfFixedReference": 0.00685977588991087,
+        "maxLevelErrorDb": 0.0016561667444556477,
+        "maxPhaseErrorDeg": 0.2040500552705816,
+        "passed": true
+      },
+      "total": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 4.381284542487318e-05,
+        "maxComplexFractionOfFixedReference": 0.0002190642271243659,
+        "maxLevelErrorDb": 0.0016561667444556477,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.23101281900017057,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          },
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "independent-colocated-pair",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 6,
+      "sources": 2,
+      "frequencies": 13,
+      "source": {
+        "samples": 156,
+        "relativeSamples": 156,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0006859775889910871,
+        "maxComplexFractionOfFixedReference": 0.003429887944955435,
+        "maxLevelErrorDb": 0.0016561667444556477,
+        "maxPhaseErrorDeg": 0.2040500552705816,
+        "passed": true
+      },
+      "group": {
+        "samples": 156,
+        "relativeSamples": 156,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0006859775889910871,
+        "maxComplexFractionOfFixedReference": 0.003429887944955435,
+        "maxLevelErrorDb": 0.0016561667444556477,
+        "maxPhaseErrorDeg": 0.2040500552705816,
+        "passed": true
+      },
+      "total": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 3.0980360103016746e-05,
+        "maxComplexFractionOfFixedReference": 0.00015490180051508373,
+        "maxLevelErrorDb": 0.001656166744457576,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.24635668999690097,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          },
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "polarity-null",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 6,
+      "sources": 2,
+      "frequencies": 13,
+      "source": {
+        "samples": 156,
+        "relativeSamples": 156,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0006859775889910871,
+        "maxComplexFractionOfFixedReference": 0.003429887944955435,
+        "maxLevelErrorDb": 0.0016561667444556477,
+        "maxPhaseErrorDeg": 0.2040500552705816,
+        "passed": true
+      },
+      "group": {
+        "samples": 78,
+        "relativeSamples": 0,
+        "relativeExcluded": 78,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0,
+        "maxComplexFractionOfFixedReference": 0.0,
+        "maxLevelErrorDb": 0.0,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "total": {
+        "samples": 78,
+        "relativeSamples": 0,
+        "relativeExcluded": 78,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0,
+        "maxComplexFractionOfFixedReference": 0.0,
+        "maxLevelErrorDb": 0.0,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.1869975860026898,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          },
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "2ms-delay-comb",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 6,
+      "sources": 2,
+      "frequencies": 191,
+      "source": {
+        "samples": 2292,
+        "relativeSamples": 2292,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 6.864381499224914e-05,
+        "maxComplexFractionOfFixedReference": 0.0003432190749612457,
+        "maxLevelErrorDb": 0.0007469622215019648,
+        "maxPhaseErrorDeg": 0.02040784341423326,
+        "passed": true
+      },
+      "group": {
+        "samples": 1146,
+        "relativeSamples": 1114,
+        "relativeExcluded": 32,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0001372876300167108,
+        "maxComplexFractionOfFixedReference": 0.0006864381500835539,
+        "maxLevelErrorDb": 0.0007469622352925903,
+        "maxPhaseErrorDeg": 0.020407843428280992,
+        "passed": true
+      },
+      "total": {
+        "samples": 1146,
+        "relativeSamples": 1114,
+        "relativeExcluded": 32,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 1.1813026528861847e-05,
+        "maxComplexFractionOfFixedReference": 5.906513264430924e-05,
+        "maxLevelErrorDb": 0.0007469622352925903,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.044535975001053885,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          },
+          {
+            "requestedS": 0.002,
+            "referenceSamples": 384
+          }
+        ]
+      }
+    },
+    {
+      "name": "separated-gain-delay-polarity",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 6,
+      "sources": 2,
+      "frequencies": 13,
+      "source": {
+        "samples": 156,
+        "relativeSamples": 156,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0005244041541077908,
+        "maxComplexFractionOfFixedReference": 0.002622020770538954,
+        "maxLevelErrorDb": 0.0015289137079242978,
+        "maxPhaseErrorDeg": 0.21909538521266972,
+        "passed": true
+      },
+      "group": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0004536220809519209,
+        "maxComplexFractionOfFixedReference": 0.002268110404759604,
+        "maxLevelErrorDb": 0.0025512392968265523,
+        "maxPhaseErrorDeg": 0.2067345907580158,
+        "passed": true
+      },
+      "total": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 2.2289967694669177e-05,
+        "maxComplexFractionOfFixedReference": 0.00011144983847334589,
+        "maxLevelErrorDb": 0.0025512392968265523,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.24304731099982746,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.003625,
+            "referenceSamples": 696
+          },
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "complex-FIR-origin-reference",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 6,
+      "sources": 1,
+      "frequencies": 13,
+      "source": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0003919155063804231,
+        "maxComplexFractionOfFixedReference": 0.0019595775319021153,
+        "maxLevelErrorDb": 0.0016561667444402214,
+        "maxPhaseErrorDeg": 0.20405005531128673,
+        "passed": true
+      },
+      "group": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0003919155063804231,
+        "maxComplexFractionOfFixedReference": 0.0019595775319021153,
+        "maxLevelErrorDb": 0.0016561667444402214,
+        "maxPhaseErrorDeg": 0.20405005531128673,
+        "passed": true
+      },
+      "total": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 1.2515666529142044e-05,
+        "maxComplexFractionOfFixedReference": 6.257833264571022e-05,
+        "maxLevelErrorDb": 0.0016561667444402214,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.12607696499617305,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.002125,
+            "referenceSamples": 408
+          }
+        ]
+      }
+    },
+    {
+      "name": "complex-FIR-measured-reference",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 6,
+      "sources": 1,
+      "frequencies": 13,
+      "source": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.00039191550637393357,
+        "maxComplexFractionOfFixedReference": 0.0019595775318696678,
+        "maxLevelErrorDb": 0.001656166744438293,
+        "maxPhaseErrorDeg": 0.20405005528849884,
+        "passed": true
+      },
+      "group": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.00039191550637393357,
+        "maxComplexFractionOfFixedReference": 0.0019595775318696678,
+        "maxLevelErrorDb": 0.001656166744438293,
+        "maxPhaseErrorDeg": 0.20405005528849884,
+        "passed": true
+      },
+      "total": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 1.2515666529142044e-05,
+        "maxComplexFractionOfFixedReference": 6.257833264571022e-05,
+        "maxLevelErrorDb": 0.001656166744438293,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.18145943401032127,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.002125,
+            "referenceSamples": 408
+          }
+        ]
+      }
+    },
+    {
+      "name": "nonconvex-visibility",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 5,
+      "sources": 1,
+      "frequencies": 4,
+      "source": {
+        "samples": 20,
+        "relativeSamples": 8,
+        "relativeExcluded": 12,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 4.482861772640874e-05,
+        "maxComplexFractionOfFixedReference": 0.00022414308863204368,
+        "maxLevelErrorDb": 0.0007054664874473828,
+        "maxPhaseErrorDeg": 0.03904431895728422,
+        "passed": true
+      },
+      "group": {
+        "samples": 20,
+        "relativeSamples": 8,
+        "relativeExcluded": 12,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 4.482861772640874e-05,
+        "maxComplexFractionOfFixedReference": 0.00022414308863204368,
+        "maxLevelErrorDb": 0.0007054664874473828,
+        "maxPhaseErrorDeg": 0.03904431895728422,
+        "passed": true
+      },
+      "total": {
+        "samples": 20,
+        "relativeSamples": 8,
+        "relativeExcluded": 12,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 4.906470171088528e-06,
+        "maxComplexFractionOfFixedReference": 2.4532350855442642e-05,
+        "maxLevelErrorDb": 0.0007054664874473828,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.03970398999808822,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "finite-door-aperture",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 5,
+      "sources": 1,
+      "frequencies": 4,
+      "source": {
+        "samples": 20,
+        "relativeSamples": 8,
+        "relativeExcluded": 12,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 3.4528820802099816e-05,
+        "maxComplexFractionOfFixedReference": 0.00017264410401049906,
+        "maxLevelErrorDb": 0.0007682000242034357,
+        "maxPhaseErrorDeg": 0.0395286119556229,
+        "passed": true
+      },
+      "group": {
+        "samples": 20,
+        "relativeSamples": 8,
+        "relativeExcluded": 12,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 3.4528820802099816e-05,
+        "maxComplexFractionOfFixedReference": 0.00017264410401049906,
+        "maxLevelErrorDb": 0.0007682000242034357,
+        "maxPhaseErrorDeg": 0.0395286119556229,
+        "passed": true
+      },
+      "total": {
+        "samples": 20,
+        "relativeSamples": 8,
+        "relativeExcluded": 12,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 4.303838592643883e-06,
+        "maxComplexFractionOfFixedReference": 2.1519192963219413e-05,
+        "maxLevelErrorDb": 0.0007682000242034357,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.03668700100388378,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "finite-door-reversed-winding",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 5,
+      "sources": 1,
+      "frequencies": 4,
+      "source": {
+        "samples": 20,
+        "relativeSamples": 8,
+        "relativeExcluded": 12,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 3.4528820802099816e-05,
+        "maxComplexFractionOfFixedReference": 0.00017264410401049906,
+        "maxLevelErrorDb": 0.0007682000242034357,
+        "maxPhaseErrorDeg": 0.0395286119556229,
+        "passed": true
+      },
+      "group": {
+        "samples": 20,
+        "relativeSamples": 8,
+        "relativeExcluded": 12,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 3.4528820802099816e-05,
+        "maxComplexFractionOfFixedReference": 0.00017264410401049906,
+        "maxLevelErrorDb": 0.0007682000242034357,
+        "maxPhaseErrorDeg": 0.0395286119556229,
+        "passed": true
+      },
+      "total": {
+        "samples": 20,
+        "relativeSamples": 8,
+        "relativeExcluded": 12,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 4.303838592643883e-06,
+        "maxComplexFractionOfFixedReference": 2.1519192963219413e-05,
+        "maxLevelErrorDb": 0.0007682000242034357,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.04097042001376394,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "air-attenuated-field",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 6,
+      "sources": 1,
+      "frequencies": 10,
+      "source": {
+        "samples": 60,
+        "relativeSamples": 60,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.000342947801261529,
+        "maxComplexFractionOfFixedReference": 0.0017147390063076448,
+        "maxLevelErrorDb": 0.0008914087074760118,
+        "maxPhaseErrorDeg": 0.10201499778136143,
+        "passed": true
+      },
+      "group": {
+        "samples": 60,
+        "relativeSamples": 60,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.000342947801261529,
+        "maxComplexFractionOfFixedReference": 0.0017147390063076448,
+        "maxLevelErrorDb": 0.0008914087074760118,
+        "maxPhaseErrorDeg": 0.10201499778136143,
+        "passed": true
+      },
+      "total": {
+        "samples": 60,
+        "relativeSamples": 60,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 8.910862703853661e-06,
+        "maxComplexFractionOfFixedReference": 4.455431351926831e-05,
+        "maxLevelErrorDb": 0.0008914087074760118,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.06490766399656422,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "captured-ideal-baseline",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 282,
+      "sources": 1,
+      "frequencies": 191,
+      "source": {
+        "samples": 53862,
+        "relativeSamples": 53862,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 5.317706374497664e-05,
+        "maxComplexFractionOfFixedReference": 0.0002658853187248832,
+        "maxLevelErrorDb": 0.0008187188508483686,
+        "maxPhaseErrorDeg": 0.020921681747783742,
+        "passed": true
+      },
+      "group": {
+        "samples": 53862,
+        "relativeSamples": 53862,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 5.317706374497664e-05,
+        "maxComplexFractionOfFixedReference": 0.0002658853187248832,
+        "maxLevelErrorDb": 0.0008187188508483686,
+        "maxPhaseErrorDeg": 0.020921681747783742,
+        "passed": true
+      },
+      "total": {
+        "samples": 53862,
+        "relativeSamples": 53862,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 8.320977312376021e-06,
+        "maxComplexFractionOfFixedReference": 4.1604886561880106e-05,
+        "maxLevelErrorDb": 0.0008187188508483686,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 1.087490148987854,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "captured-ideal-pair-in-phase",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 282,
+      "sources": 2,
+      "frequencies": 191,
+      "source": {
+        "samples": 107724,
+        "relativeSamples": 107724,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 5.317706374497664e-05,
+        "maxComplexFractionOfFixedReference": 0.0002658853187248832,
+        "maxLevelErrorDb": 0.0008187188508483686,
+        "maxPhaseErrorDeg": 0.020921681747783742,
+        "passed": true
+      },
+      "group": {
+        "samples": 53862,
+        "relativeSamples": 53804,
+        "relativeExcluded": 58,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 6.301490133390632e-05,
+        "maxComplexFractionOfFixedReference": 0.00031507450666953157,
+        "maxLevelErrorDb": 0.00854808302779705,
+        "maxPhaseErrorDeg": 0.060468202256964185,
+        "passed": true
+      },
+      "total": {
+        "samples": 53862,
+        "relativeSamples": 53804,
+        "relativeExcluded": 58,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 9.552057113310086e-06,
+        "maxComplexFractionOfFixedReference": 4.776028556655043e-05,
+        "maxLevelErrorDb": 0.00854808302779705,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 1.9822327310102992,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          },
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "captured-ideal-pair-reversed-polarity",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 282,
+      "sources": 2,
+      "frequencies": 191,
+      "source": {
+        "samples": 107724,
+        "relativeSamples": 107724,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 5.317706374497664e-05,
+        "maxComplexFractionOfFixedReference": 0.0002658853187248832,
+        "maxLevelErrorDb": 0.0008187188508483686,
+        "maxPhaseErrorDeg": 0.020921681747783742,
+        "passed": true
+      },
+      "group": {
+        "samples": 53862,
+        "relativeSamples": 53619,
+        "relativeExcluded": 243,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 6.361127713612877e-05,
+        "maxComplexFractionOfFixedReference": 0.0003180563856806438,
+        "maxLevelErrorDb": 0.008527938361913553,
+        "maxPhaseErrorDeg": 0.06329196770051752,
+        "passed": true
+      },
+      "total": {
+        "samples": 53862,
+        "relativeSamples": 53619,
+        "relativeExcluded": 243,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 9.584924458128086e-06,
+        "maxComplexFractionOfFixedReference": 4.792462229064043e-05,
+        "maxLevelErrorDb": 0.008527938361913553,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 1.6754231480008457,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          },
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "captured-ideal-pair-with-2-ms-delay",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 282,
+      "sources": 2,
+      "frequencies": 191,
+      "source": {
+        "samples": 107724,
+        "relativeSamples": 107724,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 5.317706374608145e-05,
+        "maxComplexFractionOfFixedReference": 0.00026588531873040724,
+        "maxLevelErrorDb": 0.0008187188508522254,
+        "maxPhaseErrorDeg": 0.020921681747783742,
+        "passed": true
+      },
+      "group": {
+        "samples": 53862,
+        "relativeSamples": 53780,
+        "relativeExcluded": 82,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 6.283794699553143e-05,
+        "maxComplexFractionOfFixedReference": 0.0003141897349776571,
+        "maxLevelErrorDb": 0.008282808706671578,
+        "maxPhaseErrorDeg": 0.06939142969934417,
+        "passed": true
+      },
+      "total": {
+        "samples": 53862,
+        "relativeSamples": 53780,
+        "relativeExcluded": 82,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 9.588832339674225e-06,
+        "maxComplexFractionOfFixedReference": 4.7944161698371124e-05,
+        "maxLevelErrorDb": 0.008282808706671578,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 1.8826097609999124,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          },
+          {
+            "requestedS": 0.002,
+            "referenceSamples": 384
+          }
+        ]
+      }
+    },
+    {
+      "name": "captured-ideal-independent-inputs",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 282,
+      "sources": 2,
+      "frequencies": 191,
+      "source": {
+        "samples": 107724,
+        "relativeSamples": 107724,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 5.317706374497664e-05,
+        "maxComplexFractionOfFixedReference": 0.0002658853187248832,
+        "maxLevelErrorDb": 0.0008187188508483686,
+        "maxPhaseErrorDeg": 0.020921681747783742,
+        "passed": true
+      },
+      "group": {
+        "samples": 107724,
+        "relativeSamples": 107724,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 5.317706374497664e-05,
+        "maxComplexFractionOfFixedReference": 0.0002658853187248832,
+        "maxLevelErrorDb": 0.0008187188508483686,
+        "maxPhaseErrorDeg": 0.020921681747783742,
+        "passed": true
+      },
+      "total": {
+        "samples": 53862,
+        "relativeSamples": 53862,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 8.353472268338158e-06,
+        "maxComplexFractionOfFixedReference": 4.176736134169079e-05,
+        "maxLevelErrorDb": 0.000661408432174488,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 2.9035488560039084,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          },
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "captured-empty-geometry-control",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 1,
+      "sources": 1,
+      "frequencies": 8,
+      "source": {
+        "samples": 8,
+        "relativeSamples": 8,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0002743623751932917,
+        "maxComplexFractionOfFixedReference": 0.0013718118759664583,
+        "maxLevelErrorDb": 0.0002570410866917865,
+        "maxPhaseErrorDeg": 0.07858190972594063,
+        "passed": true
+      },
+      "group": {
+        "samples": 8,
+        "relativeSamples": 8,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0002743623751932917,
+        "maxComplexFractionOfFixedReference": 0.0013718118759664583,
+        "maxLevelErrorDb": 0.0002570410866917865,
+        "maxPhaseErrorDeg": 0.07858190972594063,
+        "passed": true
+      },
+      "total": {
+        "samples": 8,
+        "relativeSamples": 8,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 5.9185021716590125e-06,
+        "maxComplexFractionOfFixedReference": 2.9592510858295062e-05,
+        "maxLevelErrorDb": 0.0002570410866917865,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.01453789000515826,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "captured-laboratori-1",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 1878,
+      "sources": 2,
+      "frequencies": 77,
+      "source": {
+        "samples": 289212,
+        "relativeSamples": 289212,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 1.8259050580666895e-05,
+        "maxComplexFractionOfFixedReference": 9.129525290333448e-05,
+        "maxLevelErrorDb": 0.0008363836808497245,
+        "maxPhaseErrorDeg": 0.022771492954106843,
+        "passed": true
+      },
+      "group": {
+        "samples": 144606,
+        "relativeSamples": 139378,
+        "relativeExcluded": 5228,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 3.407941713639328e-05,
+        "maxComplexFractionOfFixedReference": 0.0001703970856819664,
+        "maxLevelErrorDb": 0.010903857525058262,
+        "maxPhaseErrorDeg": 0.07930719125543272,
+        "passed": true
+      },
+      "total": {
+        "samples": 144606,
+        "relativeSamples": 139378,
+        "relativeExcluded": 5228,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 7.2451631607933775e-06,
+        "maxComplexFractionOfFixedReference": 3.622581580396689e-05,
+        "maxLevelErrorDb": 0.010903857525058262,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 14.860829601995647,
+      "scope": "Only captured unoccluded paths; bounding-box reference does not validate theatre visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          },
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "captured-laboratori-2",
+      "sampleRate": 192000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 1878,
+      "sources": 2,
+      "frequencies": 77,
+      "source": {
+        "samples": 289212,
+        "relativeSamples": 289212,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 1.8259050580666895e-05,
+        "maxComplexFractionOfFixedReference": 9.129525290333448e-05,
+        "maxLevelErrorDb": 0.0008363836808477959,
+        "maxPhaseErrorDeg": 0.022771492955732903,
+        "passed": true
+      },
+      "group": {
+        "samples": 144606,
+        "relativeSamples": 138972,
+        "relativeExcluded": 5634,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 3.459442049575e-05,
+        "maxComplexFractionOfFixedReference": 0.00017297210247874998,
+        "maxLevelErrorDb": 0.01090385752504478,
+        "maxPhaseErrorDeg": 0.08097299329837054,
+        "passed": true
+      },
+      "total": {
+        "samples": 144606,
+        "relativeSamples": 138972,
+        "relativeExcluded": 5634,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 7.3464701347975e-06,
+        "maxComplexFractionOfFixedReference": 3.67323506739875e-05,
+        "maxLevelErrorDb": 0.01090385752504478,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 15.049395622001612,
+      "scope": "Only captured unoccluded paths; bounding-box reference does not validate theatre visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 192000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          },
+          {
+            "requestedS": 0.002,
+            "referenceSamples": 384
+          }
+        ]
+      }
+    }
+  ],
+  "discretizationControls": [
+    {
+      "name": "absolute-calibration-and-spreading",
+      "sampleRate": 96000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 6,
+      "sources": 1,
+      "frequencies": 13,
+      "source": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0013702674089900281,
+        "maxComplexFractionOfFixedReference": 0.006851337044950141,
+        "maxLevelErrorDb": 0.004720996640717564,
+        "maxPhaseErrorDeg": 0.3998966237141578,
+        "passed": true
+      },
+      "group": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0013702674089900281,
+        "maxComplexFractionOfFixedReference": 0.006851337044950141,
+        "maxLevelErrorDb": 0.004720996640717564,
+        "maxPhaseErrorDeg": 0.3998966237141578,
+        "passed": true
+      },
+      "total": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 5.301723454670393e-05,
+        "maxComplexFractionOfFixedReference": 0.00026508617273351964,
+        "maxLevelErrorDb": 0.004720996640717564,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.08512929000426084,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 96000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "2ms-delay-comb",
+      "sampleRate": 96000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 6,
+      "sources": 2,
+      "frequencies": 191,
+      "source": {
+        "samples": 2292,
+        "relativeSamples": 2292,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.00013737423479291932,
+        "maxComplexFractionOfFixedReference": 0.0006868711739645966,
+        "maxLevelErrorDb": 0.0006959015675726507,
+        "maxPhaseErrorDeg": 0.040014655976944334,
+        "passed": true
+      },
+      "group": {
+        "samples": 1146,
+        "relativeSamples": 1114,
+        "relativeExcluded": 32,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.000274748469599719,
+        "maxComplexFractionOfFixedReference": 0.0013737423479985948,
+        "maxLevelErrorDb": 0.000695901571647572,
+        "maxPhaseErrorDeg": 0.04001465598049886,
+        "passed": true
+      },
+      "total": {
+        "samples": 1146,
+        "relativeSamples": 1114,
+        "relativeExcluded": 32,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 1.9320806586009542e-05,
+        "maxComplexFractionOfFixedReference": 9.660403293004771e-05,
+        "maxLevelErrorDb": 0.000695901571647572,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.029209041997091845,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 96000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          },
+          {
+            "requestedS": 0.002,
+            "referenceSamples": 192
+          }
+        ]
+      }
+    },
+    {
+      "name": "absolute-calibration-and-spreading",
+      "sampleRate": 384000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 6,
+      "sources": 1,
+      "frequencies": 13,
+      "source": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0003439889728860934,
+        "maxComplexFractionOfFixedReference": 0.0017199448644304668,
+        "maxLevelErrorDb": 0.0009001423957475613,
+        "maxPhaseErrorDeg": 0.10001402837501,
+        "passed": true
+      },
+      "group": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 0.0003439889728860934,
+        "maxComplexFractionOfFixedReference": 0.0017199448644304668,
+        "maxLevelErrorDb": 0.0009001423957475613,
+        "maxPhaseErrorDeg": 0.10001402837501,
+        "passed": true
+      },
+      "total": {
+        "samples": 78,
+        "relativeSamples": 78,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 1.815062882859486e-05,
+        "maxComplexFractionOfFixedReference": 9.075314414297431e-05,
+        "maxLevelErrorDb": 0.0009001423957475613,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.24630772600357886,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 384000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "2ms-delay-comb",
+      "sampleRate": 384000,
+      "referenceFilterLength": 321,
+      "referenceLutGranularity": 20,
+      "receivers": 6,
+      "sources": 2,
+      "frequencies": 191,
+      "source": {
+        "samples": 2292,
+        "relativeSamples": 2292,
+        "relativeExcluded": 0,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 3.626359841474629e-05,
+        "maxComplexFractionOfFixedReference": 0.00018131799207373145,
+        "maxLevelErrorDb": 0.000654375237255755,
+        "maxPhaseErrorDeg": 0.010000474475422145,
+        "passed": true
+      },
+      "group": {
+        "samples": 1146,
+        "relativeSamples": 1114,
+        "relativeExcluded": 32,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 7.252719686220944e-05,
+        "maxComplexFractionOfFixedReference": 0.0003626359843110472,
+        "maxLevelErrorDb": 0.0006543752371381159,
+        "maxPhaseErrorDeg": 0.010000474478288092,
+        "passed": true
+      },
+      "total": {
+        "samples": 1146,
+        "relativeSamples": 1114,
+        "relativeExcluded": 32,
+        "scopeExcluded": 0,
+        "maxComplexErrorPa": 2.3187979020400373e-05,
+        "maxComplexFractionOfFixedReference": 0.00011593989510200187,
+        "maxLevelErrorDb": 0.0006543752371381159,
+        "maxPhaseErrorDeg": 0.0,
+        "passed": true
+      },
+      "visibilityPassed": true,
+      "seconds": 0.08577570000488777,
+      "scope": "Matching direct propagation and represented visibility",
+      "passed": true,
+      "referenceMetadata": {
+        "fs": 384000,
+        "globalFilterLatencySamples": 160,
+        "delays": [
+          {
+            "requestedS": 0.0,
+            "referenceSamples": 0
+          },
+          {
+            "requestedS": 0.002,
+            "referenceSamples": 768
+          }
+        ]
+      }
+    }
+  ],
+  "captureIntegrity": [
+    {
+      "name": "captured-ideal-baseline",
+      "passed": true,
+      "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/coherent-direct-20261215/demo-session/runs/69c5536d-96d4-4bf2-978f-69ed2b17e0aa"
+    },
+    {
+      "name": "captured-ideal-pair-in-phase",
+      "passed": true,
+      "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/coherent-direct-20261215/demo-session/runs/0a3e1c57-8d4b-4ecc-8325-5932e7357e02"
+    },
+    {
+      "name": "captured-ideal-pair-reversed-polarity",
+      "passed": true,
+      "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/coherent-direct-20261215/demo-session/runs/bfa5dc70-56f6-416e-aed0-9d39167628d7"
+    },
+    {
+      "name": "captured-ideal-pair-with-2-ms-delay",
+      "passed": true,
+      "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/coherent-direct-20261215/demo-session/runs/ff532494-d974-427e-b9d6-1e297d76b110"
+    },
+    {
+      "name": "captured-ideal-independent-inputs",
+      "passed": true,
+      "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/coherent-direct-20261215/demo-session/runs/aa4a63f3-9bd0-455f-8c6e-ac7aafc9b834"
+    },
+    {
+      "name": "captured-empty-geometry-control",
+      "passed": true,
+      "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/coherent-direct-20261215/demo-session/runs/dbf1833c-d91f-429e-a060-52fd5d792fea"
+    },
+    {
+      "name": "captured-laboratori-1",
+      "passed": true,
+      "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/coherent-direct-20261215/laboratori-session-789af65f-73c8-439b-aa70-eccebde3858a/runs/c6fc623a-e581-4cde-930f-bac517c686ab"
+    },
+    {
+      "name": "captured-laboratori-2",
+      "passed": true,
+      "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/coherent-direct-20261215/laboratori-session-789af65f-73c8-439b-aa70-eccebde3858a/runs/074ef532-c641-45c6-9a90-48b5d0febb3a"
+    }
+  ],
+  "fourierBridge": [
+    {
+      "length": 81,
+      "maxAbsoluteError": 5.3371684015206866e-12,
+      "maxNormalizedError": 4.5247693544160174e-13,
+      "passed": true
+    },
+    {
+      "length": 321,
+      "maxAbsoluteError": 5.386146369979026e-11,
+      "maxNormalizedError": 1.378238790569406e-12,
+      "passed": true
+    },
+    {
+      "length": 10000,
+      "maxAbsoluteError": 8.505631819317219e-09,
+      "maxNormalizedError": 3.738045157939922e-11,
+      "passed": true
+    }
+  ],
+  "rawEvidence": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/free-reference-20261216",
+  "review": "/Users/jordialbaredafortuny/Desktop/iSimpa/Native workflow review/Free software comparison 2026-12-16/review.html",
+  "limitations": [
+    "Direct point model only; not full-room SPPS or manufacturer-source validation.",
+    "Laboratori comparison excludes theatre visibility and checks captured unoccluded paths only.",
+    "Independent input power is an expected mean-square quantity; no total phase is defined.",
+    "Sound speed is a matched input; this does not independently validate the temperature-to-sound-speed model.",
+    "Relative level/phase tests exclude values below the frozen 1%-of-reference pressure threshold; absolute complex error remains checked there.",
+    "Default reference HPF and 81-tap approximation mismatches are retained; the qualified reference is unfiltered and 321 taps."
+  ]
+}

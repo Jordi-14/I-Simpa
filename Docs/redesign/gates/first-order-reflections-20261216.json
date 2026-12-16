@@ -1,0 +1,415 @@
+{
+  "date": "2026-12-16",
+  "timezone": "Europe/Madrid",
+  "status": "bounded_first_order_intel_qualification_passed",
+  "method": "coherent-first-order-v1",
+  "decision": "Docs/redesign/decisions/0059-first-order-reflection-workflow.md",
+  "acceptance": "Docs/redesign/acceptance/first-order-reflections-v1.md",
+  "tests": {
+    "final-regression-tests.log": 156,
+    "final-targeted-tests.log": 16,
+    "recovery-integrity-final.log": 1,
+    "capability-cache-tests.log": 1
+  },
+  "evidence": {
+    "qualification.json": {
+      "checks": [
+        "Rigid box stores direct and six first-order paths",
+        "Map/point component agreement",
+        "75% absorption gives half reflection pressure on that wall",
+        "Captured component comparisons are available",
+        "Paths, boundary assumptions, inspection and comparisons reopen"
+      ],
+      "runs": [
+        {
+          "runId": "a9cc984a-1d29-40da-9e56-1b9529a45afe",
+          "scenarioName": "Baseline",
+          "seconds": 3.2680959470162634,
+          "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/study-session-591e164a-4614-4cb3-ab09-59bacfed12e4/runs/a9cc984a-1d29-40da-9e56-1b9529a45afe",
+          "datasets": 32
+        },
+        {
+          "runId": "35325cf6-1f83-4425-ae3a-517bb5d4084a",
+          "scenarioName": "Material absorption assumption",
+          "seconds": 3.0794063479988836,
+          "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/study-session-591e164a-4614-4cb3-ab09-59bacfed12e4/runs/35325cf6-1f83-4425-ae3a-517bb5d4084a",
+          "datasets": 32
+        }
+      ],
+      "passed": true,
+      "study": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/First-order reflection study.isimpa",
+      "referenceCases": [
+        {
+          "name": "Baseline",
+          "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/reference-a9cc984a-1d29-40da-9e56-1b9529a45afe"
+        },
+        {
+          "name": "Material absorption assumption",
+          "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/reference-35325cf6-1f83-4425-ae3a-517bb5d4084a"
+        }
+      ],
+      "sourceId": "9500b213-d439-4e52-aab2-ec0122b9aa49",
+      "receiverId": "9a4f174f-8ab2-4e9a-bba8-be2aad225c00",
+      "pathsDatasetId": "dataset-ddbb4c64bd7ce25464484256f555a14338257422c017348fa9d4127226876b04",
+      "selectedPathId": "path-98c05b36dffabca853921f08f48c421a"
+    },
+    "laboratori-qualification.json": {
+      "original": "/Users/jordialbaredafortuny/Desktop/iSimpa/Native workflow review/Native authoring/Laboratori.isimpa",
+      "originalSha256": "181bdff5be22eed7c2781ffc7aaa5657cf6b0d529a1d49d7d75d1070a9b96ad9",
+      "checks": [
+        "Original theatre listeners have physical first-order arrivals",
+        "Surface treatment leaves captured direct pressure unchanged",
+        "Surface treatment changes reflected pressure",
+        "Theatre component comparison retains actual matched samples",
+        "Every original object and historical run is retained",
+        "Theatre path inspection and treatment reopen",
+        "Original theatre file is unchanged",
+        "Original scenario calibration is untouched"
+      ],
+      "runs": [
+        {
+          "runId": "eaee8e85-0c9a-4f13-a84c-957c32156729",
+          "scenarioName": "First-order ideal source",
+          "seconds": 29.383355430996744,
+          "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/laboratori-session-c55ae37b-cc97-4190-8321-3b8756c0584f/runs/eaee8e85-0c9a-4f13-a84c-957c32156729",
+          "datasets": 367
+        },
+        {
+          "runId": "66c34da9-6818-48e2-b259-2a46bbe944c9",
+          "scenarioName": "First-order surface treatment",
+          "seconds": 31.0383711179893,
+          "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/laboratori-session-c55ae37b-cc97-4190-8321-3b8756c0584f/runs/66c34da9-6818-48e2-b259-2a46bbe944c9",
+          "datasets": 367
+        }
+      ],
+      "passed": true,
+      "study": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/Laboratori first-order study.isimpa",
+      "treatedSurfaceId": "347d7908-a563-52a2-8cbd-77607a7a327f",
+      "treatedSurfaceName": "F575 | Reflector",
+      "originalPath": {
+        "id": "path-29e48869faff1c84717ece3416c39b6d",
+        "sourceId": "7fe30d86-6363-5203-84ad-c070cbe0d0e5",
+        "sourceName": "S1 - MAN NORM NEW (saved EASE calibration)",
+        "signalId": "theatre-input",
+        "receiverId": "fa38fa38-06fd-5684-bba4-a1aebc169d77",
+        "receiverName": "L05 - EASE listener",
+        "order": 1,
+        "propagationTimeS": 0.060182738967947944,
+        "arrivalS": 0.060182738967947944,
+        "lengthM": 20.65664051798176,
+        "patchId": "patch-3d500dedbfc8a238f0e7798df372caa3",
+        "surfaceIds": [
+          "347d7908-a563-52a2-8cbd-77607a7a327f"
+        ],
+        "surfaceNames": [
+          "F575 | Reflector"
+        ],
+        "groups": [
+          "Reflectors / 3D Reflectors"
+        ],
+        "pointsM": [
+          [
+            0.0,
+            1.0,
+            2.5
+          ],
+          [
+            0.1026778626877606,
+            1.808099206434452,
+            10.03099986722736
+          ],
+          [
+            0.2800000011920929,
+            14.029999732971191,
+            5.369999885559082
+          ]
+        ],
+        "realPa": [
+          -0.00872144999114877,
+          0.008685228322140217,
+          0.007622562005470397,
+          0.0037069655371528105,
+          -0.00579220104995255,
+          -0.0010022299982243783
+        ],
+        "imaginaryPa": [
+          0.0012603934661408493,
+          -0.0025638640258843176,
+          -0.004929938276703357,
+          -0.008242995891367538,
+          -0.0065303250640175595,
+          0.008335789504157096
+        ],
+        "incidenceCosine": 0.7919532519416225,
+        "boundary": [
+          {
+            "model": "sqrt-one-minus-alpha-zero-phase-assumption",
+            "materialId": "fff90814-d144-528d-8e73-8060fd351f09",
+            "side": "front",
+            "interpolation": "linear alpha in log frequency; nearest endpoint",
+            "ignored": "scattering, transmission and diffuse-incidence conversion; not measured complex reflection"
+          },
+          {
+            "model": "sqrt-one-minus-alpha-zero-phase-assumption",
+            "materialId": "fff90814-d144-528d-8e73-8060fd351f09",
+            "side": "rear",
+            "interpolation": "linear alpha in log frequency; nearest endpoint",
+            "ignored": "scattering, transmission and diffuse-incidence conversion; not measured complex reflection"
+          }
+        ],
+        "timeMeaning": "Geometric propagation plus explicit source/channel delay; arbitrary source/boundary filter group delay is not a resolved impulse arrival"
+      },
+      "pathsDatasetId": "dataset-2352c0bd54ceeba18b8b8600bc58e1b491082f3d97ffeb15c7020b4002566603",
+      "view": {
+        "datasetId": "dataset-2352c0bd54ceeba18b8b8600bc58e1b491082f3d97ffeb15c7020b4002566603",
+        "name": "Theatre reflector treatment",
+        "sourceId": "7fe30d86-6363-5203-84ad-c070cbe0d0e5",
+        "hiddenSurfaceIds": [],
+        "hiddenGroups": [],
+        "selectedPathId": "path-5952f9a2134909276ca233684338628c",
+        "haas": false,
+        "relative": true,
+        "fromMs": 0.0,
+        "toMs": 100.0,
+        "minDb": -60.0,
+        "maxDb": 15.0
+      },
+      "oldRunCount": 7,
+      "sourceId": "7fe30d86-6363-5203-84ad-c070cbe0d0e5"
+    },
+    "independent-comparison.json": {
+      "passed": true,
+      "cases": [
+        {
+          "name": "Baseline",
+          "seconds": 56.48347784698126,
+          "components": {
+            "direct": {
+              "samples": 798,
+              "relativeSamples": 798,
+              "excludedRelative": 0,
+              "maxPressureErrorPa": 0.0001933444043087087,
+              "maxLevelErrorDb": 0.0009692596426440165,
+              "maxPhaseErrorDeg": 0.08363220812045215,
+              "passed": true
+            },
+            "reflected": {
+              "samples": 798,
+              "relativeSamples": 796,
+              "excludedRelative": 2,
+              "maxPressureErrorPa": 0.00021907284338353356,
+              "maxLevelErrorDb": 0.003701394260572511,
+              "maxPhaseErrorDeg": 0.10291472063037521,
+              "passed": true
+            },
+            "early": {
+              "samples": 798,
+              "relativeSamples": 798,
+              "excludedRelative": 0,
+              "maxPressureErrorPa": 0.0002176594063256605,
+              "maxLevelErrorDb": 0.004544004247622053,
+              "maxPhaseErrorDeg": 0.1040054749034518,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        {
+          "name": "Material absorption assumption",
+          "seconds": 39.80145857401658,
+          "components": {
+            "direct": {
+              "samples": 798,
+              "relativeSamples": 798,
+              "excludedRelative": 0,
+              "maxPressureErrorPa": 0.0001933444043087087,
+              "maxLevelErrorDb": 0.0009692596426440165,
+              "maxPhaseErrorDeg": 0.08363220812045215,
+              "passed": true
+            },
+            "reflected": {
+              "samples": 798,
+              "relativeSamples": 798,
+              "excludedRelative": 0,
+              "maxPressureErrorPa": 0.00020986100917366393,
+              "maxLevelErrorDb": 0.00447088054682382,
+              "maxPhaseErrorDeg": 0.0917934927425606,
+              "passed": true
+            },
+            "early": {
+              "samples": 798,
+              "relativeSamples": 798,
+              "excludedRelative": 0,
+              "maxPressureErrorPa": 0.00020987947745980108,
+              "maxLevelErrorDb": 0.005677890551197435,
+              "maxPhaseErrorDeg": 0.09739675432318891,
+              "passed": true
+            }
+          },
+          "passed": true
+        }
+      ],
+      "versions": {
+        "pyroomacoustics": "0.11.0",
+        "trimesh": "5.2.5"
+      },
+      "referenceSettings": {
+        "sampleRate": 192000,
+        "filterTaps": 321,
+        "rirHighpass": false,
+        "maxOrder": 1,
+        "tolerances": {
+          "levelDb": 0.05,
+          "phaseDeg": 0.5,
+          "pressureFraction": 0.01
+        }
+      }
+    },
+    "theatre-visibility.json": {
+      "nativeRunId": "eaee8e85-0c9a-4f13-a84c-957c32156729",
+      "frozenInputSha256": "3fb20c4e6640ceae8689aebcf6f8a4d229a86c9eff568a24760836b0a4d850df",
+      "passed": true,
+      "reference": "Trimesh ray_triangle + Rtree, reflection_matrix, plane_lines and triangle barycentrics; GEOS boundary-distance exclusion",
+      "version": "5.2.5",
+      "direct": [
+        {
+          "sourceId": "7fe30d86-6363-5203-84ad-c070cbe0d0e5",
+          "samples": 1878,
+          "mismatches": 0,
+          "passed": true
+        }
+      ],
+      "reflectionProbePoints": 70,
+      "candidateLegPairs": 653,
+      "expectedReflections": 394,
+      "actualReflections": 394,
+      "missing": [],
+      "extra": [],
+      "ambiguousBoundaryExcluded": 0,
+      "seconds": 14.78933998697903,
+      "scope": "Actual theatre triangles and physical patch input; direct visibility at every retained point, full reflection candidate/leg comparison at all listeners plus 64 fixed map probes. No diffraction/finite-footprint or manufacturer qualification."
+    },
+    "browser-checks-packaged.json": {
+      "checks": [
+        "Saved physical reflection inspection restores its selected path and 3D geometry",
+        "Selecting an actual arrival shows its surface, length, incidence and physical route; Haas is optional",
+        "Chart two-finger pan and pinch gestures change time bounds without changing captured data",
+        "Face exclusions hide captured reflections, retain direct sound and preserve chart bounds across frequency changes",
+        "Physical path CSV, chart SVG and self-contained report retain complex values and provenance",
+        "Saved inspection, Haas, range, selected surface path and frozen runs reopen without recalculation",
+        "Combined early maps use actual retained sample rows and inspect in 2D and 3D",
+        "Actual material treatment compares through shared component and difference-map controls",
+        "Calculation UI dispatches the real first-order method with shared scope, progress and boundary assumptions",
+        "Complex material-side response CSV imports through the UI and retains its exact samples"
+      ],
+      "frontendSha256": "5c8473a61f91eb64283745e86df0f41f837b8a6b49b9c2d6f5f8c43ebdc586b2",
+      "backendSha256": "3ce7f7458733406958491401233e19306acacb06acd52f9caff0974dd803086e",
+      "passed": true,
+      "downloads": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/downloads/1d9ef916-6b37-4992-9f6c-23ba8210c1fc",
+      "savedStudy": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/downloads/1d9ef916-6b37-4992-9f6c-23ba8210c1fc/First-order reflection study.isimpa",
+      "errors": []
+    },
+    "browser-laboratori-checks.json": {
+      "checks": [
+        "Original theatre reflector path restores with its original listener, physical route and optional Haas view",
+        "Captured reflector-group exclusions operate on physical paths while retaining the theatre enclosure",
+        "Actual theatre first-order fields inspect at retained mapping cells in 2D and 3D",
+        "Original vs treated reflector uses captured matched cells, shared frequency/scale and B minus A maps"
+      ],
+      "frontendSha256": "5c8473a61f91eb64283745e86df0f41f837b8a6b49b9c2d6f5f8c43ebdc586b2",
+      "backendSha256": "3ce7f7458733406958491401233e19306acacb06acd52f9caff0974dd803086e",
+      "passed": true,
+      "downloads": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/downloads/f4fc7b51-bb64-4c64-9f52-1f1508e0ccc5",
+      "study": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/Laboratori first-order study.isimpa",
+      "errors": []
+    },
+    "native-host-checks.json": {
+      "checks": [
+        "Native File Open reaches the shared Model workspace",
+        "WKWebView restores the captured reflection path and physical 3D route",
+        "Native Haas and frequency changes preserve manual graph limits",
+        "Native Save As and reopen retain reflection inspection and frozen results",
+        "Isolated native host closes cleanly"
+      ],
+      "scope": "Isolated AppKit/WKWebView synthetic UI smoke with the exact packaged resources; physical devices, other platforms and clean-machine acceptance remain separate.",
+      "processes": {
+        "backendPID": 62230,
+        "elapsedSeconds": 32.84969198703766,
+        "firstReadySeconds": 5.7944029569625854,
+        "hostPID": 62229,
+        "ok": true,
+        "ready": true,
+        "windows": [
+          {
+            "title": "First-order reflection study \u2014 Desktop Alpha",
+            "visible": true
+          },
+          {
+            "title": "",
+            "visible": false
+          }
+        ]
+      },
+      "savedStudy": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/Native first-order accepted.isimpa",
+      "passed": true
+    }
+  },
+  "referenceFiles": [
+    {
+      "name": "Baseline",
+      "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/reference-a9cc984a-1d29-40da-9e56-1b9529a45afe",
+      "files": {
+        "direct-input.json": "a82eb7bc1e6151839dc937441d5d370dca9e1b7a9660ccb6156e6779d0dbca2c",
+        "direct-results.npz": "66c4521ad191fd370fd969055574093975c0d19865e2c3e7fd49ead356ff17d0",
+        "early-paths.json": "eee1203ae4450ac5ef3440426b05c020fc15e86e092fd4919e6986a9f3b32b2c",
+        "independent-reference.npz": "8f771a45dc3c41d53ead022d2cf1b9d35e3981b2fe23f1aaa60eced4dd1bfd70"
+      }
+    },
+    {
+      "name": "Material absorption assumption",
+      "directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/first-order-20261216/reference-35325cf6-1f83-4425-ae3a-517bb5d4084a",
+      "files": {
+        "direct-input.json": "b064022ea98e35c2e731f4e50e2d3e05e6b28721242668600db6217d46b6bad4",
+        "direct-results.npz": "bf426ab7980e77da874c0eacfb7c5d20495e9eb5b44bbed300564d5b6c4fca35",
+        "early-paths.json": "d59cc284b30249da64b38658c54b6aefea983e480d3acbd1ec2c87b9f7123ff1",
+        "independent-reference.npz": "d9c12d1d24a08dc6c7b4977d4919c0f2b3fd7091cb375166618802e5175ba4a2"
+      }
+    }
+  ],
+  "sourceHashes": {
+    "early_geometry.py": "89cf2a1a287b76244b541e2b074b2a4b28e2b6412771d46512b0bb0522815931",
+    "early_kernel.py": "08dd97c51094b92e78b7e24d59fe61e2777ecbaef1a78742cd147a5a805cfe66",
+    "native_early.py": "225a04f0ffccb9aad28b5e78a837565c563d9092087e41e05ca9fc31d8a40690",
+    "native_direct.py": "cefb36e5d9eb74f97aeb595bfc603f6d77d363e12df44b325036efd50c05b542",
+    "native_service.py": "c5c55f5731924036b576e4967827c03d3f919e01490f0fb4e645967df2b6dfa6",
+    "native_recovery.py": "9c6e943d48373d03926158ef9915956d041d78eb7bc93bfea893079c9bc8db26"
+  },
+  "app": {
+    "path": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-first-order-alpha/I-Simpa Alpha.app",
+    "build": "20261216.2",
+    "architecture": "x86_64",
+    "frontendSha256": "5c8473a61f91eb64283745e86df0f41f837b8a6b49b9c2d6f5f8c43ebdc586b2",
+    "signatureVerifiedAfterRuntimeTests": true,
+    "shippingQAChannel": false
+  },
+  "review": "/Users/jordialbaredafortuny/Desktop/iSimpa/Native workflow review/First-order reflections 2026-12-16/review.html",
+  "limitations": [
+    "Conventional first-order specular centre rays only; no higher orders, diffraction, finite-boundary pressure correction, room modes or statistical/SPPS tail.",
+    "Rigid +1 or acknowledged sqrt(1-alpha) opaque specular magnitude with zero phase assumed; exact passive complex material-side CSV is optional. No measured phase or diffuse-incidence conversion is inferred.",
+    "Individual path phasors and geometric plus explicit-channel times are not a reconstructed broadband pressure impulse response. Discrete tones are not integrated octave bands.",
+    "Theatre uses an explicitly declared ideal 80 dB SPL at 1 m omnidirectional source at the original position, only in separate scenarios; no manufacturer/EASE source-phase qualification.",
+    "Physical gestures, other platforms, clean-machine acceptance and wider scientific task gates remain separate."
+  ],
+  "installer": {
+    "passed": true,
+    "path": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/I-Simpa-Alpha-Intel-first-order.dmg",
+    "bytes": 112631498,
+    "sha256": "8f264335b25f8300ec1d8c1ce48f447785abf00256969b6d244b5b6358f3c1e0",
+    "build": "20261216.2",
+    "signing": "Ad-hoc; strict deep verification passed; not notarized",
+    "shippingQAChannel": false,
+    "mountedCopySignatureVerified": true,
+    "mountedCopyFrontendSha256": "5c8473a61f91eb64283745e86df0f41f837b8a6b49b9c2d6f5f8c43ebdc586b2",
+    "readOnlyMountVerified": true
+  }
+}

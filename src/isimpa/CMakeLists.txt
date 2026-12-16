@@ -43,7 +43,8 @@ MACRO(ADDMULTIPLE_LANG curdir installdir appname)
                 POST_BUILD
                 COMMENT "Create directory and output ${lang_name} to ${output_file}"
                 COMMAND ${CMAKE_COMMAND} -E make_directory "${output_directory}"
-                COMMAND ${GETTEXT_MSGFMT_EXECUTABLE} "${curdir}/${child}" -o "${output_file}"
+                COMMAND "${GETTEXT_MSGFMT_EXECUTABLE}" "${curdir}/${child}" -o "${output_file}"
+                VERBATIM
         )
     ENDIF()
   ENDFOREACH()
@@ -557,7 +558,19 @@ else(NOT wxWidgets_FOUND)
 endif()
 
 # to convert .po files into .mo files
+option(ISIMPA_REQUIRE_TRANSLATIONS "Require working gettext tools when packaging translations" OFF)
 FIND_PACKAGE(Gettext)
+if(ISIMPA_REQUIRE_TRANSLATIONS AND NOT GETTEXT_FOUND)
+    message(FATAL_ERROR "Packaging translations requires msgfmt and msgmerge.")
+endif()
+if(GETTEXT_FOUND)
+    foreach(tool GETTEXT_MSGFMT_EXECUTABLE GETTEXT_MSGMERGE_EXECUTABLE)
+        execute_process(COMMAND "${${tool}}" --version RESULT_VARIABLE gettext_status OUTPUT_QUIET ERROR_QUIET)
+        if(NOT gettext_status EQUAL 0)
+            message(FATAL_ERROR "${tool} cannot run: ${${tool}}")
+        endif()
+    endforeach()
+endif()
 IF(GETTEXT_FOUND )
     MESSAGE(STATUS "Found Gettext")
     # Main isimpa locale
@@ -750,9 +763,9 @@ endif ()
 #######################################################################
 # Prepare install commands for CPack builder
 if(APPLE)
-    set(  "" CACHE STRING "The development team ID for code signing")
+    set(TEAM_ID "" CACHE STRING "The development team ID for code signing")
 
-    if(TEAM_ID STREQUAL "")
+    if("${TEAM_ID}" STREQUAL "")
         message(WARNING "Please set the TEAM_ID variable when generating the project")
     else ()
         set(CMAKE_MACOSX_BUNDLE YES)
@@ -762,7 +775,7 @@ if(APPLE)
         set(XCODE_ATTRIBUTE_CODE_SIGN_IDENTITY "Developer ID Application")
         set(XCODE_ATTRIBUTE_CODE_SIGNING_REQUIRED TRUE)
 
-        set_target_properties(${APP_NAME} PROPERTIES
+        set_target_properties(isimpa PROPERTIES
                 XCODE_ATTRIBUTE_CODE_SIGN_STYLE ${XCODE_ATTRIBUTE_CODE_SIGN_STYLE}
                 XCODE_ATTRIBUTE_DEVELOPMENT_TEAM ${XCODE_ATTRIBUTE_DEVELOPMENT_TEAM}
                 XCODE_ATTRIBUTE_CODE_SIGN_IDENTITY ${XCODE_ATTRIBUTE_CODE_SIGN_IDENTITY}

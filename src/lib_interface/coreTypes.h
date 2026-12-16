@@ -30,6 +30,7 @@
 #include "input_output/directivity/directivityBalloon.h"
 #include <vector>
 #include <cstdint>
+#include "polygon_receiver.h"
 
 #ifndef CORE_TYPES
 #define CORE_TYPES
@@ -262,6 +263,8 @@ typedef std::vector<t_row_ar> t_freq_ar;
  */
 struct r_SurfCut
 {
+	bool polygonAware=false;
+	std::vector<PolygonReceiverCell> polygonCells;
 	CoreString name;	/*!< Nom du récepteur surfacique */
 	entier idRecepteurS; /*!< Indice du récepteur surfacique (xml) */
 	entier NbCellU;	/*!< Nombre de cellules sur le segment BC */

@@ -53,7 +53,22 @@ out/
 *.kdev4
 CMakeSettings.json
 .flatpak-builder
+*.egg-info/
+workbench-runs/
 # pixi environments
 .pixi/*
 !.pixi/config.toml
 *.flatpak
+# Canonical frontend outputs and local dependency environments
+node_modules
+dist/
+dist-*/
+*.tsbuildinfo
+__pycache__/
+# Generated QA evidence stays in build outputs, not the source commits.
+src/workbench-web/qa/*.json
+src/workbench-web/qa/*.png
+src/workbench-web/qa/*.html
+src/workbench-web/qa/.*.mjs
+src/workbench-web/qa/.*.css
+src/workbench-web/qa/fixtures/

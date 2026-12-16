@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-02",
+  "scope": "Typed result-only frequency selection, native energy summation/rederivation, synthetic common-scale SPL aggregation. No native job submitted/cancelled by live review; no scientific/platform/A07 qualification.",
+  "checks": {
+    "python_frequency_selection": 8,
+    "python_wire_contracts": 19,
+    "existing_native_service": 9,
+    "frontend_selection_contracts": 13,
+    "existing_frequency_capability_contracts": 15,
+    "live_native_browser": 10,
+    "design_fixture_browser": 5
+  },
+  "source_sha256": {
+    "src/workbench/isimpa_workbench/frequency_selection.py": "51535a939c0fe5739519f77eec805eacdcbf274936b044a4484280c608a36723",
+    "src/workbench/isimpa_workbench/native_service.py": "35d614422df1867cf44ab700f2d1103e27ece4de750f3a5d9ecb7a793c753608",
+    "src/workbench/isimpa_workbench/wire_contract.py": "9854c7889b96fd620f00c8d5aaffe36dd45a68654e8e977ba5e0e92288261a7d",
+    "src/workbench/isimpa_workbench/schemas/workbench-wire-v1.schema.json": "9f91aabda7eb4f9bdd18e4114190e920c8b4592ce4a59899d3be5f79f52a87d2",
+    "scripts/generate_wire_contracts.py": "03b4aa9ec8f3b5ab9b3bcaef668106a40671ec2ef2ab0876aa816ecd239e2fbd",
+    "tests/workbench/test_frequency_selection.py": "a48bb0572b0ca704d04609042205971f7bd1e10bc9a2e7bdb4bcba67ec36dd27",
+    "Docs/redesign/decisions/0029-result-frequency-aggregation.md": "f954c36f225ba97639ff598463cd4de8d91024994ff007748743a60c8f5e57e5"
+  },
+  "frontend_source_tree_sha256": "f9754d46a49eb04038c0e9cd86a673ee4bca2aab9ee3b53d7431b91eeb2dafdd",
+  "standalone_sha256": "fb266d55b3df2d35b15deaec24c5346671fe02b5756d457591d21716da1d6b3b",
+  "schema_sha256": "9f91aabda7eb4f9bdd18e4114190e920c8b4592ce4a59899d3be5f79f52a87d2",
+  "browser_artifacts": {
+    "native": "../../../../web-prototype-v2/qa/frequency-selection-browser-results.json",
+    "design": "../../../../web-prototype-v2/qa/frequency-selection-demo-browser-results.json"
+  },
+  "remaining": [
+    "Scientific convergence and measurement validation",
+    "Installed cross-platform qualification",
+    "Aggregation of independently normalized or otherwise non-additive datasets requires an established common energy basis"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-02",
+  "scope": "Native presentation baseline; display/selection review only. Actual Elmia results; no native calculation submitted, no input edits applied, original captures unchanged.",
+  "checks": {
+    "native_baseline_browser": 22,
+    "native_overview_contracts": 4,
+    "current_capability_output_requests": 3,
+    "frequency_selection_contracts": 13,
+    "existing_frequency_capability_contracts": 15,
+    "native_frequency_browser": 10,
+    "manual_legend_browser": 7,
+    "design_frequency_browser": 5
+  },
+  "total_checks": 79,
+  "frontend_source_tree_sha256": "010c5478dcbff81b336482214490e8fc7f538b2042e290f8086b4fe1a78307bf",
+  "standalone_sha256": "edc5a5dd84f6b347b5f46b9f63cab6cadfff66d0699a26027f71768a3bd5bb67",
+  "source_sha256": {
+    "main.tsx": "a7b5458a8d6882a8d06b484436290c9ac20262a26dd319cd81e277f737ddf53f",
+    "native-workbench.tsx": "903333f62d46b70646a7c6a0986d8c64275cba73448ed6c77e0f7abc08d38327",
+    "native-results.tsx": "b04ff99cd86593454a04784cd9a06f8b669149e2fbb570fc0fd2204f2e5d5c68",
+    "native-scene.tsx": "31619581fbbe33218c73bb6f704a7d0cde0c68eb384d5d89b1480021f231670e",
+    "native-calculate.tsx": "0f1a8d4847dc70e1668579ffe897620380bb063f0f8ba2080d4b53bde81779a5",
+    "native-input-editor.tsx": "8c13477f990ef0f38306044e0e0cf457ce8f96015b13587b220e5704435a2343",
+    "native-project-tree.tsx": "1ed9e0d6ea0fe1f22220eb3c7c3f7060269286e06fa3779284510be35265a248",
+    "native-material-browser.tsx": "d2a2d30e8b28d56b3360f2543ba6b4ccca8894ddb20a30078afe59fb671485fc",
+    "native-result-data.ts": "761da77e8620b3020018449236e88526e359e7e63fcd4f19a485f6b1585c8e3b",
+    "workbench-chrome.tsx": "193320bc554e8f291153e3af92f6f476d5a50190bf70b8c9f7ae3457dbcb59cf",
+    "workbench-menus.ts": "4dc0bd2809083686b763839b77f5895351b099b81c7e99f02e83c245d318e8da",
+    "context-menu.tsx": "53fb69d5934a70b38d72e84e3d0e1457518a0d2a0ce6df7c2c1ccde77b3c7971",
+    "styles.css": "aaeb311e6467b922872a50f86eab3a0587fa69429cdd8476f18aa1ba33928a32"
+  },
+  "decision_sha256": "865148171e9bf1179acfe03c5b391cb33f8bc395a719080a586186fa01a77a24",
+  "gallery": "../../../../Native workflow review/native-ui-baseline-review.html",
+  "remaining_bindings": [
+    "Native creation/import and scenario/geometry reconciliation",
+    "Full comparison/report/result-catalog bindings",
+    "Request-only source/receiver subsets",
+    "Additional direct-field/surface-decay outputs and advanced native methods",
+    "Full native lifecycle/draft recovery and installed-platform/scientific acceptance"
+  ],
+  "status": "passed",
+  "evidence_files": {
+    "native-baseline-browser-results.json": {
+      "passed": 22,
+      "sha256": "d614508b1882a7d7d8675d12f1a3e2576ab435198cd1f036b07c3533137ef1fd"
+    },
+    "native-baseline-contracts-results.json": {
+      "passed": 4,
+      "sha256": "b22cd290fe7b84ab24c1cc7f6bbe509291580a58ca97707e415dfc137eafb4a3"
+    },
+    "native-output-request-checks.json": {
+      "passed": 3,
+      "sha256": "5ecc15349374fd97f3ee20f4ab6708a3914bd1dd7bb2cf227dd3278706cdda6e"
+    },
+    "frequency-selection-contracts-results.json": {
+      "passed": 13,
+      "sha256": "f454112c68c031f48a10f96c9f585556ca6cfab4f97c11bac98fe11c9f210cbe"
+    },
+    "frequency-capability-contracts-results.json": {
+      "passed": 15,
+      "sha256": "50cb37f73e5b452028717e74514cc98a53bedd1a187ac4a7f1ba77c2aa2818a1"
+    },
+    "frequency-selection-browser-results.json": {
+      "passed": 10,
+      "sha256": "807e9405ef1272e2df915460a8d959aebb2139dd23cbc34a133c0cd441da9816"
+    },
+    "native-legend-range-browser-results.json": {
+      "passed": 7,
+      "sha256": "20637dade57a207ca49b102d5c186f2bb2b9f12fa427fb3b42c7254769e50288"
+    },
+    "frequency-selection-demo-browser-results.json": {
+      "passed": 5,
+      "sha256": "262373d2f0520e8206d805625f825e730d317a51d99fb76e281af25aaf9de6ca"
+    }
+  }
+}

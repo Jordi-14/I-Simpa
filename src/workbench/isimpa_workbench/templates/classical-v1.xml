@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<tc name="Théorie classique" eid="76">
+      <p name="direct_recepteurSOutputName" eid="20" hid="1" readonly="1" label="" ex="1" textValue="folder_ChampDirect\" />
+      <p name="sabine_recepteurSOutputName" eid="20" hid="1" readonly="1" label="" ex="1" textValue="folder_Sabine\" />
+      <p name="eyring_recepteurSOutputName" eid="20" hid="1" readonly="1" label="" ex="1" textValue="folder_Eyring\" />
+      <p name="modelName" eid="20" hid="1" readonly="1" label="" ex="1" textValue="mesh.cbin" />
+      <p name="exeName" eid="20" hid="1" label="" textValue="TheorieClassique.exe" />
+      <p name="corePath" eid="20" hid="1" label="" textValue="theorie_classique\" />
+      <p name="tetrameshFileName" eid="20" hid="1" readonly="1" label="" ex="1" textValue="tetramesh.mbin" />
+      <mesh_conf name="Maillage" eid="60">
+        <p name="maxvol" eid="25" label="Contrainte de volume (m3)" value="100.000000" pr="4" />
+        <p name="minratio" eid="25" label="Rapport Rayon/arête" value="2.000000" pr="2" minValue="1.000000" />
+        <p name="appendparams" eid="20" label="Paramétres supplémentaires" textValue="" />
+        <p name="userdefineparams" eid="20" label="Paramétres utilisateur" textValue="" />
+        <p name="constraintrecepteurss" eid="25" readonly="1" label="Contrainte d'aire des récepteurs surfaciques (m²)" value="5.000000" pr="3" minValue="0.001000" />
+        <p name="isareaconstraint" eid="26" label="Contrainte d'aire des récepteurs surfaciques" value="0" />
+        <p name="ismaxvol" eid="26" label="Contrainte de volume" value="0" />
+        <p name="preprocess" eid="26" label="Correction du modèle avant maillage" value="1" />
+      </mesh_conf>
+      <configuration name="Propriétés" eid="59">
+        <p name="abs_atmo_calc" eid="26" label="Calcul Absorption atmosphérique" ex="1" value="1" />
+        <p name="output_recs_byfreq" eid="26" label="Export des récepteurs de surface par bande de fréquence" ex="1" value="1" />
+      </configuration>
+      <core_conf_bfreq name="Limitation bande de fréquence" eid="68" hid="1">
+        <p name="50" eid="69" label="50 Hz" value="1" />
+        <p name="63" eid="69" label="63 Hz" value="1" />
+        <p name="80" eid="69" label="80 Hz" value="1" />
+        <p name="100" eid="69" label="100 Hz" value="1" />
+        <p name="125" eid="69" label="125 Hz" value="1" />
+        <p name="160" eid="69" label="160 Hz" value="1" />
+        <p name="200" eid="69" label="200 Hz" value="1" />
+        <p name="250" eid="69" label="250 Hz" value="1" />
+        <p name="315" eid="69" label="315 Hz" value="1" />
+        <p name="400" eid="69" label="400 Hz" value="1" />
+        <p name="500" eid="69" label="500 Hz" value="1" />
+        <p name="630" eid="69" label="630 Hz" value="1" />
+        <p name="800" eid="69" label="800 Hz" value="1" />
+        <p name="1000" eid="69" label="1000 Hz" value="1" />
+        <p name="1250" eid="69" label="1250 Hz" value="1" />
+        <p name="1600" eid="69" label="1600 Hz" value="1" />
+        <p name="2000" eid="69" label="2000 Hz" value="1" />
+        <p name="2500" eid="69" label="2500 Hz" value="1" />
+        <p name="3150" eid="69" label="3150 Hz" value="1" />
+        <p name="4000" eid="69" label="4000 Hz" value="1" />
+        <p name="5000" eid="69" label="5000 Hz" value="1" />
+        <p name="6300" eid="69" label="6300 Hz" value="1" />
+        <p name="8000" eid="69" label="8000 Hz" value="1" />
+        <p name="10000" eid="69" label="10000 Hz" value="1" />
+        <p name="12500" eid="69" label="12500 Hz" value="1" />
+        <p name="16000" eid="69" label="16000 Hz" value="1" />
+        <p name="20000" eid="69" label="20000 Hz" value="1" />
+      </core_conf_bfreq>
+    </tc>
+  

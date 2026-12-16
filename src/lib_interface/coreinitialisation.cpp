@@ -82,7 +82,9 @@ void InitSourcesTetraLocalisation(t_TetraMesh* tetraMesh,std::vector<t_Source*>*
 				t_Tetra_Faces* currentFace=&tetraMesh->tetraedres[idtetra].faces[idFace];
 				//Calcul du vecteur entre la position de la source et le premier sommet de la face du t�trah�dre
 				vec3 pSrcA=tetraMesh->nodes[currentFace->indiceSommets.a]-(*currentSource).Position;
-				if(pSrcA.dot(currentFace->normal)>0)//si normal de la face va vers la position de la source
+				// Normalized plane distance: tolerate float32 rounding on shared
+				// tetrahedron faces instead of losing an otherwise interior source.
+				if(pSrcA.dot(currentFace->normal)>EPSILON)
 				{
 					inside=false;
 					break;
@@ -180,6 +182,7 @@ void InitRecepteurPTetraLocalisation(t_TetraMesh* tetraMesh,std::vector<t_Recept
 	for(std::size_t idRp=0;idRp<lstRecepteurP->size();idRp++)
 	{
 		t_Recepteur_P* currentRecepteurp=(*lstRecepteurP)[idRp];
+		currentRecepteurp->indexTetra = tetraMesh->tetraedresSize;
 
 		for(uentier idtetra=0;idtetra<tetraMesh->tetraedresSize;idtetra++)
 		{
@@ -189,7 +192,7 @@ void InitRecepteurPTetraLocalisation(t_TetraMesh* tetraMesh,std::vector<t_Recept
 				t_Tetra_Faces* currentFace=&tetraMesh->tetraedres[idtetra].faces[idFace];
 				//Calcul du vecteur entre la position de la source et le premier sommet de la face du t�trah�dre
 				vec3 pRcpA=tetraMesh->nodes[currentFace->indiceSommets.a]-(*currentRecepteurp).position;
-				if(pRcpA.dot(currentFace->normal)>0)//si normal de la face va vers la position du recepteur ponctuel
+				if(pRcpA.dot(currentFace->normal)>EPSILON)
 				{
 					inside=false;
 					break;

@@ -1,0 +1,908 @@
+{
+  "validMessages": [
+    {
+      "protocol": "isimpa.workbench/1",
+      "kind": "command",
+      "requestId": "command-1",
+      "sessionId": "session-1",
+      "op": "material.assign",
+      "context": {
+        "documentId": "document-1",
+        "projectId": "project-1",
+        "scenarioId": "scenario-1",
+        "revision": 7
+      },
+      "args": {
+        "surfaces": [
+          {
+            "projectId": "project-1",
+            "scenarioId": "scenario-1",
+            "entityId": "face-group-1",
+            "kind": "surface"
+          }
+        ],
+        "material": {
+          "projectId": "project-1",
+          "scenarioId": "scenario-1",
+          "entityId": "material-1",
+          "kind": "material"
+        },
+        "side": "front"
+      }
+    },
+    {
+      "protocol": "isimpa.workbench/1",
+      "kind": "reply",
+      "requestId": "query-command-1",
+      "sessionId": "session-1",
+      "op": "result.query",
+      "status": "ok",
+      "result": {
+        "datasetId": "dataset-1",
+        "runId": "run-1",
+        "queryId": "query-1",
+        "generation": 3,
+        "offset": 0,
+        "total": 2,
+        "values": [
+          1,
+          null
+        ],
+        "validity": [
+          "valid",
+          "missing"
+        ],
+        "bandId": "band-1000"
+      }
+    },
+    {
+      "protocol": "isimpa.workbench/1",
+      "kind": "event",
+      "sessionId": "session-1",
+      "sequence": 2,
+      "event": "job.changed",
+      "payload": {
+        "jobId": "job-1",
+        "runId": "run-1",
+        "state": "queued",
+        "sequence": 0,
+        "capture": {
+          "runId": "run-1",
+          "context": {
+            "documentId": "document-1",
+            "projectId": "project-1",
+            "scenarioId": "scenario-1",
+            "revision": 7
+          },
+          "inputHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "geometryHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "materialsHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "sourcesHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "request": {
+            "requestId": "calculation-1",
+            "context": {
+              "documentId": "document-1",
+              "projectId": "project-1",
+              "scenarioId": "scenario-1",
+              "revision": 7
+            },
+            "requestedBandIds": [
+              "band-1000"
+            ],
+            "methods": [
+              {
+                "configurationId": "configuration-1",
+                "capabilityId": "spps-fixture",
+                "capabilityVersion": "v1",
+                "outputIds": [
+                  "receiver_echograms"
+                ],
+                "sourceIds": [
+                  "source-1"
+                ],
+                "receiverIds": [
+                  "receiver-1"
+                ],
+                "settings": []
+              }
+            ]
+          },
+          "bandAxis": {
+            "kind": "bands",
+            "bandwidth": "third_octave",
+            "convention": {
+              "standard": "EN 61260-1",
+              "edition": "2014",
+              "basis": "base10",
+              "evidence": "declared"
+            },
+            "bands": [
+              {
+                "id": "band-1000",
+                "nominalHz": 1000,
+                "centreHz": 1000,
+                "lowerHz": 891.2509381337456,
+                "upperHz": 1122.0184543019634
+              }
+            ]
+          },
+          "effectiveMethods": [
+            {
+              "configurationId": "configuration-1",
+              "capabilityId": "spps-fixture",
+              "capabilityVersion": "v1",
+              "outputIds": [
+                "receiver_echograms"
+              ],
+              "sourceIds": [
+                "source-1"
+              ],
+              "receiverIds": [
+                "receiver-1"
+              ],
+              "settings": [],
+              "methodId": "spps",
+              "effectiveBandIds": [
+                "band-1000"
+              ],
+              "excludedBandIds": [],
+              "outputScopes": [
+                {
+                  "outputId": "receiver_echograms",
+                  "receiverDomain": "point",
+                  "receiverIds": [
+                    "receiver-1"
+                  ]
+                }
+              ]
+            }
+          ],
+          "executableHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "runtimeIdentity": "fixture-only",
+          "artifacts": [],
+          "provenance": {
+            "origin": "synthetic",
+            "producer": "wire-contract-fixture",
+            "producerVersion": "1",
+            "artifactHashes": [],
+            "notes": [
+              "Contract fixture only; no native execution or calibration."
+            ]
+          }
+        },
+        "progress": null,
+        "message": "Queued fixture",
+        "datasetIds": [],
+        "failureCode": null,
+        "parentJobId": null
+      }
+    },
+    {
+      "protocol": "isimpa.workbench/1",
+      "kind": "command",
+      "requestId": "command-1",
+      "sessionId": "session-1",
+      "op": "material.assign",
+      "context": {
+        "documentId": "document-1",
+        "projectId": "project-1",
+        "scenarioId": "scenario-1",
+        "revision": 7.0
+      },
+      "args": {
+        "surfaces": [
+          {
+            "projectId": "project-1",
+            "scenarioId": "scenario-1",
+            "entityId": "face-group-1",
+            "kind": "surface"
+          }
+        ],
+        "material": {
+          "projectId": "project-1",
+          "scenarioId": "scenario-1",
+          "entityId": "material-1",
+          "kind": "material"
+        },
+        "side": "front"
+      }
+    }
+  ],
+  "invalidMessages": [
+    {
+      "name": "unknown protocol",
+      "value": {
+        "protocol": "isimpa.workbench/2",
+        "kind": "command",
+        "requestId": "command-1",
+        "sessionId": "session-1",
+        "op": "material.assign",
+        "context": {
+          "documentId": "document-1",
+          "projectId": "project-1",
+          "scenarioId": "scenario-1",
+          "revision": 7
+        },
+        "args": {
+          "surfaces": [
+            {
+              "projectId": "project-1",
+              "scenarioId": "scenario-1",
+              "entityId": "face-group-1",
+              "kind": "surface"
+            }
+          ],
+          "material": {
+            "projectId": "project-1",
+            "scenarioId": "scenario-1",
+            "entityId": "material-1",
+            "kind": "material"
+          },
+          "side": "front"
+        }
+      }
+    },
+    {
+      "name": "unknown fields",
+      "value": {
+        "protocol": "isimpa.workbench/1",
+        "kind": "command",
+        "requestId": "command-1",
+        "sessionId": "session-1",
+        "op": "material.assign",
+        "context": {
+          "documentId": "document-1",
+          "projectId": "project-1",
+          "scenarioId": "scenario-1",
+          "revision": 7
+        },
+        "args": {
+          "surfaces": [
+            {
+              "projectId": "project-1",
+              "scenarioId": "scenario-1",
+              "entityId": "face-group-1",
+              "kind": "surface"
+            }
+          ],
+          "material": {
+            "projectId": "project-1",
+            "scenarioId": "scenario-1",
+            "entityId": "material-1",
+            "kind": "material"
+          },
+          "side": "front"
+        },
+        "extra": true
+      }
+    },
+    {
+      "name": "unknown command",
+      "value": {
+        "protocol": "isimpa.workbench/1",
+        "kind": "command",
+        "requestId": "command-1",
+        "sessionId": "session-1",
+        "op": "execute.python",
+        "context": {
+          "documentId": "document-1",
+          "projectId": "project-1",
+          "scenarioId": "scenario-1",
+          "revision": 7
+        },
+        "args": {
+          "surfaces": [
+            {
+              "projectId": "project-1",
+              "scenarioId": "scenario-1",
+              "entityId": "face-group-1",
+              "kind": "surface"
+            }
+          ],
+          "material": {
+            "projectId": "project-1",
+            "scenarioId": "scenario-1",
+            "entityId": "material-1",
+            "kind": "material"
+          },
+          "side": "front"
+        }
+      }
+    },
+    {
+      "name": "missing revision",
+      "value": {
+        "protocol": "isimpa.workbench/1",
+        "kind": "command",
+        "requestId": "command-1",
+        "sessionId": "session-1",
+        "op": "material.assign",
+        "context": {
+          "documentId": "document-1",
+          "projectId": "project-1",
+          "scenarioId": "scenario-1"
+        },
+        "args": {
+          "surfaces": [
+            {
+              "projectId": "project-1",
+              "scenarioId": "scenario-1",
+              "entityId": "face-group-1",
+              "kind": "surface"
+            }
+          ],
+          "material": {
+            "projectId": "project-1",
+            "scenarioId": "scenario-1",
+            "entityId": "material-1",
+            "kind": "material"
+          },
+          "side": "front"
+        }
+      }
+    },
+    {
+      "name": "boolean revision",
+      "value": {
+        "protocol": "isimpa.workbench/1",
+        "kind": "command",
+        "requestId": "command-1",
+        "sessionId": "session-1",
+        "op": "material.assign",
+        "context": {
+          "documentId": "document-1",
+          "projectId": "project-1",
+          "scenarioId": "scenario-1",
+          "revision": true
+        },
+        "args": {
+          "surfaces": [
+            {
+              "projectId": "project-1",
+              "scenarioId": "scenario-1",
+              "entityId": "face-group-1",
+              "kind": "surface"
+            }
+          ],
+          "material": {
+            "projectId": "project-1",
+            "scenarioId": "scenario-1",
+            "entityId": "material-1",
+            "kind": "material"
+          },
+          "side": "front"
+        }
+      }
+    },
+    {
+      "name": "newline identity",
+      "value": {
+        "protocol": "isimpa.workbench/1",
+        "kind": "command",
+        "requestId": "command-1\n",
+        "sessionId": "session-1",
+        "op": "material.assign",
+        "context": {
+          "documentId": "document-1",
+          "projectId": "project-1",
+          "scenarioId": "scenario-1",
+          "revision": 7
+        },
+        "args": {
+          "surfaces": [
+            {
+              "projectId": "project-1",
+              "scenarioId": "scenario-1",
+              "entityId": "face-group-1",
+              "kind": "surface"
+            }
+          ],
+          "material": {
+            "projectId": "project-1",
+            "scenarioId": "scenario-1",
+            "entityId": "material-1",
+            "kind": "material"
+          },
+          "side": "front"
+        }
+      }
+    },
+    {
+      "name": "fractional revision",
+      "value": {
+        "protocol": "isimpa.workbench/1",
+        "kind": "command",
+        "requestId": "command-1",
+        "sessionId": "session-1",
+        "op": "material.assign",
+        "context": {
+          "documentId": "document-1",
+          "projectId": "project-1",
+          "scenarioId": "scenario-1",
+          "revision": 7.5
+        },
+        "args": {
+          "surfaces": [
+            {
+              "projectId": "project-1",
+              "scenarioId": "scenario-1",
+              "entityId": "face-group-1",
+              "kind": "surface"
+            }
+          ],
+          "material": {
+            "projectId": "project-1",
+            "scenarioId": "scenario-1",
+            "entityId": "material-1",
+            "kind": "material"
+          },
+          "side": "front"
+        }
+      }
+    }
+  ],
+  "context": {
+    "documentId": "document-1",
+    "projectId": "project-1",
+    "scenarioId": "scenario-1",
+    "revision": 7
+  },
+  "command": {
+    "protocol": "isimpa.workbench/1",
+    "kind": "command",
+    "requestId": "command-1",
+    "sessionId": "session-1",
+    "op": "material.assign",
+    "context": {
+      "documentId": "document-1",
+      "projectId": "project-1",
+      "scenarioId": "scenario-1",
+      "revision": 7
+    },
+    "args": {
+      "surfaces": [
+        {
+          "projectId": "project-1",
+          "scenarioId": "scenario-1",
+          "entityId": "face-group-1",
+          "kind": "surface"
+        }
+      ],
+      "material": {
+        "projectId": "project-1",
+        "scenarioId": "scenario-1",
+        "entityId": "material-1",
+        "kind": "material"
+      },
+      "side": "front"
+    }
+  },
+  "request": {
+    "requestId": "calculation-1",
+    "context": {
+      "documentId": "document-1",
+      "projectId": "project-1",
+      "scenarioId": "scenario-1",
+      "revision": 7
+    },
+    "requestedBandIds": [
+      "band-1000"
+    ],
+    "methods": [
+      {
+        "configurationId": "configuration-1",
+        "capabilityId": "spps-fixture",
+        "capabilityVersion": "v1",
+        "outputIds": [
+          "receiver_echograms"
+        ],
+        "sourceIds": [
+          "source-1"
+        ],
+        "receiverIds": [
+          "receiver-1"
+        ],
+        "settings": []
+      }
+    ]
+  },
+  "capability": {
+    "capabilityId": "spps-fixture",
+    "capabilityVersion": "v1",
+    "methodId": "spps",
+    "label": "SPPS fixture (not executed)",
+    "availability": "available",
+    "reason": null,
+    "executableHash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "runtimeIdentity": "fixture-only",
+    "requiresClosedRoom": true,
+    "requiresMesh": true,
+    "frequencies": {
+      "kind": "bands",
+      "axis": {
+        "kind": "bands",
+        "bandwidth": "third_octave",
+        "convention": {
+          "standard": "EN 61260-1",
+          "edition": "2014",
+          "basis": "base10",
+          "evidence": "declared"
+        },
+        "bands": [
+          {
+            "id": "band-1000",
+            "nominalHz": 1000,
+            "centreHz": 1000,
+            "lowerHz": 891.2509381337456,
+            "upperHz": 1122.0184543019634
+          }
+        ]
+      }
+    },
+    "outputs": [
+      {
+        "outputId": "receiver_echograms",
+        "label": "Native receiver echograms",
+        "representation": "energy_time",
+        "receiverDomain": "point",
+        "availability": "available",
+        "reason": null
+      }
+    ],
+    "settings": [],
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "wire-contract-fixture",
+      "producerVersion": "1",
+      "artifactHashes": [],
+      "notes": [
+        "Contract fixture only; no native execution or calibration."
+      ]
+    },
+    "methodEntity": {
+      "projectId": "project-1",
+      "scenarioId": "scenario-1",
+      "entityId": "method-1",
+      "kind": "method"
+    }
+  },
+  "capture": {
+    "runId": "run-1",
+    "context": {
+      "documentId": "document-1",
+      "projectId": "project-1",
+      "scenarioId": "scenario-1",
+      "revision": 7
+    },
+    "inputHash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "geometryHash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "materialsHash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "sourcesHash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "request": {
+      "requestId": "calculation-1",
+      "context": {
+        "documentId": "document-1",
+        "projectId": "project-1",
+        "scenarioId": "scenario-1",
+        "revision": 7
+      },
+      "requestedBandIds": [
+        "band-1000"
+      ],
+      "methods": [
+        {
+          "configurationId": "configuration-1",
+          "capabilityId": "spps-fixture",
+          "capabilityVersion": "v1",
+          "outputIds": [
+            "receiver_echograms"
+          ],
+          "sourceIds": [
+            "source-1"
+          ],
+          "receiverIds": [
+            "receiver-1"
+          ],
+          "settings": []
+        }
+      ]
+    },
+    "bandAxis": {
+      "kind": "bands",
+      "bandwidth": "third_octave",
+      "convention": {
+        "standard": "EN 61260-1",
+        "edition": "2014",
+        "basis": "base10",
+        "evidence": "declared"
+      },
+      "bands": [
+        {
+          "id": "band-1000",
+          "nominalHz": 1000,
+          "centreHz": 1000,
+          "lowerHz": 891.2509381337456,
+          "upperHz": 1122.0184543019634
+        }
+      ]
+    },
+    "effectiveMethods": [
+      {
+        "configurationId": "configuration-1",
+        "capabilityId": "spps-fixture",
+        "capabilityVersion": "v1",
+        "outputIds": [
+          "receiver_echograms"
+        ],
+        "sourceIds": [
+          "source-1"
+        ],
+        "receiverIds": [
+          "receiver-1"
+        ],
+        "settings": [],
+        "methodId": "spps",
+        "effectiveBandIds": [
+          "band-1000"
+        ],
+        "excludedBandIds": [],
+        "outputScopes": [
+          {
+            "outputId": "receiver_echograms",
+            "receiverDomain": "point",
+            "receiverIds": [
+              "receiver-1"
+            ]
+          }
+        ]
+      }
+    ],
+    "executableHash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "runtimeIdentity": "fixture-only",
+    "artifacts": [],
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "wire-contract-fixture",
+      "producerVersion": "1",
+      "artifactHashes": [],
+      "notes": [
+        "Contract fixture only; no native execution or calibration."
+      ]
+    }
+  },
+  "job": {
+    "jobId": "job-1",
+    "runId": "run-1",
+    "state": "queued",
+    "sequence": 0,
+    "capture": {
+      "runId": "run-1",
+      "context": {
+        "documentId": "document-1",
+        "projectId": "project-1",
+        "scenarioId": "scenario-1",
+        "revision": 7
+      },
+      "inputHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "geometryHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "materialsHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sourcesHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "request": {
+        "requestId": "calculation-1",
+        "context": {
+          "documentId": "document-1",
+          "projectId": "project-1",
+          "scenarioId": "scenario-1",
+          "revision": 7
+        },
+        "requestedBandIds": [
+          "band-1000"
+        ],
+        "methods": [
+          {
+            "configurationId": "configuration-1",
+            "capabilityId": "spps-fixture",
+            "capabilityVersion": "v1",
+            "outputIds": [
+              "receiver_echograms"
+            ],
+            "sourceIds": [
+              "source-1"
+            ],
+            "receiverIds": [
+              "receiver-1"
+            ],
+            "settings": []
+          }
+        ]
+      },
+      "bandAxis": {
+        "kind": "bands",
+        "bandwidth": "third_octave",
+        "convention": {
+          "standard": "EN 61260-1",
+          "edition": "2014",
+          "basis": "base10",
+          "evidence": "declared"
+        },
+        "bands": [
+          {
+            "id": "band-1000",
+            "nominalHz": 1000,
+            "centreHz": 1000,
+            "lowerHz": 891.2509381337456,
+            "upperHz": 1122.0184543019634
+          }
+        ]
+      },
+      "effectiveMethods": [
+        {
+          "configurationId": "configuration-1",
+          "capabilityId": "spps-fixture",
+          "capabilityVersion": "v1",
+          "outputIds": [
+            "receiver_echograms"
+          ],
+          "sourceIds": [
+            "source-1"
+          ],
+          "receiverIds": [
+            "receiver-1"
+          ],
+          "settings": [],
+          "methodId": "spps",
+          "effectiveBandIds": [
+            "band-1000"
+          ],
+          "excludedBandIds": [],
+          "outputScopes": [
+            {
+              "outputId": "receiver_echograms",
+              "receiverDomain": "point",
+              "receiverIds": [
+                "receiver-1"
+              ]
+            }
+          ]
+        }
+      ],
+      "executableHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "runtimeIdentity": "fixture-only",
+      "artifacts": [],
+      "provenance": {
+        "origin": "synthetic",
+        "producer": "wire-contract-fixture",
+        "producerVersion": "1",
+        "artifactHashes": [],
+        "notes": [
+          "Contract fixture only; no native execution or calibration."
+        ]
+      }
+    },
+    "progress": null,
+    "message": "Queued fixture",
+    "datasetIds": [],
+    "failureCode": null,
+    "parentJobId": null
+  },
+  "dataset": {
+    "datasetId": "dataset-1",
+    "runId": "run-1",
+    "inputHash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "geometryHash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "receiverId": "receiver-1",
+    "receiverDomain": "point",
+    "frameId": "world-1",
+    "positionM": [
+      1,
+      2,
+      1.2
+    ],
+    "quantity": {
+      "quantityId": "native.receiver.energy",
+      "unit": "unknown",
+      "referenceValue": null,
+      "referenceUnit": null,
+      "weighting": "unknown",
+      "normalization": "none",
+      "calibration": "unknown",
+      "sourceBasis": "unknown",
+      "channelBasis": "monaural"
+    },
+    "bandAxis": {
+      "kind": "bands",
+      "bandwidth": "third_octave",
+      "convention": {
+        "standard": "EN 61260-1",
+        "edition": "2014",
+        "basis": "base10",
+        "evidence": "declared"
+      },
+      "bands": [
+        {
+          "id": "band-1000",
+          "nominalHz": 1000,
+          "centreHz": 1000,
+          "lowerHz": 891.2509381337456,
+          "upperHz": 1122.0184543019634
+        }
+      ]
+    },
+    "provenance": {
+      "origin": "synthetic",
+      "producer": "wire-contract-fixture",
+      "producerVersion": "1",
+      "artifactHashes": [],
+      "notes": [
+        "Contract fixture only; no native execution or calibration."
+      ]
+    },
+    "status": "ready",
+    "kind": "energy_time",
+    "timeAxis": {
+      "kind": "time",
+      "unit": "s",
+      "origin": "unknown",
+      "values": {
+        "bufferId": "time-buffer",
+        "sha256": "11c46148f9205b090355d902351ffcfd0586ba944853322845f687f605574d6c",
+        "bytes": 16,
+        "dtype": "float64",
+        "byteOrder": "little",
+        "shape": [
+          2
+        ]
+      }
+    },
+    "values": {
+      "bufferId": "energy-buffer",
+      "sha256": "7ded32179961d3df64ab9071d95eed3a7b5efc1750a16bdc02db400678278fab",
+      "bytes": 16,
+      "dtype": "float64",
+      "byteOrder": "little",
+      "shape": [
+        2,
+        1
+      ]
+    },
+    "validity": {
+      "bufferId": "validity-buffer",
+      "sha256": "9dcf97a184f32623d11a73124ceb99a5709b083721e878a16d78f596718ba7b2",
+      "bytes": 2,
+      "dtype": "uint8",
+      "byteOrder": "little",
+      "shape": [
+        2,
+        1
+      ]
+    }
+  },
+  "page": {
+    "datasetId": "dataset-1",
+    "runId": "run-1",
+    "queryId": "query-1",
+    "generation": 3,
+    "offset": 0,
+    "total": 2,
+    "values": [
+      1,
+      null
+    ],
+    "validity": [
+      "valid",
+      "missing"
+    ],
+    "bandId": "band-1000"
+  },
+  "buffer": {
+    "bufferId": "energy-buffer",
+    "sha256": "7ded32179961d3df64ab9071d95eed3a7b5efc1750a16bdc02db400678278fab",
+    "bytes": 16,
+    "dtype": "float64",
+    "byteOrder": "little",
+    "shape": [
+      2,
+      1
+    ]
+  }
+}

@@ -1,0 +1,454 @@
+{
+  "date": "2026-11-29",
+  "branch": "redesign/1.4",
+  "inspected_head": "b055ea29d056393d84d2fc8dbf4c1dc864a16655",
+  "scope": "Pre-integration preservation snapshot; no task completion or runtime qualification inferred.",
+  "original_task_count": 61,
+  "original_records": {
+    "A01": {
+      "state": "complete",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 2,
+      "validation_sha256": "3b96f57f0d894a8c152b2ba8d27c555ad61f99a1921f50ff3494eded5aa68ff1"
+    },
+    "A02": {
+      "state": "in_progress",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 2,
+      "validation_sha256": "51580d5d11c88cf7d3e6aa3fbc653aaf882fa9880b228760c34d899eaec43786"
+    },
+    "A03": {
+      "state": "in_progress",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 2,
+      "validation_sha256": "a5059326a11e417008777ca5900c97e802a846aafc0d06d382686a34edd3b3f9"
+    },
+    "A04": {
+      "state": "in_progress",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 1,
+      "validation_sha256": "8712f973c1eea3641dfabbeec61ea26697e551ec111ba6e67a08afb277e77d76"
+    },
+    "A07": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "A05": {
+      "state": "in_progress",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "A06": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B1-01": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B1-02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B1-03": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B1-04": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B1-05": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B2-01": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B2-02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B2-03": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B2-04": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B2-05": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B2-06": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B3-01": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B3-02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B3-03": {
+      "state": "in_progress",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B3-04": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B3-05": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B4-01": {
+      "state": "in_progress",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B4-02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B4-03": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B4-04": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B5-01": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B5-02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B5-03": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B5-04": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B5-05": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B5-06": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B6-01": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B6-02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B6-03": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B6-04": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B6-05": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "R01": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "R02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "R03": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S00": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S01": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S03": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S04": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S05": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S06": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S07": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S08": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S09": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S10": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S11": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S12": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S13": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "S14": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "U00": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "U01": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "U02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "U03": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "U04": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "integrated_prerequisite_commits": [],
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "new_task_ids": [
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23"
+  ],
+  "input_sha256": {
+    "plan.md": "1063809e8de4b183c326541108517b32652637f3a222cc48b47f58d47e97b156",
+    "tasks.yaml": "0961b2c0c254a06c16d91f004d079b49b94e3362bf80504d23d5115a76258337",
+    "status.md": "19cab8e8b22a57484262c5a7e76748cf28679b5a940c8a168b2b7d95acc47d12",
+    "contracts.md": "7ecf19c3472299f293db50dd08c9073040ec7ea9600c9b79b5ccfe66ea14f4b1",
+    "interactions.md": "04bc256e46db4264353d95c7d7e598f7fa5d40bb5dfb91ec3cfb533fe26ba313"
+  }
+}

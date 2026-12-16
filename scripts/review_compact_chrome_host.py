@@ -1,0 +1,376 @@
+#!/usr/bin/env python3
+"""Native compact-shell and multiwindow/multiscreen verification."""
+
+from pathlib import Path
+import json, os, plistlib, subprocess, sys, time, uuid
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "build/compact-chrome-20261216"
+APP = ROOT / "build/desktop-compact-alpha/I-Simpa Alpha.app"
+QA = OUT / "Compact Qualification.app"
+CHANNEL = OUT / "host-controls"
+os.environ["ISIMPA_QA_CHANNEL"] = str(CHANNEL)
+sys.path.insert(0, str(ROOT / "scripts/desktop_qualification"))
+from host_driver import command, js, wait, click, text, fill, state
+
+
+def select(selector, value):
+    js(
+        "const e=document.querySelector("
+        + json.dumps(selector)
+        + ");e.value="
+        + json.dumps(value)
+        + ';e.dispatchEvent(new Event("change",{bubbles:true}));return true'
+    )
+
+
+def snapshot(name):
+    before = set(CHANNEL.glob("*.png"))
+    command("snapshot")
+    (OUT / (name + ".png")).write_bytes(
+        next(iter(set(CHANNEL.glob("*.png")) - before)).read_bytes()
+    )
+
+
+proof = dict(
+    checks=[],
+    scope="Isolated AppKit/WKWebView synthetic UI smoke with the exact packaged resources; physical devices, other platforms and clean-machine acceptance remain separate.",
+)
+
+
+def mark(name):
+    proof["checks"].append(name)
+    print("PASS", name, flush=True)
+
+
+QA.joinpath("Contents/MacOS").mkdir(parents=True, exist_ok=True)
+res = QA / "Contents/Resources"
+if not res.exists():
+    res.symlink_to(APP / "Contents/Resources", target_is_directory=True)
+info = plistlib.loads((APP / "Contents/Info.plist").read_bytes())
+info.update(
+    CFBundleIdentifier="org.isimpa.workbench.compact-qualification-" + uuid.uuid4().hex,
+    CFBundleName="Compact Qualification",
+)
+(QA / "Contents/Info.plist").write_bytes(plistlib.dumps(info))
+subprocess.run(
+    [
+        "xcrun",
+        "swiftc",
+        "-D",
+        "DESKTOP_QA",
+        "-swift-version",
+        "5",
+        "-target",
+        "x86_64-apple-macosx15.0",
+        str(ROOT / "src/desktop/macos/Main.swift"),
+        "-o",
+        str(QA / "Contents/MacOS/I-Simpa"),
+        "-framework",
+        "Cocoa",
+        "-framework",
+        "WebKit",
+    ],
+    check=True,
+    capture_output=True,
+)
+env = dict(
+    os.environ,
+    ISIMPA_DESKTOP_QA=str(CHANNEL),
+    ISIMPA_DESKTOP_STORAGE=str(OUT / ("host-session-" + uuid.uuid4().hex)),
+)
+p = subprocess.Popen(
+    [str(QA / "Contents/MacOS/I-Simpa")],
+    env=env,
+    stdout=(OUT / "host-process.log").open("w"),
+    stderr=subprocess.STDOUT,
+    start_new_session=True,
+)
+
+
+def child_js(code):
+    return js(code, child=True)
+
+
+def wait_child(expression, timeout=60):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if child_js("return " + expression):
+            return
+        time.sleep(0.1)
+    raise TimeoutError(expression)
+
+
+def shot_child(name):
+    previous = set(CHANNEL.glob("*.png"))
+    command("snapshot", child=True)
+    (OUT / (name + ".png")).write_bytes(
+        next(iter(set(CHANNEL.glob("*.png")) - previous)).read_bytes()
+    )
+
+
+def source_x():
+    return next(
+        v["value"]
+        for e in state()["project"]["entities"]
+        if e["ref"]["entityId"] == source_id
+        for v in e["properties"]
+        if v["spec"]["key"] == "position.x"
+    )
+
+
+def open_source_window():
+    click('[aria-label="Open Source editor in a separate window"]')
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        if any(
+            w["visible"] and w["id"] == "WorkbenchPanel-native-properties"
+            for w in command("info")["windows"]
+        ):
+            break
+        time.sleep(0.1)
+    wait_child("!!document.querySelector('[aria-label=\"Native edit position.x\"]')")
+
+
+try:
+    wait('document.readyState==="complete"&&!!window.__isimpaDesktopState', timeout=120)
+    js(
+        "window.__qaErrors=[];window.addEventListener('error',e=>window.__qaErrors.push(String(e.message)));return true"
+    )
+    q = json.loads((ROOT / "build/first-order-20261216/qualification.json").read_text())
+    source_id = q["sourceId"]
+    command("open-file", path=q["study"])
+    wait(
+        '!window.__isimpaDesktopState().busy&&document.querySelector("[data-native-ready]")?.getAttribute("data-native-ready")==="true"',
+        timeout=180,
+    )
+    wait('document.querySelector(".native-workbench")?.dataset.nativeMenus==="ready"')
+    assert not js(
+        "return !!document.querySelector('[aria-label=\"Application menu\"]')"
+    )
+    assert (
+        js(
+            'return document.querySelector(".compact-workspace-bar").getBoundingClientRect().height'
+        )
+        <= 43
+    )
+    inventory = command("menu-inventory")
+    proof["menuInventory"] = inventory
+    expected = json.loads((ROOT / "tests/ui/compact-menu-baseline.json").read_text())["model/single"]
+    for label,ids in expected.items():
+        observed = next(x for x in inventory if x["title"] == label)
+        assert set(ids) <= {x["id"] for x in observed["items"]},label
+    file_menu=next(x for x in inventory if x["title"]=="File")
+    assert {"cad-layout","export-legacy"} <= {x["id"] for x in file_menu["items"]}
+    snapshot("native-model-two-rows")
+    mark(
+        "Native menu parity is complete; the duplicated menu row and browser fallback disappear after handshake"
+    )
+    command("native-menu", action="help")
+    wait(
+        "!!document.querySelector('dialog[aria-label=\"Controls and shortcuts\"][open]')"
+    )
+    click('[aria-label="Close Controls and shortcuts"]')
+    mark("Native View/Help routes open the shared keyboard-accessible controls dialog")
+    click('[data-native-entity="' + source_id + '"]')
+    wait("!!document.querySelector('[aria-label=\"Native edit position.x\"]')")
+    original = source_x()
+    open_source_window()
+    info = command("info")
+    proof["screens"] = info["screens"]
+    panel = next(
+        w for w in info["windows"] if w["id"] == "WorkbenchPanel-native-properties"
+    )
+    assert "Source editor" in panel["title"]
+    proof["initialPanel"] = panel
+    command("activate", child=True)
+    child_js(
+        "const e=document.querySelector('[aria-label=\"Native edit position.x\"]');e.focus();e.select();return true"
+    )
+    command("type-text", text=str(original + 0.125))
+    wait_child(
+        "Number(document.querySelector('[aria-label=\"Native edit position.x\"]').value)==="
+        + str(original + 0.125)
+    )
+    command("native-menu", action="undo")
+    wait_child(
+        "Number(document.querySelector('[aria-label=\"Native edit position.x\"]').value)==="
+        + str(original)
+    )
+    assert source_x() == original
+    mark(
+        "Native Undo targets text editing in the detached source window without changing the model"
+    )
+    child_js(
+        'const e=document.querySelector(\'[aria-label="Native edit position.x"]\');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set.call(e,'
+        + str(original + 0.25)
+        + ');e.dispatchEvent(new Event("input",{bubbles:true}));return true'
+    )
+    shot_child("native-detached-source")
+    command("close-child")
+    wait("!!document.querySelector('[aria-label=\"Native edit position.x\"]')")
+    assert (
+        float(
+            js(
+                "return document.querySelector('[aria-label=\"Native edit position.x\"]').value"
+            )
+        )
+        == original + 0.25
+    )
+    text(".native-properties .native-editor-actions button", "Discard")
+    mark("Closing a native panel redocks its unapplied source draft safely")
+    open_source_window()
+    for index, screen in enumerate(info["screens"]):
+        command("move-to-screen", screen=index, child=True)
+        time.sleep(0.3)
+        current = next(
+            w
+            for w in command("info")["windows"]
+            if w["id"] == "WorkbenchPanel-native-properties"
+        )
+        assert current["screen"] == screen["name"]
+        proof.setdefault("screenMoves", []).append(current)
+    mark(
+        "Detached source window moves correctly across every currently connected screen"
+    )
+    # Activate after moving a background app window, as a user's click does.
+    command("activate", child=True)
+    # Dialogs invoked from the native menu belong to the focused panel window.
+    command("native-menu", action="help")
+    wait_child(
+        "!!document.querySelector('dialog[aria-label=\"Controls and shortcuts\"][open]')"
+    )
+    command("close-child")
+    wait(
+        "!!document.querySelector('dialog[aria-label=\"Controls and shortcuts\"][open]')"
+    )
+    click('[aria-label="Close Controls and shortcuts"]')
+    open_source_window()
+    mark("Native menu dialogs open in the focused secondary window")
+    mark(
+        "An open secondary-window dialog recovers to the main window when its panel closes"
+    )
+    command("activate")
+    click('[aria-label="Open 3D model in a separate window"]')
+    wait_child("!!document.querySelector('canvas[data-isimpa-navigation=\"true\"]')")
+    wait_child(
+        'document.querySelector("[data-native-ready]")?.getAttribute("data-native-ready")==="true"'
+    )
+    child_js(
+        'Array.from(document.querySelectorAll("button")).find(e=>e.textContent.trim()==="Display").click();return true'
+    )
+    wait_child('!!document.querySelector(".viewport-display-options")')
+    shot_child("native-detached-viewport")
+    child_js(
+        'document.querySelector(".context-menu").dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));return true'
+    )
+    mark(
+        "Detached 3D viewport retains its own view toolbar, local display menu and rendered geometry"
+    )
+    previous_image = child_js(
+        'return document.querySelector("canvas[data-isimpa-navigation]").toDataURL()'
+    )
+    command("minimize-main")
+    time.sleep(0.3)
+    assert command("info")["mainMiniaturized"]
+    child_js(
+        """const e=document.querySelector('[aria-label="Model view"]');e.value="top";e.dispatchEvent(new Event("change",{bubbles:true}));return true"""
+    )
+    deadline = time.monotonic() + 15
+    while (
+        time.monotonic() < deadline
+        and child_js(
+            'return document.querySelector("canvas[data-isimpa-navigation]").toDataURL()'
+        )
+        == previous_image
+    ):
+        time.sleep(0.2)
+    assert (
+        child_js(
+            'return document.querySelector("canvas[data-isimpa-navigation]").toDataURL()'
+        )
+        != previous_image
+    )
+    command("restore-main")
+    mark("Detached 3D rendering continues while the main window is minimized")
+
+    assert command("recover-all-windows")
+    proof["recoveredWindows"] = command("info")["windows"]
+    mark(
+        "Main and detached windows recover reachable title bars after simulated screen loss"
+    )
+    command("close-child")
+    wait("!!document.querySelector('[data-panel=\"viewport\"] canvas')")
+    # Keep one named detached panel open across a clean shutdown/restart.
+    command("activate")
+    command("native-menu", action="save-as")
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        if any(
+            w["title"] == "Save" and w["visible"] for w in command("info")["windows"]
+        ):
+            break
+        time.sleep(0.1)
+    destination = OUT / "Compact native accepted.isimpa"
+    command("panel-save", path=str(destination))
+    wait(
+        "!window.__isimpaDesktopState().busy&&!window.__isimpaDesktopState().dirty",
+        timeout=180,
+    )
+    assert destination.is_file()
+    before = [
+        w
+        for w in command("info")["windows"]
+        if w["visible"] and w["id"] == "WorkbenchPanel-native-properties"
+    ]
+    assert before
+    command("close", replies=[1])
+    p.wait(timeout=30)
+    assert p.returncode == 0
+    p = subprocess.Popen(
+        [str(QA / "Contents/MacOS/I-Simpa")],
+        env=env,
+        stdout=(OUT / "host-restart.log").open("w"),
+        stderr=subprocess.STDOUT,
+        start_new_session=True,
+    )
+    wait('document.readyState==="complete"&&!!window.__isimpaDesktopState', timeout=120)
+    command("open-file", path=str(destination))
+    wait("!window.__isimpaDesktopState().busy", timeout=180)
+    deadline = time.monotonic() + 60
+    while time.monotonic() < deadline:
+        after = [
+            w
+            for w in command("info")["windows"]
+            if w["visible"] and w["id"] == "WorkbenchPanel-native-properties"
+        ]
+        if after:
+            break
+        time.sleep(0.1)
+    assert after, "Detached panel did not restore"
+    proof["restoredPanel"] = after[0]
+    proof["savedPanel"] = before[0]
+    assert after[0]["frame"] == before[0]["frame"]
+    mark("Named detached panel and its native frame restore after app restart")
+    command("close", replies=[1])
+    p.wait(timeout=30)
+    assert p.returncode == 0
+    mark("Multiwindow native app closes cleanly after native Save As and reopen")
+    proof["passed"] = True
+except BaseException as e:
+    try:
+        proof["browserErrors"] = js("return window.__qaErrors||[]")
+        proof["failureWindows"] = command("info")
+    except Exception:
+        pass
+    proof.update(passed=False, error=str(e))
+    raise
+finally:
+    if p.poll() is None:
+        p.terminate()
+        try:
+            p.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.wait(timeout=10)
+    (OUT / "native-host-checks.json").write_text(json.dumps(proof, indent=2))

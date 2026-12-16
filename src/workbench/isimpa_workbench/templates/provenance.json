@@ -1,0 +1,6 @@
+{
+  "source": "src/isimpa/resources/doc/tutorial/tutorial 1/tutorial_1.proj",
+  "sha256": "d778983d3f862b30877be39f4119857e10122e53249d88e5a68eb6be5d0a6a7e",
+  "purpose": "Native XML structures and application settings only; project geometry, actors, reports and paths removed.",
+  "license": "GPL-3.0-or-later"
+}

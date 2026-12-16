@@ -1,0 +1,110 @@
+.native-early-paths {
+  padding: 10px 16px 24px;
+}
+.native-early-toolbar {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 8px 0 14px;
+}
+.native-early-toolbar > label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: #597286;
+}
+.native-early-toolbar .check {
+  flex-direction: row;
+  align-self: center;
+  gap: 7px;
+}
+.native-early-toolbar input[type="number"] {
+  width: 105px;
+}
+.native-early-toolbar select {
+  max-width: 240px;
+}
+.native-early-filter {
+  position: relative;
+  font-size: 12px;
+}
+.native-early-filter > div {
+  position: absolute;
+  z-index: 80;
+  top: 26px;
+  left: 0;
+  display: grid;
+  gap: 8px;
+  background: white;
+  border: 1px solid #dce5eb;
+  box-shadow: 0 12px 30px #25425a20;
+  padding: 14px;
+  width: 340px;
+  max-height: 430px;
+  overflow: auto;
+}
+.native-early-filter label {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+}
+.native-early-filter small {
+  color: #73899c;
+}
+.native-early-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(330px, 1fr);
+  gap: 16px;
+}
+.native-early-layout svg[data-early-chart] {
+  width: 100%;
+  min-height: 270px;
+}
+.native-early-layout label:not(.check) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.native-early-selection {
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+  background: white;
+  border: 1px solid #dce5eb;
+  margin-top: 14px;
+}
+.native-early-selection small {
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  color: #73899c;
+}
+.native-early-scene {
+  height: 470px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.native-early-scene > .model-viewport {
+  flex: 1;
+}
+.native-early-scene > .check {
+  font-size: 12px;
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+}
+.native-early-paths pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+@media (max-width: 1100px) {
+  .native-early-layout {
+    grid-template-columns: 1fr;
+  }
+  .native-early-scene {
+    height: 430px;
+  }
+}

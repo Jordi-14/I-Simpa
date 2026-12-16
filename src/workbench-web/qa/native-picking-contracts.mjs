@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {build} from 'esbuild';import * as THREE from 'three';
+await build({entryPoints:['src/native-picking.ts'],outfile:'qa/.native-picking.mjs',bundle:true,platform:'node',format:'esm'});const {nativePickOrder}=await import('./.native-picking.mjs');const checks=[];
+try{
+ const ray=new THREE.Raycaster(new THREE.Vector3(0,-5,1.2),new THREE.Vector3(0,1,0));const geometry=new THREE.BufferGeometry().setFromPoints([[-4,0,0],[4,0,0],[4,0,3],[-4,0,0],[4,0,3],[-4,0,3]].map(p=>new THREE.Vector3(...p)));const wall=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));wall.updateMatrixWorld(true);const plane=new THREE.Mesh(geometry.clone(),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));plane.position.y=2;plane.updateMatrixWorld(true);
+ const wh=ray.intersectObject(wall)[0],ph=ray.intersectObject(plane)[0];assert(wh&&ph&&wh.distance<ph.distance);
+ assert.deepEqual(nativePickOrder([{entityId:'mapping',kind:'surface_receiver',distance:ph.distance},{entityId:'wall',kind:'surface',distance:wh.distance}]),['wall','mapping']);checks.push('Real ray intersections: a nearer exterior wall wins over a mapping surface behind it');
+ assert.deepEqual(nativePickOrder([{entityId:'wall',kind:'surface',distance:7},{entityId:'mapping',kind:'surface_receiver',distance:5}]),['mapping','wall']);checks.push('A mapping surface in front remains selectable');
+ assert.deepEqual(nativePickOrder([{entityId:'wall',kind:'surface',distance:3},{entityId:'zone',kind:'fitting_zone',distance:5},{entityId:'volume',kind:'volume',distance:6}]),['wall','zone','volume']);checks.push('Regions do not steal nearer wall clicks');
+ assert.deepEqual(nativePickOrder([{entityId:'wall',kind:'surface',distance:3},{entityId:'point',kind:'point_receiver',distance:7},{entityId:'source',kind:'source',distance:4}]),['source','point','wall']);checks.push('Point glyph priority matches the HTML baseline');
+ assert.deepEqual(nativePickOrder([{entityId:'wall',kind:'surface',distance:8},{entityId:'mapping',kind:'surface_receiver',distance:5},{entityId:'wall',kind:'surface',distance:3}]),['wall','mapping']);checks.push('Deduplication retains the nearest triangle');
+ assert.deepEqual(nativePickOrder([{entityId:'mapping',kind:'surface_receiver',distance:3},{entityId:'wall',kind:'surface',distance:3}]),['wall','mapping']);checks.push('Coplanar area overlays do not mask the physical wall');
+ assert.deepEqual(nativePickOrder([{entityId:'bad',kind:'surface',distance:NaN},{entityId:'negative',kind:'surface',distance:-1}]),[]);checks.push('Invalid ray distances are rejected');
+ await fs.writeFile('qa/native-picking-contracts-results.json',JSON.stringify({passed:checks.length,checks},null,2));console.log({passed:checks.length,checks});
+}finally{await fs.unlink('qa/.native-picking.mjs')}

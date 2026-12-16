@@ -1,0 +1,9 @@
+import React,{useState} from 'react';
+import {LifecycleModal} from './lifecycle-ui';
+import {Button} from './components';
+import {nativeManual} from './native-manual.generated';
+import type {NativeClient} from './native-client';
+export function NativeReferenceHelp({mode,client,onClose}:{mode:'about'|'manual';client:NativeClient;onClose:()=>void}){
+ const [chapter,setChapter]=useState(0),[search,setSearch]=useState('');
+ return <LifecycleModal title={mode==='about'?'About I-Simpa':'Offline reference manual'} wide onClose={onClose}>{mode==='about'?<><h2>I-Simpa 1.4 workbench</h2><p>Development review build · GPL-3.0-or-later</p><p>Frontend build: <code>{client.frontendHash}</code></p><p>Backend/schema/native-engine build: <code>{client.backendHash}</code></p><p>Automatic installer updates are disabled for this development build. Human, scientific and installed-host acceptance are tracked separately.</p><Button onClick={()=>window.open('https://i-simpa.univ-gustave-eiffel.fr/','_blank','noopener')}>I-Simpa website</Button></>:<><p>Original I-Simpa menu reference, available offline. Help → Human acceptance explains the current workbench routes and the reasons for their placement.</p><div className="two-fields"><label className="field">Chapter<select value={chapter} onChange={e=>setChapter(Number(e.target.value))}>{nativeManual.map((c,i)=><option key={c.id} value={i}>{c.title}</option>)}</select></label><label className="field">Find in this chapter<input value={search} onChange={e=>setSearch(e.target.value)}/></label></div><article style={{whiteSpace:'pre-wrap',lineHeight:1.6,maxWidth:950}}>{nativeManual[chapter]?.text.split(/\n\s*\n/).filter(p=>!search||p.toLowerCase().includes(search.toLowerCase())).map((p,i)=><p key={i}>{p}</p>)}</article></>}<div className="modal-actions"><Button onClick={onClose}>Close</Button></div></LifecycleModal>
+}

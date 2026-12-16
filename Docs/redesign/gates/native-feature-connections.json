@@ -1,0 +1,258 @@
+{
+  "date": "2026-12-03",
+  "status": "implemented_and_verified_subsets_remaining_scope_open",
+  "completeChecklist": false,
+  "step1Complete": false,
+  "decision": "../decisions/0043-native-feature-connections.md",
+  "report": "../native-feature-connections.md",
+  "reviewPreview": "http://127.0.0.1:4198/?native=1",
+  "normalPreviewsFrozenForCompatibility": [
+    4191,
+    4196
+  ],
+  "frontend": {
+    "sha256": "8775043b3adbbbab7e3d22ea1fce8b4bcc4f3b0c107b6c0e6b894c54217763a0",
+    "typeScriptAndBuild": "passed"
+  },
+  "backendTests": {
+    "tests": 214,
+    "failures": [],
+    "errors": [],
+    "seconds": 311.232,
+    "passed": true,
+    "scope": "Backend/native integration; optional historical Qt UI excluded."
+  },
+  "focusedTests": {
+    "latestCoreSuites": 41,
+    "additionalFormatMetadataMetricChecks": 9,
+    "artifacts": [
+      "../../../build/native-web/parity-latest-core-checks.log",
+      "../../../build/native-web/parity-focused-validation.log"
+    ]
+  },
+  "browserChecks": 16,
+  "checks": {
+    "native-parity-workflows": {
+      "artifact": "../../../../web-prototype-v2/qa/native-parity-workflows-results.json",
+      "sha256": "82e54c33a929beb21f9a59477d2128fc8a3c289fb4ea671fa1d8bbacd250907c",
+      "passed": 10,
+      "checks": [
+        "Source power bands are directly editable and committed to Python",
+        "Native group membership uses the validated shared command history",
+        "Native cuboid fitting creation and alpha/lambda editor are connected",
+        "Room properties calculate actual volume/area and Sabine/Eyring bands",
+        "A real fresh-mesh SPPS run supports a source inside the fitting and a receiver outside",
+        "Python utility execution returns real output through the native tool workflow",
+        "Result catalog exposes the actual captured outputs and original hashes",
+        "Expanded native input editing and real run survive a modern save/reopen",
+        "An original old-project table opens as actual data without a replacement simulation",
+        "No browser runtime exceptions in the end-to-end native workflow"
+      ],
+      "errors": [],
+      "targetId": "541EA38896DE4CE0C91A840B7912C8BA"
+    },
+    "native-parity-specialists": {
+      "artifact": "../../../../web-prototype-v2/qa/native-parity-specialists-results.json",
+      "sha256": "0f700ba04ce9533a7a0cdedce5da5b1b0281fcacd48da1bfdb6e2aca23b5592b",
+      "passed": 6,
+      "checks": [
+        "A legacy RPI file renders recorded native vectors with an explicit scale and time controls",
+        "Recorded vector playback uses the retained time axis",
+        "The in-app Python tool can import and use the actual compiled legacy libsimpa module",
+        "Revised geometry preview exposes transformed geometry, correspondence and retained material choices",
+        "Named views store actual camera poses in the native study",
+        "No browser runtime exceptions in specialist workflows"
+      ],
+      "errors": [],
+      "targetId": "C6A04C4F68857D63065DF73D7718C95D"
+    },
+    "native-wire-contracts": {
+      "artifact": "../../../../web-prototype-v2/qa/native-wire-contracts-results.json",
+      "sha256": "91feac401e05560bd48b2ee7bef2aad95177d5fadce2dd3068e81631f9259499",
+      "passed": 14,
+      "checks": [
+        "Shared valid envelope 0",
+        "Shared valid envelope 1",
+        "Shared valid envelope 2",
+        "Shared valid envelope 3",
+        "Shared invalid envelope: unknown protocol",
+        "Shared invalid envelope: unknown fields",
+        "Shared invalid envelope: unknown command",
+        "Shared invalid envelope: missing revision",
+        "Shared invalid envelope: boolean revision",
+        "Shared invalid envelope: newline identity",
+        "Shared invalid envelope: fractional revision",
+        "Stale dataset/run/query generations cannot replace the active view",
+        "Missing values remain null; NaN/Infinity and fake valid zeros are rejected",
+        "Frontend verifies binary hash, length, dtype and shape before display"
+      ],
+      "scope": "Generated TypeScript structural decoding and frontend buffer/query guards using the same golden messages as Python; no native service binding"
+    }
+  },
+  "legacyPythonModule": {
+    "built": true,
+    "target": "libsimpa",
+    "imported": true,
+    "mathAndGabeCompatibilityScripts": "passed",
+    "module": "../../../build/legacy/src/python_bindings/_libsimpa.so"
+  },
+  "protection": {
+    "originalStudyRuns": 11,
+    "demonstrationStudyRuns": 13,
+    "userWorkingInputsNotEdited": true,
+    "sppsExecutableSha256": "b06325945dd122a87063eeb91503da190bdecedb7d2797fb3cd7cdfc62f908b7",
+    "desktopPackagingStarted": false,
+    "approvedFeatureRemovals": 0
+  },
+  "limits": [
+    "All 246 checklist entries are retained; they are not all implemented or accepted.",
+    "Remaining geometry/library/post-processing/extension/desktop and human acceptance requirements are listed in the implementation report.",
+    "No polygon-aware SPPS estimator, new pressure/finite-boundary method or scientific/platform qualification is claimed."
+  ],
+  "protectedPreviewVerification": {
+    "4191": {
+      "inputPropertiesUnchanged": true,
+      "retainedRunIds": true,
+      "runs": 11,
+      "dirty": true
+    },
+    "4196": {
+      "inputPropertiesUnchanged": true,
+      "retainedRunIds": true,
+      "runs": 13,
+      "dirty": false
+    }
+  },
+  "latestDecision": "../decisions/0045-human-acceptance-closeout.md",
+  "completionPass": {
+    "date": "2026-12-03",
+    "status": "verified_additions_full_acceptance_open",
+    "completeChecklist": false,
+    "step1Complete": false,
+    "browserChecks": 16,
+    "checks": {
+      "native-completion-review": {
+        "artifact": "../../../../web-prototype-v2/qa/native-completion-review-results.json",
+        "sha256": "0e318c6321909af11243fabbf4f586df0dcaee813b7a1cf46658dce8e1afd262",
+        "passed": 10,
+        "checks": [
+          "Native Model renders the actual exclusion hole",
+          "Reusable spectrum creation, band editing and atomic apply are usable in the browser",
+          "Saved object selections are accessible and stored in native project settings",
+          "Detected enclosure scope, volume and persistent space naming work",
+          "Actual fresh-mesh SPPS calculation completes with the holed receiving domain",
+          "Custom clarity windows are recomputed from actual captured native energy bins",
+          "Classical Direct, Sabine and Eyring are separate captured Results options",
+          "Classical comparisons select one physical quantity; identical captured inputs yield compatible matched maps",
+          "Reusable libraries, named enclosure, exclusion hole and both real native runs survive modern save/reopen",
+          "No browser runtime exceptions in the complete demonstration"
+        ]
+      },
+      "native-completion-quantity-check": {
+        "artifact": "../../../../web-prototype-v2/qa/native-completion-quantity-check-results.json",
+        "sha256": "88e2d144cf9da1b9a05275e07e9ea64ec7d3c2aefc0ee036c88f6919dc3beac4",
+        "passed": 3,
+        "checks": [
+          "direct selected map values match the independently queried captured dataset",
+          "sabine selected map values match the independently queried captured dataset",
+          "Switching physical output changes the loaded values as well as the active tab"
+        ]
+      },
+      "native-completion-plot-check": {
+        "artifact": "../../../../web-prototype-v2/qa/native-completion-plot-check-results.json",
+        "sha256": "d0d9d4994772fa8d2b435f72af4f30216a4a47771deb1a4dd18094fb7314629c",
+        "passed": 3,
+        "checks": [
+          "Saving a plot definition retains the currently inspected original table",
+          "Compatible-unit Sabine/Eyring curves restore from a saved checksum-bound plot definition",
+          "SVG, PNG and self-contained table/curve reports export actual retained values"
+        ]
+      }
+    },
+    "regression": {
+      "fullRun": {
+        "tests": 229,
+        "failures": [],
+        "errors": [
+          [
+            "test_complete_recovered_files_are_not_a_confirmed_success (test_job_progress.JobProgressTests.test_complete_recovered_files_are_not_a_confirmed_success)",
+            "Traceback (most recent call last):\n  File \"/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/tests/workbench/test_job_progress.py\", line 115, in test_complete_recovered_files_are_not_a_confirmed_success\n    command=subprocess.run(['ps','-p',str(process.pid),'-o','command='],capture_output=True,text=True).stdout.strip()\n            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 555, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 1039, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        pass_fds, cwd, env,\n                        ^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n                        gid, gids, uid, umask,\n                        ^^^^^^^^^^^^^^^^^^^^^^\n                        start_new_session, process_group)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 1990, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nPermissionError: [Errno 1] Operation not permitted: 'ps'\n"
+          ],
+          [
+            "test_existing_runner_is_observed_without_relaunch (test_job_progress.JobProgressTests.test_existing_runner_is_observed_without_relaunch)",
+            "Traceback (most recent call last):\n  File \"/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/tests/workbench/test_job_progress.py\", line 83, in test_existing_runner_is_observed_without_relaunch\n    command=subprocess.run(['ps','-p',str(process.pid),'-o','command='],capture_output=True,text=True).stdout.strip()\n            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 555, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 1039, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        pass_fds, cwd, env,\n                        ^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n                        gid, gids, uid, umask,\n                        ^^^^^^^^^^^^^^^^^^^^^^\n                        start_new_session, process_group)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 1990, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nPermissionError: [Errno 1] Operation not permitted: 'ps'\n"
+          ],
+          [
+            "test_unverified_legacy_exit_stays_interrupted (test_job_progress.JobProgressTests.test_unverified_legacy_exit_stays_interrupted)",
+            "Traceback (most recent call last):\n  File \"/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/tests/workbench/test_job_progress.py\", line 98, in test_unverified_legacy_exit_stays_interrupted\n    command=subprocess.run(['ps','-p',str(process.pid),'-o','command='],capture_output=True,text=True).stdout.strip()\n            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 555, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 1039, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        pass_fds, cwd, env,\n                        ^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n                        gid, gids, uid, umask,\n                        ^^^^^^^^^^^^^^^^^^^^^^\n                        start_new_session, process_group)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 1990, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nPermissionError: [Errno 1] Operation not permitted: 'ps'\n"
+          ]
+        ],
+        "seconds": 508.879,
+        "passed": false
+      },
+      "resolution": "The three full-run errors were sandbox-denied ps calls, not assertion failures. All were rerun with process inspection enabled in the passing 63-test focused run.",
+      "finalFocusedTests": 63,
+      "finalChangedCases": 14,
+      "rebuiltEngineChecks": 7,
+      "logs": [
+        "../../../build/native-web/completion-final-focused.log",
+        "../../../build/native-web/completion-final-cases.log",
+        "../../../build/native-web/completion-final-engine-checks.log"
+      ]
+    },
+    "wireContractChecks": 14,
+    "freshBackendReopen": {
+      "passed": true,
+      "freshBackend": true,
+      "runs": 2,
+      "readyDatasets": 5,
+      "holes": 1,
+      "reusableLibrary": true,
+      "namedSpace": true,
+      "plotDefinitions": 2,
+      "solversLaunched": 0
+    },
+    "legacyCorpus": {
+      "projects": 10,
+      "roundtrips": 2,
+      "originalsUnchanged": true,
+      "solversLaunched": 0,
+      "artifact": "feature-preservation-corpus.json"
+    },
+    "reviewGallery": "../../../../Native workflow review/Native completion/review.html",
+    "reviewStudy": {
+      "path": "../../../../Native workflow review/Native completion/Native completion review.isimpa",
+      "sha256": "ead6ec55e680f2f8d7b8d204c8c5b86470f5d536c5cc37f46d3ea3826944a8ed"
+    },
+    "engineHashes": {
+      "spps": "b06325945dd122a87063eeb91503da190bdecedb7d2797fb3cd7cdfc62f908b7",
+      "classicalTheory": "0a803f992032ab6dc2ddc726554c594f223e1e84ecbc99212d2c600d1edc6c3c"
+    },
+    "protectedPreviews": {
+      "4191": {
+        "inputPropertiesUnchanged": true,
+        "retainedRunIds": true,
+        "runs": 11,
+        "dirty": true
+      },
+      "4196": {
+        "inputPropertiesUnchanged": true,
+        "retainedRunIds": true,
+        "runs": 13,
+        "dirty": false
+      }
+    },
+    "approvedRemovals": 0,
+    "desktopPackagingStarted": false
+  },
+  "currentReviewPreview": "http://127.0.0.1:4199/?native=1",
+  "humanAcceptanceHandoff": {
+    "gate": "human-acceptance-readiness.json",
+    "browserAcceptanceReady": true,
+    "humanAccepted": false,
+    "completeChecklist": false,
+    "step1Complete": false,
+    "browserChecks": 11,
+    "requiredCases": 246
+  }
+}

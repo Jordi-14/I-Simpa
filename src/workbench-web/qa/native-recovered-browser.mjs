@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {browser} from './browser.mjs';
+const b=await browser(),checks=[];
+try {
+ await b.send('Emulation.setDeviceMetricsOverride',{width:1600,height:1000,deviceScaleFactor:1,mobile:false});
+ await b.send('Page.navigate',{url:'http://127.0.0.1:4188/?native=1&recovery='+Date.now()});
+ await b.until('!!document.querySelector(".native-layout")',30000);
+ await b.click('[data-native-workspace="calculate"]');
+ await b.until('!![...document.querySelectorAll(".native-job")].find(e=>e.dataset.nativeJobId?.startsWith("94550486"))');
+ const card='[...document.querySelectorAll(".native-job")].find(e=>e.dataset.nativeJobId?.startsWith("94550486"))';
+ assert.ok(await b.evaluate(card+'.querySelector("strong").textContent.includes("Results recovered")'));
+ checks.push('Recovered run is labelled Results recovered while retaining its interrupted wire state');
+ assert.ok(await b.evaluate('!'+card+'.querySelector(".native-job-progress-label span")'));
+ checks.push('Recovered results do not look like a calculation stuck at 99.8%');
+ await b.evaluate(card+'.querySelector(".native-actions button").click()');
+ await b.until('!!document.querySelector(".native-real-badge")&&!!document.querySelector(".native-metric-cards button")',30000);
+ assert.equal(await b.evaluate(`document.querySelector('[aria-label="Native captured run"]').selectedOptions[0].textContent`),'Run 3 · recovered results');
+ checks.push('Results preserve original Run 3 numbering across a cancelled run');
+ assert.ok(await b.evaluate('document.querySelector(".native-result-canvas .inline-note").textContent.includes("original process exit status")'));
+ checks.push('Results retain the explicit unverified-exit warning');
+ assert.equal(await b.evaluate(`document.querySelector('[aria-label="Native result band"]').options.length`),27);
+ assert.equal(await b.evaluate(`document.querySelector('[aria-label="Native result receiver"]').options.length`),6);
+ checks.push('Actual six point receivers and all 27 bands are accessible');
+ await b.screenshot('native-recovered-response');
+ await b.select('[aria-label="Native result domain"]','surface_samples');
+ await b.until('!!document.querySelector("svg.native-map polygon")',30000);
+ assert.equal(await b.evaluate('document.querySelectorAll("svg.native-map polygon").length'),1702);
+ assert.equal(await b.evaluate(`document.querySelector('[aria-label="Native result receiver"]').options.length`),2);
+ checks.push('Both native mapping surfaces are accessible; first renders 1702 actual triangles');
+ await b.screenshot('native-recovered-mapping');
+ assert.deepEqual(b.errors,[]);
+ checks.push('No browser runtime errors while inspecting the recovered responses and map');
+ await fs.writeFile('qa/native-recovered-browser-results.json',JSON.stringify({passed:checks.length,checks,errors:b.errors,runId:'94550486-ebf2-4e8d-b588-832eae646627',scope:'Read-only live recovered-run inspection. No new calculation, cancellation, input edit or success promotion.'},null,2)+'\n');
+ console.log(JSON.stringify({passed:checks.length,checks}));
+} finally {b.close()}

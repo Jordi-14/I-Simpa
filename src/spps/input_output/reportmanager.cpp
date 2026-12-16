@@ -1,5 +1,6 @@
 #include "reportmanager.h"
 #include "tools/collision.h"
+#include "receiver_incidence.h"
 #include <cmath>
 #ifdef WIN32
 #include "input_output/pugixml/src/pugixml.hpp"
@@ -39,7 +40,7 @@ l_decimal to_deciBel(const l_decimal& wjVal,const l_decimal&  Rho)
 	   c -= 2 * (sc.x * p1.x + sc.y * p1.y + sc.z * p1.z);
 	   c -= r * r;
 	   bb4ac = b * b - 4 * a * c;
-	   if (abs(a) < EPSILON || bb4ac < 0) {
+	   if (std::fabs(a) < EPSILON || bb4ac < 0) {
 		  *mu1 = 0;
 		  *mu2 = 0;
 		  return false;
@@ -179,15 +180,18 @@ void ReportManager::ParticuleFreeTranslation(CONF_PARTICULE& particleInfos, cons
 			float t,u,v;
 			if(collision_manager::intersect_parallelogram(particleInfos.position,direction,(*itrs)->Bvert,(*itrs)->Cvert,(*itrs)->Avert,&t,&u,&v) && t>=0 && t<=1)
 			{
-				uentier CellRow=(uentier)floorf(u*(*itrs)->NbCellU);
-				uentier CellCol=(uentier)floorf(v*(*itrs)->NbCellV);
+				// The new route owns each crossing on (0,1]; legacy recording is untouched.
+				if((*itrs)->polygonAware && !PolygonSegmentCrossing(t))continue;
+				uentier CellRow=std::min<uentier>((uentier)((*itrs)->polygonAware?floor((double)u*(*itrs)->NbCellU):floorf(u*(*itrs)->NbCellU)), (uentier)((*itrs)->NbCellU-1));
+				uentier CellCol=std::min<uentier>((uentier)((*itrs)->polygonAware?floor((double)v*(*itrs)->NbCellV):floorf(v*(*itrs)->NbCellV)), (uentier)((*itrs)->NbCellV-1));
+				if((*itrs)->polygonAware && !(*itrs)->polygonCells[CellRow*(*itrs)->NbCellV+CellCol].contains(u,v))continue;
 				vec3 normal=(*itrs)->planeNormal;
 				if(particleInfos.direction.dot(normal)<0) //si la face du recepteur est orient�e dans l'autre direction on inverse la normal
 					normal*=-1;
 				if (*(this->paramReport.configManager->FastGetConfigValue(Core_Configuration::I_PROP_SURFACE_RECEIVER_MODE)) == 0)
 					(*itrs)->data[particleInfos.frequenceIndex][CellRow][CellCol][particleInfos.pasCourant] += particleInfos.energie;
 				else
-					(*itrs)->data[particleInfos.frequenceIndex][CellRow][CellCol][particleInfos.pasCourant]+=particleInfos.energie / max(cosf(normal.angle(particleInfos.direction)), 0.000000001f);
+					(*itrs)->data[particleInfos.frequenceIndex][CellRow][CellCol][particleInfos.pasCourant]+=particleInfos.energie / ReceiverIncidenceCosine(normal, particleInfos.direction);
 			}
 		}
 	}
@@ -216,7 +220,7 @@ void ReportManager::ParticuleFreeTranslation(CONF_PARTICULE& particleInfos, cons
 					else if(mu1>1)
 						mu1=1;
 					float norm_dir=(direction).length();
-					l_decimal Lintersect=abs(mu2-mu1)*norm_dir;
+					l_decimal Lintersect=std::fabs(mu2-mu1)*norm_dir;
 					if(Lintersect>0)
 					{
 						l_decimal cosphi=cos(M_PIDIV2-direction.angle(currentRecp->orientation));
@@ -281,7 +285,7 @@ void ReportManager::ParticuleCollideWithSceneMesh(CONF_PARTICULE& particleInfos)
 		if (*(this->paramReport.configManager->FastGetConfigValue(Core_Configuration::I_PROP_SURFACE_RECEIVER_MODE)) == 0)
 			face->recepteurS->energieRecu[particleInfos.frequenceIndex][particleInfos.pasCourant] += particleInfos.energie;
 		else
-			face->recepteurS->energieRecu[particleInfos.frequenceIndex][particleInfos.pasCourant] += particleInfos.energie / max(cosf(normal.angle(particleInfos.direction)), 0.000000001f); 
+			face->recepteurS->energieRecu[particleInfos.frequenceIndex][particleInfos.pasCourant] += particleInfos.energie / ReceiverIncidenceCosine(normal, particleInfos.direction);
 	}
 }
 

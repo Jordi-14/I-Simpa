@@ -1,11 +1,37 @@
 #define BOOST_TEST_MODULE spps core test
 #include <boost/test/included/unit_test.hpp>
 #include <tools/dotreflection.h>
+#include "../input_output/receiver_incidence.h"
 #include <iostream>
 #include <math.h>
 
 using namespace std;
 namespace utf = boost::unit_test;
+
+// The intersection must retain sub-metre segments on every compiler. In the
+// global namespace GCC can select integer abs(), truncating squared lengths.
+int RaySphere(const vec3&,const vec3&,const vec3&,double,double*,double*);
+BOOST_AUTO_TEST_CASE(punctual_receiver_sphere_accepts_short_steps)
+{
+    for (const float halfStep : {.2f,.02f}) {
+        double enter=0,exit=0;
+        BOOST_REQUIRE(RaySphere(vec3(-halfStep,0,0),vec3(halfStep,0,0),vec3(0,0,0),halfStep/2,&exit,&enter));
+        BOOST_CHECK_CLOSE(enter,.25,.001);
+        BOOST_CHECK_CLOSE(exit,.75,.001);
+    }
+    double a=0,b=0;
+    BOOST_CHECK(!RaySphere(vec3(0,0,0),vec3(0,0,0),vec3(0,0,0),.1,&a,&b));
+    BOOST_CHECK(!RaySphere(vec3(-.2f,1,0),vec3(.2f,1,0),vec3(0,0,0),.1,&a,&b));
+}
+
+BOOST_AUTO_TEST_CASE(receiver_incidence_is_finite_at_normal_and_grazing_angles)
+{
+    const vec3 normal(.1234567f, .2345678f, .3456789f);
+    BOOST_CHECK_CLOSE(ReceiverIncidenceCosine(normal, normal * 343.2f), 1.f, .0001);
+    BOOST_CHECK_CLOSE(ReceiverIncidenceCosine(normal, normal * -343.2f), 1.f, .0001);
+    BOOST_CHECK(ReceiverIncidenceCosine(vec3(0,0,1), vec3(1,0,0)) > 0);
+    BOOST_CHECK(std::isfinite(1.f / ReceiverIncidenceCosine(vec3(0,0,1), vec3(1,0,0))));
+}
 
 BOOST_AUTO_TEST_CASE(test_dot_reflection_specular)
 {

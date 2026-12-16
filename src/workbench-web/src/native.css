@@ -1,0 +1,22 @@
+.native-cad-import{width:min(520px,calc(100vw - 32px));max-height:85vh;overflow:auto;background:var(--panel,#fff)}
+.native-cad-body{padding:18px}.native-cad-body dl{display:grid;grid-template-columns:1fr auto;gap:8px}.native-cad-body dd{margin:0}
+.baseline-native-tree .tree-item>.tree-object{min-width:0;flex:1}.baseline-native-tree .tree-object small{margin-left:auto;color:var(--muted);font-size:11px}
+
+.native-stored-properties{margin-top:16px}.native-stored-properties-scroll{max-height:320px;overflow:auto}.native-stored-properties th{font-weight:500;max-width:230px;overflow-wrap:anywhere}.native-stored-properties th small{display:block;color:#637c91;font-size:10px;font-weight:400}.native-stored-properties td{overflow-wrap:anywhere}
+.native-workspace-tools{padding:10px;overflow:auto;max-height:78vh}.native-tool-vector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.native-tool-table{overflow:auto;max-height:430px}.native-tool-table td{max-width:380px;overflow-wrap:anywhere;white-space:pre-wrap}.native-tool-matches{max-height:280px;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.native-spectrum-scroll .field>span{display:none}.native-spectrum-scroll .field{margin:0}.native-spectrum-scroll input{min-width:60px}.native-workspace-tools .native-map{max-height:480px}
+
+/* Catalog identities need bounded columns; ordinary scientific tables keep their native layout. */
+.native-result-catalog-table .data-table{table-layout:fixed;min-width:900px}
+.native-result-catalog-table .data-table :is(th,td){white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+.native-result-catalog-table .data-table th:nth-child(1){width:18%}
+.native-result-catalog-table .data-table th:nth-child(2){width:40%}
+.native-result-catalog-table .data-table th:nth-child(3){width:9%}
+.native-result-catalog-table .data-table th:nth-child(4){width:25%}
+.native-result-catalog-table .data-table th:nth-child(5){width:8%}
+.native-catalog-tools>.native-tool-fields>.native-actions{align-items:flex-end;flex-wrap:wrap;gap:8px}
+.native-catalog-tools>.native-tool-fields>.native-actions>.button{align-self:flex-end;min-height:36px}
+
+.native-energy-workspace{display:flex;flex-direction:column;flex:1;min-height:0}.native-energy-workspace>.native-baseline-calculate{flex:1;min-height:0}
+.native-direct-workspace{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);align-content:start;gap:12px;padding:0 18px 22px}.native-direct-workspace>.native-actions{grid-column:1/-1}.native-direct-setup{padding:0 12px 0 0}.native-direct-setup section{border-bottom:1px solid #dce5eb;padding:10px 0 18px}.native-direct-setup h2{font-size:16px;margin:6px 0 14px}.native-direct-workspace>#calculate-scope{margin:0;padding:14px;border:1px solid #dce5eb;background:#fff}.native-direct-workspace .scope-columns{display:block}.native-direct-workspace .native-scope-list{margin-bottom:14px}.native-direct-workspace .native-scope-objects{max-height:220px;overflow:auto}.native-direct-workspace .native-actions{flex-wrap:wrap}.native-direct-workspace .native-actions .field{max-width:180px}@media(max-width:950px){.native-direct-workspace{display:block}.native-direct-workspace>#calculate-scope{margin-top:20px}}
+
+.native-direct-workspace>.native-actions .field{max-width:320px;min-width:280px}.native-direct-setup .check{display:flex;align-items:center;gap:8px;margin:12px 0}

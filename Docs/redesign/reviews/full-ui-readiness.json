@@ -1,0 +1,1017 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "review": "Agent source/browser review; not human, native, scientific or platform qualification",
+  "navigation": "Model | Calculate | Results; Compare is a Results mode",
+  "assessment": "WB-A07-C2 completes the enumerated browser design routes and representative states. Native-only operations remain honestly unavailable; formal A07 requires the outstanding human/technical evidence.",
+  "qualification_states_changed": false,
+  "coverage": {
+    "work_packages": 70,
+    "legacy_families": 35,
+    "ease_families": 32
+  },
+  "areas": [
+    {
+      "id": "DR-01",
+      "title": "Project lifecycle and CAD round trips",
+      "ui_destination": "File and Model import/update",
+      "design_readiness": "Browser lifecycle, reviewed DXF, bounded other-format geometry and original-byte recovery implemented",
+      "tasks": [
+        "B1-03",
+        "B2-02",
+        "B2-05",
+        "B6-03"
+      ],
+      "legacy_families": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P35"
+      ],
+      "ease_families": [
+        "EP-30"
+      ],
+      "required_design_case": "C2 register P01–06/P35; full native edited semantics and exporter qualification remain outside this browser pass."
+    },
+    {
+      "id": "DR-02",
+      "title": "Geometry and view preparation",
+      "ui_destination": "Model geometry tools and viewport",
+      "design_readiness": "Model views, normals, groups, binding/exclusion geometry and diagnostic/repair states implemented",
+      "tasks": [
+        "B2-01",
+        "B2-02",
+        "B2-05",
+        "S04"
+      ],
+      "legacy_families": [
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P20"
+      ],
+      "ease_families": [
+        "EP-03",
+        "EP-11"
+      ],
+      "required_design_case": "Native automatic repair/mesh and physical performance remain separate."
+    },
+    {
+      "id": "DR-03",
+      "title": "Materials and spectra",
+      "ui_destination": "Model Materials and Room Properties",
+      "design_readiness": "Material and spectrum management/import/export/replacement/removal and missing-data states implemented",
+      "tasks": [
+        "B2-03",
+        "S03",
+        "S08",
+        "S13",
+        "S21"
+      ],
+      "legacy_families": [
+        "P11",
+        "P12",
+        "P13"
+      ],
+      "ease_families": [
+        "EP-01",
+        "EP-02"
+      ],
+      "required_design_case": "Native CATT/Odeon/provider decoding and calibration remain explicit unavailable states."
+    },
+    {
+      "id": "DR-04",
+      "title": "Acoustic objects and signal routing",
+      "ui_destination": "Model source/receiver/zone editors",
+      "design_readiness": "Receiver orientation/links, scene bindings, fitting regions and signal/DSP intent editors implemented",
+      "tasks": [
+        "B2-04",
+        "S03",
+        "S04",
+        "S07",
+        "S11",
+        "S19"
+      ],
+      "legacy_families": [
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19",
+        "P21"
+      ],
+      "ease_families": [
+        "EP-26",
+        "EP-27",
+        "EP-28",
+        "EP-30"
+      ],
+      "required_design_case": "Native directional/DSP/array evaluation remains unqualified; industrial fixture is browser-interactive."
+    },
+    {
+      "id": "DR-05",
+      "title": "Outputs and approach catalog",
+      "ui_destination": "Calculate Outputs, scope, Method settings and review",
+      "design_readiness": "Selected-output/method controls plus SPPS/classical native intent, mesh and advanced capability states implemented",
+      "tasks": [
+        "B3-01",
+        "S01",
+        "S05",
+        "S15",
+        "S16",
+        "S17",
+        "S20",
+        "S21",
+        "S22",
+        "S23"
+      ],
+      "legacy_families": [
+        "P22",
+        "P23",
+        "P24"
+      ],
+      "ease_families": [
+        "EP-04",
+        "EP-05",
+        "EP-06",
+        "EP-07",
+        "EP-08",
+        "EP-09",
+        "EP-10",
+        "EP-12",
+        "EP-13",
+        "EP-15",
+        "EP-16",
+        "EP-19",
+        "EP-21",
+        "EP-31"
+      ],
+      "required_design_case": "Do not interpret stored native intent as executed prediction or qualified service contracts."
+    },
+    {
+      "id": "DR-06",
+      "title": "Jobs, reruns and storage",
+      "ui_destination": "Global Calculations activity and Calculate",
+      "design_readiness": "Persistent jobs, logs/retries/recovery and complete material-definition snapshots implemented",
+      "tasks": [
+        "B3-02",
+        "B3-03",
+        "B3-04",
+        "S05"
+      ],
+      "legacy_families": [
+        "P25",
+        "P26"
+      ],
+      "ease_families": [
+        "EP-31"
+      ],
+      "required_design_case": "Native supervision/checkpoint/resources remain separate."
+    },
+    {
+      "id": "DR-07",
+      "title": "Typed results and analysis",
+      "ui_destination": "Results contextual map/spectrum/time/decay/path/directional views",
+      "design_readiness": "Captured/derived/reference/native-unavailable data meanings and chart/metric/audio states implemented",
+      "tasks": [
+        "B4-01",
+        "B4-02",
+        "B4-03",
+        "S06",
+        "S09",
+        "S13",
+        "S17",
+        "S18"
+      ],
+      "legacy_families": [
+        "P27",
+        "P28",
+        "P29",
+        "P30"
+      ],
+      "ease_families": [
+        "EP-14",
+        "EP-16",
+        "EP-17",
+        "EP-18",
+        "EP-19",
+        "EP-22",
+        "EP-23",
+        "EP-24",
+        "EP-25",
+        "EP-29"
+      ],
+      "required_design_case": "No fabricated native pressure, STI, binaural or wave result."
+    },
+    {
+      "id": "DR-08",
+      "title": "Scenarios and compatible comparison",
+      "ui_destination": "Scenario control and Results Compare",
+      "design_readiness": "Editable scenarios, captured comparisons and declared reference overlays implemented",
+      "tasks": [
+        "B5-01",
+        "B5-02",
+        "S06",
+        "S07",
+        "S09",
+        "S10"
+      ],
+      "legacy_families": [
+        "P31"
+      ],
+      "ease_families": [
+        "EP-29"
+      ],
+      "required_design_case": "Full physical/calibration/derivation and native measured-reference qualification remains."
+    },
+    {
+      "id": "DR-09",
+      "title": "Maps, sampling and statistics",
+      "ui_destination": "Model Receivers and Results Plan/3D/distributions",
+      "design_readiness": "Actual Plan/3D clipped domains with exclusions, bindings and guarded sample comparison implemented",
+      "tasks": [
+        "B2-04",
+        "B4-03",
+        "S04",
+        "S06",
+        "S16",
+        "S17"
+      ],
+      "legacy_families": [
+        "P18",
+        "P30"
+      ],
+      "ease_families": [
+        "EP-03",
+        "EP-29"
+      ],
+      "required_design_case": "Native estimator/sampling/export semantics remain separately qualified."
+    },
+    {
+      "id": "DR-10",
+      "title": "Reports and portable studies",
+      "ui_destination": "Results Export/report and saved views",
+      "design_readiness": "Portable studies, guarded saved report definitions, input provenance, inline figures and print/HTML implemented",
+      "tasks": [
+        "B5-03"
+      ],
+      "legacy_families": [
+        "P09",
+        "P28",
+        "P35"
+      ],
+      "ease_families": [
+        "EP-29"
+      ],
+      "required_design_case": "Native precision/format and installed clipboard/print variants remain outside this browser pass."
+    },
+    {
+      "id": "DR-11",
+      "title": "Parameter, alignment and optimization studies",
+      "ui_destination": "Calculate study controls and Results comparison",
+      "design_readiness": "Trim/delay scenario sweeps, batch Undo and captured demo queue implemented without optimization ranking",
+      "tasks": [
+        "B5-04",
+        "S07",
+        "S09",
+        "S16",
+        "S17"
+      ],
+      "legacy_families": [],
+      "ease_families": [
+        "EP-20",
+        "EP-27"
+      ],
+      "required_design_case": "Real acoustic parameter evaluation and alignment/optimization services remain native work."
+    },
+    {
+      "id": "DR-12",
+      "title": "Expert actions and extensions",
+      "ui_destination": "Tools, console and action search",
+      "design_readiness": "Inspection console and retained unavailable Python/extension/hook routes implemented",
+      "tasks": [
+        "B5-05",
+        "A04",
+        "A06",
+        "B6-03"
+      ],
+      "legacy_families": [
+        "P32"
+      ],
+      "ease_families": [],
+      "required_design_case": "No arbitrary code execution or extension compatibility is claimed."
+    },
+    {
+      "id": "DR-13",
+      "title": "Shared controls, focus, layout and performance",
+      "ui_destination": "All workspaces and preferences",
+      "design_readiness": "Browser focus/draft/bounds/keyboard/zoom-equivalent and core-text contrast support reviewed",
+      "tasks": [
+        "B1-01",
+        "B1-02",
+        "B1-04",
+        "B6-01",
+        "B6-02",
+        "B6-04"
+      ],
+      "legacy_families": [
+        "P03",
+        "P33",
+        "P34"
+      ],
+      "ease_families": [],
+      "required_design_case": "Representative sessions, full accessibility, physical devices/windows and qualified performance remain pending."
+    },
+    {
+      "id": "DR-14",
+      "title": "Physical paths and directional/wave diagnostics",
+      "ui_destination": "Calculate approach settings and Results diagnostics",
+      "design_readiness": "Advanced fixtures and explicit native diagnostic states, plus labelled spatial playback examples implemented",
+      "tasks": [
+        "S08",
+        "S10",
+        "S13",
+        "S18",
+        "S20",
+        "S21",
+        "S22",
+        "S23"
+      ],
+      "legacy_families": [],
+      "ease_families": [
+        "EP-10",
+        "EP-11",
+        "EP-23",
+        "EP-24",
+        "EP-25"
+      ],
+      "required_design_case": "Fixtures do not model collisions/intensity magnitude, calibrated pressure or wave convergence."
+    },
+    {
+      "id": "DR-15",
+      "title": "Scope, baselines, release and contribution evidence",
+      "ui_destination": "Help/About capabilities and repository records",
+      "design_readiness": "35-family browser register and C2 candidate prepared; all qualification task states retained",
+      "tasks": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "B1-05",
+        "B2-06",
+        "B3-05",
+        "B4-04",
+        "B5-06",
+        "B6-05",
+        "R01",
+        "R02",
+        "R03",
+        "S00",
+        "S01",
+        "S02",
+        "S12",
+        "S14",
+        "S15",
+        "U00",
+        "U01",
+        "U02",
+        "U03",
+        "U04"
+      ],
+      "legacy_families": [],
+      "ease_families": [
+        "EP-32"
+      ],
+      "required_design_case": "Formal A07 remains pending human acceptance/baselines and technical/platform scope review."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "A01",
+      "title": "Audit repository, build, architecture, capabilities, and integration risks",
+      "ledger_state_at_review": "complete",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "A02",
+      "title": "Specify interactions and concrete visual references for the three workspaces",
+      "ledger_state_at_review": "in_progress",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "A03",
+      "title": "Establish project, result, extension, numerical, performance, and usability baselines",
+      "ledger_state_at_review": "in_progress",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "A04",
+      "title": "Define shared application contracts and module ownership",
+      "ledger_state_at_review": "in_progress",
+      "areas": [
+        "DR-12",
+        "DR-15"
+      ]
+    },
+    {
+      "id": "A07",
+      "title": "Validate design readiness and record the reviewed design baseline",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "A05",
+      "title": "Implement a complete functioning integration prototype",
+      "ledger_state_at_review": "in_progress",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "A06",
+      "title": "Qualify and record desktop hosting and stack integration",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-12",
+        "DR-15"
+      ]
+    },
+    {
+      "id": "B1-01",
+      "title": "Authoritative model access, commands, identities, and selection",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-13"
+      ]
+    },
+    {
+      "id": "B1-02",
+      "title": "Workspace shell, outliner, inspector hosts, docking, and project/run context",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-13"
+      ]
+    },
+    {
+      "id": "B1-03",
+      "title": "Persistence, migration, asset resolution, safe saving, and recovery",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-01"
+      ]
+    },
+    {
+      "id": "B1-04",
+      "title": "Shared controls, units, mixed values, validation, themes, density, and focus",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-13"
+      ]
+    },
+    {
+      "id": "B1-05",
+      "title": "Beta 1 integration gate",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "B2-01",
+      "title": "Viewport interaction and rendering behavior",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-02"
+      ]
+    },
+    {
+      "id": "B2-02",
+      "title": "Import preview and actionable geometry diagnostics",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-01",
+        "DR-02"
+      ]
+    },
+    {
+      "id": "B2-03",
+      "title": "Materials browser, editor, assignment, and provenance",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-03"
+      ]
+    },
+    {
+      "id": "B2-04",
+      "title": "Source, receiver, fitting-zone, and other acoustic-object editors",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-04",
+        "DR-09"
+      ]
+    },
+    {
+      "id": "B2-05",
+      "title": "Focused geometry editing and safe reimport",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-01",
+        "DR-02"
+      ]
+    },
+    {
+      "id": "B2-06",
+      "title": "Beta 2 integration gate",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "B3-01",
+      "title": "Simulation setup, capabilities, presets, output requests, and preflight",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-05"
+      ]
+    },
+    {
+      "id": "B3-02",
+      "title": "Immutable run inputs and isolated execution context",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-06"
+      ]
+    },
+    {
+      "id": "B3-03",
+      "title": "Asynchronous job supervisor and queue",
+      "ledger_state_at_review": "in_progress",
+      "areas": [
+        "DR-06"
+      ]
+    },
+    {
+      "id": "B3-04",
+      "title": "Provenance, change tracking, rerun, and run-storage lifecycle",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-06"
+      ]
+    },
+    {
+      "id": "B3-05",
+      "title": "Beta 3 integration gate",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "B4-01",
+      "title": "Result adapters, catalog, semantics, and shared result-query controller",
+      "ledger_state_at_review": "in_progress",
+      "areas": [
+        "DR-07"
+      ]
+    },
+    {
+      "id": "B4-02",
+      "title": "Plots, tables, supported metrics, and exact numerical export",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-07"
+      ]
+    },
+    {
+      "id": "B4-03",
+      "title": "Maps, legends, spatial context, and linked selection",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-07",
+        "DR-09"
+      ]
+    },
+    {
+      "id": "B4-04",
+      "title": "Beta 4 integration gate",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "B5-01",
+      "title": "Scenarios and changed-input summaries",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-08"
+      ]
+    },
+    {
+      "id": "B5-02",
+      "title": "Comparison workspace",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-08"
+      ]
+    },
+    {
+      "id": "B5-03",
+      "title": "Reports, figures, saved views, and portable study packages",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-10"
+      ]
+    },
+    {
+      "id": "B5-04",
+      "title": "Parameter studies and supported reference-data workflows",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-11"
+      ]
+    },
+    {
+      "id": "B5-05",
+      "title": "Expert actions and extension compatibility",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-12"
+      ]
+    },
+    {
+      "id": "B5-06",
+      "title": "Beta 5 integration gate",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "B6-01",
+      "title": "Performance and resource qualification",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-13"
+      ]
+    },
+    {
+      "id": "B6-02",
+      "title": "Accessibility, guidance, and usability qualification",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-13"
+      ]
+    },
+    {
+      "id": "B6-03",
+      "title": "Project, migration, result, and extension compatibility qualification",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-01",
+        "DR-12"
+      ]
+    },
+    {
+      "id": "B6-04",
+      "title": "Packaging and documentation",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-13"
+      ]
+    },
+    {
+      "id": "B6-05",
+      "title": "Beta 6 integration gate",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "R01",
+      "title": "Release stabilization and final parity audit",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "R02",
+      "title": "Release-candidate packages and evidence",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "Stable-readiness handoff",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "S00",
+      "title": "Native extraction/reuse audit and scientific scope",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "S01",
+      "title": "Scientific project, engine, and result contracts",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-05",
+        "DR-15"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Independent analytical and reference corpus",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Signal buses, DSP, calibrated source assets, and arrays",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-03",
+        "DR-04"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Method geometry adapters and Mapping surface sampling",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-02",
+        "DR-04",
+        "DR-09"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Integrate and qualify coherent direct-pressure calculation",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-05",
+        "DR-06"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Coherent maps, transfer-function and phase views",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-07",
+        "DR-08",
+        "DR-09"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Sub-array and delay-alignment workflows",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-04",
+        "DR-08",
+        "DR-11"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Reuse/integrate qualified specular early reflections",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-03",
+        "DR-14"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Native STI audit, correction, and qualification",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-07",
+        "DR-08",
+        "DR-11"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Hybrid coherent/energy calculation",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-08",
+        "DR-14"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Qualified distributed/commercial line-array model",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-04"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Wave-backend feasibility and platform decision",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "Wave integration, modes, and standing-wave analysis",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-03",
+        "DR-07",
+        "DR-14"
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Full scientific release qualification",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "EASE 4.4/5 coverage inventory and independent comparison corpus",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-05",
+        "DR-15"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "Statistical/standard mapping and arrival-derived coverage outputs",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-05",
+        "DR-09",
+        "DR-11"
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "Geometric-response extensions, local decay and shared room/speech metrics",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-05",
+        "DR-07",
+        "DR-09",
+        "DR-11"
+      ]
+    },
+    {
+      "id": "S18",
+      "title": "Response analysis, directional measures and auralization",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-07",
+        "DR-14"
+      ]
+    },
+    {
+      "id": "S19",
+      "title": "Authorized Soundvision/EASE-export source-provider adapter",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-04"
+      ]
+    },
+    {
+      "id": "S20",
+      "title": "Physical-boundary topology and frequency-dependent 3D candidate search",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-05",
+        "DR-14"
+      ]
+    },
+    {
+      "id": "S21",
+      "title": "Complex finite-surface and aperture response",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-03",
+        "DR-05",
+        "DR-14"
+      ]
+    },
+    {
+      "id": "S22",
+      "title": "Explicit finite-edge and mixed/higher-order diffraction",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-05",
+        "DR-14"
+      ]
+    },
+    {
+      "id": "S23",
+      "title": "Integrated refined-path engine and audience-map qualification",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-05",
+        "DR-14"
+      ]
+    },
+    {
+      "id": "U00",
+      "title": "Upstream base, contribution and provenance audit",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "U01",
+      "title": "Concrete architecture and optional outreach package",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "U02",
+      "title": "Maintain a modular, reviewable contribution series",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "U03",
+      "title": "Prepare the major-redesign submission package",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    },
+    {
+      "id": "U04",
+      "title": "Attempt the major upstream contribution and record outcome",
+      "ledger_state_at_review": "pending",
+      "areas": [
+        "DR-15"
+      ]
+    }
+  ],
+  "followup": {
+    "date": "2026-11-29",
+    "decision": "../decisions/0013-browser-project-lifecycle.md",
+    "scope": "Browser lifecycle implementation; native and scientific qualification unchanged"
+  },
+  "followups": [
+    {
+      "date": "2026-11-30",
+      "decision": "../decisions/0016-model-section-views.md",
+      "scope": "View-only Model sections; no native geometry or qualification promotion"
+    },
+    {
+      "date": "2026-12-01",
+      "decision": "../decisions/0023-browser-a07-completion.md",
+      "register": "2026-12-01-a07-browser-register.md",
+      "scope": "Browser design routes and representative states; no native/scientific/human/platform qualification promotion"
+    }
+  ],
+  "broader_calculation_review": {
+    "candidate": "WB-A07-C1",
+    "decision": "../decisions/0021-broader-calculation-workflow.md",
+    "walkthrough": "../calculation-workflow-demo.md",
+    "baseline_review": "2026-11-30-a07-baseline-review.md",
+    "evidence": "../../../../web-prototype-v2/qa/verification.json",
+    "scope": "Browser design fixtures; A07 and native/scientific/platform gates remain pending."
+  }
+}

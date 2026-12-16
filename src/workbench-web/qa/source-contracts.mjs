@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {File} from 'node:buffer';
+import {createHash,webcrypto} from 'node:crypto';
+import ts from 'typescript';
+globalThis.crypto ||= webcrypto;
+const files=['bands','source-model','source-import'],temporary=files.map(name=>'qa/.source-'+name+'.mjs'),checks=[];
+const pass=name=>{checks.push(name);console.log('PASS '+name)};
+for(let i=0;i<files.length;i++){
+ let code=ts.transpileModule(await fs.readFile('src/'+files[i]+'.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+ for(const name of files)code=code.replaceAll("'./"+name+"'","'./.source-"+name+".mjs'");await fs.writeFile(temporary[i],code);
+}
+try{
+ const M=await import('./.source-source-model.mjs?'+Date.now()),I=await import('./.source-source-import.mjs?'+Date.now()),B=(await import('./.source-bands.mjs')).THIRD_OCTAVE_BANDS;
+ const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
+ near(M.sumLevels(M.flatSourceSpectrum(90)),90);pass('Flat source spectrum preserves broadband sound power across 27 bands');
+ near(M.sumLevels([80,80]),80+10*Math.log10(2));pass('Broadband power uses energy addition rather than arithmetic dB averaging');
+ const shape=B.map((_,i)=>50+i),normal=M.normaliseSourceSpectrum(shape,100);near(M.sumLevels(normal),100);near(normal[10]-normal[2],shape[10]-shape[2]);pass('Setting total power preserves the spectral shape');
+ assert.equal(M.sumLevels([10,null]),null);assert.throws(()=>M.normaliseSourceSpectrum([10,null],90));pass('Incomplete spectra never acquire an invented broadband total');
+ const old={power:90},legacy=M.sourceData(old);near(M.sourceTotals(legacy).nominal,90);assert.ok(legacy.attenuation.every(v=>v===0));pass('Legacy scalar sources migrate without changing total power or adding attenuation');
+ near(M.sourceTotals({...legacy,trimDb:-3,attenuation:B.map(()=>6)}).effective,81);pass('Trim and attenuation apply in dB with the correct sign');
+ assert.ok(M.effectiveSourceSpectrum({...legacy,attenuation:B.map(()=>0)}).every((v,i)=>v===legacy.power[i]));pass('Zero attenuation means zero loss per band');
+ const native=await fs.readFile('../../src/isimpa/data_manager/appconfig.cpp','utf8'),coeff=native.match(/tempPonderation\[nbfreq\]=\{([^}]+)\}/)[1].split(',').map(v=>Number(v.replace(/f/g,'')));assert.deepEqual(M.SOURCE_A_WEIGHT,coeff);pass('A corrections match the checked-out native I-Simpa band table');
+ assert.throws(()=>M.validateSource({...legacy,delayMs:-1}));assert.throws(()=>M.validateSource({...legacy,attenuation:B.map(()=>-1)}));pass('Negative delay and negative attenuation are rejected');
+ for(const target of [[1,0,0],[0,1,0],[0,-1,0],[3,4,5]]){const rotation=M.aimSource([0,0,0],target,23),direction=M.sourceDirection(rotation),length=Math.hypot(...target);direction.forEach((v,i)=>near(v,target[i]/length));assert.equal(rotation[1],23)}pass('Aiming reaches axial and diagonal targets while preserving roll');
+ assert.throws(()=>M.aimSource([1,2,3],[1,2,3]));pass('Coincident aiming targets are rejected');
+ const csv='name,x,y,z,group,horizontal,vertical,roll,lw_db,delay_ms,trim_db,directivity\n"Front, left",10,20,30,Sound system / Front,90,-10,5,95,12,-3,omni\n';
+ const layout=I.parseSourceLayout(csv,'layout.csv','ft','ease');assert.equal(layout.sources[0].name,'Front, left');near(layout.sources[0].position[0],3.048);near(layout.sources[0].position[2],9.144);pass('CSV handles quoted labels and explicit unit conversion');
+ assert.deepEqual(layout.sources[0].rotation,[-10,5,-90]);near(M.sourceTotals(layout.sources[0].source).nominal,95);pass('CSV EASE angles convert to the workbench convention without mirroring coordinates');
+ const absent=I.parseSourceLayout('name,x,y,z\nUnknown level,1,2,3\n','missing.csv');assert.ok(absent.sources[0].source.power.every(v=>v===null));pass('Layout imports do not manufacture missing source power');
+ assert.throws(()=>I.parseSourceLayout('name,x,y,z\nBad,abc,0,0\n','bad.csv'));pass('Malformed coordinates fail before a layout can be committed');
+ const filter=Array(21).fill(-12).join(','),xld='"FileType","Loudspeakers"\r\n"Format",4.1\r\n"LengthUnit","m"\r\n"Label","Delay L"\r\n"Position",21.42,-7,11\r\n"Ver/Hor/Rot",-11.72,75,3\r\n"Speaker","Test GLL"\r\n"Delay/Align",12,250\r\n"dB 1m",'+filter+'\r\n"Phase",0\r\n"Watts",0\r\n';
+ await fs.mkdir('qa/fixtures',{recursive:true});await fs.writeFile('qa/fixtures/source-system.xld',xld);await fs.writeFile('qa/fixtures/source-layout.csv',csv);await fs.writeFile('qa/fixtures/source-spectrum.csv','frequency_hz,lw_db,attenuation_db\n125,70,0\n500,80,3\n4000,75,0\n');
+ const x=I.parseXld(xld,'system.xld'),e=x.sources[0],s=e.source;assert.deepEqual(e.position,[21.42,-7,11]);assert.deepEqual(e.rotation,[-11.72,3,-105]);pass('XLD 4.1 preserves coordinates and converts the documented EASE aiming zero');
+ near(s.delayMs,12.25);pass('XLD millisecond delay and microsecond alignment combine correctly');
+ assert.ok(s.power.every(v=>v===null));assert.equal(s.imported.modelName,'Test GLL');assert.equal(s.directivity,'balloon');pass('XLD model-relative levels stay separate from absolute Lw and retain unresolved speaker names');
+ assert.equal(s.attenuation[B.indexOf(100)],12);assert.equal(s.attenuation[B.indexOf(10000)],12);assert.equal(s.attenuation[B.indexOf(50)],null);pass('XLD relative gain becomes band loss only at its 21 supplied frequencies');
+ assert.ok(s.imported.raw.some(row=>row[0]==='Phase'));assert.ok(s.imported.raw.some(row=>row[0]==='Watts'));pass('Unapplied XLD fields remain captured for later integration');
+ assert.throws(()=>I.parseXld(xld.replace('"LengthUnit","m"','"LengthUnit","ft"'),'bad.xld'));assert.throws(()=>I.parseXld(xld.replace('"Format",4.1','"Format",4.2'),'bad.xld'));pass('Unsupported XLD versions and units are rejected explicitly');
+ assert.throws(()=>I.parseXld(xld.replace(filter,Array(21).fill(1).join(',')),'bad.xld'));pass('Positive XLD gain is rejected instead of misrepresented as attenuation');
+ const spectrum=I.parseSourceSpectrum('frequency_hz,lw_db,attenuation_db\n125,70,0\n500,80,3\n');assert.equal(spectrum.power[4],70);assert.equal(spectrum.power[5],null);assert.equal(spectrum.attenuation[10],3);pass('Spectrum imports preserve frequency identities and missing third-octave values');
+ assert.throws(()=>I.parseSourceSpectrum('frequency_hz,spl_1m\n125,80\n'));assert.throws(()=>I.parseSourceSpectrum('frequency_hz,lw_db\n125,70\n125,80\n'));pass('SPL columns and duplicate frequencies cannot masquerade as a valid Lw spectrum');
+ const xhn='"Frequency",1000,0\n'+Array.from({length:72},(_,i)=>'"'+i*5+'",'+Array(37).fill(-3).join(',')).join('\n');
+ await fs.writeFile('qa/fixtures/source-balloon.xhn',xhn);
+ const balloon=I.parseXhn(xhn);assert.deepEqual(balloon.frequencies,[1000]);assert.equal(balloon.rows.length,72);assert.equal(balloon.rows[0].values.length,37);pass('Native XHN balloon records preserve frequency and 5-degree angular samples');
+ assert.throws(()=>I.parseXhn(xhn.split('\n').slice(0,-1).join('\n')));assert.throws(()=>I.parseXhn(xhn+'\n"0",'+Array(37).fill(-3).join(',')));pass('Incomplete or duplicate XHN directions fail validation');
+ const bytes=Buffer.from('Synthetic opaque model fixture; not a real GLL');await fs.writeFile('qa/fixtures/pending-speaker.gll',bytes);const model=await I.readSourceModel(new File([bytes],'pending-speaker.gll'));assert.equal(model.status,'needs-reader');assert.equal(Buffer.from(model.dataBase64,'base64').toString(),bytes.toString());assert.equal(model.sha256,createHash('sha256').update(bytes).digest('hex'));pass('Opaque speaker files retain exact bytes and SHA-256 without claiming a decoder');
+ const direct=await I.readSourceModel(new File([xhn],'source-balloon.xhn'));assert.equal(direct.status,'decoded');assert.equal(direct.balloon.rows.length,72);pass('XHN files take the parsed-data path rather than the opaque model path');
+ const project={settings:{bands:[1000]},sourceModels:[direct]};assert.equal(M.sourceProblems({...e,source:{...legacy,directivity:'balloon',modelId:direct.id}},project).length,0);assert.ok(M.sourceProblems({...e,source:{...legacy,directivity:'balloon',modelId:model.id}},{...project,sourceModels:[model]}).some(v=>v.includes('native reader')));pass('Only usable model data can pass source preflight');
+ assert.ok(M.sourceProblems({...e,source:{...legacy,directivity:'balloon',modelId:direct.id}},{...project,settings:{bands:[500]}}).some(v=>v.includes('missing')));pass('Directivity frequency gaps remain unavailable instead of extrapolated');
+ const json=I.parseSourceLayout(JSON.stringify({sources:[{...e,source:legacy}],sourceModels:[]}), 'sources.json');assert.deepEqual(json.sources[0].source,legacy);pass('Source JSON preserves acoustic definitions on round trip');
+ await fs.writeFile('qa/source-contracts-results.json',JSON.stringify({passed:checks.length,checks},null,2)+'\n');
+}finally{await Promise.all(temporary.map(file=>fs.unlink(file)))}

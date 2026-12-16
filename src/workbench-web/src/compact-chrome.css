@@ -1,0 +1,360 @@
+.native-workbench > .workspace-bar.compact-workspace-bar {
+  height: 42px;
+  min-height: 42px;
+  flex: 0 0 42px;
+  padding: 0 10px;
+  gap: 12px;
+  white-space: nowrap;
+  position: relative;
+  z-index: 5;
+}
+.compact-workspace-bar .workspace-tabs {
+  flex-shrink: 0;
+}
+.compact-workspace-bar .workspace-tabs button {
+  padding: 0 12px;
+  font-size: 13px;
+}
+.compact-workspace-bar .document-title {
+  gap: 7px;
+  margin-left: auto;
+  justify-content: flex-end;
+  min-width: 0;
+  flex: 1;
+  font-size: 12px;
+}
+.compact-workspace-bar .native-title {
+  max-width: 320px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.compact-workspace-bar .editing-scenario-select {
+  max-width: 190px;
+  min-width: 80px;
+  height: 29px;
+  font-size: 12px;
+  padding: 3px 25px 3px 8px;
+  border-color: transparent;
+  background-color: transparent;
+}
+.compact-workspace-bar .editing-scenario-select:hover,
+.compact-workspace-bar .editing-scenario-select:focus {
+  border-color: var(--line);
+}
+.compact-workspace-bar .project-storage-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.compact-workspace-bar .workspace-context {
+  font-size: 11px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.compact-workspace-bar .workbench-activity {
+  height: 29px;
+  min-height: 29px;
+  font-size: 12px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.workbench-activity .activity-count {
+  font-size: 10px;
+  min-width: 16px;
+  text-align: center;
+  padding: 1px 3px;
+  background: var(--soft);
+  border-radius: 3px;
+}
+.workbench-activity-progress {
+  height: 2px !important;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  border: 0;
+  appearance: none;
+  background: var(--line);
+}
+.workbench-activity-progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.workbench-activity-progress::-webkit-progress-value {
+  background: var(--blue);
+}
+.workbench-activity-progress::-moz-progress-bar {
+  background: var(--blue);
+}
+.compact-application-menu {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.compact-application-menu > .button {
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  gap: 2px;
+  color: var(--blue);
+}
+.application-menu-categories {
+  width: 205px;
+}
+.application-menu-categories > button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.native-workbench > .command-ribbon {
+  height: 40px;
+  min-height: 40px;
+  flex: 0 0 40px;
+  padding: 0 10px;
+  gap: 0;
+  white-space: nowrap;
+}
+.native-workbench > .command-ribbon .button {
+  font-size: 12px;
+  min-height: 29px;
+  height: 29px;
+  padding: 4px 7px;
+  gap: 5px;
+}
+.native-workbench > .command-ribbon > .ribbon-group {
+  height: 27px;
+  padding: 0 8px;
+  gap: 2px;
+}
+.native-workbench > .command-ribbon > .ribbon-group:first-child {
+  padding-left: 0;
+}
+.native-workbench > .command-ribbon .filter-select {
+  font-size: 12px;
+  max-width: 120px;
+}
+.native-workbench .toolbar-overflow {
+  display: flex;
+  flex-shrink: 0;
+}
+.toolbar-overflow-menu {
+  width: 245px;
+  max-height: calc(100vh - 100px);
+  overflow: auto;
+}
+.toolbar-overflow-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.toolbar-overflow-menu > button > span {
+  flex: 1;
+  text-align: left;
+}
+.native-results-designed > .command-ribbon {
+  min-height: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  padding: 0 10px;
+}
+.native-results-designed .results-mode-bar {
+  height: 39px;
+  min-height: 39px;
+  flex-wrap: nowrap;
+  gap: 4px;
+  min-width: 0;
+  overflow: visible;
+}
+.native-results-designed .results-mode-bar .button {
+  height: 29px;
+  min-height: 29px;
+  font-size: 12px;
+  padding: 4px 7px;
+  white-space: nowrap;
+}
+.native-results-designed .results-mode-bar .results-toolbar-spacer {
+  min-width: 0;
+}
+.native-workbench > .native-message {
+  position: absolute;
+  bottom: 40px;
+  right: 18px;
+  left: auto;
+  top: auto;
+  width: max-content;
+  max-width: min(550px, calc(100% - 36px));
+  padding: 10px 12px;
+  border: 1px solid #cfe0d6;
+  border-radius: 5px;
+  box-shadow: 0 5px 18px #24445f16;
+  z-index: 100;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  line-height: 1.45;
+}
+.native-workbench > .native-message button {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.native-workbench > .native-error {
+  position: absolute;
+  top: 88px;
+  left: 18px;
+  right: 18px;
+  z-index: 160;
+  border: 1px solid #e6b6ac;
+  border-radius: 4px;
+  box-shadow: 0 5px 18px #24445f16;
+}
+@media (max-width: 1150px) {
+  .compact-workspace-bar .native-title {
+    max-width: 180px;
+  }
+  .compact-workspace-bar .editing-scenario-select {
+    max-width: 150px;
+  }
+  .compact-workspace-bar .project-storage-status span {
+    display: none;
+  }
+  .compact-workspace-bar .workspace-tabs button {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 1020px) {
+  .compact-workspace-bar .native-title {
+    max-width: 130px;
+  }
+  .compact-workspace-bar .document-title {
+    gap: 4px;
+  }
+  .compact-workspace-bar .workspace-context {
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .compact-workspace-bar .editing-scenario-select {
+    max-width: 135px;
+  }
+  .native-workbench > .command-ribbon > .ribbon-group {
+    padding: 0 5px;
+  }
+  .native-workbench > .command-ribbon .button {
+    padding-inline: 5px;
+  }
+}
+.native-workbench > .compact-workspace-bar .workspace-tabs {
+  height: 42px;
+  min-height: 42px;
+  border-bottom: 0;
+}
+.native-workbench[data-native-menus] > .command-ribbon,
+.native-workbench[data-native-menus]
+  .native-results-designed
+  > .command-ribbon {
+  height: 40px;
+  min-height: 40px;
+  flex: 0 0 40px;
+}
+.native-workbench > .compact-workspace-bar .workspace-tabs button {
+  height: 42px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-bottom: 0;
+}
+.application-menu-categories.main-menu {
+  display: block;
+}
+.native-workbench .native-activity-host,
+.native-workbench .native-materials-host {
+  top: 90px;
+  max-height: calc(100vh - 138px);
+}
+@media (max-width: 900px) {
+  .compact-workspace-bar .native-title,
+  .compact-workspace-bar .workbench-activity .activity-label {
+    display: none;
+  }
+  .compact-workspace-bar .editing-scenario-select {
+    max-width: 125px;
+  }
+  .native-workbench > .compact-workspace-bar .workspace-tabs button {
+    padding: 0 8px;
+  }
+  .native-workbench > .workspace-bar.compact-workspace-bar {
+    gap: 8px;
+  }
+}
+.viewport-toolbar.responsive-viewport-toolbar {
+  flex: 0 0 auto;
+  min-height: 38px;
+  height: auto;
+  flex-wrap: wrap;
+  overflow: visible;
+  padding: 4px 10px;
+  row-gap: 4px;
+  align-content: flex-start;
+}
+.responsive-viewport-toolbar .view-buttons {
+  height: 29px;
+  flex-shrink: 0;
+}
+.responsive-viewport-toolbar .view-buttons select {
+  width: 92px;
+  border: 0;
+  background-color: transparent;
+  font-size: 12px;
+  padding: 4px 22px 4px 5px;
+}
+.responsive-viewport-toolbar .viewport-options {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.responsive-viewport-toolbar .button {
+  font-size: 12px;
+  min-height: 27px;
+  height: 27px;
+  padding: 3px 6px;
+}
+.responsive-viewport-toolbar .navigation-tools {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.responsive-viewport-toolbar .navigation-tools > .button {
+  width: 25px;
+  min-width: 25px;
+  padding: 3px;
+}
+.responsive-viewport-toolbar .panel-inline-controls {
+  display: inline-flex;
+  gap: 2px;
+}
+.viewport-display-options {
+  display: grid;
+  gap: 9px;
+  padding: 7px 10px 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 5px;
+}
+.viewport-display-options label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  gap: 12px;
+}
+.viewport-display-options select {
+  width: 140px;
+  padding: 5px;
+  font-size: 12px;
+}

@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-02",
+  "scope": "First actual seven-listener Laboratori native study. No audience-map or convergence/scientific acceptance claim.",
+  "summary": {
+    "runId": "f3e541e0-5a7b-4976-9e1a-40e5dc16d7f4",
+    "state": "succeeded",
+    "listeners": 7,
+    "bands": 21,
+    "bandsHz": [
+      100.0,
+      125.0,
+      160.0,
+      200.0,
+      250.0,
+      315.0,
+      400.0,
+      500.0,
+      630.0,
+      800.0,
+      1000.0,
+      1250.0,
+      1600.0,
+      2000.0,
+      2500.0,
+      3150.0,
+      4000.0,
+      5000.0,
+      6300.0,
+      8000.0,
+      10000.0
+    ],
+    "durationS": 3,
+    "timeStepS": 0.005,
+    "particlesPerBand": 100000,
+    "computation": "Energetic",
+    "particleLossCount": 104,
+    "particlesTotal": 2100000,
+    "particleLossFraction": 4.9523809523809525e-05,
+    "metricStatuses": {
+      "edt": {
+        "available": 0,
+        "caution": 0,
+        "unavailable": 147
+      },
+      "t20": {
+        "available": 2,
+        "caution": 13,
+        "unavailable": 132
+      },
+      "t30": {
+        "available": 5,
+        "caution": 35,
+        "unavailable": 107
+      },
+      "c50": {
+        "available": 147,
+        "caution": 0,
+        "unavailable": 0
+      },
+      "c80": {
+        "available": 147,
+        "caution": 0,
+        "unavailable": 0
+      }
+    },
+    "mesh": {
+      "nodes": 986,
+      "tetrahedra": 3479,
+      "surfaceTriangles": 1586,
+      "volumeM3": 3672.0078259912784
+    },
+    "sourceOriginalSha256": "1f044ee71a824f30e91d2e06bd1c914bee110982156d0b3b0f8f6e4d8fe32ef4",
+    "savedCopySha256": "815717df89b1ffb09a99f3be3a54a720aa477b973d4779491b5b1377801190fe",
+    "recoveredExit": false
+  },
+  "run_directory": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/native-web/laboratori-study/runs/f3e541e0-5a7b-4976-9e1a-40e5dc16d7f4",
+  "source_sha256": {
+    "src/workbench/isimpa_workbench/referenced_directivity.py": "c784ae4a048e1d570a05fe68d862da19189193a8fccd4c3f0b3958199f7c9f36",
+    "src/workbench/isimpa_workbench/fresh_preparation.py": "54cd15537db25c05796d783a192509dd8cd169fb277697a2e054d2cbdaea7350",
+    "src/workbench/isimpa_workbench/native_edit.py": "f9b2126352e9a20aee4c11dc6c6b90e994c874c309096aa699a9506cccd673f8",
+    "src/lib_interface/input_output/directivity/directivityParser.cpp": "34a7f4dac53bb04f16a42868e0ec679fad8ab5745bfecfcd523cca14813f5824",
+    "src/lib_interface/input_output/directivity/directivityBalloon.cpp": "e7412ef1d83e26f87a17b30c3bac58b737fd42ffb7704fc11ad3366ba2dbbf89",
+    "tests/workbench/test_referenced_directivity.py": "e29cdab827815539d0875d100e25e975912291ec57efb1b843bf3108c643e830",
+    "Docs/redesign/decisions/0032-laboratori-native-study.md": "fcfccc2dddd14faaa7dcdd52eec6fb9f61e05b5512a995248cab07c106160f67",
+    "src/workbench/isimpa_workbench/native_http.py": "edf88a49eca64a7c40fe138c14449704d5d65a65f44c2dd49df0bec6de51ba17"
+  },
+  "executable_sha256": "b06325945dd122a87063eeb91503da190bdecedb7d2797fb3cd7cdfc62f908b7",
+  "input_hash": "73150a334938ffaeaa8836833a099681ac14bb048028e73d727a3decdd597519",
+  "source_asset_sha256": "d8b48287d88b00a3a05721370fab1cc8f7db4046a1c9abf9e1131691dcf188af",
+  "directivity_reference_checks": {
+    "samples": 56847,
+    "max_error_db": 4.76703e-09,
+    "periodic_seams": "passed"
+  },
+  "checks": {
+    "referenced_directivity_python": 6,
+    "fresh_native_regressions": 3,
+    "native_service_regressions": 9,
+    "cpp_suites": 2,
+    "save_reopen_original_preservation": 5,
+    "actual_native_browser": 6
+  },
+  "browser": {
+    "passed": 6,
+    "checks": [
+      "The current Laboratori geometry opens in the native Model workspace",
+      "The real MAN NORM NEW balloon and aiming vector are preserved rather than replaced with an omni source",
+      "The working method retains 21 bands, 100000 particles per band, 3 seconds and Energetic mode",
+      "The full saved run displays seven receivers and 21 actual bands, with only the captured Echogram output",
+      "Broadband aggregation and real Schroeder/parameter inspection work for the theatre",
+      "CSV export contains the actual 21-band combined response with units and capture metadata"
+    ],
+    "errors": [],
+    "url": "http://127.0.0.1:4190/?native=1",
+    "scope": "Actual seven-listener Laboratori study; display/selection only during browser review."
+  },
+  "reopen": {
+    "passed": 5,
+    "checks": [
+      "Saved copy reopens with its referenced directional source",
+      "Both pilot and full-band native runs survive reopen as confirmed successes",
+      "All seven 21-band receiver responses survive reopen",
+      "4200 reopened 1 kHz samples exactly match the saved native binary files",
+      "Original Laboratori project remains byte-identical"
+    ]
+  },
+  "limitations": [
+    "Many decay fits fail the current linearity guard; not final RT evidence",
+    "104 mesh/loop particle losses (0.00495% by count), energy-weighted error not bounded",
+    "Audience domains currently represented by a separate approved point-grid project; not simulated here",
+    "No binaural/EARS or EASE-solver equivalence claim"
+  ],
+  "preview": {
+    "url": "http://127.0.0.1:4191/?native=1",
+    "safari_title_verified": "I-Simpa \u00b7 Workbench Prototype 02",
+    "successful_runs_preserved": 2,
+    "reason_for_port_change": "WebKit blocks port 4190 (ManageSieve)",
+    "source": "https://github.com/WebKit/WebKit/blob/main/Source/WTF/wtf/URL.cpp",
+    "port_guard_checks": 6
+  }
+}

@@ -1,0 +1,418 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Europe/Madrid",
+  "browserAcceptanceReady": true,
+  "completeChecklist": false,
+  "step1Complete": false,
+  "humanAccepted": false,
+  "approvedFeatureRemovals": 0,
+  "requiredFamilies": 35,
+  "requiredCases": 246,
+  "guidedSessions": 13,
+  "url": "http://127.0.0.1:4199/?native=1",
+  "frontendSha256": "ba33d0cd5f269ae10823f77601edac694e837c488aff258d3f0c93617abcfc31",
+  "backendSha256": "c4591fe60f9891290f7156283f7b36aaa8125b95f21848290889f425b55d3762",
+  "schemaSha256": "596ecd64148464d1390591f99d5f3f214e6ef0427a59895c5d1eb060bba38992",
+  "cleanHandoff": {
+    "name": "Human acceptance study",
+    "projectId": "dbfd5456-648e-4b52-a43c-8b554ca0dfa0",
+    "scenarioId": "6c0f38fd-2d0f-466a-bbde-d7ff5b3a1f81",
+    "dirty": true,
+    "originalSha256": "38987d0779140964bef534aef28cf7298ed702ec1acd2cfbdcd358d3f945262c",
+    "geometryHash": "9d3bee69c0079506af5569bd2d6eeebf1646f87d4e9786c58049390c2650b3fd",
+    "inputsSha256": "e901b485a0b872b1b33e1d76c44576fdfa5b1e9242c872fef1f4f8297e91e177",
+    "runIds": [
+      "d3309ce4-3ec6-49b9-94ba-2a93b28bee60",
+      "2063f53d-fbd7-49a3-854e-0763577f44c8",
+      "50066117-a127-4aba-a9ce-b0c59a792030",
+      "bd4413b4-51d9-4057-875e-681a04252913",
+      "4fb106a1-a159-4948-880f-aa402d44b0c5"
+    ],
+    "runStates": [
+      [
+        "d3309ce4-3ec6-49b9-94ba-2a93b28bee60",
+        "succeeded"
+      ],
+      [
+        "2063f53d-fbd7-49a3-854e-0763577f44c8",
+        "succeeded"
+      ],
+      [
+        "50066117-a127-4aba-a9ce-b0c59a792030",
+        "succeeded"
+      ],
+      [
+        "bd4413b4-51d9-4057-875e-681a04252913",
+        "succeeded"
+      ],
+      [
+        "4fb106a1-a159-4948-880f-aa402d44b0c5",
+        "succeeded"
+      ]
+    ],
+    "selected": [
+      "af7a4d3a-a4e5-4e56-9b97-92a2956cb581"
+    ],
+    "areas": [
+      [
+        "c391a831-b67a-4557-a6fc-d60c1e04298d",
+        80
+      ],
+      [
+        "624684c9-a23f-4d4e-8704-4e9ae7aaa2d5",
+        80
+      ],
+      [
+        "af7a4d3a-a4e5-4e56-9b97-92a2956cb581",
+        30
+      ],
+      [
+        "00a8d9e2-5cc5-43bb-8261-6fbaf56f836e",
+        30
+      ],
+      [
+        "cb775329-c98c-4d50-8b4c-191d802edc27",
+        24
+      ],
+      [
+        "5b8e6b6d-b534-4df0-a881-20fc4788189e",
+        24
+      ],
+      [
+        "506b8c2e-c7cd-4b25-956b-426474a83951",
+        null
+      ],
+      [
+        "56452f63-079f-425e-a250-55ad2293e91d",
+        null
+      ],
+      [
+        "256caea0-25e3-4f71-bcfd-46c8b9c859f6",
+        null
+      ],
+      [
+        "b2f5ffd3-0451-4f4a-9b5c-ec6277d73e56",
+        null
+      ],
+      [
+        "d481bbe1-a8b2-4660-b48d-4ef690f05d78",
+        null
+      ],
+      [
+        "5c8d7471-d5c2-4342-9e0d-276f4e0c3558",
+        null
+      ],
+      [
+        "bc4ab72a-1f31-4ae5-8c6a-9a494c7b5e25",
+        null
+      ]
+    ],
+    "frontendSha256": "ba33d0cd5f269ae10823f77601edac694e837c488aff258d3f0c93617abcfc31",
+    "backendSha256": "c4591fe60f9891290f7156283f7b36aaa8125b95f21848290889f425b55d3762",
+    "schemaSha256": "596ecd64148464d1390591f99d5f3f214e6ef0427a59895c5d1eb060bba38992",
+    "preserved": true,
+    "derivedAreaCorrections": 7,
+    "storage": "I-Simpa/build/native-web/human-acceptance-ready",
+    "frontend": "web-prototype-v2/dist-empty-selection/index.html"
+  },
+  "automatedRegression": {
+    "tests": 45,
+    "passed": true,
+    "artifact": "I-Simpa/build/native-web/html-baseline-final-tests.log",
+    "scope": "Targeted backend/contract regression suite for the HTML baseline repairs; the older full suite remains historical evidence."
+  },
+  "finalDeltaRegression": {
+    "tests": 1,
+    "passed": true,
+    "artifact": "I-Simpa/build/native-web/html-baseline-panel-test.log",
+    "scope": "Additional internal-panel exposure check; independent of the 45-test run."
+  },
+  "finalReplayPathGuard": {
+    "tests": 1,
+    "passed": true,
+    "artifact": "../../../build/native-web/acceptance-final-replay-paths.log",
+    "scope": "Final configuration/output-path replay guard plus full real retry/reopen lifecycle"
+  },
+  "browserChecks": {
+    "html-baseline-regressions": {
+      "passed": 13,
+      "artifact": "Native workflow review/HTML baseline regression review 2026-12-05/results.json",
+      "scope": "13 interaction regression checks pass after repairs/retests. The final change restores the original single-space visibility rule and has two final-build checks; focused DOM-driven Safari checks also use that final build. This is scoped incremental evidence, not a full 246-case acceptance or one uninterrupted full legacy protocol on the final hash. OS file pickers, physical gestures/devices and installed-host/scientific gates remain separate."
+    }
+  },
+  "browserCheckCount": 13,
+  "inventory": {
+    "passed": true,
+    "families": 35,
+    "sourceFiles": 125,
+    "registeredDeclarations": 273,
+    "dynamicRegistrationsNeedingRuntimeReview": 10,
+    "approvedRemovals": 0,
+    "stockGuiQualification": "not_run",
+    "inventorySha256": "3d9f57a7fcd21ff0849bcb415cfbdcaa355be1b54784d94077dc2848dc6d94c3"
+  },
+  "planChecks": 787,
+  "fixture": {
+    "gate": "human-acceptance-fixture.json",
+    "allSuppliedFileHashesVerified": true,
+    "realFreshRun": "50066117-a127-4aba-a9ce-b0c59a792030"
+  },
+  "protectedPreviews": {
+    "4191": {
+      "inputPropertiesUnchanged": true,
+      "retainedRunIds": true,
+      "runs": 11,
+      "dirty": true
+    },
+    "4196": {
+      "inputPropertiesUnchanged": true,
+      "retainedRunIds": true,
+      "runs": 13,
+      "dirty": false
+    }
+  },
+  "desktopPackagingStarted": false,
+  "remainingRequiredWork": [
+    "Validated current-standard EN STI and broader scientific/measurement validation",
+    "Complete legacy preprocessing/debug equivalence and complex-geometry qualification",
+    "Legacy GUI-toolkit/custom-element extension migration and installed OS integrations",
+    "Physical input/window/monitor/codec tests, broad exporter/large-study qualification and stock-versus-new human observations",
+    "Complete Safari protocol, including OS file picker, save/reopen and material-interpolation follow-up; current Safari coverage is partial."
+  ],
+  "acceptanceProtocol": "../acceptance/human-acceptance.md",
+  "decision": "../decisions/0047-html-baseline-regression-repair.md",
+  "workspaceGuide": "../../../../Native workflow review/Human acceptance/START.html",
+  "screenshots": "../../../../Native workflow review/HTML baseline regression review 2026-12-05/review.html",
+  "selfReview": {
+    "complete13SessionFinalBuildWalkthrough": false,
+    "complete13SessionBrowserProtocol": false,
+    "meaning": "13 interaction regression checks pass after repairs/retests. The final change restores the original single-space visibility rule and has two final-build checks; focused DOM-driven Safari checks also use that final build. This is scoped incremental evidence, not a full 246-case acceptance or one uninterrupted full legacy protocol on the final hash. OS file pickers, physical gestures/devices and installed-host/scientific gates remain separate.",
+    "latestBaselineRegressionAudit": "html-baseline-regressions.json",
+    "finalBuildSafariWalkthrough": "Focused DOM-driven checks passed; full protocol/OS/physical tests pending",
+    "fullHumanAcceptance": "pending"
+  },
+  "historicalEvidence20261203": {
+    "automatedRegression": {
+      "tests": 243,
+      "failures": [],
+      "errors": [],
+      "seconds": 632.276,
+      "passed": true
+    },
+    "finalDeltaRegression": {
+      "tests": 44,
+      "passed": true,
+      "artifact": "../../../build/native-web/acceptance-final-job-persistence.log",
+      "scope": "After final run-modified/save-state tracking; includes native scenarios, authoring, retry and portable persistence"
+    },
+    "finalReplayPathGuard": {
+      "tests": 1,
+      "passed": true,
+      "artifact": "../../../build/native-web/acceptance-final-replay-paths.log",
+      "scope": "Final configuration/output-path replay guard plus full real retry/reopen lifecycle"
+    },
+    "browserChecks": {
+      "human-acceptance-review": {
+        "passed": 6,
+        "checks": [
+          "All 246 retained cases are recordable; exported observations remain unaccepted and reset works",
+          "Properties docks on either side while keeping its selected object",
+          "Language changes use real catalogs and preserve machine values and object identities",
+          "Actual classical room values appear in Results with linear units and a scalar spectrum",
+          "Derived C50 maps load their actual values and remain selected after document refresh",
+          "Human acceptance export is tied to both build hashes and never inferred from automated checks"
+        ],
+        "artifact": "web-prototype-v2/qa/human-acceptance-review-results.json",
+        "sha256": "5e3cfea5782d4cbdd2b47b358a05bb1a18301fe7e1785ebc96f2a481250c4d4b"
+      },
+      "human-acceptance-specialists": {
+        "passed": 2,
+        "checks": [
+          "A real historical table can be independently copied and edited without changing original bytes",
+          "Actual CSBIN time bins render in 3D and export displayed video frames with a source-checksum sidecar"
+        ],
+        "artifact": "web-prototype-v2/qa/human-acceptance-specialists-results.json",
+        "sha256": "f8e29cb20d6c3a1c16120ffafca7607f232b8dd4ec3bee4ef8859f56d8d30a36"
+      },
+      "human-acceptance-jobs": {
+        "passed": 3,
+        "checks": [
+          "Calculations starts a real captured-input retry with a new run ID and the same physical input hash",
+          "Per-run logs export captured identity and actual process output",
+          "Archive hides only the selected run and the history control restores it"
+        ],
+        "artifact": "web-prototype-v2/qa/human-acceptance-jobs-results.json",
+        "sha256": "32fb0e70d6db31f767df0872781aa187462b0c012f0d271ddb1536d52eca5d38"
+      }
+    },
+    "browserCheckCount": 11,
+    "cleanHandoff": {
+      "runs": 3,
+      "dirty": false,
+      "context": {
+        "documentId": "42656c3a-13a6-4460-8896-382f7aa575a3",
+        "projectId": "dbfd5456-648e-4b52-a43c-8b554ca0dfa0",
+        "revision": 0,
+        "scenarioId": "f3dc760a-0e23-56cf-bf55-9d2281423276"
+      },
+      "frontendSha256": "f7b7e07e9deee250fb416baceef7d5114d9f366b0af6c6c4dc9f169bf951b8b5",
+      "backendSha256": "1f0cececec14543d59a03091224dbf5a35e2e66ce38aeb2784be23eea588bb88",
+      "schemaSha256": "dbb5e08d82c38f875faf4c0ab82c4516477f95aad45594db8d34280565fd0a6b",
+      "solversLaunchedForReopen": 0
+    }
+  },
+  "screenshotsCount": 17,
+  "finalLiveUiSmoke": {
+    "passed": true,
+    "url": "http://127.0.0.1:4199/?native=1",
+    "entries": [
+      {
+        "command": "open",
+        "label": "Open project\u2026",
+        "disabled": false
+      }
+    ]
+  },
+  "previousAcceptanceReviewBuild": {
+    "frontendSha256": "e72889a0c8c1182772959d99b4a937808212a4b8965623e57b4e67e39848c50c",
+    "backendSha256": "435ffdbb0b55abfe514062e45281a0a780bdc5be7a48b7893b81d60afb5863f6",
+    "schemaSha256": "81b5f2d51e51653434b5e98e41ca4a804711e34cc1251ff69c04144d1abf5104",
+    "browserCheckCount": 61,
+    "browserChecks": {
+      "H01": {
+        "passed": 2,
+        "blocked": 0,
+        "artifact": "Native workflow review/Human acceptance/Agent review 2026-12-04/H01-results.json"
+      },
+      "H02": {
+        "passed": 4,
+        "blocked": 0,
+        "artifact": "Native workflow review/Human acceptance/Agent review 2026-12-04/H02-results.json"
+      },
+      "H03": {
+        "passed": 6,
+        "blocked": 0,
+        "artifact": "Native workflow review/Human acceptance/Agent review 2026-12-04/H03-results.json"
+      },
+      "H04": {
+        "passed": 4,
+        "blocked": 0,
+        "artifact": "Native workflow review/Human acceptance/Agent review 2026-12-04/H04-results.json"
+      },
+      "H05": {
+        "passed": 6,
+        "blocked": 0,
+        "artifact": "Native workflow review/Human acceptance/Agent review 2026-12-04/H05-results.json"
+      },
+      "H06": {
+        "passed": 5,
+        "blocked": 0,
+        "artifact": "Native workflow review/Human acceptance/Agent review 2026-12-04/H06-results.json"
+      },
+      "H07": {
+        "passed": 4,
+        "blocked": 0,
+        "artifact": "Native workflow review/Human acceptance/Agent review 2026-12-04/H07-results.json"
+      },
+      "H08": {
+        "passed": 5,
+        "blocked": 0,
+        "artifact": "Native workflow review/Human acceptance/Agent review 2026-12-04/H08-results.json"
+      },
+      "H09": {
+        "passed": 4,
+        "blocked": 0,
+        "artifact": "Native workflow review/Human acceptance/Agent review 2026-12-04/H09-results.json"
+      },
+      "H10": {
+        "passed": 5,
+        "blocked": 0,
+        "artifact": "Native workflow review/Human acceptance/Agent review 2026-12-04/H10-results.json"
+      },
+      "H11": {
+        "passed": 6,
+        "blocked": 0,
+        "artifact": "Native workflow review/Human acceptance/Agent review 2026-12-04/H11-results.json"
+      },
+      "H12": {
+        "passed": 5,
+        "blocked": 0,
+        "artifact": "Native workflow review/Human acceptance/Agent review 2026-12-04/H12-results.json"
+      },
+      "H13": {
+        "passed": 5,
+        "blocked": 1,
+        "artifact": "Native workflow review/Human acceptance/Agent review 2026-12-04/H13-results.json"
+      }
+    },
+    "selfReview": {
+      "complete13SessionBrowserProtocol": true,
+      "complete13SessionFinalBuildWalkthrough": false,
+      "browserObservations": 61,
+      "meaning": "Agent browser actions on isolated copies, including repeated checks after fixes. This is an incremental review, not one uninterrupted walkthrough of every action on the final hash. Build identities are retained; not every required preservation case or installed platform passed.",
+      "finalBuildDeltaSmoke": {
+        "passed": true,
+        "frontendSha256": "e72889a0c8c1182772959d99b4a937808212a4b8965623e57b4e67e39848c50c",
+        "backendSha256": "435ffdbb0b55abfe514062e45281a0a780bdc5be7a48b7893b81d60afb5863f6",
+        "checks": [
+          "Stored receiver-link identity preloads on reopening; Undo restores physical inputs",
+          [
+            {
+              "id": "open",
+              "label": "Open project\u2026",
+              "disabled": false
+            }
+          ],
+          {
+            "meshTriangles": 10716,
+            "provenanceKeys": [
+              "nodes",
+              "tetrahedra",
+              "surfaceTriangles",
+              "volumeM3",
+              "sourceFaceIndices",
+              "strategy",
+              "acousticSolversLaunched",
+              "mesherSha256",
+              "settings"
+            ],
+            "file": "/Users/jordialbaredafortuny/Desktop/iSimpa/web-prototype-v2/qa/walkthrough-20261204/mesh-preparation.json"
+          }
+        ]
+      },
+      "finalBuildSafariWalkthrough": "partial; not qualified",
+      "safariEvidence": "Native workflow review/Human acceptance/Agent review 2026-12-04/review.json",
+      "fullHumanAcceptance": "pending"
+    }
+  },
+  "latestRegressionVerification": {
+    "gate": "html-baseline-regressions.json",
+    "backendTests": 45,
+    "additionalPanelExposureTest": 1,
+    "browserChecks": 13,
+    "finalDeltaChecks": 2,
+    "focusedSafariChecks": 3
+  },
+  "previousAutomatedRegressionEvidence": {
+    "tests": 248,
+    "failures": [],
+    "errors": [],
+    "seconds": 655.915,
+    "passed": true,
+    "artifact": "I-Simpa/build/native-web/walkthrough-final-regression.json",
+    "scope": "Full run before final bounded mesh-report and presentation fixes; those have separate delta checks."
+  },
+  "previousDeltaRegressionEvidence": {
+    "tests": 26,
+    "passed": true,
+    "artifact": "I-Simpa/build/native-web/walkthrough-final-delta-tests.log",
+    "additionalMeshReportRegression": {
+      "tests": 1,
+      "passed": true,
+      "artifact": "I-Simpa/build/native-web/walkthrough-mesh-report-tests.log"
+    }
+  },
+  "previousBaselineFrontendSha256": "f7d812442124fc204a8534b61a748133bdd7e3693b54859c827772e1d0940822",
+  "latestWallSelectionFix": "native-wall-picking.json",
+  "latestEmptySpaceSelectionFix": "empty-space-selection.json"
+}

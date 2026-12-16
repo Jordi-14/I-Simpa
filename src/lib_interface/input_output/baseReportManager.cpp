@@ -48,7 +48,8 @@ void ExportTouteBande(formatRSBIN::t_ExchangeData& mainData,std::vector<r_Surf*>
 			if(divBySurface)
 				aireSubRecepteurS=GetAireTriangle(tabRecepteurS[idRs]->faces[idFace].sommets[0],tabRecepteurS[idRs]->faces[idFace].sommets[1],tabRecepteurS[idRs]->faces[idFace].sommets[2]);
 			mainData.tabRs[idRs].dataFaces[idFace].dataFace.nbRecords=0;
-			memcpy(&mainData.tabRs[idRs].dataFaces[idFace].dataFace.sommetsIndex,&tabRecepteurS[idRs]->faces[idFace].indiceSommets,sizeof(ivec3));
+			// ivec3 uses long on LP64, whereas the file stores exactly three int32 values.
+			for (int axis=0; axis<3; ++axis) mainData.tabRs[idRs].dataFaces[idFace].dataFace.sommetsIndex[axis] = static_cast<Intb>(tabRecepteurS[idRs]->faces[idFace].indiceSommets[axis]);
 			for(int idTimeStep=0;idTimeStep<mainData.nbTimeStep;idTimeStep++)
 			{
 				bool somethingRecordedAtThisTimeStep=false;
@@ -112,7 +113,8 @@ void ExportSimpleBande(formatRSBIN::t_ExchangeData& mainData,std::vector<r_Surf*
 			if(divBySurface)
 				aireSubRecepteurS=GetAireTriangle(tabRecepteurS[idRs]->faces[idFace].sommets[0],tabRecepteurS[idRs]->faces[idFace].sommets[1],tabRecepteurS[idRs]->faces[idFace].sommets[2]);
 			mainData.tabRs[idRs].dataFaces[idFace].dataFace.nbRecords=0;
-			memcpy(&mainData.tabRs[idRs].dataFaces[idFace].dataFace.sommetsIndex,&tabRecepteurS[idRs]->faces[idFace].indiceSommets,sizeof(ivec3));
+			// ivec3 uses long on LP64, whereas the file stores exactly three int32 values.
+			for (int axis=0; axis<3; ++axis) mainData.tabRs[idRs].dataFaces[idFace].dataFace.sommetsIndex[axis] = static_cast<Intb>(tabRecepteurS[idRs]->faces[idFace].indiceSommets[axis]);
 			for(int idTimeStep=0;idTimeStep<mainData.nbTimeStep;idTimeStep++)
 			{
 				if(tabRecepteurS[idRs]->faces[idFace].energieRecu[idfreq][idTimeStep]!=0)
@@ -219,11 +221,15 @@ void BaseReportManager::SauveRecepteursSurfaciquesCoupe(stringClass rootFolder,s
 	mainData.tabNodesSize=0;
 	for(std::vector<r_SurfCut*>::iterator itrs=tabRecepteurS.begin();itrs!=tabRecepteurS.end();itrs++)
 	{
-		mainData.tabNodesSize+=((**itrs).nbcols+1)*((**itrs).nbrows+1);
+		if((*itrs)->polygonAware) {
+			for(const auto& cell:(*itrs)->polygonCells)mainData.tabNodesSize+=cell.triangles.size()*3;
+		} else mainData.tabNodesSize+=((**itrs).nbcols+1)*((**itrs).nbrows+1);
 	}
 	mainData.tabRsSize=tabRecepteurS.size();
 	mainData.tabNodes=new t_nodesPosition[mainData.tabNodesSize];
 	mainData.tabRs = new t_ExchangeData_Recepteurs[mainData.tabRsSize];
+	// Unused name bytes must not serialize uninitialized heap contents.
+	for(uentier i=0;i<mainData.tabRsSize;++i)memset(mainData.tabRs[i].dataRec.recepteurSName,0,STRING_SIZE);
 	//Ajout des noeuds et des recepteurs surfacique
 	uentier nodecount=0;
 	uentier idRs=0;
@@ -232,6 +238,33 @@ void BaseReportManager::SauveRecepteursSurfaciquesCoupe(stringClass rootFolder,s
 		vec3 Bvert=(**itrs).Bvert;
 		vec3 BC=(**itrs).Cvert-Bvert;
 		vec3 BA=(**itrs).Avert-Bvert;
+		if((*itrs)->polygonAware) {
+			auto& receiver=**itrs;size_t faceCount=0;
+			for(const auto& cell:receiver.polygonCells)faceCount+=cell.triangles.size();
+			auto& output=mainData.tabRs[idRs];output.dataRec.xmlIndex=receiver.idRecepteurS;
+			output.dataRec.quantFaces=faceCount;receiver.name.copy(output.dataRec.recepteurSName,STRING_SIZE-1);
+			output.dataFaces=new t_ExchangeData_Face[faceCount];size_t faceIndex=0;
+			for(uentier row=0;row<receiver.nbrows;++row)for(uentier col=0;col<receiver.nbcols;++col) {
+				const auto& cell=receiver.polygonCells[row*receiver.nbcols+col];
+				if(cell.triangles.empty())continue;
+				std::vector<t_faceValue> records;
+				for(int tick=0;tick<mainData.nbTimeStep;++tick) {
+					t_cell energy=0;
+					if(allfreq) { for(uentier f=0;f<receiver.nbfreq;++f)if(!receiver.data[f].empty())energy+=receiver.data[f][row][col][tick]; }
+					else energy=receiver.data[idfreq][row][col][tick];
+					if(energy!=0) { t_faceValue record;record.timeStep=tick;record.energy=energy/(divBySurface?cell.area:1.);records.push_back(record); }
+				}
+				for(const auto& triangle:cell.triangles) {
+					auto& face=output.dataFaces[faceIndex++];face.dataFace.nbRecords=records.size();face.tabTimeStep=new t_faceValue[records.size()];
+					for(size_t i=0;i<records.size();++i)face.tabTimeStep[i]=records[i];
+					for(int vertex=0;vertex<3;++vertex) {
+						vec3 point=Bvert+BC*(decimal)triangle.u[vertex]+BA*(decimal)triangle.v[vertex];
+						memcpy(mainData.tabNodes[nodecount].node,point,sizeof(vec3));face.dataFace.sommetsIndex[vertex]=nodecount++;
+					}
+				}
+			}
+			++idRs;continue;
+		}
 		vec3 stepU=BC/BC.length()*(**itrs).UCellSize;
 		vec3 stepV=BA/BA.length()*(**itrs).VCellSize;
 		uentier nbvertrow=(**itrs).nbrows+1;
@@ -264,9 +297,9 @@ void BaseReportManager::SauveRecepteursSurfaciquesCoupe(stringClass rootFolder,s
 				mainData.tabRs[idRs].dataFaces[idFace].dataFace.nbRecords=0;
 				//Indices de sommets
 				ivec3 sommetstri1(nodecount+(idcol+1+(idrow*nbvertcol)),nodecount+(idcol+(idrow*nbvertcol)),nodecount+(idcol+((idrow+1)*nbvertcol)));
-				memcpy(mainData.tabRs[idRs].dataFaces[idFace].dataFace.sommetsIndex,sommetstri1,sizeof(ivec3));
+				for (int axis=0; axis<3; ++axis) mainData.tabRs[idRs].dataFaces[idFace].dataFace.sommetsIndex[axis] = static_cast<Intb>(sommetstri1[axis]);
 				sommetstri1.set(sommetstri1.a,sommetstri1.c,nodecount+(idcol+1+((idrow+1)*nbvertcol)));
-				memcpy(mainData.tabRs[idRs].dataFaces[idFace+1].dataFace.sommetsIndex,sommetstri1,sizeof(ivec3));
+				for (int axis=0; axis<3; ++axis) mainData.tabRs[idRs].dataFaces[idFace+1].dataFace.sommetsIndex[axis] = static_cast<Intb>(sommetstri1[axis]);
 				//Valeurs de la surface
 				for(int idTimeStep=0;idTimeStep<mainData.nbTimeStep;idTimeStep++)
 				{

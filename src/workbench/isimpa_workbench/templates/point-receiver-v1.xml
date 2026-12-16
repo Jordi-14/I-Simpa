@@ -1,0 +1,197 @@
+<?xml version='1.0' encoding='utf-8'?>
+<recepteurp name="Receiver 1" eid="8" wxid="1473" exp="1">
+          <position name="pos_recepteur" eid="22" wxid="1474" label="Position" ex="1">
+            <p name="x" eid="25" label="x" ex="1" value="1" pr="6" wxid="1475" />
+            <p name="y" eid="25" label="y" ex="1" value="1" pr="6" wxid="1476" />
+            <p name="z" eid="25" label="z" ex="1" value="1.8" pr="6" wxid="1477" />
+          </position>
+          <position name="direction_dot" eid="22" wxid="1478" label="Orientation point">
+            <p name="x" eid="25" label="x" value="0" pr="6" wxid="1479" />
+            <p name="y" eid="25" label="y" value="0" pr="6" wxid="1480" />
+            <p name="z" eid="25" label="z" value="0" pr="6" wxid="1481" />
+          </position>
+          <prop name="Properties" eid="9" wxid="1482">
+            <p name="typereception" eid="23" label="Directivity" nb="1" choice="0" wxid="1483">
+              <enumeration id="0" value="Omnidirectional" />
+            </p>
+            <p name="w" eid="25" label="Direction Z" ex="1" value="-0.786334" pr="2" wxid="1484" />
+            <p name="v" eid="25" label="Direction Y" ex="1" value="-0.436852" pr="2" wxid="1485" />
+            <p name="u" eid="25" label="Direction X" ex="1" value="-0.436852" pr="2" wxid="1486" />
+            <p name="description" eid="20" label="Description" textValue="" wxid="1487" />
+          </prop>
+          <rendu name="Display" eid="10" wxid="1488">
+            <p name="couleur" eid="21" label="Color" r="0" g="255" b="0" wxid="1489" />
+            <p name="showlabel" eid="26" label="Show name" value="1" wxid="1490" />
+          </rendu>
+          <spectre name="Background noise" eid="49" wxid="1491" idspectre="0" typespectre="45">
+            <p name="cumul" eid="50" wxid="1492" label="Global">
+              <p name="db" eid="25" readonly="1" label="dB" value="0" pr="2" wxid="1493" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="0" pr="2" wxid="1494" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1495" />
+              <p name="lw" eid="25" label="Lw" value="0" pr="2" wxid="1496" />
+            </p>
+            <p name="50" eid="103" wxid="1497" label="50 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1498" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-30.2" pr="2" wxid="1499" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1500" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1501" />
+            </p>
+            <p name="63" eid="103" wxid="1502" label="63 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1503" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-26.2" pr="2" wxid="1504" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1505" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1506" />
+            </p>
+            <p name="80" eid="103" wxid="1507" label="80 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1508" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-22.5" pr="2" wxid="1509" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1510" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1511" />
+            </p>
+            <p name="100" eid="103" wxid="1512" label="100 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1513" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-19.1" pr="2" wxid="1514" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1515" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1516" />
+            </p>
+            <p name="125" eid="103" wxid="1517" label="125 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1518" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-16.1" pr="2" wxid="1519" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1520" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1521" />
+            </p>
+            <p name="160" eid="103" wxid="1522" label="160 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1523" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-13.4" pr="2" wxid="1524" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1525" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1526" />
+            </p>
+            <p name="200" eid="103" wxid="1527" label="200 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1528" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-10.9" pr="2" wxid="1529" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1530" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1531" />
+            </p>
+            <p name="250" eid="103" wxid="1532" label="250 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1533" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-8.6" pr="2" wxid="1534" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1535" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1536" />
+            </p>
+            <p name="315" eid="103" wxid="1537" label="315 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1538" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-6.6" pr="2" wxid="1539" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1540" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1541" />
+            </p>
+            <p name="400" eid="103" wxid="1542" label="400 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1543" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-4.8" pr="2" wxid="1544" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1545" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1546" />
+            </p>
+            <p name="500" eid="103" wxid="1547" label="500 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1548" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-3.2" pr="2" wxid="1549" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1550" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1551" />
+            </p>
+            <p name="630" eid="103" wxid="1552" label="630 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1553" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-1.9" pr="2" wxid="1554" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1555" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1556" />
+            </p>
+            <p name="800" eid="103" wxid="1557" label="800 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1558" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-0.8" pr="2" wxid="1559" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1560" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1561" />
+            </p>
+            <p name="1000" eid="103" wxid="1562" label="1000 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1563" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="0" pr="2" wxid="1564" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1565" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1566" />
+            </p>
+            <p name="1250" eid="103" wxid="1567" label="1250 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1568" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="0.6" pr="2" wxid="1569" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1570" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1571" />
+            </p>
+            <p name="1600" eid="103" wxid="1572" label="1600 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1573" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="1" pr="2" wxid="1574" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1575" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1576" />
+            </p>
+            <p name="2000" eid="103" wxid="1577" label="2000 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1578" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="1.2" pr="2" wxid="1579" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1580" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1581" />
+            </p>
+            <p name="2500" eid="103" wxid="1582" label="2500 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1583" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="1.3" pr="2" wxid="1584" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1585" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1586" />
+            </p>
+            <p name="3150" eid="103" wxid="1587" label="3150 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1588" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="1.2" pr="2" wxid="1589" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1590" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1591" />
+            </p>
+            <p name="4000" eid="103" wxid="1592" label="4000 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1593" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="1" pr="2" wxid="1594" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1595" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1596" />
+            </p>
+            <p name="5000" eid="103" wxid="1597" label="5000 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1598" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="0.5" pr="2" wxid="1599" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1600" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1601" />
+            </p>
+            <p name="6300" eid="103" wxid="1602" label="6300 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1603" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-0.1" pr="2" wxid="1604" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1605" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1606" />
+            </p>
+            <p name="8000" eid="103" wxid="1607" label="8000 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1608" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-1.1" pr="2" wxid="1609" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1610" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1611" />
+            </p>
+            <p name="10000" eid="103" wxid="1612" label="10000 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1613" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-2.5" pr="2" wxid="1614" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1615" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1616" />
+            </p>
+            <p name="12500" eid="103" wxid="1617" label="12500 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1618" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-4.2" pr="2" wxid="1619" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1620" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1621" />
+            </p>
+            <p name="16000" eid="103" wxid="1622" label="16000 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1623" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-6.7" pr="2" wxid="1624" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1625" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1626" />
+            </p>
+            <p name="20000" eid="103" wxid="1627" label="20000 Hz">
+              <p name="db" eid="25" readonly="1" label="dB" ex="1" value="0" pr="2" wxid="1628" />
+              <p name="dba" eid="25" readonly="1" label="dB(A)" value="-9.3" pr="2" wxid="1629" />
+              <p name="att" eid="25" label="Attenuation" value="0" pr="2" wxid="1630" />
+              <p name="lw" eid="25" readonly="1" label="Lw" value="0" pr="2" wxid="1631" />
+            </p>
+          </spectre>
+        </recepteurp>
+        

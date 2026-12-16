@@ -1,0 +1,205 @@
+{
+  "passed": true,
+  "scope": "Open all 10 legacy corpus projects; roundtrip tutorial 1 and Industrial without launching solvers. Preserved bytes and readable fields do not establish native UI/scientific parity.",
+  "solversLaunched": 0,
+  "projects": [
+    {
+      "project": "src/isimpa/resources/doc/tutorial/tutorial 1/tutorial_1.proj",
+      "sha256": "d778983d3f862b30877be39f4119857e10122e53249d88e5a68eb6be5d0a6a7e",
+      "entityKinds": {
+        "surface": 3,
+        "point_receiver": 2,
+        "surface_receiver": 1,
+        "source": 1,
+        "other": 2,
+        "method": 3,
+        "material": 12
+      },
+      "historicalReportMembers": 319,
+      "nativeRunCatalogEntries": 0,
+      "nativeMethodAvailable": true,
+      "nativeMethodReason": null,
+      "roundtrip": {
+        "passed": true,
+        "exactEntityProperties": true,
+        "exactHistoricalReportMembers": 319,
+        "format": "isimpa"
+      },
+      "originalUnchanged": true
+    },
+    {
+      "project": "src/isimpa/resources/doc/tutorial/tutorial 2/tutorial_2.proj",
+      "sha256": "937a6845b23689cf205105c8715498c39f1aa218be1a37b05cb51e35e0d8ea12",
+      "entityKinds": {
+        "surface": 10,
+        "point_receiver": 6,
+        "surface_receiver": 2,
+        "source": 3,
+        "material": 27,
+        "other": 2,
+        "method": 3
+      },
+      "historicalReportMembers": 1,
+      "nativeRunCatalogEntries": 0,
+      "nativeMethodAvailable": true,
+      "nativeMethodReason": null,
+      "roundtrip": "not_run",
+      "originalUnchanged": true
+    },
+    {
+      "project": "src/isimpa/resources/doc/tutorial/tutorial 3/Industrial.proj",
+      "sha256": "84f4ae3e82082e08693633976226f7e44b45c78f139abbeee25e3252623ce015",
+      "entityKinds": {
+        "surface": 10,
+        "point_receiver": 5,
+        "surface_receiver": 1,
+        "source": 6,
+        "fitting_zone": 2,
+        "volume": 3,
+        "material": 16,
+        "other": 2,
+        "method": 3
+      },
+      "historicalReportMembers": 1,
+      "nativeRunCatalogEntries": 0,
+      "nativeMethodAvailable": false,
+      "nativeMethodReason": "Encombrement 1: fitting boundary must be closed and manifold",
+      "roundtrip": {
+        "passed": true,
+        "exactEntityProperties": true,
+        "exactHistoricalReportMembers": 1,
+        "format": "isimpa"
+      },
+      "originalUnchanged": true
+    },
+    {
+      "project": "src/isimpa/resources/doc/tutorial/tutorial 3/tutorial_3.proj",
+      "sha256": "e3e9fefd5023eaab9df9b4093cf30bd84a8e62583ee26ce62b3b66a665d7a1c2",
+      "entityKinds": {
+        "surface": 10,
+        "point_receiver": 5,
+        "surface_receiver": 1,
+        "source": 6,
+        "fitting_zone": 2,
+        "material": 15,
+        "other": 2,
+        "method": 3
+      },
+      "historicalReportMembers": 86,
+      "nativeRunCatalogEntries": 0,
+      "nativeMethodAvailable": false,
+      "nativeMethodReason": "Fitting zone 1: fitting boundary must be closed and manifold",
+      "roundtrip": "not_run",
+      "originalUnchanged": true
+    },
+    {
+      "project": "src/isimpa/resources/doc/validation/atmospheric_absorption/Validation_atmospheric_absorption.proj",
+      "sha256": "487e4d0ff19e69e14d60b065d110de3da4f30ee812f2bd5006163379ff1e2e5b",
+      "entityKinds": {
+        "surface": 1,
+        "point_receiver": 1,
+        "source": 1,
+        "material": 14,
+        "other": 2,
+        "method": 3
+      },
+      "historicalReportMembers": 1,
+      "nativeRunCatalogEntries": 0,
+      "nativeMethodAvailable": true,
+      "nativeMethodReason": null,
+      "roundtrip": "not_run",
+      "originalUnchanged": true
+    },
+    {
+      "project": "src/isimpa/resources/doc/validation/clarity_calculation/Clarity_room_1000_m3.proj",
+      "sha256": "f613fb55ac915c22a5e948953e44384beb727cd5f82f685a9cd35b8374b93787",
+      "entityKinds": {
+        "surface": 1,
+        "point_receiver": 1,
+        "surface_receiver": 1,
+        "source": 1,
+        "material": 13,
+        "other": 2,
+        "method": 3
+      },
+      "historicalReportMembers": 1,
+      "nativeRunCatalogEntries": 0,
+      "nativeMethodAvailable": true,
+      "nativeMethodReason": null,
+      "roundtrip": "not_run",
+      "originalUnchanged": true
+    },
+    {
+      "project": "src/isimpa/resources/doc/validation/clarity_calculation/Clarity_room_12000_m3.proj",
+      "sha256": "6debc591fe00feefa858c57e954811e0d2fb093b2e98d5844b51d1c046b21b5a",
+      "entityKinds": {
+        "surface": 1,
+        "point_receiver": 2,
+        "source": 1,
+        "material": 13,
+        "other": 2,
+        "method": 3
+      },
+      "historicalReportMembers": 1,
+      "nativeRunCatalogEntries": 0,
+      "nativeMethodAvailable": true,
+      "nativeMethodReason": null,
+      "roundtrip": "not_run",
+      "originalUnchanged": true
+    },
+    {
+      "project": "src/isimpa/resources/doc/validation/clarity_calculation/Clarity_room_125_m3.proj",
+      "sha256": "04e9f54cf26a07952c8bdbfd75eb1bdc50c63a24bc91ae0e6abbbeccc712635b",
+      "entityKinds": {
+        "surface": 1,
+        "point_receiver": 1,
+        "source": 1,
+        "material": 13,
+        "other": 2,
+        "method": 3
+      },
+      "historicalReportMembers": 1,
+      "nativeRunCatalogEntries": 0,
+      "nativeMethodAvailable": true,
+      "nativeMethodReason": null,
+      "roundtrip": "not_run",
+      "originalUnchanged": true
+    },
+    {
+      "project": "src/isimpa/resources/doc/validation/clarity_calculation/Clarity_room_504_m3.proj",
+      "sha256": "9151d506226d11b07a712b4a9e727dc5c60e4d5cddc229787ba4dbac1bdadf0a",
+      "entityKinds": {
+        "surface": 1,
+        "point_receiver": 1,
+        "source": 1,
+        "material": 13,
+        "other": 2,
+        "method": 3
+      },
+      "historicalReportMembers": 1,
+      "nativeRunCatalogEntries": 0,
+      "nativeMethodAvailable": true,
+      "nativeMethodReason": null,
+      "roundtrip": "not_run",
+      "originalUnchanged": true
+    },
+    {
+      "project": "src/isimpa/resources/doc/validation/clarity_calculation/Clarity_room_8000_m3.proj",
+      "sha256": "9b2cc0e499e3dd0fc9508f5991fdf5fbda5c76ad53480592513f29fe964efcce",
+      "entityKinds": {
+        "surface": 1,
+        "point_receiver": 1,
+        "source": 1,
+        "material": 13,
+        "other": 2,
+        "method": 3
+      },
+      "historicalReportMembers": 1,
+      "nativeRunCatalogEntries": 0,
+      "nativeMethodAvailable": true,
+      "nativeMethodReason": null,
+      "roundtrip": "not_run",
+      "originalUnchanged": true
+    }
+  ]
+}

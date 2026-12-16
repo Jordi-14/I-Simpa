@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "title": "I-Simpa browser human acceptance",
+  "rules": [
+    "Use the supplied acceptance copy, never your only project file.",
+    "A pass means you performed the action and observed the expected result. A planned control, retained XML, or unavailable calculation is not a pass.",
+    "Record the first unexpected result, the step number, actual result and a screenshot. Mark it Failed; use Blocked when a required file, device, host or calculation prerequisite is unavailable.",
+    "Browser design acceptance, legacy feature parity, scientific validation and installed desktop acceptance are separate decisions. No feature removal is approved by accepting the browser layout.",
+    "Do not accept a room parameter just because a number appears. Check units, source/receiver scope, frequency, captured inputs and quality status."
+  ],
+  "steps": [
+    {
+      "id": "H01",
+      "title": "Open a protected test copy",
+      "route": "File → Open project…",
+      "why": "File owns the project and its saved history; Model, Calculate and Results are workspaces within that project.",
+      "actions": [
+        "Open Acceptance study.isimpa from the supplied review folder.",
+        "Confirm the project title, Baseline scenario and existing captured runs.",
+        "Save as Human acceptance.isimpa. Reopen that copy and verify that the original file was not replaced."
+      ],
+      "expected": [
+        "The project, geometry, material assignments, sources, receivers and captured results are present.",
+        "The saved copy opens without starting a calculation. No original file is overwritten."
+      ],
+      "families": [
+        "P02",
+        "P35"
+      ]
+    },
+    {
+      "id": "H02",
+      "title": "Find and select objects",
+      "route": "Model → Project structure",
+      "why": "Project structure is the hierarchical object list. Properties edits the current selection; Edit selection is a separate worksheet for bulk edits.",
+      "actions": [
+        "Expand Surfaces, Sources and Receivers. Select a face, then a different face.",
+        "Use Command/Ctrl to toggle another object, and Shift to remove it.",
+        "Use the arrow keys to navigate visible objects. Expand and collapse groups with Right/Left.",
+        "Open and close Edit selection, then switch between a group and a face.",
+        "Store a selection from Tools → Store selection set; select something else and restore it."
+      ],
+      "expected": [
+        "A plain click replaces the previous selection. Modified selection works consistently in the list and 3D view.",
+        "The worksheet stays open or closed independently of the selected object. Restoring a set selects the original identities."
+      ],
+      "families": [
+        "P03",
+        "P07"
+      ]
+    },
+    {
+      "id": "H03",
+      "title": "Inspect the model without changing it",
+      "route": "Model → viewport controls / View",
+      "why": "Viewport controls change your view. They are separate from physical geometry editing and acoustic activation.",
+      "actions": [
+        "Pan with two fingers, pinch to zoom and right-drag to orbit. Release a stationary right click to open the context menu.",
+        "Use cube faces, edges and corners. Switch between perspective and orthographic.",
+        "Choose a surface behind another using Choose behind. Confirm its properties and open its context menu.",
+        "Use a section, including an inclined plane, and flip its retained side.",
+        "Toggle lines, face sides, grid planes, normal arrows, source aiming and split views.",
+        "Save and restore a named view, then export an image with explicit dimensions."
+      ],
+      "expected": [
+        "Orbit feels centred on the model. Pinch does not pan. Right-drag never opens a context menu.",
+        "Cube labels stay printed on the faces. Section controls do not cover the model. Choose-behind feedback is visible only in that mode.",
+        "None of these operations changes acoustic inputs or historical results."
+      ],
+      "families": [
+        "P08",
+        "P09",
+        "P10"
+      ]
+    },
+    {
+      "id": "H04",
+      "title": "Edit and interpolate acoustic inputs",
+      "route": "Model → Materials / Project data → Library management",
+      "why": "Application references are immutable; user definitions belong to the study. Assignment and replacing every use are different operations.",
+      "actions": [
+        "Copy a reference material, rename it and change absorption at 125 Hz and 4 kHz.",
+        "Clear some intermediate and upper band cells, select them, then interpolate. Check that empty upper bands hold the nearest known value.",
+        "Assign the material to one face and then a group. Undo and redo.",
+        "Edit scattering, reflection law, transmission/loss, reference text and display colour.",
+        "Create or import a reusable spectrum. Assign it to a source and receiver noise, then edit the shared definition."
+      ],
+      "expected": [
+        "All native bands are available. Interpolation only fills selected blanks. Invalid coefficients are rejected atomically.",
+        "References stay unchanged. Assigned user spectra retain object power/attenuation according to the chosen assignment rule.",
+        "Undo restores the whole operation, and existing runs retain their captured materials."
+      ],
+      "families": [
+        "P03",
+        "P11",
+        "P12",
+        "P13"
+      ]
+    },
+    {
+      "id": "H05",
+      "title": "Create and reposition sources",
+      "route": "Model → Create → Source / Source line / Import sources",
+      "why": "Sources are emitters. Move, rotate and copy apply to actors; protected room faces require a separate explicit edit decision.",
+      "actions": [
+        "Create a source manually; place another in 3D.",
+        "Generate a source line and import the supplied source-layout.csv.",
+        "Set a group, sound power, attenuation, delay, spectrum and directivity. Import a native balloon from your existing library if available.",
+        "Numerically rotate a source about an arbitrary axis, then undo. Copy and deactivate one source."
+      ],
+      "expected": [
+        "Aiming rotates with the source. Imported coordinates and units are respected.",
+        "Generation is one undoable operation. Model activation and calculation-only source scope remain separate."
+      ],
+      "families": [
+        "P14",
+        "P15"
+      ]
+    },
+    {
+      "id": "H06",
+      "title": "Create receivers and mapping surfaces",
+      "route": "Model → Create → Point receiver / Point receiver array / Mapping surface",
+      "why": "Point receivers capture responses and echograms; mapping surfaces sample a spatial region. They are not room boundaries.",
+      "actions": [
+        "Create a point receiver and a rectangular receiver array.",
+        "Link one receiver's orientation to a source, move the source, then detach the link.",
+        "Create a triangle and an irregular planar quadrilateral. Enter the final coordinate last and inspect planarity completion.",
+        "Change mapping spacing and an exclusion hole. Create a scene-bound receiver and rebind it to another reviewed surface."
+      ],
+      "expected": [
+        "Point positions and aiming persist. Deleted or missing orientation targets are explicit.",
+        "A free coordinate only autocompletes when the other coordinates determine a unique plane. Degenerate constraints allow manual completion.",
+        "Mapping holes do not remove room walls. Scene and plane receiver semantics remain distinct."
+      ],
+      "families": [
+        "P16",
+        "P17",
+        "P18"
+      ]
+    },
+    {
+      "id": "H07",
+      "title": "Review boundaries, regions and room estimates",
+      "route": "Model → Properties / Project data → Room Properties",
+      "why": "A fitting region models distributed obstacles inside air. A closed air space comes from enclosure geometry; a region marker does not close an opening.",
+      "actions": [
+        "Inspect a fitting zone's bounds, absorption, mean free path and activation.",
+        "Inspect named enclosed spaces, their individual volumes and whole-project total.",
+        "Change a material; verify that statistical estimates become stale and recalculate explicitly.",
+        "Disable a thin internal panel. Then try disabling a room wall without acknowledging the open volume.",
+        "Acknowledge the wall opening, verify calculation blocking, and undo it."
+      ],
+      "expected": [
+        "Thin panels deactivate without an enclosure warning. Opening a room boundary needs acknowledgement.",
+        "An open active enclosure cannot be calculated. Undo restores the prior state.",
+        "Statistical Sabine/Eyring values remain distinct from particle-response RT fits."
+      ],
+      "families": [
+        "P19",
+        "P20",
+        "P21"
+      ]
+    },
+    {
+      "id": "H08",
+      "title": "Review geometry import and update",
+      "route": "File → Import geometry / Update geometry",
+      "why": "Geometry update reconciles external CAD changes with existing study identities; it must not silently restart material assignment or rewrite historical runs.",
+      "actions": [
+        "In separate test projects, preview the supplied geometry formats and ZIP/NODE bundle.",
+        "Check dimensions, units, up axis, origin and winding before applying.",
+        "On a study copy, update with unchanged geometry and verify materials, sources and receivers.",
+        "Review a split, merge or ambiguous parent explicitly. Try applying a stale preview and cancel another preview.",
+        "Export selected and full geometry in the supported formats."
+      ],
+      "expected": [
+        "Transforms are visible in preview and match the applied model. Invalid/unsupported input reports a concrete reason.",
+        "Ambiguous lineage and conflicting materials require a decision. A failed or cancelled revision changes nothing.",
+        "One Undo restores the prior geometry and references. Historical results keep their captured geometry."
+      ],
+      "families": [
+        "P01",
+        "P04",
+        "P05",
+        "P06"
+      ]
+    },
+    {
+      "id": "H09",
+      "title": "Choose the calculation and its inputs",
+      "route": "Calculate → Outputs → Sources and receivers → Method → Bands",
+      "why": "Outputs express what is wanted; compatible outputs can share one run. Method settings tune how the selected engine calculates them.",
+      "actions": [
+        "Choose point energy responses and surface sound level. Clear the actor scopes, then select exactly Review source and Hall source, both point receivers, and the stalls, balcony and hall mappings.",
+        "Exclude one source only for this calculation. Select two sources and verify the combined-run explanation.",
+        "Select octave centres, then a small continuous set of third-octave bands.",
+        "Inspect Random/Energetic mode, duration, time step, extinction threshold, receiver radius, atmospheric loss, transmission and fitting settings.",
+        "Inspect mesh constraints and the captured mesh information.",
+        "Use Tools → Meshing → Generate mesh only; inspect the actual tetrahedral cells and mesher log without creating an acoustic job."
+      ],
+      "expected": [
+        "Only selected Model-active actors reach the requested calculation. Two selected sources create one combined incoherent energy result.",
+        "Band availability comes from the actual method. Unsupported methods or prerequisites are explained, not assigned dummy output.",
+        "Settings reach the captured inputs and remain available after reopening."
+      ],
+      "families": [
+        "P22",
+        "P23",
+        "P24"
+      ]
+    },
+    {
+      "id": "H10",
+      "title": "Run, cancel and inspect failures",
+      "route": "Calculate → Run / Calculations",
+      "why": "The activity panel owns long-running jobs and logs, while each run captures its inputs independently of later edits.",
+      "actions": [
+        "Run a small real calculation and watch preparation, progress and completion.",
+        "Start a longer run and cancel it. Inspect the retained state and logs.",
+        "Try an invalid input or open enclosure; verify the actionable error.",
+        "Retry using captured inputs, and separately retry from current inputs where offered.",
+        "Open Run actions and export the logs. Archive a completed run, enable Show archived / removed runs, and restore it. Remove a disposable run from the list; verify that its original evidence survives save/reopen and Undo."
+      ],
+      "expected": [
+        "Progress never implies success before output validation. Failed, cancelled and interrupted runs remain distinguishable.",
+        "Retries state which input snapshot they use. Logs remain accessible and no unrelated run is deleted.",
+        "Captured retry has a new run identity and the parent input hash. Run current setup uses the active scenario and Calculate selections. Removing a run referenced by a saved comparison/report is rejected.",
+        "A newly created run, and a run completing after a save, mark the study modified until the new evidence is saved."
+      ],
+      "families": [
+        "P25",
+        "P26"
+      ]
+    },
+    {
+      "id": "H11",
+      "title": "Inspect actual results and derivations",
+      "route": "Results → Captured run → Output / Scope / Frequency",
+      "why": "Results uses frozen run data. Scalar levels, time responses, statistical tables and derived parameters have different units and prerequisites.",
+      "actions": [
+        "Inspect the point echogram and Schroeder decay; choose EDT, T20/T30, C50/C80 and a custom window.",
+        "Inspect available lateral/strength parameters and read unavailable reasons.",
+        "Inspect a 2D and 3D map. Click a patch and verify its receiver, group, coordinates, spectrum and source positions.",
+        "Set a manual legend range, change frequency and surface, and confirm the range stays manual.",
+        "Select several mapping groups, then inspect stalls separately from the balcony.",
+        "Derive a single-band C50 or T20 surface map. Inspect unavailable cells and units.",
+        "In the separate Legacy comparison room.proj fixture, run classical theory and inspect its separate map, point and room quantities. A diffuse-field calculation across independently enclosed spaces must be rejected, not assigned one RT.",
+        "Open historical tables and native recorded motion in Result catalog.",
+        "Toggle Cell contours. In recorded motion or 3D surface playback, record a displayed view and inspect the exported video and provenance sidecar."
+      ],
+      "expected": [
+        "Only captured/derived outputs appear. Switching output reloads its values. Time bins are not presented as individual reflections.",
+        "Broadband sums energy before deriving values. Continuous ranges reject missing interior bands.",
+        "Seconds and percentages are not converted to dB. Unreliable parameters remain unavailable with reasons. Raw files stay unchanged."
+      ],
+      "families": [
+        "P27",
+        "P28",
+        "P29",
+        "P30"
+      ]
+    },
+    {
+      "id": "H12",
+      "title": "Compare, report and preserve the study",
+      "route": "File → Scenarios / Results → Compare / Report",
+      "why": "Scenarios isolate input alternatives; comparisons must establish compatible quantities and observation support before showing B−A.",
+      "actions": [
+        "Duplicate Baseline, change one material and one source setting, then run it.",
+        "Inspect changed inputs; compare maps with shared groups, frequency and colour scale.",
+        "Compare receiver responses and valid acoustic metrics. Try different receiver locations and incompatible quantities.",
+        "Export a report and CSV values. Open the report offline and inspect its captured input identifiers and units.",
+        "Save the complete .isimpa study. Reopen it and restore scenarios, runs, comparison setup and saved plots."
+      ],
+      "expected": [
+        "B−A appears only where measurement support, units, calibration and bands permit it. Contextual comparisons do not pretend to be same-seat differences.",
+        "The report and reopened study reproduce the selected captured data. No original project or historical capture has been overwritten."
+      ],
+      "families": [
+        "P31",
+        "P35"
+      ]
+    },
+    {
+      "id": "H13",
+      "title": "Review tools, language and panel behaviour",
+      "route": "Tools / View / Help",
+      "why": "Reusable application tools belong in Tools; View controls presentation; Help includes learning and acceptance, not acoustic model inputs.",
+      "actions": [
+        "Run a read-only Python utility, then a validated undoable model edit. Inspect a deliberate script error.",
+        "Review each installed plugin's dependencies before claiming it works in the new host.",
+        "Change language and return to English. Verify that object names, scientific IDs and stored numeric values do not change.",
+        "Dock Properties left and right, float it, resize it and open it in a separate window. Close the window and reset the layout.",
+        "Repeat with an unapplied draft. Verify that closing cannot silently discard it.",
+        "Export this acceptance record, including failures and blocked cases.",
+        "Register a read-only before/after hook, explicitly trust it for this session, and inspect its output. Reopen in a fresh service: the imported code must not become automatically trusted.",
+        "Open Help → Offline reference manual and Help → About I-Simpa; verify that the build hashes match your acceptance export."
+      ],
+      "expected": [
+        "Script errors are explicit, invalid edits do not partly apply, and libsimpa imports use the actual native module.",
+        "Panel moves preserve selection, drafts and camera state. Monitor-loss and OS integration require a separate installed-host session.",
+        "Language changes are presentation-only. Missing translations fall back to English."
+      ],
+      "families": [
+        "P32",
+        "P33",
+        "P34"
+      ]
+    }
+  ]
+}

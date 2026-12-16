@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isimpa-workbench"
+version = "1.4.0a0"
+description = "Native I-Simpa workbench integration candidate"
+requires-python = ">=3.11"
+dependencies = ["numpy==2.3.2", "shapely==2.1.2"]
+license = "GPL-3.0-or-later"
+
+[project.optional-dependencies]
+gui = ["PySide6-Essentials>=6.8,<7"]
+
+[project.scripts]
+isimpa-workbench = "isimpa_workbench.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["isimpa_workbench*"]
+
+[tool.setuptools.package-data]
+isimpa_workbench = ["schemas/*.json", "templates/*.xml", "templates/*.json"]

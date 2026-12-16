@@ -1,0 +1,85 @@
+"""Atomic input checkpoints over immutable, hash-verified base assets.
+
+Only changed XML/assets are rewritten per edit; large archived runs are not
+recompressed. Portable .isimpa saves still contain the complete study.
+"""
+from pathlib import Path
+import hashlib,json,os,time
+from .contracts import ValidationError
+from .model import ProjectDocument
+
+def sha(data):return hashlib.sha256(data).hexdigest()
+def atomic(path,data):
+ path.parent.mkdir(parents=True,exist_ok=True);tmp=path.with_name(path.name+'.tmp');tmp.write_bytes(data)
+ with tmp.open('rb') as f:os.fsync(f.fileno())
+ os.replace(tmp,path)
+def obj(storage,data):
+ key=sha(data);path=storage/'checkpoints/objects'/key
+ if not path.exists():atomic(path,data)
+ return {'sha256':key,'bytes':len(data)}
+def get(storage,ref):
+ key=ref.get('sha256','')
+ if len(key)!=64 or any(c not in '0123456789abcdef' for c in key):raise ValidationError('Invalid checkpoint object identity')
+ data=(storage/'checkpoints/objects'/key).read_bytes()
+ if len(data)!=ref['bytes'] or sha(data)!=key:raise ValidationError('Checkpoint object integrity mismatch')
+ return data
+
+def persist(service,did):
+ doc=service.documents[did];storage=service.storage
+ baseline=getattr(doc,'_checkpoint_baseline',doc._members)
+ origin=service.origins[did];source=service.assets[origin['assetId']];raw=source.read_bytes();basehash=sha(raw);extension='.isimpa' if doc.container_format=='isimpa' and source.suffix.lower()=='.isimpa' else '.proj'
+ basepath=storage/'checkpoints/bases'/(basehash+extension)
+ if not basepath.exists():atomic(basepath,raw)
+ from .native_study import bundle
+ members=bundle(service,did);delta={name:obj(storage,data) for name,data in members.items() if name==doc.project_xml_member or baseline.get(name)!=data}
+ originals=[{'name':o['name'],'role':o.get('role','legacy_input'),'metadata':o.get('metadata',{}),'object':obj(storage,o['data'])} for o in doc._original_imports]
+ last_saved=None
+ if doc.saved_path and doc.saved_path.exists():
+  saved=doc.saved_path.read_bytes();last_saved={'sha256':sha(saved),'extension':doc.saved_path.suffix.lower(),'filename':doc.saved_path.name}
+ record={'schema':1,'lastSaved':last_saved,'dirty':doc.dirty,'createdAt':time.time(),'projectId':doc.project_id,'scenarioId':doc.scenario_id,'name':doc.title,'base':{'sha256':basehash,'bytes':len(raw),'extension':extension},'origin':origin,'documentMember':doc.project_xml_member,'delta':delta,'removed':[n for n in baseline if n not in members],'originals':originals,'format':doc.container_format,'manifestExtra':doc._container_manifest_extra,'memberExtra':doc._container_member_extra,'opaque':{name:obj(storage,data) for name,data in doc._container_opaque.items()}}
+ data=(json.dumps(record,ensure_ascii=False,separators=(',',':'))+'\n').encode();folder=storage/'checkpoints';previous=folder/'latest.json'
+ if previous.exists():
+  old=previous.read_bytes();key=sha(old);atomic(folder/'history'/(str(time.time_ns())+'-'+key+'.json'),old)
+  for p in sorted((folder/'history').glob('*.json'))[:-9]:p.unlink()
+ atomic(previous,data);doc._checkpoint_baseline=baseline
+ return record
+
+def load(service,checkpoint='latest',as_recovery=False):
+ folder=service.storage/'checkpoints'
+ if checkpoint=='latest':path=folder/'latest.json'
+ else:
+  if '/' in checkpoint or '\\' in checkpoint or '..' in checkpoint:raise ValidationError('Invalid recovery checkpoint')
+  path=folder/'history'/(checkpoint+'.json')
+ record=json.loads(path.read_text())
+ if record.get('schema')!=1:raise ValidationError('Unsupported recovery schema')
+ base=record['base'];key=base['sha256']
+ if len(key)!=64 or any(c not in '0123456789abcdef' for c in key) or base['extension'] not in ('.proj','.isimpa'):raise ValidationError('Invalid recovery base')
+ basepath=folder/'bases'/(key+base['extension']);raw=basepath.read_bytes()
+ if len(raw)!=base['bytes'] or sha(raw)!=key:raise ValidationError('Recovery base integrity mismatch')
+ original=ProjectDocument.open(basepath);members=original._members.copy()
+ for name in record['removed']:members.pop(name,None)
+ for name,ref in record['delta'].items():
+  from .model import _member_name
+  if _member_name(name)!=name:raise ValidationError('Unsafe recovery member')
+  members[name]=get(service.storage,ref)
+ doc=ProjectDocument(basepath,members,original._infos,record['documentMember'])
+ if doc.project_id!=record['projectId'] or doc.scenario_id!=record['scenarioId']:raise ValidationError('Recovery identities disagree')
+ saved=record.get('lastSaved')
+ if saved and saved.get('extension') in ('.isimpa','.proj'):
+  snapshot=service.storage/'exports/.assets'/(saved['sha256']+saved['extension'])
+  fallback=service.storage/'exports'/Path(saved.get('filename','')).name
+  for candidate in (snapshot,fallback):
+   if candidate.is_file() and sha(candidate.read_bytes())==saved['sha256']:doc.saved_path=candidate;break
+ doc.container_format=record['format'];doc._checkpoint_baseline=original._members;doc._recovered=True if as_recovery else bool(record.get('dirty',True))
+ doc._original_imports=[{'name':o['name'],'role':o['role'],'metadata':o.get('metadata',{}),'data':get(service.storage,o['object'])} for o in record['originals']]
+ doc._container_manifest_extra=record.get('manifestExtra',{});doc._container_member_extra=record.get('memberExtra',{});doc._container_opaque={name:get(service.storage,ref) for name,ref in record.get('opaque',{}).items()}
+ return doc,basepath,record['origin']['name']
+
+def list_checkpoints(storage):
+ folder=storage/'checkpoints';result=[]
+ paths=([folder/'latest.json'] if (folder/'latest.json').exists() else [])+list(reversed(sorted((folder/'history').glob('*.json'))))
+ for p in paths:
+  try:
+   m=json.loads(p.read_text());result.append({'checkpointId':'latest' if p.name=='latest.json' else p.stem,'name':m['name'],'projectId':m['projectId'],'createdAt':m['createdAt']})
+  except (OSError,ValueError,KeyError):continue
+ return result

@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-02",
+  "status": "passed_scoped_frontend_review",
+  "scope": "Multiple captured mapping groups plus bounded Results/Calculate usability corrections; native project inputs, engines and numerical estimators unchanged.",
+  "preview": "http://127.0.0.1:4191/",
+  "decision": "../decisions/0040-mapping-group-views-and-results-review.md",
+  "frontend": {
+    "sha256": "24f8d5d7992ecb2fa10a5ce5780b28b46dd7059002f8af8204749105b46b9c6a",
+    "sourceTreeSha256": "27386f6b848e32337f8bb8a7a22ad3f3f42bc25f19402dec4c3bec7ac2a83ea6",
+    "sourceManifest": "../../../../web-prototype-v2/qa/result-groups-build-inputs.json",
+    "files": 139,
+    "build": "TypeScript and Vite production single-file; 1741 modules"
+  },
+  "backend": {
+    "changed": false,
+    "verifiedFiles": 37,
+    "referenceManifest": "../../../../web-prototype-v2/qa/native-calculation-scope-backend-inputs.json",
+    "noBackendTestsRerun": "Backend source and wire contract unchanged; browser tests use actual existing captured results."
+  },
+  "checks": {
+    "browser": 40,
+    "logicAndCoverage": 48,
+    "planning": 11,
+    "evidence": {
+      "result_groups_native_browser": {
+        "artifact": "result-groups-browser-results.json",
+        "passed": 24,
+        "sha256": "8c90fd8f5fa62bd732a5e8041e09de3ef719fd91c04e24683deecf905b6e6320",
+        "checks": [
+          "Calculate navigation and context track the section on screen",
+          "Newest captured run is first in the run selector",
+          "Checklist exposes three captured groups and real surface counts",
+          "Multiple group selection keeps the checklist open",
+          "Stalls mapping contains no balcony patches",
+          "Surface selector is restricted to the two included groups",
+          "Escape closes the checklist and restores trigger focus",
+          "Only switches to balcony while keeping manual 40–80 dB limits",
+          "Frequency stays unchanged when changing groups",
+          "Balcony map and details reflect exactly sixteen captured surfaces",
+          "Clear is an explicit empty view with exports disabled",
+          "Show all restores every captured mapping patch",
+          "Mapping group choices survive an echogram round trip",
+          "Point receiver choice survives switching to a map and back",
+          "CSV contains only visible-group values with captured group identity",
+          "Figure carries the displayed groups, frequency and legend metadata",
+          "Mapping table identifies each surface and group",
+          "Each run retains its mapping group selection",
+          "Checklist fits and escapes the toolbar at 1600px",
+          "Checklist fits and escapes the toolbar at 1280px",
+          "Checklist fits and escapes the toolbar at 1024px",
+          "Closing details returns the full narrow viewport to the map",
+          "No native inputs changed and no new calculations were submitted",
+          "No runtime exceptions"
+        ]
+      },
+      "result_groups_demo_browser": {
+        "artifact": "result-groups-demo-browser-results.json",
+        "passed": 5,
+        "sha256": "c6eb1b15e9e4e31b55a9b5f30dd1e32c783e12bcc5d51798f54359434ffe018d",
+        "checks": [
+          "Design-lab mapping uses the same group checklist",
+          "Design-lab can combine two groups without changing acoustic inputs",
+          "Two selected groups show more captured surfaces than one",
+          "Empty design-lab selection does not silently show all groups",
+          "No runtime exceptions"
+        ]
+      },
+      "result_loading_browser": {
+        "artifact": "result-loading-browser-results.json",
+        "passed": 5,
+        "sha256": "75f2644373366b3377c736734f8e96d721abe683573dcc1aaa5dcc99dc584b6e",
+        "checks": [
+          "Late-arriving run history selects and loads a completed run",
+          "A selected running job is labelled without impersonating completed data",
+          "Completion refreshes results without changing the selected run ID",
+          "Failed runs show failure instead of waiting indefinitely for results",
+          "No runtime exceptions; results came from actual captured native data"
+        ]
+      },
+      "result_groups_primary_smoke": {
+        "artifact": "result-groups-primary-smoke-results.json",
+        "passed": 6,
+        "sha256": "cd73a691dc989648b6e1bbac7e53d04d8901d361e0b324da6430edd14f59a16e",
+        "checks": [
+          "Published preview exposes the multiple-group selector",
+          "Published stalls view excludes the balcony",
+          "Published checklist returns keyboard focus when closed",
+          "3D legend leaves navigation hints unobstructed",
+          "Published Only action shows the separate balcony",
+          "No runtime exceptions"
+        ]
+      },
+      "result_group_contracts": {
+        "artifact": "result-group-contracts-results.json",
+        "passed": 17,
+        "sha256": "cc2f2009d834301b787f560cca360757a92ddce8e31cb11a39d6e876ff80c3ec",
+        "checks": [
+          "Group counts count captured surfaces, not repeated patches",
+          "Unassigned captured surfaces remain an explicit selectable group",
+          "All includes named and unassigned groups",
+          "Empty selection means no groups, with no silent all fallback",
+          "Two stalls groups form a union excluding balcony",
+          "Only unassigned does not include named groups",
+          "The compact selection label is unambiguous",
+          "Stale group identities cannot accidentally show all",
+          "Selection identity is independent of click order",
+          "Overlapping levels retain separate original energy values",
+          "Overlay geometry retains both heights",
+          "Every displayed patch retains captured receiver and dataset identity",
+          "Stale selections stop before querying the next group",
+          "Legacy single-area queries retain their meaning",
+          "Design-lab queries apply the same multiple-group union",
+          "Query normalization preserves an explicitly empty filter",
+          "Fresh query initialization resets old display filters explicitly"
+        ]
+      },
+      "native_baseline_contracts": {
+        "artifact": "native-baseline-contracts-results.json",
+        "passed": 4,
+        "sha256": "b22cd290fe7b84ab24c1cc7f6bbe509291580a58ca97707e415dfc137eafb4a3",
+        "checks": [
+          "All-surface view concatenates real values and rebases native triangles without resampling",
+          "Missing values remain missing in combined surface views",
+          "Incompatible captures, coordinate frames and quantities cannot share an overview",
+          "Invalid mapping indices reject rather than draw fabricated geometry"
+        ]
+      },
+      "frequency_selection_contracts": {
+        "artifact": "frequency-selection-contracts-results.json",
+        "passed": 13,
+        "sha256": "f454112c68c031f48a10f96c9f585556ca6cfab4f97c11bac98fe11c9f210cbe",
+        "checks": [
+          "Range includes every intervening captured band",
+          "Reversed and absent endpoints reject",
+          "Custom range cannot silently skip an uncalculated interior band",
+          "Broadband includes exactly the captured bands, including sparse captures",
+          "Engine octave axes support continuous custom ranges",
+          "Two equal bands add 3.0103 dB rather than averaging",
+          "Missing and invalid band values propagate",
+          "Logarithmic summation remains stable at extreme finite levels",
+          "Scalar maps and values use the same energy sum",
+          "Missing sample coverage and derived metrics cannot be synthesized",
+          "Run queries freeze the actual selected coverage for all consumers",
+          "Switching to stored derived metrics returns to individual-band interpretation",
+          "A stale range response is rejected even with the same band anchor"
+        ]
+      },
+      "mapping_coverage_contracts": {
+        "artifact": "mapping-coverage-contracts-results.json",
+        "passed": 14,
+        "sha256": "5171525cb87318a4c7204db582742326533a8e6e590c88b0af14c8ff4ffb3a88",
+        "checks": [
+          "triangle: complete area, positive clipped cells and planar interior samples",
+          "skew: complete area, positive clipped cells and planar interior samples",
+          "concave: complete area, positive clipped cells and planar interior samples",
+          "thin: complete area, positive clipped cells and planar interior samples",
+          "vertical: complete area, positive clipped cells and planar interior samples",
+          "inclined: complete area, positive clipped cells and planar interior samples",
+          "Cells whose nominal centres lie outside are calculated at interior clipped representatives",
+          "Concave clipping is independent of boundary winding",
+          "Authored sampling and run coverage use the same complete cells",
+          "Rotation and translation preserve clipped cells in the receiving plane",
+          "All 1328 original EASE sample positions are preserved, with extra calculated boundary cells",
+          "Every one of the 66 EASE polygons has exact complete cell coverage",
+          "Legacy results retain only recorded cell values and do not invent missing boundary data",
+          "Complete-cell budget is checked before large allocation"
+        ]
+      }
+    }
+  },
+  "review": {
+    "workspaces": [
+      "Model",
+      "Calculate",
+      "Results"
+    ],
+    "viewportWidths": [
+      1600,
+      1280,
+      1024
+    ],
+    "resolvedFindings": [
+      "Mapping group restricted to one group",
+      "Mapping choices and point receiver reset on output switching",
+      "Empty selection retained stale values/counts/actions",
+      "Exports and mapping tables lacked group identity",
+      "Run history order/labels obscured recent work",
+      "Closed details left a blank narrow-screen column",
+      "Calculate section/context did not follow scrolling",
+      "3D legend overlapped the navigation footer",
+      "Discarded surface queries kept loading more datasets",
+      "Late run history could leave Results empty",
+      "Selected running job did not refresh on completion",
+      "Failed pending selection implied results would eventually appear"
+    ],
+    "data": "Existing native Laboratori captures; retained HTML design-lab results remain synthetic.",
+    "loadingFixture": "Isolated component props delay/transition fixture using actual immutable captured native values; no backend state or result values fabricated.",
+    "safety": "Read-only proxy rejected mutations for the extended review; no project edit, job submission or cancellation in the review. Final production smoke uses read-only result operations.",
+    "primary": "Final HTTP-served bundle and standalone match. Existing user jobs continued without service restart."
+  },
+  "semantics": {
+    "selection": "null = all; empty array = none; selected IDs form a display union. No spatial energy sum, averaging or height changes.",
+    "groups": "Captured group identities, with explicit Ungrouped membership. Surface counts use distinct captured receivers.",
+    "retention": "Native per-run session group filters, point-receiver/output choices, frequency and manual legend limits; no reload persistence promise.",
+    "exports": "CSV/SVG follow visible samples and retain group/quantity/band/legend provenance.",
+    "loading": "Late history resolves selection; selected job completion refreshes its catalogue; terminal failures are explicit."
+  },
+  "artifacts": "Native workflow review/Mapping groups/review.html at workspace root",
+  "remaining": [
+    "Direct cell inspection in native 3D maps",
+    "Source markers require captured pose metadata; do not use current Model positions for old results",
+    "Existing native Compare/report integration, broader A07/A06/scientific/platform acceptance remain planned"
+  ]
+}

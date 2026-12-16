@@ -1,0 +1,212 @@
+<?xml version='1.0' encoding='utf-8'?>
+<encombrement name="Encombrement 1" eid="54">
+          <position name="volpos" eid="22" label="Intérieur du volume" ex="1">
+            <p name="x" eid="25" label="x" ex="1" value="3.645774" pr="8" />
+            <p name="y" eid="25" label="y" ex="1" value="1.713215" pr="8" />
+            <p name="z" eid="25" label="z" ex="1" value="0.624931" pr="8" />
+          </position>
+          <prop name="Propriétés" eid="55">
+            <p name="description" eid="20" label="Description" textValue="" />
+            <p name="useforcalculation" eid="26" label="Encombrement actif" value="1" />
+          </prop>
+          <gr name="Surface" eid="5" facesFile="7541.finfo" pointer="1">
+            <p name="aire" eid="25" readonly="1" label="Aire de la surface (m²)" value="0.000000" pr="2" />
+          </gr>
+          <absorption name="Paramètres acoustiques" eid="57">
+            <p name="50" eid="50" label="50 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="63" eid="50" label="63 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="80" eid="50" label="80 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="100" eid="50" label="100 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="125" eid="50" label="125 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="160" eid="50" label="160 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="200" eid="50" label="200 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="250" eid="50" label="250 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="315" eid="50" label="315 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="400" eid="50" label="400 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="500" eid="50" label="500 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="630" eid="50" label="630 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="800" eid="50" label="800 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="1000" eid="50" label="1000 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="1250" eid="50" label="1250 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="1600" eid="50" label="1600 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="2000" eid="50" label="2000 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="2500" eid="50" label="2500 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="3150" eid="50" label="3150 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="4000" eid="50" label="4000 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="5000" eid="50" label="5000 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="6300" eid="50" label="6300 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="8000" eid="50" label="8000 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="10000" eid="50" label="10000 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="12500" eid="50" label="12500 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="16000" eid="50" label="16000 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="20000" eid="50" label="20000 Hz" ex="1">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="loi_diff" eid="23" label="Loi de diffusion" ex="1" nb="1" choice="0">
+                <enumeration id="0" value="Uniforme" />
+              </p>
+            </p>
+            <p name="moyenne" eid="50" label="Moyenne">
+              <p name="alpha" eid="25" label="Alpha" ex="1" value="0.250000" pr="2" minValue="0.000000" maxValue="1.000000" />
+              <p name="lambda" eid="25" label="Lambda" ex="1" value="0.500000" pr="2" minValue="0.010000" />
+              <p name="l_diff" eid="20" readonly="1" label="Loi de diffusion" textValue="" />
+            </p>
+          </absorption>
+        </encombrement>
+        

@@ -1,0 +1,394 @@
+{
+  "reviewed_at": "2026-12-01T15:49:03.822591+01:00",
+  "run_number": 4,
+  "run_id": "df868365-dd3d-4663-beaf-89bb7b316f8b",
+  "simulation": {
+    "recepteurss_directory": "Surface receiver/",
+    "recepteurss_filename": "Sound level.csbin",
+    "recepteurss_cut_filename": "rs_cut.csbin",
+    "receiversp_directory": "Punctual receivers",
+    "receiversp_filename": "Sound level.recp",
+    "receiversp_filename_adv": "Advanced sound level.gap",
+    "cumul_filename": "Total energy.recp",
+    "modelName": "mesh.cbin",
+    "tetrameshFileName": "tetramesh.mbin",
+    "abs_atmo_calc": "1",
+    "enc_calc": "1",
+    "direct_calc": "0",
+    "trans_calc": "1",
+    "computation_method": "0",
+    "output_recp_bysource": "0",
+    "output_recs_byfreq": "1",
+    "trans_epsilon": "5",
+    "nbparticules": "500000",
+    "nbparticules_rendu": "0",
+    "random_seed": "42",
+    "rayon_recepteurp": "0.31",
+    "duree_simulation": "8.0",
+    "surf_receiv_method": "0",
+    "pasdetemps": "0.01",
+    "intensity_filename": "Intensity vector.rpi",
+    "intensity_folder": "Intensity animation",
+    "intensity_rp_filename": "Receiver intensity.gabe",
+    "stats_filename": "SPPS particle statistics.gabe",
+    "particules_directory": "Particles/",
+    "particules_filename": "particles.pbin",
+    "directivities_directory": "loudspeakers/"
+  },
+  "observations": [
+    {
+      "receiver": "Receiver 1",
+      "band": "800 Hz",
+      "bins": 800,
+      "positive_bins": 59,
+      "last_positive_bin_start_s": 1.06,
+      "peak": 5.401426733442349e-06,
+      "tail_samples": [
+        [
+          0.62,
+          1.940801519495494e-09,
+          -34.44527366026308
+        ],
+        [
+          0.7,
+          2.5573640982656798e-09,
+          -33.24715925557286
+        ],
+        [
+          0.86,
+          3.287860428358158e-09,
+          -32.15595116368704
+        ],
+        [
+          0.92,
+          3.253959102167414e-09,
+          -32.200963994222775
+        ],
+        [
+          1.06,
+          2.0832735536657765e-09,
+          -34.13762188872144
+        ]
+      ],
+      "tail_sums": {
+        "0.5": 2.768252804763449e-08,
+        "1": 2.0832735536657765e-09,
+        "1.5": 0.0,
+        "2": 0.0,
+        "4": 0.0,
+        "7": 0.0
+      },
+      "nulls": 0
+    },
+    {
+      "receiver": "Receiver 1",
+      "band": "1000 Hz",
+      "bins": 800,
+      "positive_bins": 55,
+      "last_positive_bin_start_s": 0.79,
+      "peak": 6.779389877920039e-06,
+      "tail_samples": [
+        [
+          0.55,
+          2.73770961456421e-09,
+          -33.938032294281854
+        ],
+        [
+          0.63,
+          2.4409201326847096e-09,
+          -34.43637041134804
+        ],
+        [
+          0.77,
+          2.8740032576024532e-09,
+          -33.72703354537173
+        ],
+        [
+          0.78,
+          3.8942080116122213e-10,
+          -42.40771464675137
+        ],
+        [
+          0.79,
+          4.200582104374462e-09,
+          -32.07881132769752
+        ]
+      ],
+      "tail_sums": {
+        "0.5": 1.4115658503177642e-08,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0,
+        "4": 0.0,
+        "7": 0.0
+      },
+      "nulls": 0
+    },
+    {
+      "receiver": "Receiver 1",
+      "band": "1250 Hz",
+      "bins": 800,
+      "positive_bins": 62,
+      "last_positive_bin_start_s": 0.78,
+      "peak": 8.580772373534273e-06,
+      "tail_samples": [
+        [
+          0.6,
+          2.9064524120769875e-09,
+          -34.70163164815546
+        ],
+        [
+          0.61,
+          4.52718929011553e-09,
+          -32.77697727849897
+        ],
+        [
+          0.62,
+          3.575060913973971e-09,
+          -33.80242935413353
+        ],
+        [
+          0.65,
+          7.94090659894664e-09,
+          -30.336562935029534
+        ],
+        [
+          0.78,
+          4.724173940928722e-09,
+          -32.59200501707721
+        ]
+      ],
+      "tail_sums": {
+        "0.5": 8.088022840357922e-08,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0,
+        "4": 0.0,
+        "7": 0.0
+      },
+      "nulls": 0
+    },
+    {
+      "receiver": "Receiver 1",
+      "band": "10000 Hz",
+      "bins": 800,
+      "positive_bins": 33,
+      "last_positive_bin_start_s": 0.35000000000000003,
+      "peak": 5.193410106585361e-05,
+      "tail_samples": [
+        [
+          0.29,
+          2.4533431286499763e-08,
+          -33.2569432515898
+        ],
+        [
+          0.3,
+          2.688151568008834e-08,
+          -32.859988665475136
+        ],
+        [
+          0.31,
+          2.1130155403170647e-08,
+          -33.905499276494496
+        ],
+        [
+          0.33,
+          1.6498335142500764e-08,
+          -34.98012497269536
+        ],
+        [
+          0.35,
+          1.4897088895793331e-08,
+          -35.42351209410997
+        ]
+      ],
+      "tail_sums": {
+        "0.5": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0,
+        "4": 0.0,
+        "7": 0.0
+      },
+      "nulls": 0
+    },
+    {
+      "receiver": "Receiver 2",
+      "band": "800 Hz",
+      "bins": 800,
+      "positive_bins": 60,
+      "last_positive_bin_start_s": 0.63,
+      "peak": 9.195829079544637e-06,
+      "tail_samples": [
+        [
+          0.57,
+          2.049673097914706e-09,
+          -36.51906289544463
+        ],
+        [
+          0.59,
+          3.1612199524744256e-09,
+          -34.63736176169821
+        ],
+        [
+          0.61,
+          3.203220133585205e-09,
+          -34.580041050237966
+        ],
+        [
+          0.62,
+          3.167482942600941e-09,
+          -34.628766057380325
+        ],
+        [
+          0.63,
+          2.957773803657915e-09,
+          -34.92625932381416
+        ]
+      ],
+      "tail_sums": {
+        "0.5": 3.220181921115284e-08,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0,
+        "4": 0.0,
+        "7": 0.0
+      },
+      "nulls": 0
+    },
+    {
+      "receiver": "Receiver 2",
+      "band": "1000 Hz",
+      "bins": 800,
+      "positive_bins": 52,
+      "last_positive_bin_start_s": 0.65,
+      "peak": 1.1749963050533552e-05,
+      "tail_samples": [
+        [
+          0.52,
+          4.105371598228658e-09,
+          -34.56684027453262
+        ],
+        [
+          0.55,
+          1.986570907774876e-09,
+          -37.71932429726445
+        ],
+        [
+          0.56,
+          4.1511203363597815e-09,
+          -34.51871177632974
+        ],
+        [
+          0.64,
+          1.5994959801091113e-09,
+          -38.66053347965389
+        ],
+        [
+          0.65,
+          9.668720268862785e-10,
+          -40.84667505309845
+        ]
+      ],
+      "tail_sums": {
+        "0.5": 1.2809430849358705e-08,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0,
+        "4": 0.0,
+        "7": 0.0
+      },
+      "nulls": 0
+    },
+    {
+      "receiver": "Receiver 2",
+      "band": "1250 Hz",
+      "bins": 800,
+      "positive_bins": 57,
+      "last_positive_bin_start_s": 0.72,
+      "peak": 1.4373805242939852e-05,
+      "tail_samples": [
+        [
+          0.53,
+          7.657186884557632e-09,
+          -32.735025093131036
+        ],
+        [
+          0.56,
+          5.221499344010283e-10,
+          -44.39776528333609
+        ],
+        [
+          0.59,
+          6.876018865398237e-09,
+          -33.202346965428276
+        ],
+        [
+          0.62,
+          6.983805089788575e-09,
+          -33.13479645920105
+        ],
+        [
+          0.72,
+          3.051923824770597e-09,
+          -36.729980665719395
+        ]
+      ],
+      "tail_sums": {
+        "0.5": 3.538439702355234e-08,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0,
+        "4": 0.0,
+        "7": 0.0
+      },
+      "nulls": 0
+    },
+    {
+      "receiver": "Receiver 2",
+      "band": "10000 Hz",
+      "bins": 800,
+      "positive_bins": 26,
+      "last_positive_bin_start_s": 0.25,
+      "peak": 0.00010191309411311522,
+      "tail_samples": [
+        [
+          0.21,
+          2.1274517791880498e-07,
+          -26.80370261953374
+        ],
+        [
+          0.22,
+          1.1492689822034663e-07,
+          -29.47808301484247
+        ],
+        [
+          0.23,
+          6.536961194569813e-08,
+          -31.92854080238131
+        ],
+        [
+          0.24,
+          8.430142628412796e-08,
+          -30.823950646499387
+        ],
+        [
+          0.25,
+          7.644738531098483e-08,
+          -31.248673510443204
+        ]
+      ],
+      "tail_sums": {
+        "0.5": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0,
+        "4": 0.0,
+        "7": 0.0
+      },
+      "nulls": 0
+    }
+  ],
+  "source_config_sha256": "77d6f9bc6aa67416f447e9d788279f36aea24bbe24de2876e13cea0ca2cc6538",
+  "interpretation": "All 800 bins present per band/receiver, no missing values. Actual Random-mode finite-particle result; late zero bins do not prove physical silence. Existing plot renders zero at -80 dB display floor. No settings, runs, output files or viewer behavior changed by this review."
+}

@@ -1,0 +1,892 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "scope": "Complete retained coverage ledger and browser implementation review; human/native-host/scientific acceptance are explicit separate gates.",
+  "approvedRemovals": [],
+  "policy": "All listed legacy and agreed HTML capabilities remain required. Retained bytes, a planned menu or a disabled control do not establish usable feature parity. No removal or scope reduction is approved.",
+  "families": [
+    {
+      "id": "P01",
+      "title": "New project and simple room",
+      "retention": "required",
+      "legacySources": [
+        "Docs/menu_file.rst"
+      ],
+      "referenceRoute": "File → New / Create → Rectangular room",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "File → New / Create → Rectangular room; blank import now uses the same reviewed intake",
+      "remaining": "Human/stock GUI confirmation and optional further authoring tools remain unqualified.",
+      "requiredCases": [
+        "Blank and dimensioned rooms",
+        "preserve units",
+        "create actors",
+        "run/save/reopen",
+        "no mandatory objective wizard."
+      ],
+      "acceptance": "Blank and dimensioned rooms; preserve units; create actors; run/save/reopen; no mandatory objective wizard.",
+      "owner": "B2-05",
+      "qualification": "not_run",
+      "evidence": "Source/browser review does not qualify every child operation. See separate findings and fresh evidence."
+    },
+    {
+      "id": "P02",
+      "title": "Project lifecycle",
+      "retention": "required",
+      "legacySources": [
+        "Docs/menu_file.rst"
+      ],
+      "referenceRoute": "File → Open / Save / Save as / Recent / Recovery",
+      "nativeStatus": "partial",
+      "nativeRoute": "Native .proj/.isimpa Open, separate saves, Recent and Recovery",
+      "remaining": "Browser downloads do not qualify desktop Save-to-existing-file, Save Copy, file associations or OS paths.",
+      "requiredCases": [
+        "Open old files",
+        "separate copy",
+        "Save as",
+        "recent missing target",
+        "cancel dirty/unapplied edits",
+        "recovery",
+        "exact identity after reopen."
+      ],
+      "acceptance": "Open old files; separate copy; Save as; recent missing target; cancel dirty/unapplied edits; recovery; exact identity after reopen.",
+      "owner": "B1-03",
+      "qualification": "not_run",
+      "evidence": "Source/browser review does not qualify every child operation. See separate findings and fresh evidence."
+    },
+    {
+      "id": "P03",
+      "title": "Undo and redo",
+      "retention": "required",
+      "legacySources": [
+        "Docs/menu_edition.rst"
+      ],
+      "referenceRoute": "Edit / toolbar / keyboard",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Authoritative native edit history, including scenario ownership",
+      "remaining": "Undo coverage for unbound edits and desktop focus still need qualification. Text-field undo must stay local.",
+      "requiredCases": [
+        "Atomic valid edits",
+        "invalid batches",
+        "redo",
+        "saved/dirty agreement",
+        "undo across scenarios",
+        "protect unapplied drafts",
+        "typing undo."
+      ],
+      "acceptance": "Atomic valid edits; invalid batches; redo; saved/dirty agreement; undo across scenarios; protect unapplied drafts; typing undo.",
+      "owner": "B1-01",
+      "qualification": "not_run",
+      "evidence": "Source/browser review does not qualify every child operation. See separate findings and fresh evidence."
+    },
+    {
+      "id": "P04",
+      "title": "Geometry import formats and options",
+      "retention": "required",
+      "legacySources": [
+        "Docs/menu_file.rst"
+      ],
+      "referenceRoute": "File → Import / Tools → Geometry tools",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Geometry tools → static 3DS appearance, ASCII/binary PLY with native layers, STL, POLY/NODE bundles, units/axes/origin/winding",
+      "remaining": "External exporter and texture-variant corpus qualification remains required; unsupported content is explicit.",
+      "requiredCases": [
+        "Separate fixtures for 3DS, PLY ASCII, PLY binary, POLY, STL ASCII/binary",
+        "units, axes, origin, normals, texture/groups, unsupported content, cancel and failed import."
+      ],
+      "acceptance": "Separate fixtures for 3DS, PLY ASCII, PLY binary, POLY, STL ASCII/binary; units, axes, origin, normals, texture/groups, unsupported content, cancel and failed import.",
+      "owner": "B2-02",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P05",
+      "title": "Geometry export formats",
+      "retention": "required",
+      "legacySources": [
+        "Docs/menu_file.rst"
+      ],
+      "referenceRoute": "Tools → Geometry tools → Export",
+      "nativeStatus": "unbound",
+      "nativeRoute": "Geometry tools → PLY/MAT.PLY, STL, POLY, MESH, NFF, BIN/CBIN, ASC and JSON exports",
+      "remaining": "Cross-application fixture qualification and documented per-format limits remain required.",
+      "requiredCases": [
+        "Each old output format",
+        "coordinates, units, groups/material tags",
+        "selected/all geometry",
+        "supported roundtrip and explicit format limits."
+      ],
+      "acceptance": "Each old output format; coordinates, units, groups/material tags; selected/all geometry; supported roundtrip and explicit format limits.",
+      "owner": "B2-02",
+      "qualification": "not_run",
+      "evidence": "Source/browser review does not qualify every child operation. See separate findings and fresh evidence."
+    },
+    {
+      "id": "P06",
+      "title": "Safe scene replacement and CAD revisions",
+      "retention": "required",
+      "legacySources": [
+        "Docs/import_options.rst"
+      ],
+      "referenceRoute": "File / Project data → Update geometry",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Reviewed geometry replacement, partial planar bindings and explicit receiver/region rebind",
+      "remaining": "Deformed/non-coplanar partial correspondence needs an explicit binding decision; no geometric guess is made.",
+      "requiredCases": [
+        "Unchanged/changed/new/removed/split/merged/ambiguous surfaces",
+        "explicit conflict decisions",
+        "keep materials/actors/settings/assets",
+        "stale/cancel rollback",
+        "one Undo",
+        "old run geometry intact."
+      ],
+      "acceptance": "Unchanged/changed/new/removed/split/merged/ambiguous surfaces; explicit conflict decisions; keep materials/actors/settings/assets; stale/cancel rollback; one Undo; old run geometry intact.",
+      "owner": "B2-05",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P07",
+      "title": "Selection and hierarchy",
+      "retention": "required",
+      "legacySources": [
+        "Docs/tab_scene.rst"
+      ],
+      "referenceRoute": "Project structure / Tools → Groups / worksheet",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Project structure, empty typed groups, Choose behind, selection sets and Select Similar",
+      "remaining": "Full selection corpus and stock-UI usability observations remain unqualified.",
+      "requiredCases": [
+        "Plain replaces",
+        "Command/Ctrl toggles",
+        "Shift removes",
+        "Choose behind",
+        "group/face scope",
+        "create/rename/ungroup/reparent",
+        "empty groups",
+        "stored selections",
+        "keyboard tree traversal."
+      ],
+      "acceptance": "Plain replaces; Command/Ctrl toggles; Shift removes; Choose behind; group/face scope; create/rename/ungroup/reparent; empty groups; stored selections; keyboard tree traversal.",
+      "owner": "B1-01",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P08",
+      "title": "Viewport modes and navigation",
+      "retention": "required",
+      "legacySources": [
+        "Docs/menu_view.rst"
+      ],
+      "referenceRoute": "Viewport toolbar / Display / Named views",
+      "nativeStatus": "partial",
+      "nativeRoute": "Printed cube, projection/section, split/named/interior views, face/line/grid modes and original 3DS appearance",
+      "remaining": "Physical input/device/window and broad source-appearance qualification remain pending.",
+      "requiredCases": [
+        "Perspective and orthographic",
+        "printed cube faces/edges/corners",
+        "pan/orbit/zoom",
+        "fixed-eye interior",
+        "face outside/inside/none",
+        "original/material/group color",
+        "all/contour/no lines",
+        "XY/XZ/YZ grids",
+        "mesh visibility."
+      ],
+      "acceptance": "Perspective and orthographic; printed cube faces/edges/corners; pan/orbit/zoom; fixed-eye interior; face outside/inside/none; original/material/group color; all/contour/no lines; XY/XZ/YZ grids; mesh visibility.",
+      "owner": "B2-01",
+      "qualification": "not_run",
+      "evidence": "Source/browser review does not qualify every child operation. See separate findings and fresh evidence."
+    },
+    {
+      "id": "P09",
+      "title": "View image export",
+      "retention": "required",
+      "legacySources": [
+        "Docs/menu_view.rst"
+      ],
+      "referenceRoute": "View → Save model image / Named views",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Named views → explicit width/height; PNG/JPEG/BMP image export",
+      "remaining": "Browser/physical display and bitmap-format corpus qualification remains open.",
+      "requiredCases": [
+        "PNG/JPEG/BMP",
+        "requested dimensions",
+        "complete intended view/section/legend",
+        "restore camera and renderer after export",
+        "clipboard."
+      ],
+      "acceptance": "PNG/JPEG/BMP; requested dimensions; complete intended view/section/legend; restore camera and renderer after export; clipboard.",
+      "owner": "B5-03",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P10",
+      "title": "Surface membership and normals",
+      "retention": "required",
+      "legacySources": [
+        "Docs/tab_scene.rst"
+      ],
+      "referenceRoute": "Display → Selected normals / Properties → Reverse normals",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Geometry tools → normals/reversal; Properties → surface protection and acoustic activation",
+      "remaining": "Full automatic repair and nonmanifold external-exporter qualification remain open.",
+      "requiredCases": [
+        "Inspect orientation",
+        "normal arrow visibility",
+        "selected-face/group reversal",
+        "move faces to groups",
+        "duplicate/degenerate diagnostics",
+        "undo",
+        "no silent topology repair."
+      ],
+      "acceptance": "Inspect orientation; normal arrow visibility; selected-face/group reversal; move faces to groups; duplicate/degenerate diagnostics; undo; no silent topology repair.",
+      "owner": "B2-05",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P11",
+      "title": "Material assignment",
+      "retention": "required",
+      "legacySources": [
+        "Docs/tab_scene.rst"
+      ],
+      "referenceRoute": "Properties / Materials → Assign",
+      "nativeStatus": "partial",
+      "nativeRoute": "Face/group assignments and native material sidedness, replacement, drafts and geometry-transfer review",
+      "remaining": "Independent rear material recipes need an explicit engine capability; native 1.4 sidedness is per material plus face winding.",
+      "requiredCases": [
+        "Face/group and mixed assignments",
+        "front/rear semantics",
+        "assign versus replace all uses",
+        "pending edits",
+        "engine input reaches intended material",
+        "save/reopen/update preserves it."
+      ],
+      "acceptance": "Face/group and mixed assignments; front/rear semantics; assign versus replace all uses; pending edits; engine input reaches intended material; save/reopen/update preserves it.",
+      "owner": "B2-03",
+      "qualification": "not_run",
+      "evidence": "Source/browser review does not qualify every child operation. See separate findings and fresh evidence."
+    },
+    {
+      "id": "P12",
+      "title": "Materials and library operations",
+      "retention": "required",
+      "legacySources": [
+        "Docs/tab_scene.rst"
+      ],
+      "referenceRoute": "Materials / Project data → Library management",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Native reference/user libraries, create/copy/rename/import/export/remove; material spectra, transmission, metadata and density/resistivity",
+      "remaining": "Installed library locations and broad external format qualification remain pending. SPPS does not substitute physical metadata for spectral boundary coefficients.",
+      "requiredCases": [
+        "Reference/user library separation",
+        "create/copy/rename/import/export/remove",
+        "absorption/scattering/reflection law",
+        "transmission/loss/side",
+        "density/resistivity",
+        "references",
+        "usage",
+        "missing-band interpolation",
+        "preserve unsupported native fields."
+      ],
+      "acceptance": "Reference/user library separation; create/copy/rename/import/export/remove; absorption/scattering/reflection law; transmission/loss/side; density/resistivity; references; usage; missing-band interpolation; preserve unsupported native fields.",
+      "owner": "B2-03",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P13",
+      "title": "Power and noise spectrum libraries",
+      "retention": "required",
+      "legacySources": [
+        "Docs/tab_scene.rst"
+      ],
+      "referenceRoute": "Source power / Room noise / Library management",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Project data → Library management → Spectra; copy/edit/import/export/assign and shared-reference update",
+      "remaining": "Broad spectrum-format/corpus and installed library-location qualification remains open.",
+      "requiredCases": [
+        "Create/copy/import/assign source and noise spectra",
+        "per-band/global/weighted values",
+        "attenuation versus emission power",
+        "blank ends and interior interpolation",
+        "owned copies and shared references."
+      ],
+      "acceptance": "Create/copy/import/assign source and noise spectra; per-band/global/weighted values; attenuation versus emission power; blank ends and interior interpolation; owned copies and shared references.",
+      "owner": "B2-04",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P14",
+      "title": "Sources and generation",
+      "retention": "required",
+      "legacySources": [
+        "Docs/manipulate_sources_receivers.rst"
+      ],
+      "referenceRoute": "Create → Source / Source line / Import",
+      "nativeStatus": "partial",
+      "nativeRoute": "Manual/3D/line/import sources; numeric arbitrary-axis move/rotation/copy; independent activation/scope",
+      "remaining": "Direct-manipulation and device ergonomics require human acceptance.",
+      "requiredCases": [
+        "Create manually or in 3D",
+        "line generation",
+        "coordinate/layout import",
+        "group creation",
+        "translation/rotation/duplication",
+        "activation",
+        "atomic generation and undo."
+      ],
+      "acceptance": "Create manually or in 3D; line generation; coordinate/layout import; group creation; translation/rotation/duplication; activation; atomic generation and undo.",
+      "owner": "B2-04",
+      "qualification": "not_run",
+      "evidence": "Source/browser review does not qualify every child operation. See separate findings and fresh evidence."
+    },
+    {
+      "id": "P15",
+      "title": "Source directivity and excitation",
+      "retention": "required",
+      "legacySources": [
+        "Docs/tab_scene.rst"
+      ],
+      "referenceRoute": "Source editor → Directivity / power / Import",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Source directivity import; reusable user/application balloon copy/export/assignment",
+      "remaining": "Full excitation/signal processing and external directivity-format coverage remain open.",
+      "requiredCases": [
+        "Omni/unidirectional/plane/balloon",
+        "imported directivity asset",
+        "source aiming and delay",
+        "spectrum/power",
+        "preserve source reference and unavailable provider assets",
+        "explicit unsupported model."
+      ],
+      "acceptance": "Omni/unidirectional/plane/balloon; imported directivity asset; source aiming and delay; spectrum/power; preserve source reference and unavailable provider assets; explicit unsupported model.",
+      "owner": "B2-04",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P16",
+      "title": "Point receivers and arrays",
+      "retention": "required",
+      "legacySources": [
+        "Docs/manipulate_sources_receivers.rst"
+      ],
+      "referenceRoute": "Create → Point receiver / array",
+      "nativeStatus": "partial",
+      "nativeRoute": "Point/line/grid creation; precise position, rotation/copy/group; consistent vector/target/source modes",
+      "remaining": "Full input and stock-UI corpus qualification remains required.",
+      "requiredCases": [
+        "Single/line/grid receiver creation",
+        "translation/rotation/copy",
+        "precise coordinates",
+        "group membership",
+        "coordinate conventions",
+        "undo and save/reopen."
+      ],
+      "acceptance": "Single/line/grid receiver creation; translation/rotation/copy; precise coordinates; group membership; coordinate conventions; undo and save/reopen.",
+      "owner": "B2-04",
+      "qualification": "not_run",
+      "evidence": "Source/browser review does not qualify every child operation. See separate findings and fresh evidence."
+    },
+    {
+      "id": "P17",
+      "title": "Receiver orientation, directivity and noise",
+      "retention": "required",
+      "legacySources": [
+        "Docs/tab_scene.rst"
+      ],
+      "referenceRoute": "Tools → Receiver properties",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Recorded GAP lateral/source channels, actual noise spectra and consistent orientation modes",
+      "remaining": "Current-standard STI and broader directional scientific validation are not inferred from historical files.",
+      "requiredCases": [
+        "Omni/directional receiver",
+        "fixed vector/target/linked source",
+        "moved or deleted target",
+        "noise spectrum inheritance",
+        "save/reopen without resetting retained fields."
+      ],
+      "acceptance": "Omni/directional receiver; fixed vector/target/linked source; moved or deleted target; noise spectrum inheritance; save/reopen without resetting retained fields.",
+      "owner": "B2-04",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P18",
+      "title": "Mapping receiver types and bindings",
+      "retention": "required",
+      "legacySources": [
+        "Docs/tab_scene.rst"
+      ],
+      "referenceRoute": "Create → Mapping surface / Mappings from surfaces; Scene bindings",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Authored polygon/holes, scene-bound receiver create/rebind, native clipped results",
+      "remaining": "Improved polygon-aware native estimator and full receiver binding corpus remain open.",
+      "requiredCases": [
+        "Legacy scene versus plane receivers",
+        "three-point rectangle and authored triangle/quad/polygon",
+        "planarity",
+        "spacing",
+        "disabled state",
+        "scene-face binding/offset",
+        "broken binding",
+        "exclusions",
+        "native estimator identified."
+      ],
+      "acceptance": "Legacy scene versus plane receivers; three-point rectangle and authored triangle/quad/polygon; planarity; spacing; disabled state; scene-face binding/offset; broken binding; exclusions; native estimator identified.",
+      "owner": "B2-04",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P19",
+      "title": "Fitting zones",
+      "retention": "required",
+      "legacySources": [
+        "Docs/tab_scene.rst"
+      ],
+      "referenceRoute": "Create → Fitting zone; Project structure → Fitting zones",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Cuboid/scene fitting creation, spectra, interpolation, independent detachment/rotation, conversion and scene rebind",
+      "remaining": "Industrial/source-inside/outside and geometry-variant qualification remains required.",
+      "requiredCases": [
+        "Both zone types",
+        "bounds/inside point",
+        "alpha/lambda spectra and diffusion laws",
+        "interpolation",
+        "activation",
+        "conversion/detach",
+        "sources inside/outside",
+        "no fake enclosure",
+        "preserve/save/reopen."
+      ],
+      "acceptance": "Both zone types; bounds/inside point; alpha/lambda spectra and diffusion laws; interpolation; activation; conversion/detach; sources inside/outside; no fake enclosure; preserve/save/reopen.",
+      "owner": "B2-04",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P20",
+      "title": "Acoustic volumes and detected Spaces",
+      "retention": "required",
+      "legacySources": [
+        "Docs/tab_scene.rst"
+      ],
+      "referenceRoute": "Room Properties / Project structure → Acoustic volumes",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Named closed components, total/per-space volumes, volume-from-faces, inside points and fitting conversion",
+      "remaining": "Complex connected-air/solid classification and industrial-volume qualification remain pending.",
+      "requiredCases": [
+        "Distinct enclosed Spaces",
+        "legacy volume-from-faces",
+        "auto-detection",
+        "inside point",
+        "properties",
+        "name/geometry lineage",
+        "conversion to fitting",
+        "preserve multiple independent rooms and volume semantics."
+      ],
+      "acceptance": "Distinct enclosed Spaces; legacy volume-from-faces; auto-detection; inside point; properties; name/geometry lineage; conversion to fitting; preserve multiple independent rooms and volume semantics.",
+      "owner": "B2-04",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P21",
+      "title": "Environment and atmosphere",
+      "retention": "required",
+      "legacySources": [
+        "Docs/tab_scene.rst"
+      ],
+      "referenceRoute": "Room Properties → Environment; Project settings",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Temperature/humidity/pressure, exported user atmospheric coefficient and coupled meteorology/ground presets",
+      "remaining": "Atmospheric room estimates honour the user energy-attenuation override. Outdoor refraction requires a compatible validated provider.",
+      "requiredCases": [
+        "Temperature/humidity/pressure",
+        "atmospheric-absorption flag and explicit coefficient",
+        "gradient/profile and ground values",
+        "applicability per method",
+        "preserve exact imported values."
+      ],
+      "acceptance": "Temperature/humidity/pressure; atmospheric-absorption flag and explicit coefficient; gradient/profile and ground values; applicability per method; preserve exact imported values.",
+      "owner": "B3-01",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P22",
+      "title": "Calculation methods and advanced options",
+      "retention": "required",
+      "legacySources": [
+        "Docs/code_configuration_SPPS.rst"
+      ],
+      "referenceRoute": "Calculate → Outputs / Method settings",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Native SPPS/classical settings and explicit selected/duplicated configurations",
+      "remaining": "External calculation providers and method-specific scientific qualification remain separate gates.",
+      "requiredCases": [
+        "Every TCR/SPPS parameter and default",
+        "direct versus total",
+        "transmission/atmosphere/fitting flags",
+        "Random/Energetic",
+        "extinction",
+        "radius",
+        "duration/time step",
+        "per-source/per-band output and displayed particles",
+        "external modules."
+      ],
+      "acceptance": "Every TCR/SPPS parameter and default; direct versus total; transmission/atmosphere/fitting flags; Random/Energetic; extinction; radius; duration/time step; per-source/per-band output and displayed particles; external modules.",
+      "owner": "B3-01",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P23",
+      "title": "Frequency selection",
+      "retention": "required",
+      "legacySources": [
+        "Docs/code_configuration_frequency_bands.rst"
+      ],
+      "referenceRoute": "Calculate → Frequency bands; Results → Frequency",
+      "nativeStatus": "partial",
+      "nativeRoute": "Actual supported bands, octave-centre shortcut, continuous custom result ranges and energy aggregation guards",
+      "remaining": "Engine-specific coverage/standard convention qualification remains pending.",
+      "requiredCases": [
+        "All/none",
+        "octave and third-octave sets",
+        "actual supported bounds",
+        "sparse imported coverage",
+        "continuous custom result ranges",
+        "aggregate energy before deriving values",
+        "missing coverage stays missing."
+      ],
+      "acceptance": "All/none; octave and third-octave sets; actual supported bounds; sparse imported coverage; continuous custom result ranges; aggregate energy before deriving values; missing coverage stays missing.",
+      "owner": "B3-01",
+      "qualification": "not_run",
+      "evidence": "Source/browser review does not qualify every child operation. See separate findings and fresh evidence."
+    },
+    {
+      "id": "P24",
+      "title": "Meshing configuration and inspection",
+      "retention": "required",
+      "legacySources": [
+        "Docs/code_configuration_meshing.rst"
+      ],
+      "referenceRoute": "Calculate → Tools → Meshing",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Mesh settings/constraints; standalone TetGen generation; actual tetrahedral cells and explicit mesher logs",
+      "remaining": "Full legacy preprocessing/debug implementation and method-specific geometry corpus qualification remain pending; no silent topology repair is claimed.",
+      "requiredCases": [
+        "Max volume",
+        "quality/radius-edge",
+        "surface constraints",
+        "receiver constraints",
+        "correction/topology toggles",
+        "additional TetGen parameters",
+        "inspect/debug actual mesh",
+        "failed topology locate and retry."
+      ],
+      "acceptance": "Max volume; quality/radius-edge; surface constraints; receiver constraints; correction/topology toggles; additional TetGen parameters; inspect/debug actual mesh; failed topology locate and retry.",
+      "owner": "B3-01",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P25",
+      "title": "Jobs and execution lifecycle",
+      "retention": "required",
+      "legacySources": [
+        "Docs/code_configuration_job.rst"
+      ],
+      "referenceRoute": "Global Calculations",
+      "nativeStatus": "partial",
+      "nativeRoute": "Frozen runs, queue/progress/logs, explicit captured versus current retry, reversible archive/remove, dependency checks and log download",
+      "remaining": "Preparation topology diagnostics and real process-interruption/OS qualification still require representative acceptance; no successful exit is inferred from recovered files.",
+      "requiredCases": [
+        "Run/cancel/queue",
+        "preparation/native/read stages",
+        "failed/missing output",
+        "interruption/restart",
+        "current-input versus captured retry",
+        "log export",
+        "archive/remove without deleting unrelated evidence."
+      ],
+      "acceptance": "Run/cancel/queue; preparation/native/read stages; failed/missing output; interruption/restart; current-input versus captured retry; log export; archive/remove without deleting unrelated evidence.",
+      "owner": "B3-03",
+      "qualification": "not_run",
+      "evidence": "Source/browser review does not qualify every child operation. See separate findings and fresh evidence."
+    },
+    {
+      "id": "P26",
+      "title": "Result catalog and files",
+      "retention": "required",
+      "legacySources": [
+        "Docs/tab_results.rst"
+      ],
+      "referenceRoute": "Results / Tools → Result catalog",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Results → Tools → Result catalog; raw originals, refresh, aliases, archive/restore and exports",
+      "remaining": "Installed external-folder/file lifecycle and full file corpus remain unqualified.",
+      "requiredCases": [
+        "Discover historical folders",
+        "refresh",
+        "rename/alias",
+        "open/download original files",
+        "view archived config/geometry",
+        "archive/remove with dependency review",
+        "missing report references."
+      ],
+      "acceptance": "Discover historical folders; refresh; rename/alias; open/download original files; view archived config/geometry; archive/remove with dependency review; missing report references.",
+      "owner": "B3-04",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P27",
+      "title": "Native result formats",
+      "retention": "required",
+      "legacySources": [
+        "Docs/tab_results.rst"
+      ],
+      "referenceRoute": "Result catalog / typed Results views",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Result catalog → actual GABE/RECP/RECPS/GAP/CSBIN/RPI/PBIN adapters",
+      "remaining": "Classical point/global tables remain catalog-based; full formats/versions and large playback qualification remain open.",
+      "requiredCases": [
+        "RECP",
+        "RECPS per-source",
+        "GAP advanced levels",
+        "GABE generic/classical/statistics/energy/intensity",
+        "CSBIN maps/time records",
+        "RPI vectors",
+        "PBIN particles",
+        "supported versions, units, missing/nonfinite data",
+        "explicit unsupported reader."
+      ],
+      "acceptance": "RECP; RECPS per-source; GAP advanced levels; GABE generic/classical/statistics/energy/intensity; CSBIN maps/time records; RPI vectors; PBIN particles; supported versions, units, missing/nonfinite data; explicit unsupported reader.",
+      "owner": "B4-01",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P28",
+      "title": "Tables, curves and exports",
+      "retention": "required",
+      "legacySources": [
+        "Docs/create_charts.rst"
+      ],
+      "referenceRoute": "Results → Spectrum & values / Charts & time inspection",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Raw tables, rows/axes/fonts/per-series labels and colours, reference overlays, precision exports, saved views and independently editable derived copies",
+      "remaining": "OS clipboard/bitmap and broad file/large-table qualification remain pending. Original engine artifacts are immutable.",
+      "requiredCases": [
+        "Select table cells",
+        "axes/data orientation",
+        "selected curves/show/hide",
+        "reset/zoom",
+        "names/colors/styles",
+        "copy/export original precision",
+        "derived copies separate from immutable raw data."
+      ],
+      "acceptance": "Select table cells; axes/data orientation; selected curves/show/hide; reset/zoom; names/colors/styles; copy/export original precision; derived copies separate from immutable raw data.",
+      "owner": "B4-02",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P29",
+      "title": "Acoustic parameter derivation",
+      "retention": "required",
+      "legacySources": [
+        "Docs/tab_results.rst"
+      ],
+      "referenceRoute": "Results → point metrics / Room Properties",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Guarded point/scene EDT/RT/C/D/Ts/ST, native lateral/strength channels and explicit prerequisites",
+      "remaining": "Validated current EN STI and full scientific/measurement qualification remain pending. Missing prerequisites are not filled with dummy values.",
+      "requiredCases": [
+        "Statistical room estimates versus particle-response metrics",
+        "SPL/dBA",
+        "Schroeder",
+        "configurable RT fit",
+        "EDT",
+        "clarity/definition windows",
+        "Ts",
+        "ST",
+        "LF/LFC/LG",
+        "G",
+        "STI",
+        "prerequisites/units/quality and no invented unsupported metric."
+      ],
+      "acceptance": "Statistical room estimates versus particle-response metrics; SPL/dBA; Schroeder; configurable RT fit; EDT; clarity/definition windows; Ts; ST; LF/LFC/LG; G; STI; prerequisites/units/quality and no invented unsupported metric.",
+      "owner": "B4-01",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P30",
+      "title": "Maps, contours and animations",
+      "retention": "required",
+      "legacySources": [
+        "Docs/menu_simulation.rst"
+      ],
+      "referenceRoute": "Results → Plan/3D / Charts & time inspection",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Integrated/derived maps, 2D/3D inspection, cell-boundary contours, instantaneous/cumulative native playback, RPI/PBIN playback and displayed-view recording",
+      "remaining": "Physical-device/video-codec and large-study qualification remain pending. Recordings represent displayed frames with provenance, not new acoustic samples.",
+      "requiredCases": [
+        "Instantaneous and cumulative surface playback",
+        "integrated maps",
+        "RT/EDT/C/D/Ts/ST/STI maps where supported",
+        "particle/ray/intensity animation",
+        "play/pause/stop",
+        "units/legend/time",
+        "no fake vector magnitude."
+      ],
+      "acceptance": "Instantaneous and cumulative surface playback; integrated maps; RT/EDT/C/D/Ts/ST/STI maps where supported; particle/ray/intensity animation; play/pause/stop; units/legend/time; no fake vector magnitude.",
+      "owner": "B4-03",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P31",
+      "title": "Comparisons and scenarios",
+      "retention": "required",
+      "legacySources": [
+        "Docs/redesign/decisions/0041-native-comparison-rules.md"
+      ],
+      "referenceRoute": "Scenario selector / Results → Compare / Report",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Scenario comparisons, scalar room/point values, maps/responses, units, shared selection/scale and reports",
+      "remaining": "Cross-project correspondence, provider conversions and full scientific qualification remain restricted until established.",
+      "requiredCases": [
+        "Changed materials/source count/geometry",
+        "same or explicit distinct seats",
+        "shared groups/frequency/scale",
+        "B−A",
+        "unequal windows/bins",
+        "missing samples",
+        "calibration/support restrictions",
+        "captured inputs",
+        "reproducible save/reopen."
+      ],
+      "acceptance": "Changed materials/source count/geometry; same or explicit distinct seats; shared groups/frequency/scale; B−A; unequal windows/bins; missing samples; calibration/support restrictions; captured inputs; reproducible save/reopen.",
+      "owner": "B5-02",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P32",
+      "title": "Python, tools and extensions",
+      "retention": "required",
+      "legacySources": [
+        "Docs/redesign/audit.md"
+      ],
+      "referenceRoute": "Tools → Console & extensions",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Versioned native Python utilities, manual menu tools, explicit session-trusted read-only before/after hooks, actual libsimpa and stdout/error traces",
+      "remaining": "Legacy GUI-toolkit extensions/custom elements and external provider migration still need an installed compatible host. Imported code is not trusted automatically.",
+      "requiredCases": [
+        "Inventory dynamic tools and native modules",
+        "standalone versus model/API versus toolkit dependencies",
+        "versioned command access",
+        "script stdout/errors",
+        "hooks/menus/custom elements",
+        "no unsupported code execution claim."
+      ],
+      "acceptance": "Inventory dynamic tools and native modules; standalone versus model/API versus toolkit dependencies; versioned command access; script stdout/errors; hooks/menus/custom elements; no unsupported code execution claim.",
+      "owner": "B5-05",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P33",
+      "title": "Panels and multiple windows",
+      "retention": "required",
+      "legacySources": [
+        "Docs/menu_windows.rst"
+      ],
+      "referenceRoute": "View / panel pin and separate-window controls",
+      "nativeStatus": "partial",
+      "nativeRoute": "Dock/float/window/resize/reset, left/right placement, independent worksheet, draft ownership",
+      "remaining": "Physical monitor loss/recovery, installed focus and multi-screen lifecycle need native-host human tests.",
+      "requiredCases": [
+        "Dock/float/window/resize/reset",
+        "independent worksheet visibility",
+        "camera/selection synchronization",
+        "unapplied-draft ownership",
+        "focus",
+        "monitor loss/recovery",
+        "close/reopen without losing editors."
+      ],
+      "acceptance": "Dock/float/window/resize/reset; independent worksheet visibility; camera/selection synchronization; unapplied-draft ownership; focus; monitor loss/recovery; close/reopen without losing editors.",
+      "owner": "B1-02",
+      "qualification": "not_run",
+      "evidence": "Source/browser review does not qualify every child operation. See separate findings and fresh evidence."
+    },
+    {
+      "id": "P34",
+      "title": "Preferences, localization, help and console",
+      "retention": "required",
+      "legacySources": [
+        "Docs/menu_help.rst"
+      ],
+      "referenceRoute": "Tools → Preferences / Help",
+      "nativeStatus": "available_subset",
+      "nativeRoute": "Original locale catalogs/fallbacks, view and label/chart-font preferences, console, offline menu manual, website and build/about information",
+      "remaining": "OS data folders, installed update/backup policy and physical clipboard/device behaviour remain native-host qualification work.",
+      "requiredCases": [
+        "3D/font/animation/display preferences",
+        "backup/update/version policy",
+        "language selection",
+        "application data path",
+        "website/manual/offline manual/about",
+        "console clear/export",
+        "persisted scope."
+      ],
+      "acceptance": "3D/font/animation/display preferences; backup/update/version policy; language selection; application data path; website/manual/offline manual/about; console clear/export; persisted scope.",
+      "owner": "B6-02",
+      "qualification": "not_run",
+      "evidence": "See native-feature-connections.md and its verification gate. Implementation does not qualify every required child case."
+    },
+    {
+      "id": "P35",
+      "title": "Archives and assets",
+      "retention": "required",
+      "legacySources": [
+        "Docs/menu_file.rst"
+      ],
+      "referenceRoute": "File → Save / Original imports / Recovery",
+      "nativeStatus": "partial",
+      "nativeRoute": "Native .isimpa retains scenarios/captures/assets/unknown data and exact reports; checked legacy export",
+      "remaining": "Whole legacy/extension corpus, relocation/missing assets, installed interrupted writes and future versions remain unqualified.",
+      "requiredCases": [
+        "Old/new formats",
+        "unknown XML/assets",
+        "external directivity/spectrum references",
+        "relocation/missing assets",
+        "Unicode/space/case paths",
+        "active/failed/cancelled captures",
+        "atomic interrupted saves",
+        "exact historical evidence."
+      ],
+      "acceptance": "Old/new formats; unknown XML/assets; external directivity/spectrum references; relocation/missing assets; Unicode/space/case paths; active/failed/cancelled captures; atomic interrupted saves; exact historical evidence.",
+      "owner": "B6-03",
+      "qualification": "not_run",
+      "evidence": "Source/browser review does not qualify every child operation. See separate findings and fresh evidence."
+    }
+  ],
+  "gate": "A07 pending; representative stock-UI sessions and explicit user acceptance are not inferred.",
+  "nativeParityGaps": [
+    "External-exporter/texture variants and complex geometry/preprocessing qualification",
+    "Validated current EN STI and broader scientific/measurement checks",
+    "Legacy GUI-toolkit/custom-element extension migration and installed OS integrations",
+    "Physical input/window/monitor, large-study performance and stock-versus-new human acceptance"
+  ]
+}

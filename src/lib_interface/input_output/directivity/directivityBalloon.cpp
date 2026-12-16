@@ -78,6 +78,10 @@ double t_DirectivityBalloon::getValue(double freq, double phi, double theta)
 
 double t_DirectivityBalloon::getInterpolatedValue(double freq, double phi, double theta)
 {
+	// Azimuth is redundant at a pole; upper_bound(180) is end().
+	if (theta == 0.0 || theta == 180.0)
+		return getValue(freq, 0.0, theta);
+
 	if (this->asValue(freq, phi, theta))
 	{
 		return this->getValue(freq, phi, theta);

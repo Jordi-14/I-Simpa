@@ -1,3 +1,7 @@
+## Redesigned workbench Alpha
+
+This fork includes the complete shared web/Intel desktop workbench, native calculation services and Example Theatre demonstration. Start with the [clean-checkout build and verification instructions](Docs/redesign/reproducible-build.md). The upstream I-Simpa documentation follows below.
+
 | Linux/Windows build status| CII Best Practices | Documentation |
 |--------------------------|--------------------|---------------|
 |[![I-SIMPA main CI](https://github.com/Universite-Gustave-Eiffel/I-Simpa/actions/workflows/CI_main.yml/badge.svg?event=push)](https://github.com/Universite-Gustave-Eiffel/I-Simpa/actions/workflows/CI_main.yml)| [![CII Best Practices](https://bestpractices.coreinfrastructure.org/projects/3005/badge)](https://bestpractices.coreinfrastructure.org/projects/3005)| [![Documentation Status](https://readthedocs.org/projects/i-simpa-wiki/badge/?version=latest)](https://i-simpa-wiki.readthedocs.io/fr/latest/?badge=latest)|
