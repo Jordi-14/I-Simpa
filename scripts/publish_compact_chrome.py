@@ -33,7 +33,7 @@ info = plistlib.loads((APP / "Contents/Info.plist").read_bytes())
 commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
 identities = {}
 for path in (ROOT / "src/workbench-web/src").iterdir():
-    active = ROOT.parent / "web-prototype-v2/src" / path.name
+    active = ROOT / "src/workbench-web/src" / path.name
     if path.is_file() and active.is_file():
         assert sha(path) == sha(active), path.name
         identities[path.name] = sha(path)

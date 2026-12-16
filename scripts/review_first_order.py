@@ -84,7 +84,7 @@ try:
                 "qa/first-order-browser.mjs",
                 *(["--lab-only"] if "--lab-only" in sys.argv else []),
             ],
-            cwd=ROOT.parent / "web-prototype-v2",
+            cwd=ROOT / "src/workbench-web",
             stdout=stream,
             stderr=subprocess.STDOUT,
             check=True,

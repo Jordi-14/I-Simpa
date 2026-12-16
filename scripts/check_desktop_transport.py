@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess,tempfile,os,json,time,urllib.request,urllib.error,signal,sys
 R=Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory() as t:
- d=Path(t);key='desktop-integration-'+os.urandom(16).hex();env={**os.environ,'ISIMPA_DESKTOP_TOKEN':key};p=subprocess.Popen([sys.executable,str(R/'scripts/run_native_web.py'),'--port','0','--storage',str(d/'session'),'--frontend',str(R.parent/'web-prototype-v2/dist-desktop-alpha/index.html'),'--ready-file',str(d/'ready.json'),'--host-pipe'],stdin=subprocess.PIPE,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+ d=Path(t);key='desktop-integration-'+os.urandom(16).hex();env={**os.environ,'ISIMPA_DESKTOP_TOKEN':key};p=subprocess.Popen([sys.executable,str(R/'scripts/run_native_web.py'),'--port','0','--storage',str(d/'session'),'--frontend',str(R / 'src/workbench-web/dist-desktop-alpha/index.html'),'--ready-file',str(d/'ready.json'),'--host-pipe'],stdin=subprocess.PIPE,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
  try:
   for _ in range(400):
    if (d/'ready.json').exists():break
