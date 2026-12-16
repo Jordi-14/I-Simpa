@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-02",
+  "status": "passed",
+  "scope": "Existing-study CAD annotation import, native receiving domains, real SPPS maps and archive round trip. No production CAD, legacy extension, scientific convergence, A07 or platform gate promotion.",
+  "preview": "http://127.0.0.1:4191/?native=1",
+  "classification": {
+    "sourceSha256": "12f6e21a72063bb6310bad04774d2668bd52bb796a1c01654efc4211d5a2fff6",
+    "physicalFaces": 572,
+    "receivingAreas": 66,
+    "groups": [
+      "3D Absorbidors Laterals Escenari",
+      "3D Escenari",
+      "3D Obertures Escenari",
+      "3D Obertures Fossat",
+      "3D Parets",
+      "3D Parets Escenari",
+      "3D Parets Fons",
+      "3D Public Costats",
+      "3D P\u00fablic",
+      "3D Reflectors",
+      "3D Sostre",
+      "3D Sostre Inclinat",
+      "3D Sostre Obertura",
+      "3D Sostre Platea",
+      "3D Terra"
+    ],
+    "matchedSurfaces": 615,
+    "unmatchedSurfaces": 0,
+    "warnings": [],
+    "createdAreas": 66,
+    "study": "/Users/jordialbaredafortuny/Desktop/iSimpa/Native workflow review/Laboratori audience study/Laboratori - audience mappings.proj",
+    "dxf": "/Users/jordialbaredafortuny/Desktop/AE/Laboratori/AE Theatre for EASE - stepped sides restored.dxf",
+    "bindingSha256": "f418e20265442fa97ceb71cf9aaecfe30fc5f8d1ce7541305374565e5d96c7ba",
+    "inputProjectSha256": "815717df89b1ffb09a99f3be3a54a720aa477b973d4779491b5b1377801190fe",
+    "physicalGeometryUnchanged": true,
+    "materialAssignmentsUnchanged": true,
+    "listeners": 7,
+    "mappingGroups": {
+      "PLATEA_FRONT": 26,
+      "PLATEA_REAR": 20,
+      "BALCONY": 20
+    },
+    "mappingCoverGrid": "native SPPS rectangles, frozen polygon clipping preserving parent cell level"
+  },
+  "realRuns": [
+    {
+      "runId": "73863657-b003-4313-bead-6010c71c86bd",
+      "state": "succeeded",
+      "bands": 3,
+      "pointResponses": 7,
+      "mappingAreas": 66
+    },
+    {
+      "runId": "bc66e87f-ef11-433d-a655-5fde44d1b437",
+      "state": "succeeded",
+      "bands": 21,
+      "pointResponses": 7,
+      "mappingAreas": 66
+    }
+  ],
+  "checks": {
+    "cad_unit_and_wire": 7,
+    "native_service_regressions": 9,
+    "wire_contract_regressions": 19,
+    "combined_surface_contracts": 4,
+    "browser_model_results": {
+      "passed": 9,
+      "checks": [
+        "CAD hierarchy and all three audience groups are visible",
+        "Ordinary group click replaces the prior 26-area selection",
+        "Only actual Total SPL and Echogram outputs are offered",
+        "All three receiving groups are captured in Results",
+        "Frequency selector shows the 21 actually calculated bands",
+        "Changing group preserves both manual legend bounds",
+        "Actual maps can be inspected with captured 3D geometry",
+        "Seven point responses remain accessible",
+        "No runtime exceptions"
+      ],
+      "errors": []
+    },
+    "browser_import": {
+      "passed": 4,
+      "checks": [
+        "DXF import preview matches 615 native surface groups, 66 receiving areas and 15 CAD layers",
+        "Reimport retains 66 areas with stable groups and no duplicates",
+        "The import has one undoable native command",
+        "No runtime exceptions"
+      ],
+      "errors": []
+    },
+    "large_project_file_input": {
+      "bytes": 73792048,
+      "mappingAreas": 66,
+      "listeners": 7,
+      "runs": 6,
+      "allSucceeded": true,
+      "errors": [],
+      "openedThrough": "actual project file input",
+      "initialHarnessTimeoutRecovered": true
+    },
+    "saved_input_preservation": {
+      "savedProject": "/Users/jordialbaredafortuny/Desktop/iSimpa/Native workflow review/Laboratori audience study/Laboratori - audience mappings - calculated.proj",
+      "savedProjectSha256": "2acd8b42c69b9862ff61e2c840595153f4ef0d2b141cb87db431085fd1352bd4",
+      "savedProjectBytes": 73792048,
+      "projectIdPreserved": true,
+      "physicalGeometryUnchanged": true,
+      "surfaceSourceReceiverMaterialPropertiesUnchanged": true,
+      "stableExistingEntityIds": true,
+      "sourceDirectivityBytesPreserved": true,
+      "physicalGroups": 615,
+      "mappingAreas": 66,
+      "pointReceivers": 7,
+      "mappingGroups": {
+        "PLATEA_FRONT": 26,
+        "PLATEA_REAR": 20,
+        "BALCONY": 20
+      }
+    }
+  },
+  "mappingCoverage": {
+    "runId": "bc66e87f-ef11-433d-a655-5fde44d1b437",
+    "pointResponses": 7,
+    "mappingAreas": 66,
+    "bandsHz": [
+      100.0,
+      125.0,
+      160.0,
+      200.0,
+      250.0,
+      315.0,
+      400.0,
+      500.0,
+      630.0,
+      800.0,
+      1000.0,
+      1250.0,
+      1600.0,
+      2000.0,
+      2500.0,
+      3150.0,
+      4000.0,
+      5000.0,
+      6300.0,
+      8000.0,
+      10000.0
+    ],
+    "totalTriangles": 7459,
+    "maxRelativeCoverageError": 1.138679991090645e-06
+  },
+  "originalAeProjectSha256": "1f044ee71a824f30e91d2e06bd1c914bee110982156d0b3b0f8f6e4d8fe32ef4",
+  "savedProjectSha256": "2acd8b42c69b9862ff61e2c840595153f4ef0d2b141cb87db431085fd1352bd4",
+  "frontendSha256": "cde7754756f6a0376949a776be810fd1d6d7235c8f8e999f2cf4fcac7ddb185d",
+  "frontendSourceTreeSha256": "5467416cd4bad219571562f9233ca5031a1c4bd7470fb2605971ea1ebca758bb",
+  "backendSha256": {
+    "cad_layout.py": "48261ef60fceea88862e867d89a745680c26d3e10f887a433147d525cf74acff",
+    "mapping_polygon.py": "459e50f187b9cd6cbb3c438c201462ee948ca3afda274577eef0e70492ddab1c",
+    "model.py": "d201052132d4151c2ca64fb224502bf28e1b22c916b3d7ef9f5ea916a594913b",
+    "native_service.py": "c1647ca42386b40e69ff852870672dbab0cb766f0622bb3f8747fa22657efab8",
+    "native_http.py": "46c5507a22f903f5c0c6f761ae6a88b68dfe2ab864c01ed4e3b5332f02ee0e4d",
+    "native_edit.py": "b281a435e883066bc9c0797b95c0430b7f535e49682ac2e70854e64b94d7e209",
+    "fresh_preparation.py": "5b90547719868b1c518cecf65d8cc45e121f5a876ab1ca5f5b584e3a2a007d1b",
+    "schemas/workbench-wire-v1.schema.json": "c30ad6b492b185e1f828de21a39c6df3941d673b8167ee61aebd277d28bfc0e7"
+  },
+  "evidenceFolder": "Native workflow review/Laboratori audience study",
+  "screenshots": [
+    "model.png",
+    "mapping.png",
+    "mapping-3d.png",
+    "echogram.png",
+    "import.png"
+  ],
+  "limitations": [
+    "Clipped patches retain native parent-cell levels; this assumes uniform level inside a cell.",
+    "Some native samples contain zero energy. No invented SPL fills these patches.",
+    "Stock GUI polygon/group extension re-save remains unqualified.",
+    "Project upload limit is 256 MiB; CAD references remain 64 MiB."
+  ]
+}

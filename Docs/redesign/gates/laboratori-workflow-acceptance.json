@@ -1,0 +1,306 @@
+{
+  "date": "2026-12-06",
+  "functionalWorkflowPassed": true,
+  "humanAccepted": false,
+  "scientificallyQualified": false,
+  "productionTaskStatesChanged": false,
+  "preview": "http://127.0.0.1:4207/?native=1",
+  "acceptedPair": {
+    "referenceRunId": "3ce94f6f-8db1-4aa1-9d15-8bcc160a2e46",
+    "referenceLabel": "Run 15 · Baseline",
+    "alternativeRunId": "67068370-57f0-4116-b1bf-1d803e25b813",
+    "alternativeLabel": "Run 17 · Acceptance treatment · 06 Dec"
+  },
+  "protectedOriginal": {
+    "path": "/Users/jordialbaredafortuny/Desktop/iSimpa/Native workflow review/Native studies/Laboratori ceiling study.isimpa",
+    "bytes": 216092362,
+    "sha256": "f881f71accfe3ef406818197be76d49422048b42920d05bbab523634a5db045f"
+  },
+  "protectedUserPreview": {
+    "port": 4199,
+    "name": "Human acceptance study",
+    "dirty": true,
+    "projectId": "dbfd5456-648e-4b52-a43c-8b554ca0dfa0",
+    "scenarioId": "6c0f38fd-2d0f-466a-bbde-d7ff5b3a1f81",
+    "runIds": [
+      "d3309ce4-3ec6-49b9-94ba-2a93b28bee60",
+      "2063f53d-fbd7-49a3-854e-0763577f44c8",
+      "50066117-a127-4aba-a9ce-b0c59a792030",
+      "bd4413b4-51d9-4057-875e-681a04252913",
+      "4fb106a1-a159-4948-880f-aa402d44b0c5"
+    ],
+    "frontendSha256": "ba33d0cd5f269ae10823f77601edac694e837c488aff258d3f0c93617abcfc31",
+    "matchesPriorWorkingProject": true
+  },
+  "browser": {
+    "checks": [
+      {
+        "id": "01-open-real-study",
+        "status": "passed",
+        "details": {
+          "counts": {
+            "surface": 615,
+            "source": 2,
+            "point_receiver": 7,
+            "surface_receiver": 46
+          },
+          "runs": 13,
+          "scenarios": [
+            "Baseline",
+            "Absorptive ceiling"
+          ]
+        },
+        "milliseconds": 94209
+      },
+      {
+        "id": "03-material-and-source-scenario",
+        "status": "passed",
+        "details": {
+          "changedRoofSurfaces": 45,
+          "material": "Laboratori acceptance roof",
+          "absorption": 0.55,
+          "bands": [
+            500,
+            630,
+            800,
+            1000
+          ],
+          "source": "S1 - MAN NORM NEW (saved EASE calibration)",
+          "powerChangeDb": -3,
+          "independent": true
+        },
+        "milliseconds": 132696
+      },
+      {
+        "id": "02-real-baseline-calculation",
+        "status": "passed",
+        "details": {
+          "runId": "3ce94f6f-8db1-4aa1-9d15-8bcc160a2e46",
+          "scenarioId": "7112141e-ba5c-54a9-96ac-5767ee810fe7",
+          "bands": [
+            "band-500",
+            "band-630",
+            "band-800",
+            "band-1000"
+          ],
+          "selectedBandExportUnchanged": true
+        }
+      },
+      {
+        "id": "04-real-treatment-calculation",
+        "status": "passed",
+        "details": {
+          "runId": "67068370-57f0-4116-b1bf-1d803e25b813",
+          "state": "succeeded"
+        },
+        "milliseconds": 129474
+      },
+      {
+        "id": "05-mapping-and-receiver-inspection",
+        "status": "passed",
+        "details": {
+          "mapping": true,
+          "cellInspection": true,
+          "view3D": true,
+          "pointResponse": true,
+          "manualLegendPreserved": true,
+          "quality": [
+            {
+              "label": "Total SPL44.73 dB",
+              "reason": "Sum of native Pa² bin contributions; no extra time-step multiplier."
+            },
+            {
+              "label": "EDTUnavailable",
+              "reason": "Decay is not sufficiently linear in the fitting interval (R² < 0.98)."
+            },
+            {
+              "label": "T20Unavailable",
+              "reason": "Decay is not sufficiently linear in the fitting interval (R² < 0.98)."
+            },
+            {
+              "label": "T30Unavailable",
+              "reason": "Decay is not sufficiently linear in the fitting interval (R² < 0.98)."
+            },
+            {
+              "label": "C502.86 dB",
+              "reason": "Show fit details"
+            },
+            {
+              "label": "C809.21 dB",
+              "reason": "Show fit details"
+            },
+            {
+              "label": "D5065.90 %",
+              "reason": "Show fit details"
+            },
+            {
+              "label": "Centre time0.04 s",
+              "reason": "Show fit details"
+            },
+            {
+              "label": "STearlyUnavailable",
+              "reason": "STearly requires a qualified stage source/receiver reference configuration; no automatic value is inferred."
+            },
+            {
+              "label": "LF 5–80 ms35.82 %",
+              "reason": "Native recorded lateral projection; bin-overlap integration."
+            },
+            {
+              "label": "LFC 5–80 ms54.37 %",
+              "reason": "Native recorded lateral projection; bin-overlap integration."
+            },
+            {
+              "label": "Strength G5.55 dB",
+              "reason": "Native source ρcW/(4π·10² m²) reference."
+            },
+            {
+              "label": "Late lateral level LG-5.77 dB",
+              "reason": "Native source ρcW/(4π·10² m²) reference."
+            }
+          ]
+        },
+        "milliseconds": 10508
+      },
+      {
+        "id": "06-comparison-and-report",
+        "status": "passed",
+        "details": {
+          "groups": [
+            "PLATEA_FRONT",
+            "PLATEA_REAR"
+          ],
+          "difference": true,
+          "changedInputs": true,
+          "responseOverlay": true,
+          "csv": "/Users/jordialbaredafortuny/Desktop/iSimpa/web-prototype-v2/qa/laboratori-acceptance-20261206/native-comparison.csv",
+          "report": "/Users/jordialbaredafortuny/Desktop/iSimpa/web-prototype-v2/qa/laboratori-acceptance-20261206/Laboratori acceptance · 06 Dec.html"
+        },
+        "milliseconds": 119557
+      },
+      {
+        "id": "07-save-reopen-complete-study",
+        "status": "passed",
+        "details": {
+          "study": "/Users/jordialbaredafortuny/Desktop/iSimpa/web-prototype-v2/qa/laboratori-acceptance-20261206/Laboratori acceptance 2026-12-06.isimpa",
+          "runs": 17,
+          "scenarios": 3,
+          "comparisons": 3,
+          "reports": 2,
+          "originalUnchanged": true,
+          "noRecalculationOnOpen": true
+        },
+        "milliseconds": 118397
+      },
+      {
+        "id": "08-final-build-readonly",
+        "status": "passed",
+        "details": {
+          "manualRangeAcrossBandAndSurface": true,
+          "savedComparison": true,
+          "responseOverlay": true,
+          "noBrowserExceptions": true,
+          "noCalculationsStarted": true
+        },
+        "milliseconds": 36038
+      }
+    ],
+    "date": "2026-12-06",
+    "frontendSha256": "e9b749e289927570753cb34a5f87e5d11265dc3fb171875e96f10dd31f8900ad",
+    "backendSha256": "c14968a4acfb3ede3018d9c9128823e412a5e49047fe6909a93300699210dd75",
+    "errors": [],
+    "humanAccepted": false
+  },
+  "freshServiceReopen": {
+    "passed": true,
+    "freshService": true,
+    "studySha256": "5ad13bff1f0b90286fd6a18fa1f6aa7e095f4abee9ec0b3763b0016269df1c71",
+    "bytes": 249033416,
+    "scenarios": [
+      "Baseline",
+      "Absorptive ceiling",
+      "Acceptance treatment · 06 Dec"
+    ],
+    "runIds": [
+      "a0b16a79-4560-4884-bc8c-990e950959c3",
+      "f3e541e0-5a7b-4976-9e1a-40e5dc16d7f4",
+      "0316f2cf-108e-43d3-b95b-0b41c5f3c1dc",
+      "4436c6b5-6624-4aa3-ac98-0965cf459ac3",
+      "73863657-b003-4313-bead-6010c71c86bd",
+      "a89be4cc-40ac-4457-8c25-8c6293aa6f7c",
+      "bc66e87f-ef11-433d-a655-5fde44d1b437",
+      "092fea42-729f-45fe-9648-ab4f02af6e0b",
+      "3a3e9b22-f231-4dfb-96e9-c5594bcb1c71",
+      "c0f6699d-3756-4629-a08c-123a016de619",
+      "d64bf076-8455-437f-a9ea-8c84e24e4322",
+      "dc7cb8c6-fe3d-4175-9e77-6879af781456",
+      "95471f10-6e34-4635-a62e-8de74d24328b",
+      "6e9f18aa-0af5-411a-aa0d-2cdabded938c",
+      "3ce94f6f-8db1-4aa1-9d15-8bcc160a2e46",
+      "6076f95d-a07b-494f-8d66-b16c44ddc844",
+      "67068370-57f0-4116-b1bf-1d803e25b813"
+    ],
+    "noCalculationOnOpen": true,
+    "roofAssignmentsIndependent": 45,
+    "comparison": {
+      "matched": 4418,
+      "excluded": 24,
+      "groups": [
+        "PLATEA_FRONT",
+        "PLATEA_REAR"
+      ],
+      "finiteDifferences": 4418,
+      "meanDeltaDb": -1.325346615345477,
+      "minDeltaDb": -12.635846766533316,
+      "maxDeltaDb": 5.784254446950996
+    },
+    "reportSha256": "9240e91e2604f5b75149e2f881ae636e5d4b7d276b21ee95bacbac492be3e410",
+    "reports": 2
+  },
+  "findings": [
+    {
+      "id": "L01",
+      "status": "observed; needs geometry classification review",
+      "area": "Room Properties / detected Spaces",
+      "observation": "The real theatre overview lists the main ~3672 m³ shell plus several ~0.01–0.02 m³ closed components. Closed surface components alone do not establish independently enclosed air spaces; these small components must be checked against the reflector geometry before accepting the list as rooms.",
+      "scope": "Does not invalidate the successful SPPS preparation/run; no automatic geometry edit or size-threshold suppression applied."
+    },
+    {
+      "id": "T01",
+      "status": "test harness corrected",
+      "area": "Scenario switching",
+      "observation": "The first automated baseline attempt was captured under the retained Absorptive ceiling case. The test now waits for enabled scenario controls and checks UI/API/captured scenario IDs before accepting a run."
+    }
+  ],
+  "focusedRegressions": {
+    "passed": 55,
+    "logs": [
+      "I-Simpa/build/native-web/laboratori-spectrum-regressions.log",
+      "I-Simpa/build/native-web/laboratori-error-reply-regressions.log"
+    ]
+  },
+  "buildScope": "Model/edit/run checks were incremental. Results comparison/report/save/reopen and final read-only UI checks use the frontend/backend identities in browser. Earlier screenshots are not claimed to use the final build.",
+  "artifacts": {
+    "study": {
+      "path": "Native workflow review/Laboratori acceptance 2026-12-06/Laboratori acceptance 2026-12-06.isimpa",
+      "bytes": 249033416,
+      "sha256": "5ad13bff1f0b90286fd6a18fa1f6aa7e095f4abee9ec0b3763b0016269df1c71"
+    },
+    "htmlReport": {
+      "path": "Native workflow review/Laboratori acceptance 2026-12-06/Laboratori acceptance · 06 Dec.html",
+      "bytes": 2442342,
+      "sha256": "9240e91e2604f5b75149e2f881ae636e5d4b7d276b21ee95bacbac492be3e410"
+    },
+    "pdfReport": {
+      "path": "Native workflow review/Laboratori acceptance 2026-12-06/Laboratori acceptance 2026-12-06.pdf",
+      "bytes": 607992,
+      "sha256": "0c7eb75ab646b6b8e46b0ac419cb4d78200a0bfc318996820ae541e032b2dda9"
+    },
+    "comparisonCsv": {
+      "path": "Native workflow review/Laboratori acceptance 2026-12-06/native-comparison.csv",
+      "bytes": 1097403,
+      "sha256": "ab8cb3659f77ad5ecd15939cbe561295887507ea85f2ba8d944382f75cb86a34"
+    }
+  },
+  "review": "Native workflow review/Laboratori acceptance 2026-12-06/review.html",
+  "qa": "web-prototype-v2/qa/laboratori-acceptance-20261206"
+}

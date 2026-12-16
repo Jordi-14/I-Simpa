@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "spaces": 2,
+  "totalVolumeM3": 384,
+  "newRealRun": "50066117-a127-4aba-a9ce-b0c59a792030",
+  "sources": 2,
+  "retainedHistoricalRuns": 2,
+  "normalUserPreviewsTouched": false,
+  "files": {
+    "two-spaces.nff": "c849c4e70821a09118f3955e931e09061654d7840bd9adb0eba240eac7fc24d9",
+    "Original tutorial 1.proj": "d778983d3f862b30877be39f4119857e10122e53249d88e5a68eb6be5d0a6a7e",
+    "two-spaces.bin": "9ae552f4dec5bb31b8c72f9d1c03d5355c591c6d7cd61e6685b6298398e5771e",
+    "two-spaces.asc": "b84de10ac34d050da47197a0ccbf5b13793ec2fc9fccb8fd814cd554005b2adf",
+    "two-spaces.poly": "a6cb0ebb00a72d84bce293c1b2aa62fd8a6d120fb8d254cf13c44bd93c9f3988",
+    "Acceptance study.isimpa": "98dab0eeccf94da4d5ee024561bf784564022108a95e2cc45ee3a4cd511a481a",
+    "two-spaces.ply": "c420f9c10159cbba0e1ba68ad940767e98fbbab8a87ec1a33b504e9d84b8c4ff",
+    "two-spaces.stl": "aeaf6771512f62deee5aaebf44281bc8c0e58fe0f27b4ddaf94ff9b9879e6ef9",
+    "source-layout.csv": "c402dbce9afe08620ed97cd3e4a5743598a8d0c2fefa1965cb702d9d9700b2d4",
+    "two-spaces.3ds": "6dce8abd333763320aa5dde48536441ab679d313420b76057691ea6edc50ee6c",
+    "two-spaces-binary.ply": "c37768da73390d60552ae87ff90e245e186482a7e29729c0261de4cf150e619e",
+    "two-spaces.mat.ply": "b78c090592df9269367d7f7a4d0b9223792966279d5a6b652949eaf0c5ab42c6",
+    "node-bundle.zip": "9ca0dfe39f3e50125b60d7ef2303644db025f4cfc99eb6498d1cc9465f726f1e",
+    "two-spaces.mesh": "e84db734c492aad0edd5cb0578e02a56c7750cc7d190de2776e3442c80a088ba",
+    "Legacy comparison room.proj": "96cddc3de74b8dd7f74bec65cc2bd9846f95550d5ecd5c9513da873d0f9a2166"
+  }
+}

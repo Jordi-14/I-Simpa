@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-14",
+  "scope": "Intel Mac desktop alpha; A06 cross-platform/physical/scientific production qualification remains pending",
+  "app": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-alpha-final/I-Simpa Alpha.app",
+  "frontend": "React/Three.js baseline, shared with browser development",
+  "host": "AppKit/WKWebView",
+  "architecture": "x86_64",
+  "testedOS": "macOS26.5.1",
+  "minimumAlphaOS": "26.0 (existing engines)",
+  "runtimeBundled": true,
+  "nativeDialogs": {
+    "open": "Finder event and host route checked",
+    "save": "native panels displayed; automated cancel/selection seam in QA build",
+    "atomicFailure": "3 backend regression tests passed"
+  },
+  "evidence": {
+    "native-ui-proof.json": "native-ui-proof.json",
+    "calculation-ui-proof.json": "calculation-ui-proof.json",
+    "laboratori-edit.json": "laboratori-edit.json",
+    "laboratori-roundtrip-proof.json": "laboratori-roundtrip-proof.json",
+    "native-windows-proof.json": "native-windows-proof.json",
+    "native-lifecycle-proof.json": "native-lifecycle-proof.json",
+    "numerical-comparison.json": "numerical-comparison.json",
+    "portable-runtime.log": "portable-runtime.log",
+    "close-calculation-proof.json": "close-calculation-proof.json",
+    "transport-proof.log": "transport-proof.log"
+  },
+  "limits": [
+    "Windows/Linux/arm64 not run",
+    "Older macOS not qualified",
+    "Ad-hoc signed; not notarized",
+    "Physical trackpad/mouse feel and monitor unplug/replug not run",
+    "Official independent release UI/scientific corpus not qualified; retained1.4-derived native binary control passed",
+    "A07 human acceptance not inferred"
+  ],
+  "humanAccepted": false,
+  "productionQualified": false,
+  "machine": {
+    "os": "26.5.1",
+    "architecture": "x86_64",
+    "pythonBundle": "3.14",
+    "numpy": "2.3.2",
+    "shapely": "2.1.2"
+  },
+  "fileRegressionTests": 4,
+  "signingVerified": true,
+  "nativeDependenciesExternal": false,
+  "installer": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/I-Simpa-Alpha-Intel.dmg",
+  "nativeCloseDuringCalculation": {
+    "keepOpen": true,
+    "jobId": "3b7ae8cc-1f02-42be-a6f1-757381a6d003",
+    "terminalState": "cancelled",
+    "passed": true
+  },
+  "numericalControl": {
+    "referenceExecutableSha256": "b06325945dd122a87063eeb91503da190bdecedb7d2797fb3cd7cdfc62f908b7",
+    "referenceProvenance": "Retained earlier I-Simpa 1.4-derived SPPS binary from Laboratori workflow; not claimed to be an independently downloaded official release",
+    "packagedExecutableSha256": "1fe1def1874e0cc0fe687ff0e6dcf24e663807ee4597b8eb87111cdf8b5cf82f",
+    "effectiveSettings": {
+      "stats_filename": "SPPS particle statistics.gabe",
+      "intensity_folder": "Intensity animation/",
+      "intensity_filename": "Intensity vector.rpi",
+      "intensity_rp_filename": "Receiver intensity.gabe",
+      "modelName": "mesh.cbin",
+      "tetrameshFileName": "tetramesh.mbin",
+      "duree_simulation": "0.3",
+      "pasdetemps": "0.005",
+      "output_recs_byfreq": "1",
+      "surf_receiv_method": "1",
+      "output_recp_bysource": "0",
+      "random_seed": "54321",
+      "nbparticules": "3000",
+      "nbparticules_rendu": "0",
+      "abs_atmo_calc": "1",
+      "enc_calc": "1",
+      "direct_calc": "0",
+      "computation_method": "1",
+      "trans_epsilon": "8.0",
+      "trans_calc": "1",
+      "rayon_recepteurp": "0.31",
+      "receiversp_directory": "Punctual receivers/",
+      "receiversp_filename": "Sound level.recp",
+      "recepteurss_directory": "Surface receiver/",
+      "recepteurss_filename": "Sound level.csbin",
+      "recepteurss_cut_filename": "rs_cut.csbin",
+      "receiversp_filename_adv": "Advanced sound level.gap",
+      "cumul_filename": "Total energy.recp",
+      "particules_directory": "Particles/",
+      "particules_filename": "particles.pbin",
+      "directivities_directory": "loudspeakers/"
+    },
+    "checks": [
+      {
+        "file": "Total energy.recp",
+        "byteIdentical": true,
+        "currentSha256": "afad0d9b5f24154d1e7ffe20eebddd0b70ebb09b1a7d046dd6b767f7d349a88d",
+        "referenceSha256": "afad0d9b5f24154d1e7ffe20eebddd0b70ebb09b1a7d046dd6b767f7d349a88d"
+      },
+      {
+        "file": "Punctual receivers/Review listener-5067/Sound level.recp",
+        "byteIdentical": true,
+        "currentSha256": "5e479290e3a494cbccbee35fa98fb1ad6d693c473a96e7731988cc3d4b9f2e7c",
+        "referenceSha256": "5e479290e3a494cbccbee35fa98fb1ad6d693c473a96e7731988cc3d4b9f2e7c"
+      },
+      {
+        "file": "Punctual receivers/Hall listener-5696/Sound level.recp",
+        "byteIdentical": true,
+        "currentSha256": "fca75846d1c635d8ac9491b126d313cbe2f579e36036ccb50b0fa9e8d44ad11c",
+        "referenceSha256": "fca75846d1c635d8ac9491b126d313cbe2f579e36036ccb50b0fa9e8d44ad11c"
+      }
+    ],
+    "capturedOutputsUnchanged": true,
+    "outputPathRemapping": [
+      "workingdirectory"
+    ],
+    "passed": true
+  },
+  "relocationControl": {
+    "passed": true,
+    "python": "/private/tmp/I-Simpa Alpha Portable \u03a9.app/Contents/Resources/runtime/Python.framework/Versions/3.14/bin/python3.14",
+    "numpy": "/private/tmp/I-Simpa Alpha Portable \u03a9.app/Contents/Resources/python-deps/numpy/__init__.py",
+    "shapely": "/private/tmp/I-Simpa Alpha Portable \u03a9.app/Contents/Resources/python-deps/shapely/__init__.py",
+    "libsimpa": "/private/tmp/I-Simpa Alpha Portable \u03a9.app/Contents/Resources/python-deps/libsimpa.py",
+    "materials": 12,
+    "newProjectAndAtomicSave": true
+  },
+  "frontendSha256": "d72ef226d783556f2b0ce40d525498469e6e343aad7176432d5f5830985e746c",
+  "nativeHostSha256": "4eca6aeca23a46f64dce9d46ccdf11bc24e94f668716aca9211547a3ccd13f62",
+  "implementationHashes": {
+    "src/desktop/macos/Main.swift": "9b2d2d8c8a0eb8eda08850dd4b3ed393f434144164b7b6cbb40ada2bea8482b9",
+    "scripts/build_desktop_alpha.py": "956ea9afad438c0db033010c31c42297e9916559ba80983851417bb53a892790",
+    "src/workbench/isimpa_workbench/desktop.py": "a865ee53341ede9b7361684b78edc7b5e71cc75c7e1c6e96bb12eb78d0707387",
+    "src/workbench/isimpa_workbench/native_http.py": "4dafedeeb947acc2f8307c4383b58e97af4dd84cd1cdc7de638f263117122bd0"
+  },
+  "releaseStartup": {
+    "passed": true,
+    "publicBootstrapRejected": true,
+    "frontendSha256": "d72ef226d783556f2b0ce40d525498469e6e343aad7176432d5f5830985e746c",
+    "backendSha256": "fc32083438674c5fa40a0ce0a4ca3be8d78a1f54e9790e7a8b53bbbe1b73f01b"
+  },
+  "installerSha256": "7208a20db189a52636a12c610bab72b0c3620078392f5f756888e8f291482798",
+  "remainingHumanChecks": [
+    "Trackpad and Magic Mouse feel using device override",
+    "Move panels between physical monitors and unplug/replug",
+    "Clipboard paste into an external application",
+    "Independent official-release/scientific corpus and clean-machine/platform qualification"
+  ],
+  "originalFixturesUnchanged": true,
+  "qaServicesStopped": [],
+  "installerVerified": true,
+  "implementationCompleteScope": "Intel Mac alpha; required broader qualification remains pending"
+}

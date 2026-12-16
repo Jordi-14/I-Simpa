@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-01",
+  "scope": "Native progress, host reconnect and truthful recovered-output handling on current Mac. No scientific/platform/A07 qualification.",
+  "live_run_id": "94550486-ebf2-4e8d-b588-832eae646627",
+  "native_pid_preserved": 10372,
+  "submitted_or_cancelled_by_review": false,
+  "captured_workload": {
+    "bands": 27,
+    "sources": 3,
+    "particles_per_source_per_band": 100000,
+    "response_window_s": 5
+  },
+  "browser": {
+    "passed": 5,
+    "checks": [
+      "Active real SPPS run displays a determinate reported percentage",
+      "Progress keeps the actual captured band/source scope",
+      "Observed progress polls without going backwards or creating a new run",
+      "Confirmed completed run displays 100%",
+      "Cancelled run preserves partial progress rather than 100%"
+    ],
+    "errors": [],
+    "first_progress": 0.3957,
+    "last_progress": 0.3968,
+    "scope": "Read-only verification against the existing user calculation; no calculation was submitted or cancelled by this browser test."
+  },
+  "checks": {
+    "progress_process_tests": 6,
+    "native_fresh_study_tests": 3,
+    "existing_execution_tests": 20,
+    "native_service_tests": 9,
+    "python_wire_tests": 19,
+    "live_browser_checks": 5,
+    "recovered_browser_checks": 7
+  },
+  "remaining": [
+    "Complete installed cross-platform host/recovery qualification",
+    "Native preparation cancellation and complete editor/Undo recovery",
+    "Original legacy run exit status cannot be reconstructed; recovered validated files are distinctly labelled"
+  ],
+  "file_sha256": {
+    "src/workbench/isimpa_workbench/job_progress.py": "10f25224a92ee9c63e58e466cf2d76c4b03fec91a717a965066669be887a7509",
+    "src/workbench/isimpa_workbench/process_runner.py": "6f467912c444396fe31f304680bc11da1f4e6f55bf90df0c65c59a1c6709ddb5",
+    "src/workbench/isimpa_workbench/native_recovery.py": "53f2eeefa0151f13984a4fc03dc008a3ae26e951557cfdbb44e08a4d440fe2d8",
+    "src/workbench/isimpa_workbench/native_service.py": "3ce3f8765324fa8d5438e5cbb63cefed15a0ad090fec4339c9adea1159e2fed2",
+    "src/workbench/isimpa_workbench/native_http.py": "f1f185f3dc740c7d4dc2a54a7385f109dbe2b781b765f1175c446b3e51b2c451",
+    "src/workbench/isimpa_workbench/execution.py": "0c1529c2a4a6bb89387f45094e906d329da1b7a3f0a2e3a7f7fa79c3f4aca434",
+    "src/workbench/isimpa_workbench/fresh_preparation.py": "57ecf0a5f7a4dbfa663fa4af226835cee256108307d34f26b2490936dc050157",
+    "src/workbench/isimpa_workbench/wire_contract.py": "f8ec3ea9144da85a5aaf5be8a0ca282764ddbda454add012a44d6f33dab76a2c",
+    "tests/workbench/test_job_progress.py": "fcf17bad272377ea5e3cd29d495ffdeff43ddfd5f27c273393a55a7df8ceac53",
+    "tests/workbench/test_native_service.py": "c8ca452425bcd7ea0d933259a04969b658f7da6b704eec3a22e4349b32fefe8d",
+    "tests/workbench/test_wire_contract.py": "bc820ac85e684950d54a8b25666b021d83f90e1350cb0d4838d35b40f1c4d074",
+    "Docs/redesign/decisions/0028-native-calculation-progress.md": "7679d266044aaf60f0df9a2a7fdf6024ed1a04b2a338ad1c7c9de04215e5d8da"
+  },
+  "frontend_source_tree_sha256": "3b0fdf248719ababf538a43d29a771b2dcd577aaacff07a7a3b2c993b52e2412",
+  "standalone_sha256": "d3e43d2bd13084c75132f327cd20ae2b0cece99e181d9b9fe0b19da7ed8e5cb6",
+  "original_live_progress_source_tree_sha256": "3085d34f0111255ba464788c2590f137a780a5adee2bb335e8f019e787fcfb93",
+  "original_live_progress_standalone_sha256": "c282a5149faafd6c2272bd0d233451593d991c7b403844434fe9705284f184ff",
+  "recovered_run": {
+    "run_id": "94550486-ebf2-4e8d-b588-832eae646627",
+    "state": "interrupted",
+    "failure_code": "exit_status_unverified",
+    "point_datasets": 6,
+    "surface_datasets": 2,
+    "bands_per_dataset": 27,
+    "point_bins": 1000,
+    "response_window_s": 5,
+    "surface_triangle_counts": [
+      1702,
+      1156
+    ],
+    "api_check": "../../../../Native workflow review/Recovered Elmia run/result-check.json",
+    "scope": "Native final markers and requested output validation passed; original process exit remains unverified. Readability is not scientific validation."
+  },
+  "recovered_browser": {
+    "passed": 7,
+    "checks": [
+      "Recovered run is labelled Results recovered while retaining its interrupted wire state",
+      "Recovered results do not look like a calculation stuck at 99.8%",
+      "Results preserve original Run 3 numbering across a cancelled run",
+      "Results retain the explicit unverified-exit warning",
+      "Actual six point receivers and all 27 bands are accessible",
+      "Both native mapping surfaces are accessible; first renders 1702 actual triangles",
+      "No browser runtime errors while inspecting the recovered responses and map"
+    ],
+    "errors": [],
+    "runId": "94550486-ebf2-4e8d-b588-832eae646627",
+    "scope": "Read-only live recovered-run inspection. No new calculation, cancellation, input edit or success promotion."
+  }
+}

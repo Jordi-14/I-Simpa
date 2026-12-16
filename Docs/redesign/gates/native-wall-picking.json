@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-05",
+  "passed": true,
+  "kind": "native_wall_selection_fix",
+  "after": {
+    "passed": true,
+    "frontendSha256": "b23c36ee433e192545f66c1f97292899ab9d878b5e1d16da7b264038dd10689f",
+    "backendSha256": "9bfab7263be5dd01e5cfd54809a4ab8bd7cc58cafb60ca9d221e4a8c46aad0db",
+    "candidate": {
+      "x": 530,
+      "y": 398,
+      "wall": {
+        "id": "af7a4d3a-a4e5-4e56-9b97-92a2956cb581",
+        "kind": "surface",
+        "label": "Front wall"
+      },
+      "behind": {
+        "id": "6f93bd24-12a0-46c5-a14e-eac38df76bd2",
+        "kind": "surface_receiver",
+        "label": "Balcony mapping"
+      },
+      "wallDistance": 32.71950484915796,
+      "behindDistance": 33.575568198176285
+    },
+    "checks": [
+      "Fixed: the same overlap selects the nearer exterior wall",
+      "Choose behind still reaches the obscured mapping surface",
+      "Plain wall click replaces an already selected mapping surface",
+      "Explicit Mapping surfaces only filter still works",
+      "Surfaces only filter selects the wall",
+      "No geometry, acoustic input, run or dirty-state changes"
+    ],
+    "errors": []
+  },
+  "wallClicks": {
+    "passed": true,
+    "checks": [
+      {
+        "view": "Isometric",
+        "id": "af7a4d3a-a4e5-4e56-9b97-92a2956cb581",
+        "label": "Front wall",
+        "x": 525,
+        "y": 404
+      },
+      {
+        "view": "Isometric",
+        "id": "5b8e6b6d-b534-4df0-a881-20fc4788189e",
+        "label": "Right wall",
+        "x": 777,
+        "y": 416
+      },
+      {
+        "view": "Isometric",
+        "id": "256caea0-25e3-4f71-bcfd-46c8b9c859f6",
+        "label": "Hall \u00b7 Front wall",
+        "x": 729,
+        "y": 512
+      },
+      {
+        "view": "Isometric",
+        "id": "5c8d7471-d5c2-4342-9e0d-276f4e0c3558",
+        "label": "Hall \u00b7 Right wall",
+        "x": 1029,
+        "y": 536
+      },
+      {
+        "view": "Front",
+        "id": "af7a4d3a-a4e5-4e56-9b97-92a2956cb581",
+        "label": "Front wall",
+        "x": 357,
+        "y": 416
+      },
+      {
+        "view": "Front",
+        "id": "256caea0-25e3-4f71-bcfd-46c8b9c859f6",
+        "label": "Hall \u00b7 Front wall",
+        "x": 849,
+        "y": 416
+      },
+      {
+        "view": "Front",
+        "id": "d481bbe1-a8b2-4660-b48d-4ef690f05d78",
+        "label": "Hall \u00b7 Left wall",
+        "x": 825,
+        "y": 428
+      },
+      {
+        "view": "Right",
+        "id": "5c8d7471-d5c2-4342-9e0d-276f4e0c3558",
+        "label": "Hall \u00b7 Right wall",
+        "x": 357,
+        "y": 332
+      }
+    ],
+    "frontendSha256": "b23c36ee433e192545f66c1f97292899ab9d878b5e1d16da7b264038dd10689f"
+  },
+  "pickingContracts": {
+    "passed": 7,
+    "checks": [
+      "Real ray intersections: a nearer exterior wall wins over a mapping surface behind it",
+      "A mapping surface in front remains selectable",
+      "Regions do not steal nearer wall clicks",
+      "Point glyph priority matches the HTML baseline",
+      "Deduplication retains the nearest triangle",
+      "Coplanar area overlays do not mask the physical wall",
+      "Invalid ray distances are rejected"
+    ]
+  },
+  "viewportContracts": {
+    "passed": 6,
+    "checks": [
+      "Rendering copies only the selected source triangles and leaves native inputs untouched",
+      "Each logical surface has its own bounds for correct depth sorting",
+      "Hard corners retain per-face normals rather than averaging across surfaces",
+      "Reference X-ray, shaded and wireframe depth/opacity policies are shared",
+      "Known native materials use the reference display palette; unknown names remain neutral",
+      "Invalid native surface spans reject instead of drawing invented geometry"
+    ]
+  },
+  "preservation": {
+    "name": "Human acceptance study",
+    "projectId": "dbfd5456-648e-4b52-a43c-8b554ca0dfa0",
+    "scenarioId": "6c0f38fd-2d0f-466a-bbde-d7ff5b3a1f81",
+    "dirty": true,
+    "originalSha256": "38987d0779140964bef534aef28cf7298ed702ec1acd2cfbdcd358d3f945262c",
+    "geometryHash": "9d3bee69c0079506af5569bd2d6eeebf1646f87d4e9786c58049390c2650b3fd",
+    "inputsSha256": "e901b485a0b872b1b33e1d76c44576fdfa5b1e9242c872fef1f4f8297e91e177",
+    "runIds": [
+      "d3309ce4-3ec6-49b9-94ba-2a93b28bee60",
+      "2063f53d-fbd7-49a3-854e-0763577f44c8",
+      "50066117-a127-4aba-a9ce-b0c59a792030",
+      "bd4413b4-51d9-4057-875e-681a04252913"
+    ],
+    "runStates": [
+      [
+        "d3309ce4-3ec6-49b9-94ba-2a93b28bee60",
+        "succeeded"
+      ],
+      [
+        "2063f53d-fbd7-49a3-854e-0763577f44c8",
+        "succeeded"
+      ],
+      [
+        "50066117-a127-4aba-a9ce-b0c59a792030",
+        "succeeded"
+      ],
+      [
+        "bd4413b4-51d9-4057-875e-681a04252913",
+        "succeeded"
+      ]
+    ],
+    "selected": [
+      "414e625e-4d09-4093-ad60-8d5519c353ee"
+    ],
+    "areas": [
+      [
+        "c391a831-b67a-4557-a6fc-d60c1e04298d",
+        80
+      ],
+      [
+        "624684c9-a23f-4d4e-8704-4e9ae7aaa2d5",
+        80
+      ],
+      [
+        "af7a4d3a-a4e5-4e56-9b97-92a2956cb581",
+        30
+      ],
+      [
+        "00a8d9e2-5cc5-43bb-8261-6fbaf56f836e",
+        30
+      ],
+      [
+        "cb775329-c98c-4d50-8b4c-191d802edc27",
+        24
+      ],
+      [
+        "5b8e6b6d-b534-4df0-a881-20fc4788189e",
+        24
+      ],
+      [
+        "506b8c2e-c7cd-4b25-956b-426474a83951",
+        null
+      ],
+      [
+        "56452f63-079f-425e-a250-55ad2293e91d",
+        null
+      ],
+      [
+        "256caea0-25e3-4f71-bcfd-46c8b9c859f6",
+        null
+      ],
+      [
+        "b2f5ffd3-0451-4f4a-9b5c-ec6277d73e56",
+        null
+      ],
+      [
+        "d481bbe1-a8b2-4660-b48d-4ef690f05d78",
+        null
+      ],
+      [
+        "5c8d7471-d5c2-4342-9e0d-276f4e0c3558",
+        null
+      ],
+      [
+        "bc4ab72a-1f31-4ae5-8c6a-9a494c7b5e25",
+        null
+      ]
+    ],
+    "frontendSha256": "b23c36ee433e192545f66c1f97292899ab9d878b5e1d16da7b264038dd10689f",
+    "backendSha256": "9bfab7263be5dd01e5cfd54809a4ab8bd7cc58cafb60ca9d221e4a8c46aad0db",
+    "schemaSha256": "596ecd64148464d1390591f99d5f3f214e6ef0427a59895c5d1eb060bba38992",
+    "preserved": true,
+    "derivedAreaCorrections": 7
+  },
+  "humanAccepted": false,
+  "scope": "Selection/rendering only. Real viewport input on isolated geometry; no acoustic simulation or geometry modification.",
+  "evidence": "Native workflow review/Wall selection 2026-12-05/review.html"
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "FP-G01",
+  "state": "geometry_reference_only",
+  "units": "m, Hz, m/s",
+  "source": [-10, 0, 10],
+  "receiver": [10, 0, 10],
+  "plane": {"normal": [0, 0, 1], "offset": 0},
+  "sound_speed_m_s": 343,
+  "patch": [[1, -11, 0], [14, -11, 0], [14, 11, 0], [1, 11, 0]],
+  "expected_nominal_point": [0, 0, 0],
+  "expected_reference_length_m": 28.284271247461902,
+  "coordinate_tolerance_m": 0.0000005,
+  "first_zone": [
+    {"frequency_hz": 50, "x_halfwidth_m": 9.242284, "y_halfwidth_m": 7.172778, "patch_overlaps_first_zone": true},
+    {"frequency_hz": 500, "x_halfwidth_m": 3.087596, "y_halfwidth_m": 2.209109, "patch_overlaps_first_zone": true},
+    {"frequency_hz": 5000, "x_halfwidth_m": 0.984070, "y_halfwidth_m": 0.696685, "patch_overlaps_first_zone": false}
+  ],
+  "pressure_reference": null,
+  "pressure_tolerances": null,
+  "qualification": "Geometry only. This fixture cannot pass FP-01 or qualify a pressure evaluator."
+}

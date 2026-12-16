@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-01",
+  "protocol": "isimpa.workbench/1",
+  "scope": "Current v1 conformance and schema bootstrap fingerprint; real workflow evidence is in fresh-native-study.json",
+  "schema_definitions": 38,
+  "commands": 19,
+  "checks": {
+    "python_wire_tests": 18,
+    "typescript_fixture_checks": 14,
+    "existing_python_contract_tests": 4
+  },
+  "typescript_check": "passed",
+  "generated_drift_check": "passed",
+  "file_sha256": {
+    "src/workbench/isimpa_workbench/schemas/workbench-wire-v1.schema.json": "4cb3dcd962f4413e757ca234d002ba1888e9420c15bb21f0cfd713a63f330a82",
+    "src/workbench/isimpa_workbench/wire_contract.py": "2290cbeb94c3d32929cf0d48dc1af7801a00a14f3605268f3afce5bc44f049c4",
+    "scripts/generate_wire_contracts.py": "865c2b1b995fab68d283cd4ff71b2c11b6fdd8809fb2edcf532431efa4c55fc5",
+    "tests/workbench/test_wire_contract.py": "8bc659f7c6dc0b407be64d86e8cbffe591798ad7935b97597afcde5a3206328f",
+    "tests/workbench/fixtures/wire-v1.json": "c0f9c8cb23ccb5b0f5d9ec79db176148a8c01d98b07a34c740d232d91576d176",
+    "Docs/redesign/native-wire-v1.md": "d54c3a28a729b080fb67d57c711c4e068f060f2b0babf308dcf5e26292c138b7"
+  },
+  "frontend_sha256": "085b84b29f06eeac8d2ce5e78a9f5fa7cff4e722a41db9ae90d80b27eee6ea5b",
+  "frontend_evidence": "web-prototype-v2/qa/native-wire-contracts-results.json",
+  "remaining": [
+    "Remaining advanced native adapters and lifecycle/recovery",
+    "Stock GUI, scientific/user and four-platform qualification"
+  ],
+  "previous_contract_only_pass": {
+    "date": "2026-12-01",
+    "protocol": "isimpa.workbench/1",
+    "scope": "Minimum native workflow contract layer; no transport/dispatch/native binding or scientific qualification",
+    "schema_definitions": 36,
+    "commands": 15,
+    "checks": {
+      "python_wire_tests": 18,
+      "typescript_fixture_checks": 14,
+      "existing_python_contract_tests": 4
+    },
+    "typescript_check": "passed",
+    "generated_drift_check": "passed",
+    "file_sha256": {
+      "src/workbench/isimpa_workbench/schemas/workbench-wire-v1.schema.json": "e54ab7d16656ab3388fd925c55b07abf2fe862d80dc626da583301d33da5c9c6",
+      "src/workbench/isimpa_workbench/wire_contract.py": "87045b0bf94a460a568a627f407c1598b6c9a04f1f852b6a08e5f9c9e6285b00",
+      "scripts/generate_wire_contracts.py": "a14ef990dbd4ba619e267058f522022666306b5f3df85bf4b42aa7e48d4c585d",
+      "tests/workbench/test_wire_contract.py": "8bc659f7c6dc0b407be64d86e8cbffe591798ad7935b97597afcde5a3206328f",
+      "tests/workbench/fixtures/wire-v1.json": "7d8a3d3db1e00d81d0c86640e5cd085cdde3c0f852a2e929b0bf5070c535f1e1",
+      "Docs/redesign/native-wire-v1.md": "6df4222917aaa3a1d819cab98a99478b5f5d490915fdf0f21ec3eaefe47ac044"
+    },
+    "frontend_sha256": "dfe2e949355aea96c20767b93523f56daf44eff750eb66d7cdb61e8f4ad773b7",
+    "frontend_evidence": "web-prototype-v2/qa/native-wire-contracts-results.json",
+    "remaining": [
+      "HTTP/session/asset/destination registry",
+      "Durable write receipts, revisions and replay authority",
+      "Project/material/geometry adapters",
+      "Native SPPS capability/preparation/job mapping",
+      "Native result units/axes/validity and legacy save-copy qualification"
+    ]
+  },
+  "previous_wire_state": {
+    "date": "2026-12-01",
+    "protocol": "isimpa.workbench/1",
+    "scope": "Current wire conformance; bounded native integration is recorded separately in native-web-workflow.json",
+    "schema_definitions": 36,
+    "commands": 16,
+    "checks": {
+      "python_wire_tests": 18,
+      "typescript_fixture_checks": 14,
+      "existing_python_contract_tests": 4
+    },
+    "typescript_check": "passed",
+    "generated_drift_check": "passed",
+    "file_sha256": {
+      "src/workbench/isimpa_workbench/schemas/workbench-wire-v1.schema.json": "3c4d6ae7df1e4f38e80963f44d16f2520475d3f364146f9cdfdec8cc989a09fa",
+      "src/workbench/isimpa_workbench/wire_contract.py": "2290cbeb94c3d32929cf0d48dc1af7801a00a14f3605268f3afce5bc44f049c4",
+      "scripts/generate_wire_contracts.py": "a14ef990dbd4ba619e267058f522022666306b5f3df85bf4b42aa7e48d4c585d",
+      "tests/workbench/test_wire_contract.py": "8bc659f7c6dc0b407be64d86e8cbffe591798ad7935b97597afcde5a3206328f",
+      "tests/workbench/fixtures/wire-v1.json": "c0f9c8cb23ccb5b0f5d9ec79db176148a8c01d98b07a34c740d232d91576d176",
+      "Docs/redesign/native-wire-v1.md": "243d9f41228b0d5cae5720ac56387c4ab27cebb587cd3de77d708e5767d7e329"
+    },
+    "frontend_sha256": "2e2f501dbbcb387ffe239ccbf6e65563d18a9ef0e18a1d55fe68f62e9033326d",
+    "frontend_evidence": "web-prototype-v2/qa/native-wire-contracts-results.json",
+    "remaining": [
+      "Full preparation and remaining typed native output adapters",
+      "Cross-session document recovery and retained replay",
+      "Stock legacy-GUI and four-platform/scientific acceptance"
+    ],
+    "previous_contract_only_pass": {
+      "date": "2026-12-01",
+      "protocol": "isimpa.workbench/1",
+      "scope": "Minimum native workflow contract layer; no transport/dispatch/native binding or scientific qualification",
+      "schema_definitions": 36,
+      "commands": 15,
+      "checks": {
+        "python_wire_tests": 18,
+        "typescript_fixture_checks": 14,
+        "existing_python_contract_tests": 4
+      },
+      "typescript_check": "passed",
+      "generated_drift_check": "passed",
+      "file_sha256": {
+        "src/workbench/isimpa_workbench/schemas/workbench-wire-v1.schema.json": "e54ab7d16656ab3388fd925c55b07abf2fe862d80dc626da583301d33da5c9c6",
+        "src/workbench/isimpa_workbench/wire_contract.py": "87045b0bf94a460a568a627f407c1598b6c9a04f1f852b6a08e5f9c9e6285b00",
+        "scripts/generate_wire_contracts.py": "a14ef990dbd4ba619e267058f522022666306b5f3df85bf4b42aa7e48d4c585d",
+        "tests/workbench/test_wire_contract.py": "8bc659f7c6dc0b407be64d86e8cbffe591798ad7935b97597afcde5a3206328f",
+        "tests/workbench/fixtures/wire-v1.json": "7d8a3d3db1e00d81d0c86640e5cd085cdde3c0f852a2e929b0bf5070c535f1e1",
+        "Docs/redesign/native-wire-v1.md": "6df4222917aaa3a1d819cab98a99478b5f5d490915fdf0f21ec3eaefe47ac044"
+      },
+      "frontend_sha256": "dfe2e949355aea96c20767b93523f56daf44eff750eb66d7cdb61e8f4ad773b7",
+      "frontend_evidence": "web-prototype-v2/qa/native-wire-contracts-results.json",
+      "remaining": [
+        "HTTP/session/asset/destination registry",
+        "Durable write receipts, revisions and replay authority",
+        "Project/material/geometry adapters",
+        "Native SPPS capability/preparation/job mapping",
+        "Native result units/axes/validity and legacy save-copy qualification"
+      ]
+    }
+  }
+}

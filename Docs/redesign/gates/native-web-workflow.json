@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-01",
+  "scope": "Bounded real native workflow on the current Mac. No scientific convergence, measured agreement, stock-GUI roundtrip, A07 or four-platform qualification.",
+  "checks": {
+    "native_integration": 8,
+    "browser_workflow": 10,
+    "browser_public_references": 3,
+    "native_service_unit": 7,
+    "existing_model": 32,
+    "existing_execution": 20,
+    "python_wire": 18,
+    "typescript_wire": 14,
+    "existing_python_contract": 4
+  },
+  "native_process": "Compiled C++ SPPS, native prepared model/tetra mesh/config and .recp output; no synthetic arrays",
+  "comparison": {
+    "ceiling_before": "30% absorbing",
+    "ceiling_after": "10% absorbing",
+    "band_nominal_hz": 1000,
+    "particles_per_source": 50000,
+    "duration_s": 1,
+    "time_step_s": 0.01,
+    "random_seed": 42,
+    "baseline_sum": 2.878677329842816e-05,
+    "edited_sum": 4.279604884771526e-05,
+    "ratio_db": 1.7221068689811971,
+    "raw_unit": "unknown",
+    "note": "Same native estimator/recipe; not calibrated SPL or a convergence/measurement test"
+  },
+  "native_service_evidence": "build/native-web/service-evidence.json",
+  "browser_evidence": "../web-prototype-v2/qa/native-workflow-browser-results.json",
+  "reference_browser_evidence": "../web-prototype-v2/qa/native-reference-browser-results.json",
+  "fresh_service_reopen": "Passed stable IDs, actual edited assignment/settings and exact result buffer SHA-256 equality",
+  "public_projects": [
+    {
+      "filename": "clarity-1000m3.proj",
+      "open": "passed",
+      "surface_groups": 1,
+      "triangles": 12,
+      "availability": "unavailable",
+      "reason": "No verified historical mesh matches this geometry and mesh settings; new geometry or meshing changes require the full preparation adapter"
+    },
+    {
+      "filename": "teaching-room.proj",
+      "open": "passed",
+      "surface_groups": 3,
+      "triangles": 12,
+      "availability": "available",
+      "reason": null
+    },
+    {
+      "filename": "elmia-hall.proj",
+      "open": "passed",
+      "surface_groups": 10,
+      "triangles": 7860,
+      "availability": "unavailable",
+      "reason": "No verified historical mesh matches this geometry and mesh settings; new geometry or meshing changes require the full preparation adapter"
+    }
+  ],
+  "source_sha256": "d778983d3f862b30877be39f4119857e10122e53249d88e5a68eb6be5d0a6a7e",
+  "saved_native_copy": "isimpa-native-1796135393903.proj",
+  "saved_native_copy_sha256": "006e9210573edd2e6704e4c51fe56487c847d66b5c40b402e0e5f144727af4e4",
+  "review_gallery": "../Native workflow review/verified/review.html",
+  "file_sha256": {
+    "src/workbench/isimpa_workbench/native_service.py": "29df6542931ef4412c1fac7fcf452cef64ce3ffcc4785a87194ea2ccc36274fd",
+    "src/workbench/isimpa_workbench/native_http.py": "920e2a83784e85a913385c0e62423f5476c858e875875d1a77ff91e568220863",
+    "src/workbench/isimpa_workbench/model.py": "a15a5846ea00ed803e2539f278f3d49277b1fb20d4d43547c47c41a450faf4d7",
+    "src/workbench/isimpa_workbench/execution.py": "c4de7553d0b5eb40decff29d52e0ed79a8290c5abeb45a36219fd44378d307a6",
+    "src/workbench/isimpa_workbench/wire_contract.py": "2290cbeb94c3d32929cf0d48dc1af7801a00a14f3605268f3afce5bc44f049c4",
+    "scripts/run_native_web.py": "fa76409ae0773f09be68164b84093da384cb72a08a6a156d274dd4567a4bc34e",
+    "scripts/check_native_web.py": "fa3353271088259b52c8abac3f1b04826492bfb3ba7db247deb0d09b27c6d3a8",
+    "scripts/fetch_native_examples.py": "84be90a7056104bbf7fe1efd6f51220428f29441b746ab8afce9a11787a6d0f3",
+    "tests/workbench/test_native_service.py": "d605d0d8d6565f3e3169dde187552512c150b9919438b80a2b0146b1a25e352c",
+    "Docs/redesign/native-web-workflow.md": "a8bdc139de5f4c6810ec79c8e93820816f832205ed3eaf8f5e45932e3bb58133",
+    "Docs/redesign/decisions/0026-real-native-web-workflow.md": "bfeeabd6bd23f3c25de2c2da1788877fd100f131f613d8712f19ec0e47cf56f2",
+    "Docs/redesign/research/native-reference-projects.json": "8ec5a4603e732c590b7f592f4dea56c4be220d2f77c8313bdd47895a80f33f3a"
+  },
+  "frontend_source_tree_sha256": "43bb63549af3a6cac52b8a6c06b388e3b4799cd991cba4d953522cf0939c3752",
+  "standalone_sha256": "4364577ff10d4d6a78598b1378ebecc70ac7876586494619b65b978c4dc45651",
+  "preserved_gate_states": true,
+  "remaining": [
+    "Native material coefficient editing",
+    "Full fresh geometry/mesh preparation for Elmia/clarity references",
+    "Mappings/derived outputs/full legacy result catalog",
+    "Crash recovery and retained replay",
+    "Legacy GUI, human and scientific/four-platform acceptance"
+  ]
+}

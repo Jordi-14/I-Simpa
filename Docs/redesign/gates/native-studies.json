@@ -1,0 +1,339 @@
+{
+  "date": "2026-12-03",
+  "status": "passed_bounded_native_integration",
+  "scope": "Native independent scenarios, linked 2D/3D patch inspection, captured-source markers, native comparisons/input summaries and portable HTML/PDF reports. Real Laboratori SPPS runs; no production/scientific/platform gate closure.",
+  "decision": "../decisions/0042-native-scenarios-inspection-comparisons-reports.md",
+  "guide": "../native-studies.md",
+  "previews": {
+    "primary": "http://127.0.0.1:4191/?native=1",
+    "isolatedDemonstration": "http://127.0.0.1:4196/?native=1"
+  },
+  "frontend": {
+    "sha256": "b8ec5d20447a353cda2194f2f536aff636c2e9a5da2bb08c6bd837f3023d4c0e",
+    "sourceFiles": 133,
+    "sourceManifest": "../../../../web-prototype-v2/qa/native-studies-build-inputs.json",
+    "backendManifest": "../../../../web-prototype-v2/qa/native-studies-backend-inputs.json",
+    "wireSha256": "b5e17e556dafbc51eb7f22ae6de154bb55a6d665440c1f816c90959b5715bc1d"
+  },
+  "checks": {
+    "native-studies-demo": {
+      "artifact": "../../../../web-prototype-v2/qa/native-studies-demo-results.json",
+      "sha256": "ad0129d69eecb43681a6c473eb1f4e61a4c3bd6983f09d6bc62b407c3931132d",
+      "passed": 15,
+      "checks": [
+        "Baseline runs real fresh-mesh SPPS through the Calculate UI",
+        "Native scenario duplication creates an independent case with retained object lineage",
+        "Material changes in the variant leave Baseline assignments unchanged",
+        "The treatment scenario produces a second real SPPS run",
+        "2D patch inspection exposes captured group, coordinates, spectrum and values",
+        "Map source markers use captured source identities",
+        "Native maps compare captured cases with shared groups, frequency and scale",
+        "Compatible cells display an actual signed B − A difference map",
+        "Changed-input summary identifies material assignments",
+        "Actual receiver curves, decay overlays and acoustic metrics are connected",
+        "Saved report includes native maps, response curves, metrics and captured calculation details",
+        "Exported HTML is self-contained with real captured figures and metrics",
+        "Complete multi-scenario .isimpa study is downloaded",
+        "Reopened study restores scenarios, comparisons and report definitions",
+        "No browser runtime exceptions in the completed demonstration"
+      ],
+      "errors": []
+    },
+    "native-studies-final-inspection": {
+      "artifact": "../../../../web-prototype-v2/qa/native-studies-final-inspection-results.json",
+      "sha256": "b34a4c10abcca76984dbe5ab1f3e02120a6685581fc6f8665deb9a7396a5210b",
+      "passed": 4,
+      "checks": [
+        "Two real pointer clicks in 3D inspect distinct captured native patches",
+        "Both comparison maps finish loading and use the same spatial extent, selected stalls and scale",
+        "Comparison workspace fits 1600, 1280 and 1024 px without page overflow",
+        "No browser runtime exceptions in final inspection"
+      ],
+      "picked3dSamples": [
+        "178",
+        "50"
+      ],
+      "errors": [],
+      "targetId": "A8BCD59BEA2138428BCBE72AE7D8E53A"
+    },
+    "native-studies-primary-smoke": {
+      "artifact": "../../../../web-prototype-v2/qa/native-studies-primary-smoke-results.json",
+      "sha256": "eab07aa355832ee6950b6c90ecb8cc0026b03c2c3fa7d1c6d45f0ad24b854f5b",
+      "passed": 6,
+      "checks": [
+        "Updated primary retains every entity input and calculation scope",
+        "All 11 existing runs retain their identities, hashes and terminal states",
+        "Unsaved working state stays unsaved",
+        "Comparison Run history opens and offers real retained captures as A/B",
+        "Report figures action opens the report builder with its selected comparison",
+        "Published frontend negotiates the current wire and has no runtime exceptions"
+      ],
+      "errors": [],
+      "retainedRuns": 11,
+      "unchangedDirty": true
+    },
+    "native-wire-contracts": {
+      "artifact": "../../../../web-prototype-v2/qa/native-wire-contracts-results.json",
+      "sha256": "91feac401e05560bd48b2ee7bef2aad95177d5fadce2dd3068e81631f9259499",
+      "passed": 14,
+      "checks": [
+        "Shared valid envelope 0",
+        "Shared valid envelope 1",
+        "Shared valid envelope 2",
+        "Shared valid envelope 3",
+        "Shared invalid envelope: unknown protocol",
+        "Shared invalid envelope: unknown fields",
+        "Shared invalid envelope: unknown command",
+        "Shared invalid envelope: missing revision",
+        "Shared invalid envelope: boolean revision",
+        "Shared invalid envelope: newline identity",
+        "Shared invalid envelope: fractional revision",
+        "Stale dataset/run/query generations cannot replace the active view",
+        "Missing values remain null; NaN/Infinity and fake valid zeros are rejected",
+        "Frontend verifies binary hash, length, dtype and shape before display"
+      ],
+      "scope": "Generated TypeScript structural decoding and frontend buffer/query guards using the same golden messages as Python; no native service binding"
+    },
+    "result-group-contracts": {
+      "artifact": "../../../../web-prototype-v2/qa/result-group-contracts-results.json",
+      "sha256": "cc2f2009d834301b787f560cca360757a92ddce8e31cb11a39d6e876ff80c3ec",
+      "passed": 17,
+      "checks": [
+        "Group counts count captured surfaces, not repeated patches",
+        "Unassigned captured surfaces remain an explicit selectable group",
+        "All includes named and unassigned groups",
+        "Empty selection means no groups, with no silent all fallback",
+        "Two stalls groups form a union excluding balcony",
+        "Only unassigned does not include named groups",
+        "The compact selection label is unambiguous",
+        "Stale group identities cannot accidentally show all",
+        "Selection identity is independent of click order",
+        "Overlapping levels retain separate original energy values",
+        "Overlay geometry retains both heights",
+        "Every displayed patch retains captured receiver and dataset identity",
+        "Stale selections stop before querying the next group",
+        "Legacy single-area queries retain their meaning",
+        "Design-lab queries apply the same multiple-group union",
+        "Query normalization preserves an explicitly empty filter",
+        "Fresh query initialization resets old display filters explicitly"
+      ]
+    },
+    "frequency-selection-contracts": {
+      "artifact": "../../../../web-prototype-v2/qa/frequency-selection-contracts-results.json",
+      "sha256": "f454112c68c031f48a10f96c9f585556ca6cfab4f97c11bac98fe11c9f210cbe",
+      "passed": 13,
+      "checks": [
+        "Range includes every intervening captured band",
+        "Reversed and absent endpoints reject",
+        "Custom range cannot silently skip an uncalculated interior band",
+        "Broadband includes exactly the captured bands, including sparse captures",
+        "Engine octave axes support continuous custom ranges",
+        "Two equal bands add 3.0103 dB rather than averaging",
+        "Missing and invalid band values propagate",
+        "Logarithmic summation remains stable at extreme finite levels",
+        "Scalar maps and values use the same energy sum",
+        "Missing sample coverage and derived metrics cannot be synthesized",
+        "Run queries freeze the actual selected coverage for all consumers",
+        "Switching to stored derived metrics returns to individual-band interpretation",
+        "A stale range response is rejected even with the same band anchor"
+      ]
+    }
+  },
+  "freshPackageReopen": {
+    "passed": true,
+    "freshService": true,
+    "projectSha256": "f881f71accfe3ef406818197be76d49422048b42920d05bbab523634a5db045f",
+    "bytes": 216092362,
+    "scenarios": [
+      "Baseline",
+      "Absorptive ceiling"
+    ],
+    "retainedRuns": 13,
+    "runStates": {
+      "succeeded": 13
+    },
+    "independentChangedAssignments": 45,
+    "comparison": {
+      "matchedPatches": 4418,
+      "unavailablePatches": 24,
+      "groups": [
+        "PLATEA_FRONT",
+        "PLATEA_REAR"
+      ],
+      "frequency": {
+        "hz": 1000,
+        "kind": "single"
+      },
+      "meanFinitePatchDeltaDb": -1.291244106732637,
+      "minDeltaDb": -17.476344317894203,
+      "maxDeltaDb": 13.513834571387235
+    },
+    "capturedSources": [
+      {
+        "id": "7fe30d86-6363-5203-84ad-c070cbe0d0e5",
+        "label": "S1 - MAN NORM NEW (saved EASE calibration)",
+        "positionM": [
+          0.0,
+          1.0,
+          2.5
+        ],
+        "direction": [
+          0.0,
+          0.9998476951563913,
+          -0.01745240643728351
+        ]
+      },
+      {
+        "id": "2f7b5e80-3477-471e-8db2-1d3e5f63338a",
+        "label": "S2",
+        "positionM": [
+          7.0,
+          1.0,
+          2.5
+        ],
+        "direction": [
+          -0.0,
+          1.0,
+          0.0
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "id": "total_spl",
+        "label": "Total SPL",
+        "unit": "dB re 20 µPa",
+        "reference": 45.97872097355552,
+        "alternative": 44.997347815010045,
+        "difference": -0.9813731585454732,
+        "status": "available",
+        "reason": ""
+      },
+      {
+        "id": "edt",
+        "label": "EDT",
+        "unit": "s",
+        "reference": null,
+        "alternative": null,
+        "difference": null,
+        "status": "unavailable",
+        "reason": "Decay is not sufficiently linear in the fitting interval (R² < 0.98)."
+      },
+      {
+        "id": "t20",
+        "label": "T20",
+        "unit": "s",
+        "reference": null,
+        "alternative": null,
+        "difference": null,
+        "status": "unavailable",
+        "reason": "Decay is not sufficiently linear in the fitting interval (R² < 0.98)."
+      },
+      {
+        "id": "t30",
+        "label": "T30",
+        "unit": "s",
+        "reference": 0.7750236069020294,
+        "alternative": null,
+        "difference": null,
+        "status": "unavailable",
+        "reason": "Decay is not sufficiently linear in the fitting interval (R² < 0.98)."
+      },
+      {
+        "id": "c50",
+        "label": "C50",
+        "unit": "dB",
+        "reference": -0.7066658097680891,
+        "alternative": 1.2308996824048613,
+        "difference": 1.9375654921729504,
+        "status": "available",
+        "reason": ""
+      },
+      {
+        "id": "c80",
+        "label": "C80",
+        "unit": "dB",
+        "reference": 7.037710875307712,
+        "alternative": 6.636658911879854,
+        "difference": -0.4010519634278582,
+        "status": "available",
+        "reason": ""
+      }
+    ],
+    "savedReports": 1,
+    "exactReportSha256": "14566b6f2e068988d5f96b41997ca5401b588213d307b76420c803e651a80995",
+    "noCalculationSubmitted": true
+  },
+  "protectedPrimary": {
+    "preservedRuns": 11,
+    "allEditableInputsPreserved": true,
+    "calculationScopePreserved": true,
+    "dirtyBefore": true,
+    "dirtyAfter": true,
+    "demoDidNotReplacePrimary": true
+  },
+  "artifacts": {
+    "walkthrough": "../../../../Native workflow review/Native studies/review.html",
+    "project": {
+      "path": "../../../../Native workflow review/Native studies/Laboratori ceiling study.isimpa",
+      "sha256": "f881f71accfe3ef406818197be76d49422048b42920d05bbab523634a5db045f",
+      "bytes": 216092362
+    },
+    "reportHtml": {
+      "path": "../../../../Native workflow review/Native studies/Laboratori ceiling study.html",
+      "sha256": "14566b6f2e068988d5f96b41997ca5401b588213d307b76420c803e651a80995"
+    },
+    "reportPdf": {
+      "path": "../../../../Native workflow review/Native studies/Laboratori ceiling study.pdf",
+      "sha256": "e82bb4fa738e62b89d7fa787e4b08e5e621b6f5ae97e98c04de99ebe3a73efbb"
+    },
+    "screenshots": [
+      "02-scenarios.png",
+      "04-ceiling-material.png",
+      "06-linked-inspection-3d.png",
+      "07-comparison-side-by-side.png",
+      "08-difference-map.png",
+      "09-changed-inputs.png",
+      "11-decay-and-metrics.png",
+      "12-report-preview.png",
+      "13-reopened-study.png"
+    ]
+  },
+  "limits": [
+    "Short 1 kHz/3 s/15000-particle/source demonstration runs establish integration, not stochastic convergence or acoustic performance.",
+    "SPPS propagation and covering-grid receiver estimation are unchanged; polygon-aware estimator remains pending.",
+    "Automatic differences require compatible captured quantities/bands/support/time basis; unsupported conversions and cross-project alignment remain unavailable.",
+    "No pressure/phase/path results inferred from native energy data.",
+    "Historical optional Qt tests, representative-user A07, desktop A06, required-platform and scientific/production qualification remain open.",
+    "All 70 production package states/dependencies unchanged."
+  ],
+  "backendTests": {
+    "artifact": "../../../build/native-web/study-phase-backend-tests.json",
+    "sha256": "bd30b1f25a232efe02d391c37da113c28bf877d890d3d347025210bf106a528f",
+    "scope": "Backend/native integration; optional historical Qt UI excluded because PySide6 is not installed and the active frontend is React.",
+    "tests": 198,
+    "failures": [],
+    "errors": [],
+    "seconds": 284.331,
+    "passed": true
+  },
+  "reportPrint": {
+    "selfContained": true,
+    "externalResources": 0,
+    "inlineFigures": 4,
+    "pdfPages": 4,
+    "savedHtmlExactAfterFreshReopen": true
+  },
+  "serviceRestart": {
+    "demoScenarios": 2,
+    "demoRuns": 13,
+    "demoReports": 1,
+    "dirty": false,
+    "noNewRuns": true
+  },
+  "planning": {
+    "checks": 750,
+    "workPackages": 70,
+    "states": "1 complete, 6 in progress, 63 pending; unchanged"
+  }
+}

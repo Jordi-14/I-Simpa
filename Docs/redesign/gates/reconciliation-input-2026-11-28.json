@@ -1,0 +1,260 @@
+{
+  "date": "2026-11-28",
+  "branch": "redesign/1.4",
+  "inspected_head": "b055ea29d056393d84d2fc8dbf4c1dc864a16655",
+  "plan_before_reconciliation_sha256": "e7bc0fadbf0e34beed1f197dd445f4076c87a1b412ad004fa36695cd278054df",
+  "original_task_count": 41,
+  "original_state_counts": {
+    "complete": 1,
+    "in_progress": 6,
+    "pending": 34
+  },
+  "original_records": {
+    "A01": {
+      "state": "complete",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 2,
+      "validation_sha256": "3b96f57f0d894a8c152b2ba8d27c555ad61f99a1921f50ff3494eded5aa68ff1"
+    },
+    "A02": {
+      "state": "in_progress",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 1,
+      "validation_sha256": "f455248c7a7a201186bc8202be39fffa7aebd3f3835854dcd2772154293fd338"
+    },
+    "A03": {
+      "state": "in_progress",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 1,
+      "validation_sha256": "1adfb8c25ee45d5f1ffed9b3746e30e5b19a4ff29adbc27d9818042664e529f2"
+    },
+    "A04": {
+      "state": "in_progress",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 1,
+      "validation_sha256": "8712f973c1eea3641dfabbeec61ea26697e551ec111ba6e67a08afb277e77d76"
+    },
+    "A07": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "A05": {
+      "state": "in_progress",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "A06": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B1-01": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B1-02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B1-03": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B1-04": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B1-05": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B2-01": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B2-02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B2-03": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B2-04": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B2-05": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B2-06": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B3-01": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B3-02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B3-03": {
+      "state": "in_progress",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B3-04": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B3-05": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B4-01": {
+      "state": "in_progress",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B4-02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B4-03": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B4-04": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B5-01": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B5-02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B5-03": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B5-04": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B5-05": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B5-06": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B6-01": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B6-02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B6-03": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B6-04": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "B6-05": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "R01": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "R02": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "R03": {
+      "state": "pending",
+      "base_commit": "929a5c8e5f590b189f29155faeff8670f3699479",
+      "validation_count": 0,
+      "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

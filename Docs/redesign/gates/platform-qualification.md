@@ -1,0 +1,66 @@
+# Required desktop platform qualification
+
+Updated 2026-11-28 (Europe/Madrid). Requirement accepted; qualification pending.
+
+| Required lane | Execution requirement | Current qualification |
+|---|---|---|
+| Windows | Packaged local application and compatible engines/dependencies; architecture and minimum OS recorded at A07. | not run |
+| macOS Intel | Native x86_64 application runtime, dependencies and engines. | not run |
+| macOS Apple Silicon | Native arm64 application runtime, dependencies and engines; emulation alone is insufficient. | not run |
+| Linux | Packaged local application and compatible engines/dependencies; distributions, architecture and formats recorded at A07. | not run |
+
+These states concern the redesigned product. Historical builds or focused
+engine tests do not establish redesigned application qualification.
+
+## Evidence required per lane
+
+- Record OS/version, hardware/architecture, graphics environment, package revision,
+  host/webview version, Python runtime and native dependency/engine identities.
+- Cold install, offline launch and clean shutdown without a developer checkout
+  or separately installed development toolchain. Record platform signing and
+  installer behavior; macOS packaging must document signing/notarization status.
+- Open representative old projects and preserve unknown extension data; exercise
+  bulk material edits, undo/redo, acoustic objects and industrial fitting zones.
+- Direct DXF import and revised-DXF update with units, transforms, diagnostics,
+  correspondence/conflict review and acoustic-data preservation.
+- Real calculation and valid outputs, responsive UI, cancellation, failure and
+  restart; demonstrate frozen-input isolation and relevant engine/mesher support.
+- Linked maps/plots/tables, exact numerical export, compatible comparison and
+  report workflows at the beta where each becomes available.
+- Safe save/reopen, interruption recovery, relocation, Unicode/spaced paths,
+  platform path separators and case behavior; interchange the same study across
+  the supported platforms without changing scientific meaning.
+- Native file dialogs, keyboard/focus, text scaling/high-DPI, monitor changes,
+  representative large-model rendering/picking and resource cleanup.
+- Python extension API and supported legacy workflow parity. Numerical checks
+  compare effective inputs and validated outputs, with appropriate stochastic
+  tolerances; do not require byte-identical stochastic runs across platforms.
+
+## Gate boundaries
+
+A07 defines minimum OS/version, architecture, Linux distribution/package and
+hardware test targets without dropping a required lane. A06 records a viable
+host, renderer, transport and dependency/packaging strategy for each lane with
+foundation smoke evidence. Each beta repeats its affected platform checks and
+records failures or unavailable environments honestly. B6-01 through B6-04
+complete performance, accessibility, compatibility and packaging qualification
+on all lanes; B6-05 and R02 require linked release evidence for all four.
+
+Record pass/fail/not-run per check, command/manual procedure, package/commit,
+logs/artifacts, limitations and owner. A not-run required check prevents claiming
+that lane qualified; continue other unblocked work. No platform pass is inferred
+from framework support claims or success on a different CPU/OS.
+
+## Development iteration and compatibility
+
+Decision 0003 makes the browser the ordinary frontend development/review loop.
+Project-lifecycle screens follow existing-study workbench design and can also be
+prototyped on the web. This ordering removes repeated desktop compilation from
+UI iteration, not the installed/offline checks above. Headless/read-only legacy
+fixtures and bounded service/engine experiments can resolve relevant risks early.
+A06, B6 and R02 still require their actual native-platform evidence.
+
+Apply [COMP-01 through COMP-12](legacy-compatibility.md) to the relevant lane,
+including old archive reads, safe upgraded copies, historical results and the
+three extension-compatibility lanes. An unavailable test environment remains
+not run; success in a browser cannot substitute for those checks.

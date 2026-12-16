@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-02",
+  "status": "passed",
+  "scope": "Recover explicitly identified EASE receiving triangles in the native workbench; no room-face changes or scientific/platform/A07 qualification.",
+  "preview": "http://127.0.0.1:4191/?native=1",
+  "change": {
+    "preview": {
+      "groups": [
+        "3D Absorbidors Laterals Escenari",
+        "3D Escenari",
+        "3D Obertures Escenari",
+        "3D Obertures Fossat",
+        "3D Parets",
+        "3D Parets Escenari",
+        "3D Parets Fons",
+        "3D Public Costats",
+        "3D P\u00fablic",
+        "3D Reflectors",
+        "3D Sostre",
+        "3D Sostre Inclinat",
+        "3D Sostre Obertura",
+        "3D Sostre Platea",
+        "3D Terra"
+      ],
+      "matchedSurfaces": 615,
+      "physicalFaces": 572,
+      "rawReceivingAreas": 66,
+      "receivingAreas": 46,
+      "sourceSha256": "12f6e21a72063bb6310bad04774d2668bd52bb796a1c01654efc4211d5a2fff6",
+      "triangularAreasMerged": 10,
+      "unmatchedSurfaces": 0,
+      "warnings": []
+    },
+    "beforeAreas": 66,
+    "afterAreas": 46,
+    "triangleAreas": 10,
+    "physicalGeometryUnchanged": true,
+    "allOtherPropertiesIncludingCalculationSettingsUnchanged": true,
+    "oldRunValuesUnchanged": true,
+    "oldRunCount": 6,
+    "undoRedoExact": true,
+    "retiredIds": [
+      "0657f1fe-4360-56a4-b20c-3a3b747a3120",
+      "1f916a68-ffd4-5651-aca4-c8c43575bc53",
+      "23658e2a-12fa-5b16-98ef-90ed16d1609f",
+      "42bb60da-2b05-593e-b478-97b148ce92b4",
+      "524292f0-82be-53b7-8f78-dc84429773ef",
+      "535aa863-5530-5b2d-b62a-9e06061be05f",
+      "541bd057-9acf-567a-ad84-a5ccaf6df1c0",
+      "697c65bd-f639-53c7-8e03-f23e7abf081b",
+      "6b5b12b2-fce3-5700-80e6-e3280e9988b2",
+      "7f3d176f-915f-5f84-acfb-68de98368f94",
+      "8e1a5b82-fb63-587c-ab01-80a852b0894a",
+      "92402004-119e-5d5b-b834-00f78d820cf2",
+      "93692bcd-2d98-5ab5-81d8-9f8f7f7e1b62",
+      "9cd9f593-931b-5295-bbcb-1a422ae75044",
+      "be9b5fc9-e847-57f7-9fef-b7cebffec482",
+      "e49995e8-924e-5789-ae83-548a924a84c4",
+      "e69f99bb-a37d-531a-b1cc-f037c7c18566",
+      "ef4581b5-8a46-51bb-9b34-23c74cf140d0",
+      "ef68bb18-598e-5923-8ca1-0477f0f28bf5",
+      "ffa21205-857e-5f82-81cb-5ae2c4e3b290"
+    ],
+    "newRunId": "0316f2cf-108e-43d3-b95b-0b41c5f3c1dc",
+    "newDatasets": 53,
+    "liveCalculationSettingsPreserved": true,
+    "savedProject": "/Users/jordialbaredafortuny/Desktop/iSimpa/Native workflow review/Laboratori audience study/Laboratori - triangular receiving areas.proj",
+    "savedProjectSha256": "f8312e524485857090449a5f55cb7940747eea9bac56ca19e8e248963b842e74",
+    "savedProjectBytes": 77823048
+  },
+  "geometryAndArea": {
+    "savedProject": "/Users/jordialbaredafortuny/Desktop/iSimpa/Native workflow review/Laboratori audience study/Laboratori - triangular receiving areas.proj",
+    "savedProjectSha256": "f8312e524485857090449a5f55cb7940747eea9bac56ca19e8e248963b842e74",
+    "savedProjectBytes": 77823048,
+    "mappingAreas": 46,
+    "triangleDomains": 10,
+    "quadDomains": 36,
+    "groupCounts": {
+      "PLATEA_FRONT": 14,
+      "PLATEA_REAR": 16,
+      "BALCONY": 16
+    },
+    "oldAreaM2": 346.9597527751747,
+    "newAreaM2": 346.95975277517465,
+    "physicalGeometryAndAllOtherEntityPropertiesUnchanged": true,
+    "newRunId": "0316f2cf-108e-43d3-b95b-0b41c5f3c1dc",
+    "nativeMaps": 46,
+    "pointResponses": 7,
+    "maxRelativeCoverageError": 1.0513259131816848e-06
+  },
+  "matchedListenerResponses": [
+    {
+      "name": "L01 - EASE listener-1878",
+      "identicalValues": true,
+      "relativeEnergyDifference": 0.0
+    },
+    {
+      "name": "L02 - EASE listener-2037",
+      "identicalValues": true,
+      "relativeEnergyDifference": 0.0
+    },
+    {
+      "name": "L03 - EASE listener-2196",
+      "identicalValues": true,
+      "relativeEnergyDifference": 0.0
+    },
+    {
+      "name": "L04 - EASE listener-2355",
+      "identicalValues": true,
+      "relativeEnergyDifference": 0.0
+    },
+    {
+      "name": "L05 - EASE listener-2514",
+      "identicalValues": true,
+      "relativeEnergyDifference": 0.0
+    },
+    {
+      "name": "L06 - EASE listener-2673",
+      "identicalValues": true,
+      "relativeEnergyDifference": 0.0
+    },
+    {
+      "name": "L07 - EASE listener-2832",
+      "identicalValues": true,
+      "relativeEnergyDifference": 0.0
+    }
+  ],
+  "reopen": {
+    "separateServiceReopen": true,
+    "areas": 46,
+    "triangles": 10,
+    "restoredRuns": 7,
+    "newRunDatasets": 53,
+    "oldFullRunDatasets": 73,
+    "oldCapturedAreas": 66,
+    "allRunsSucceeded": true
+  },
+  "checks": {
+    "receiving_domain_unit": 7,
+    "cad_import_regressions": 7,
+    "wire_contract_regressions": 19,
+    "browser": {
+      "passed": 9,
+      "checks": [
+        "Model exposes 46 actual receiving areas",
+        "All ten original triangle domains are present",
+        "Properties shows the three retained original corners",
+        "3D receiving geometry is one triangle",
+        "Import preview reports 46 areas from 66 original pieces",
+        "Fresh native result catalogue contains 46 maps",
+        "Historical 66-area results retain labels for retired source parts",
+        "All seven point responses remain available",
+        "No runtime exceptions"
+      ],
+      "errors": []
+    }
+  },
+  "frontendSha256": "82cfed6edbc8723d7bd92b0a45d12455108efc8f3536bb5a30d18ac6add2d176",
+  "frontendSourceTreeSha256": "37c7ffcbd7d3a7df364c145078726105a6eeebb2e3ccde10ad9c539e04deb447",
+  "backendSha256": {
+    "cad_layout.py": "df83a357dfb586d9465afe9de5babfbcc02c0c6765b5a59ad6bd2e424deec43c",
+    "receiving_domains.py": "8fac095389c801b5f93136c4afb4aafd51335bf2507cdc9cd967e33a91cb41aa",
+    "native_service.py": "9e8b4ad9bab9f9997a23a2e2ca718df2b155607fa2a335b35f8e194b32ff6afc",
+    "schemas/workbench-wire-v1.schema.json": "71f7ff39ee31a0ce7be6ed95a7a17e40c654d90b3f44ce2cff1cc58bc34a2d6a"
+  },
+  "evidenceFolder": "Native workflow review/Laboratori audience study",
+  "sampling": "New maps use the existing native cover-grid clipping policy; no historical values are merged or averaged."
+}

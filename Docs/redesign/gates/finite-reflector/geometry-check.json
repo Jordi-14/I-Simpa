@@ -1,0 +1,40 @@
+{
+  "fixture": "FP-G01",
+  "state": "passed_geometry_only",
+  "scope": "Exact geometric construction only; no acoustic pressure or scientific qualification",
+  "checks_passed": 11,
+  "mirrored_source": [
+    -10,
+    0,
+    -10
+  ],
+  "nominal_point": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "reference_length_m": 28.284271247461902,
+  "first_zone": [
+    {
+      "frequency_hz": 50,
+      "x_halfwidth_m": 9.242283975849862,
+      "y_halfwidth_m": 7.172778414909887,
+      "patch_overlaps_first_zone": true
+    },
+    {
+      "frequency_hz": 500,
+      "x_halfwidth_m": 3.087596354889514,
+      "y_halfwidth_m": 2.2091094968198757,
+      "patch_overlaps_first_zone": true
+    },
+    {
+      "frequency_hz": 5000,
+      "x_halfwidth_m": 0.9840702687098473,
+      "y_halfwidth_m": 0.696684558745192,
+      "patch_overlaps_first_zone": false
+    }
+  ],
+  "qualifies_FP_01": false,
+  "pressure_evidence": "not_run",
+  "fixture_sha256": "4fc6caceb17c5ca741a2745304cfe3c32d11194f0f751f8284287e15e0145429"
+}

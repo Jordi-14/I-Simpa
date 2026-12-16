@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-02",
+  "status": "passed_bounded_native_workflow",
+  "scope": "Native new/import/create/edit/fresh-SPPS/results/.isimpa/save/reopen/recovery on the local Intel Mac web adapter; not production/scientific/platform acceptance.",
+  "preview": "http://127.0.0.1:4191/",
+  "decision": "../decisions/0038-native-project-authoring.md",
+  "guide": "../native-authoring.md",
+  "frontend": {
+    "sha256": "f2c3015f20a67324a4ff758bda00ca49a3fac64b61a331a25834fe1c48ef5339",
+    "sourceTreeSha256": "af539907b25a0d45222fcd628430bdf6d9bc80c4038b97c531122170ec503fb3",
+    "sourceManifest": "../../../../web-prototype-v2/qa/native-authoring-build-inputs.json",
+    "files": 135,
+    "build": "tsc -b and Vite production single-file; 1737 modules"
+  },
+  "backend": {
+    "sourceTreeSha256": "b3726304d6ffe5634449a0ff872994a5a3d17909908854884605fa35a152dca6",
+    "sourceManifest": "../../../../web-prototype-v2/qa/native-authoring-backend-build-inputs.json",
+    "files": 36,
+    "tests": {
+      "scope": "Backend/native integration; optional historical Qt adapter UI module excluded because PySide6 is not installed and is not the active web frontend.",
+      "tests": 172,
+      "failures": [],
+      "errors": [],
+      "seconds": 107.423,
+      "passed": true
+    }
+  },
+  "browser": {
+    "checks": 45,
+    "evidence": {
+      "native-authoring-browser-results.json": {
+        "passed": 11,
+        "checks": [
+          "New native room has six physical surfaces",
+          "Source creator writes a real native source",
+          "Point receiver creator writes a real native listener",
+          "Triangular mapping creator writes the native receiving domain",
+          "New study runs actual SPPS through the normal Calculate workflow",
+          "Actual native surface results are displayed",
+          "Saved status reflects successful .isimpa persistence",
+          "Complete .isimpa file is downloaded",
+          "Reopened .isimpa restores actual input objects and captured datasets",
+          "Incompatible legacy polygon export is refused before writing",
+          "No runtime exceptions"
+        ],
+        "sha256": "54e13630e7d808c8854f49e5e76af534d99d385b12142b5c2b05b224af04de78"
+      },
+      "native-authoring-imports-browser-results.json": {
+        "passed": 15,
+        "checks": [
+          "Millimetre DXF is reviewed in metres with receiving-area classification",
+          "Room and DXF receiving triangle become real native objects",
+          "One Undo removes imported geometry and receiving area together",
+          "Source-layout CSV creates an actual calibrated native source",
+          "Sound-power CSV reaches the native referenced spectrum",
+          "Imported XHN remains a real referenced balloon",
+          "Saving with an unapplied source draft is blocked explicitly",
+          "Source name and group edits use the native command model",
+          "Source copy/delete and Undo preserve object identity",
+          "Receiver arrays create one native object batch",
+          "Bulk material assignment applies to the imported room",
+          "Last missing quadrilateral coordinate completes to the plane",
+          "Imported geometry, source data and created receivers run real SPPS",
+          "Original DXF, layout, spectrum and directivity bytes remain accessible",
+          "No runtime exceptions"
+        ],
+        "sha256": "4cbc402cfe8d7147a8a9c9f6dfc677dd0c55fdcae9d181372c55405ebce9224d"
+      },
+      "native-authoring-lifecycle-browser-results.json": {
+        "passed": 5,
+        "checks": [
+          "New/Open cannot silently abandon unapplied object edits",
+          "Unapplied calculation settings are retained and require settlement",
+          "Cancel keeps the current study and calculation draft",
+          "Discard restores the saved study inputs",
+          "Committed edits are checkpointed independently of the portable save"
+        ],
+        "sha256": "92947a1db1fc5566b28ef92a6088da21885d94235d6b7b0e51fd76bc528aa835"
+      },
+      "native-authoring-extra-browser-results.json": {
+        "passed": 3,
+        "checks": [
+          "Source-line batch creates real objects and is undone atomically",
+          "Recent project manager lists live and saved native projects",
+          "Recovery lists native working checkpoints"
+        ],
+        "sha256": "89b5e7ed084ec589a717d5ed1bf5c725ca7a90bb889a2a58cb4c0e8eaff88426"
+      },
+      "native-authoring-primary-smoke-results.json": {
+        "passed": 11,
+        "checks": [
+          "Normal preview root opens native mode",
+          "Laboratori retains physical groups, listeners and receiving areas",
+          "Modern saved state is shown",
+          "Normal File menu opens the native new-project form",
+          "Live million-particle setting is preserved",
+          "All seven captured runs are available",
+          "Restored actual surface mapping is rendered",
+          "Only actual calculated output choices are presented",
+          "Restored actual point response is rendered",
+          "Review did not modify the project",
+          "No runtime exceptions"
+        ],
+        "sha256": "538f5b0544ae498fc548c3846a88798b92c47f08bcc1d24c649d483c95343d3e"
+      }
+    },
+    "noRuntimeExceptions": true,
+    "environment": "Isolated Chrome CDP profile; software WebGL. Physical device feel and supported-platform packaging remain unqualified."
+  },
+  "wire": "Generated TypeScript matches the authoritative schema; exact schema-SHA development negotiation.",
+  "planningTests": 11,
+  "format": {
+    "format": "org.isimpa.project",
+    "schemaVersion": 1,
+    "defaultExtension": ".isimpa",
+    "legacyExtension": ".proj",
+    "authority": "Native XML, single Python ProjectDocument",
+    "preservation": "Exact imported originals, logical unknown members, optional manifest/member fields and opaque outer bytes; hash-verified assets/raw outputs.",
+    "legacyProfile": "legacy_1_4_core_inputs",
+    "legacyExportDoesNotChangeSavepoint": true
+  },
+  "laboratori": {
+    "date": "2026-12-02",
+    "separateServiceReopen": true,
+    "modernSha256": "181bdff5be22eed7c2781ffc7aaa5657cf6b0d529a1d49d7d75d1070a9b96ad9",
+    "modernBytes": 144578075,
+    "sourceSha256": "e7d9a12fef7bd3b4a49674e73b1ef041cd1a55a286d638bff1d898cc0ab3df04",
+    "allInputPropertiesAndGeometryUnchanged": true,
+    "exactOriginalArchiveEmbedded": true,
+    "rawReportMembersUnchanged": 885,
+    "runs": [
+      {
+        "runId": "a0b16a79-4560-4884-bc8c-990e950959c3",
+        "datasets": 7,
+        "capturedInputHashUnchanged": true
+      },
+      {
+        "runId": "f3e541e0-5a7b-4976-9e1a-40e5dc16d7f4",
+        "datasets": 7,
+        "capturedInputHashUnchanged": true
+      },
+      {
+        "runId": "0316f2cf-108e-43d3-b95b-0b41c5f3c1dc",
+        "datasets": 53,
+        "capturedInputHashUnchanged": true
+      },
+      {
+        "runId": "4436c6b5-6624-4aa3-ac98-0965cf459ac3",
+        "datasets": 73,
+        "capturedInputHashUnchanged": true
+      },
+      {
+        "runId": "73863657-b003-4313-bead-6010c71c86bd",
+        "datasets": 73,
+        "capturedInputHashUnchanged": true
+      },
+      {
+        "runId": "a89be4cc-40ac-4457-8c25-8c6293aa6f7c",
+        "datasets": 73,
+        "capturedInputHashUnchanged": true
+      },
+      {
+        "runId": "bc66e87f-ef11-433d-a655-5fde44d1b437",
+        "datasets": 73,
+        "capturedInputHashUnchanged": true
+      }
+    ],
+    "datasets": 359,
+    "allResultBuffersDecoded": true
+  },
+  "committedInputRecovery": {
+    "projectId": "db2c8171-bcb3-4c2e-828c-9c7168e70ccf",
+    "entityId": "a449e8f4-bd26-4c78-b586-47e7f34ef787",
+    "x": 2.75,
+    "jobs": [
+      "e020e86e-52c6-42f4-9264-50ad77dc8ccf"
+    ],
+    "dirty": true,
+    "verified": true
+  },
+  "primary": {
+    "modernFormat": "isimpa",
+    "capturedRuns": 7,
+    "mappingAreas": 46,
+    "listeners": 7,
+    "physicalFaceGroups": 615,
+    "settingsAndGeometryRetained": true,
+    "actualBrowserSmoke": {
+      "passed": 11,
+      "checks": [
+        "Normal preview root opens native mode",
+        "Laboratori retains physical groups, listeners and receiving areas",
+        "Modern saved state is shown",
+        "Normal File menu opens the native new-project form",
+        "Live million-particle setting is preserved",
+        "All seven captured runs are available",
+        "Restored actual surface mapping is rendered",
+        "Only actual calculated output choices are presented",
+        "Restored actual point response is rendered",
+        "Review did not modify the project",
+        "No runtime exceptions"
+      ],
+      "sha256": "538f5b0544ae498fc548c3846a88798b92c47f08bcc1d24c649d483c95343d3e"
+    }
+  },
+  "artifacts": "Native workflow review/Native authoring/review.html at workspace root",
+  "remaining": [
+    "Decision 0037 polygon-aware SPPS crossing/actual-area estimator; current maps still use declared cover-grid clipping",
+    "Full revised-CAD reconciliation; initial supported ASCII DXF subset is limited to empty room geometry",
+    "Complete legacy workflow/format coverage, advanced methods and scenario/comparison/report native bindings",
+    "Full stock-GUI round trips and COMP corpus/platform qualification",
+    "A07 representative-user acceptance, A06 desktop host and production/scientific release gates",
+    "Optional historical Qt adapter UI tests not run: PySide6 unavailable; active web frontend is tested"
+  ]
+}

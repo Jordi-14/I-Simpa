@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-16",
+  "started": "2026-12-15",
+  "timezone": "Europe/Madrid",
+  "status": "bounded_intel_qualification_passed",
+  "decision": "Docs/redesign/decisions/0057-coherent-direct-point-field.md",
+  "acceptance": "Docs/redesign/acceptance/coherent-direct-point-v1.md",
+  "method": "coherent-direct-point-v1",
+  "models": [
+    "explicit ideal omnidirectional point",
+    "exact calibrated complex omnidirectional point CSV"
+  ],
+  "milestones": {
+    "source_processing": "implemented_and_tested",
+    "single_source_calibration": "implemented_and_tested",
+    "multiple_source_coherence": "implemented_and_tested",
+    "results_reports_and_persistence": "implemented_and_tested"
+  },
+  "tests": {
+    "regression-tests.log": 111,
+    "final-targeted-tests.log": 61,
+    "frequency-precision-test.log": 1,
+    "cross-scenario-retry-test.log": 1
+  },
+  "evidence": {
+    "qualification.json": {
+      "checks": [
+        "Equidistant coherent pair +6.020599913 dB",
+        "Polygon sample matches point receiver at exact captured coordinate",
+        "Equal-path reversed pressure cancels",
+        "Phase is unavailable at cancellation",
+        "Captured 2 ms comb notches at 250/750 Hz",
+        "Same-support direct SPL maps compare",
+        "Circular phase delta wraps at \u00b1180 degrees",
+        "Independent pair +3.010299957 dB",
+        "Changed coherence blocks automatic differences",
+        "Five scenarios, runs and transfer inspection reopen",
+        "Legacy export refuses processing loss",
+        "Empty-geometry direct study runs without TetGen"
+      ],
+      "runs": [
+        {
+          "runId": "69c5536d-96d4-4bf2-978f-69ed2b17e0aa",
+          "scenarioName": "Baseline",
+          "seconds": 1.8600179909990402,
+          "sources": 1
+        },
+        {
+          "runId": "0a3e1c57-8d4b-4ecc-8325-5932e7357e02",
+          "scenarioName": "Pair in phase",
+          "seconds": 2.3082397620019037,
+          "sources": 2
+        },
+        {
+          "runId": "bfa5dc70-56f6-416e-aed0-9d39167628d7",
+          "scenarioName": "Pair reversed polarity",
+          "seconds": 3.0251020029973006,
+          "sources": 2
+        },
+        {
+          "runId": "ff532494-d974-427e-b9d6-1e297d76b110",
+          "scenarioName": "Pair with 2 ms delay",
+          "seconds": 2.138861707004253,
+          "sources": 2
+        },
+        {
+          "runId": "aa4a63f3-9bd0-455f-8c6e-ac7aafc9b834",
+          "scenarioName": "Independent inputs",
+          "seconds": 2.9691228500014404,
+          "sources": 2
+        },
+        {
+          "runId": "dbf1833c-d91f-429e-a060-52fd5d792fea",
+          "scenarioName": "Baseline",
+          "seconds": 2.0408706000016537,
+          "sources": 1
+        }
+      ],
+      "passed": true,
+      "study": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/coherent-direct-20261215/Ideal two-speaker direct study.isimpa",
+      "sampleCount": 280,
+      "frequencyCount": 191,
+      "delayedRunId": "ff532494-d974-427e-b9d6-1e297d76b110",
+      "pairRunId": "0a3e1c57-8d4b-4ecc-8325-5932e7357e02",
+      "transferId": "dataset-fe640d4f90e96806a1b9d3230fd8a1c39c860b0903343b4c3218fa2271c5eb8f",
+      "sourceIds": [
+        "095f145a-31ec-4436-995f-4a891fde8287",
+        "7941dcea-3f21-4de9-b336-4b884df3d203"
+      ],
+      "receiverId": "5d3a158e-8c98-4409-9e38-06cc39f984f8",
+      "mapId": "4a5aa0cb-19cd-4ac1-ba90-d7d54f006e2c"
+    },
+    "laboratori-qualification.json": {
+      "original": "/Users/jordialbaredafortuny/Desktop/iSimpa/Native workflow review/Native authoring/Laboratori.isimpa",
+      "originalSha256": "181bdff5be22eed7c2781ffc7aaa5657cf6b0d529a1d49d7d75d1070a9b96ad9",
+      "checks": [
+        "An existing theatre source position is available",
+        "Theatre maps compare on their captured samples",
+        "Theatre study reopens with every original object",
+        "Historical run identities and input hashes are retained",
+        "Original study hash is unchanged",
+        "Original scenario source models remain untouched",
+        "Every original report member is byte-identical"
+      ],
+      "runs": [
+        {
+          "runId": "c6fc623a-e581-4cde-930f-bac517c686ab",
+          "seconds": 7.340409804004594,
+          "datasets": 127,
+          "mapSamples": 1871
+        },
+        {
+          "runId": "074ef532-c641-45c6-9a90-48b5d0febb3a",
+          "seconds": 7.769899416991393,
+          "datasets": 127,
+          "mapSamples": 1871
+        }
+      ],
+      "passed": true,
+      "study": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/coherent-direct-20261215/Laboratori ideal point direct.isimpa",
+      "oldRunCount": 7,
+      "retainedReportMembers": 885,
+      "addedDiagnosticSource": true,
+      "receiverLabel": "L01 - EASE listener"
+    },
+    "browser-checks-source.json": {
+      "checks": [
+        "Saved transfer inspection restores the delayed run and compatible overlay",
+        "Complex transfer shows discrete tones and toggleable phase without broadband averaging",
+        "Manual transfer range survives frequency changes; raw complex values and self-contained figures/report export",
+        "Phase map uses a fixed cyclic scale and only captured input phases",
+        "Direct 2D/3D maps inspect actual cells and preserve manual dB limits",
+        "Source channel gain, delay and polarity are editable through the actual UI",
+        "Calculation scope selects one source and the direct job uses the shared progress UI",
+        "UI save/reopen retains channel edits, runs, transfer overlay, phase mode and manual range",
+        "Saved direct comparisons show side-by-side and matched difference maps",
+        "Complex CSV imports with an explicit phase reference, runs at exact matching frequencies, renders a single tone and survives save/reopen",
+        "The self-contained transfer report prints to an actual PDF"
+      ],
+      "frontendSha256": "b510573c0d7679371da22de76f32b496a56c11dd26c6209d7073a59d0ff6d9ee",
+      "backendSha256": "4cc90b784eacefb6ee029038be84be615805dc503838fb9e61e1c66fc1aad4bf",
+      "passed": true,
+      "downloads": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/coherent-direct-20261215/downloads/fd5aacaf-0002-4439-a870-dd4073b1c3d5",
+      "savedStudy": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/coherent-direct-20261215/downloads/fd5aacaf-0002-4439-a870-dd4073b1c3d5/Ideal two-speaker direct study.isimpa",
+      "errors": []
+    },
+    "browser-checks-packaged.json": {
+      "checks": [
+        "Saved transfer inspection restores the delayed run and compatible overlay",
+        "Complex transfer shows discrete tones and toggleable phase without broadband averaging",
+        "Manual transfer range survives frequency changes; raw complex values and self-contained figures/report export",
+        "Phase map uses a fixed cyclic scale and only captured input phases",
+        "Direct 2D/3D maps inspect actual cells and preserve manual dB limits",
+        "Source channel gain, delay and polarity are editable through the actual UI",
+        "Calculation scope selects one source and the direct job uses the shared progress UI",
+        "UI save/reopen retains channel edits, runs, transfer overlay, phase mode and manual range",
+        "Saved direct comparisons show side-by-side and matched difference maps",
+        "Complex CSV imports with an explicit phase reference, runs at exact matching frequencies, renders a single tone and survives save/reopen",
+        "The self-contained transfer report prints to an actual PDF"
+      ],
+      "frontendSha256": "ebeaf9fcaf9128f7ada4a929f3bac86f7cc0ae130e35bbd37bee137cd1b59ae8",
+      "backendSha256": "17e7a24fa3b83dd1886492a498b0c24c23829a898d9f58d25287bd242442fde3",
+      "passed": true,
+      "downloads": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/coherent-direct-20261215/downloads/ff4f14c6-11ce-4729-ae3e-3cf968680265",
+      "savedStudy": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/coherent-direct-20261215/downloads/ff4f14c6-11ce-4729-ae3e-3cf968680265/Ideal two-speaker direct study.isimpa",
+      "errors": []
+    },
+    "browser-laboratori-checks.json": {
+      "checks": [
+        "Packaged Laboratori model, transfer overlay, 250 Hz map, cell inspection and 3D mapping use actual captured results"
+      ],
+      "frontendSha256": "ebeaf9fcaf9128f7ada4a929f3bac86f7cc0ae130e35bbd37bee137cd1b59ae8",
+      "backendSha256": "17e7a24fa3b83dd1886492a498b0c24c23829a898d9f58d25287bd242442fde3",
+      "passed": true,
+      "errors": []
+    }
+  },
+  "app": {
+    "path": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-coherent-alpha/I-Simpa Alpha.app",
+    "build": "20261216.1",
+    "architecture": "x86_64",
+    "frontendSha256": "ebeaf9fcaf9128f7ada4a929f3bac86f7cc0ae130e35bbd37bee137cd1b59ae8",
+    "signatureVerifiedAfterRuntimeTests": true
+  },
+  "limitations": [
+    "Direct point field only: no room reflections, diffraction, cabinet near field, modes or manufacturer-accurate array claim.",
+    "Discrete tones are not integrated octave bands; no cross-tone broadband sum.",
+    "Laboratori uses an explicit ideal-model substitution and one added diagnostic source in separate scenarios; no manufacturer/EASE phase is inferred.",
+    "The wider scientific, platform and human-acceptance gates remain separate."
+  ],
+  "review": "/Users/jordialbaredafortuny/Desktop/iSimpa/Native workflow review/Coherent direct 2026-12-16/review.html",
+  "installer": {
+    "path": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/I-Simpa-Alpha-Intel-coherent.dmg",
+    "sha256": "0d91ae4c2d8105785f174b3ee9c7a461bc399c6cdb901bdf10d1b310800d2b22",
+    "bytes": 95438216,
+    "verified": true
+  }
+}

@@ -1,0 +1,399 @@
+{
+  "reference": "Retained older1.4-derived binaries, not independent official GUI release",
+  "scope": "solver-only; matching frozen geometry/mesh/coefficients/sources",
+  "tolerance": {
+    "relative": 1e-06,
+    "absolute": 0,
+    "note": "No absolute floor that could mask zero or tiny-energy differences"
+  },
+  "cases": [
+    {
+      "name": "SPPS dense spectra, fixed seed 42",
+      "bandsHz": [
+        125,
+        250,
+        500,
+        1000,
+        2000,
+        4000,
+        8000
+      ],
+      "expectation": "stability",
+      "rows": [
+        {
+          "file": "Punctual receivers/Hall listener-5696/Sound level.recp",
+          "status": "stable",
+          "numericValues": 1120,
+          "maxAbsoluteDelta": 0.0,
+          "maxSymmetricRelativeDelta": 0.0,
+          "oldPositiveValues": 1113,
+          "newPositiveValues": 1113,
+          "byteIdentical": true,
+          "maxOutsideTolerance": 0,
+          "columnOrValidityDifferences": 0
+        },
+        {
+          "file": "Punctual receivers/Review listener-5067/Sound level.recp",
+          "status": "stable",
+          "numericValues": 1120,
+          "maxAbsoluteDelta": 0.0,
+          "maxSymmetricRelativeDelta": 0.0,
+          "oldPositiveValues": 1105,
+          "newPositiveValues": 1105,
+          "byteIdentical": true,
+          "maxOutsideTolerance": 0,
+          "columnOrValidityDifferences": 0
+        },
+        {
+          "file": "Total energy.recp",
+          "status": "stable",
+          "numericValues": 1120,
+          "maxAbsoluteDelta": 0.0,
+          "maxSymmetricRelativeDelta": 0.0,
+          "oldPositiveValues": 1120,
+          "newPositiveValues": 1120,
+          "byteIdentical": true,
+          "maxOutsideTolerance": 0,
+          "columnOrValidityDifferences": 0
+        }
+      ],
+      "stable": true
+    },
+    {
+      "name": "New-engine same-seed replay 42",
+      "bandsHz": [
+        125,
+        250,
+        500,
+        1000,
+        2000,
+        4000,
+        8000
+      ],
+      "expectation": "repeatability",
+      "rows": [
+        {
+          "file": "Punctual receivers/Hall listener-5696/Sound level.recp",
+          "status": "stable",
+          "numericValues": 1120,
+          "maxAbsoluteDelta": 0.0,
+          "maxSymmetricRelativeDelta": 0.0,
+          "oldPositiveValues": 1113,
+          "newPositiveValues": 1113,
+          "byteIdentical": true,
+          "maxOutsideTolerance": 0,
+          "columnOrValidityDifferences": 0
+        },
+        {
+          "file": "Punctual receivers/Review listener-5067/Sound level.recp",
+          "status": "stable",
+          "numericValues": 1120,
+          "maxAbsoluteDelta": 0.0,
+          "maxSymmetricRelativeDelta": 0.0,
+          "oldPositiveValues": 1105,
+          "newPositiveValues": 1105,
+          "byteIdentical": true,
+          "maxOutsideTolerance": 0,
+          "columnOrValidityDifferences": 0
+        },
+        {
+          "file": "Total energy.recp",
+          "status": "stable",
+          "numericValues": 1120,
+          "maxAbsoluteDelta": 0.0,
+          "maxSymmetricRelativeDelta": 0.0,
+          "oldPositiveValues": 1120,
+          "newPositiveValues": 1120,
+          "byteIdentical": true,
+          "maxOutsideTolerance": 0,
+          "columnOrValidityDifferences": 0
+        }
+      ],
+      "stable": true
+    },
+    {
+      "name": "SPPS dense spectra, fixed seed 54321",
+      "bandsHz": [
+        125,
+        250,
+        500,
+        1000,
+        2000,
+        4000,
+        8000
+      ],
+      "expectation": "stability",
+      "rows": [
+        {
+          "file": "Punctual receivers/Hall listener-5696/Sound level.recp",
+          "status": "stable",
+          "numericValues": 1120,
+          "maxAbsoluteDelta": 0.0,
+          "maxSymmetricRelativeDelta": 0.0,
+          "oldPositiveValues": 1112,
+          "newPositiveValues": 1112,
+          "byteIdentical": true,
+          "maxOutsideTolerance": 0,
+          "columnOrValidityDifferences": 0
+        },
+        {
+          "file": "Punctual receivers/Review listener-5067/Sound level.recp",
+          "status": "stable",
+          "numericValues": 1120,
+          "maxAbsoluteDelta": 0.0,
+          "maxSymmetricRelativeDelta": 0.0,
+          "oldPositiveValues": 1105,
+          "newPositiveValues": 1105,
+          "byteIdentical": true,
+          "maxOutsideTolerance": 0,
+          "columnOrValidityDifferences": 0
+        },
+        {
+          "file": "Total energy.recp",
+          "status": "stable",
+          "numericValues": 1120,
+          "maxAbsoluteDelta": 0.0,
+          "maxSymmetricRelativeDelta": 0.0,
+          "oldPositiveValues": 1120,
+          "newPositiveValues": 1120,
+          "byteIdentical": true,
+          "maxOutsideTolerance": 0,
+          "columnOrValidityDifferences": 0
+        }
+      ],
+      "stable": true
+    },
+    {
+      "name": "New-engine same-seed replay 54321",
+      "bandsHz": [
+        125,
+        250,
+        500,
+        1000,
+        2000,
+        4000,
+        8000
+      ],
+      "expectation": "repeatability",
+      "rows": [
+        {
+          "file": "Punctual receivers/Hall listener-5696/Sound level.recp",
+          "status": "stable",
+          "numericValues": 1120,
+          "maxAbsoluteDelta": 0.0,
+          "maxSymmetricRelativeDelta": 0.0,
+          "oldPositiveValues": 1112,
+          "newPositiveValues": 1112,
+          "byteIdentical": true,
+          "maxOutsideTolerance": 0,
+          "columnOrValidityDifferences": 0
+        },
+        {
+          "file": "Punctual receivers/Review listener-5067/Sound level.recp",
+          "status": "stable",
+          "numericValues": 1120,
+          "maxAbsoluteDelta": 0.0,
+          "maxSymmetricRelativeDelta": 0.0,
+          "oldPositiveValues": 1105,
+          "newPositiveValues": 1105,
+          "byteIdentical": true,
+          "maxOutsideTolerance": 0,
+          "columnOrValidityDifferences": 0
+        },
+        {
+          "file": "Total energy.recp",
+          "status": "stable",
+          "numericValues": 1120,
+          "maxAbsoluteDelta": 0.0,
+          "maxSymmetricRelativeDelta": 0.0,
+          "oldPositiveValues": 1120,
+          "newPositiveValues": 1120,
+          "byteIdentical": true,
+          "maxOutsideTolerance": 0,
+          "columnOrValidityDifferences": 0
+        }
+      ],
+      "stable": true
+    },
+    {
+      "name": "Classical direct/Sabine/Eyring tables",
+      "bandsHz": [
+        125,
+        250,
+        500,
+        1000,
+        2000,
+        4000,
+        8000
+      ],
+      "expectation": "stability",
+      "rows": [
+        {
+          "file": "Main results.gabe",
+          "status": "stable",
+          "numericValues": 164,
+          "maxAbsoluteDelta": 0.0,
+          "maxSymmetricRelativeDelta": 0.0,
+          "oldPositiveValues": 164,
+          "newPositiveValues": 164,
+          "byteIdentical": true,
+          "maxOutsideTolerance": 0,
+          "columnOrValidityDifferences": 0
+        },
+        {
+          "file": "Punctual receivers/Review listener-5067.gabe",
+          "status": "stable",
+          "numericValues": 84,
+          "maxAbsoluteDelta": 0.0,
+          "maxSymmetricRelativeDelta": 0.0,
+          "oldPositiveValues": 84,
+          "newPositiveValues": 84,
+          "byteIdentical": true,
+          "maxOutsideTolerance": 0,
+          "columnOrValidityDifferences": 0
+        }
+      ],
+      "stable": true
+    },
+    {
+      "name": "Sparse-source alignment regression",
+      "bandsHz": [
+        1000
+      ],
+      "expectation": "intentional bug fix",
+      "rows": [
+        {
+          "file": "Punctual receivers/Hall listener-5696/Sound level.recp",
+          "status": "different",
+          "numericValues": 160,
+          "maxAbsoluteDelta": 0.003113397087872727,
+          "maxSymmetricRelativeDelta": 0.9903853002303344,
+          "oldPositiveValues": 159,
+          "newPositiveValues": 159,
+          "byteIdentical": false,
+          "maxOutsideTolerance": 0.003113397087872727,
+          "columnOrValidityDifferences": 0
+        },
+        {
+          "file": "Punctual receivers/Review listener-5067/Sound level.recp",
+          "status": "different",
+          "numericValues": 160,
+          "maxAbsoluteDelta": 1.4364453736703808e-05,
+          "maxSymmetricRelativeDelta": 0.9959151613711578,
+          "oldPositiveValues": 158,
+          "newPositiveValues": 158,
+          "byteIdentical": false,
+          "maxOutsideTolerance": 1.4364453736703808e-05,
+          "columnOrValidityDifferences": 0
+        },
+        {
+          "file": "Total energy.recp",
+          "status": "different",
+          "numericValues": 160,
+          "maxAbsoluteDelta": 0.41946639586240053,
+          "maxSymmetricRelativeDelta": 0.9807514074435743,
+          "oldPositiveValues": 160,
+          "newPositiveValues": 160,
+          "byteIdentical": false,
+          "maxOutsideTolerance": 0.41946639586240053,
+          "columnOrValidityDifferences": 0
+        }
+      ],
+      "stable": null
+    }
+  ],
+  "versions": {
+    "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/native-web/laboratori-preflight/e451db19-2d5c-4f47-9b76-9ca0e3b69e30/engine/spps": "b06325945dd122a87063eeb91503da190bdecedb7d2797fb3cd7cdfc62f908b7",
+    "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-alpha-final/I-Simpa Alpha.app/Contents/Resources/engines/spps/spps": "1fe1def1874e0cc0fe687ff0e6dcf24e663807ee4597b8eb87111cdf8b5cf82f",
+    "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/native-web/postrepair-20261210-calculations/restored/100a6577-e03b-4dea-9edf-97b03350be3c/2063f53d-fbd7-49a3-854e-0763577f44c8/engine/classicalTheory": "0a803f992032ab6dc2ddc726554c594f223e1e84ecbc99212d2c600d1edc6c3c",
+    "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-alpha-final/I-Simpa Alpha.app/Contents/Resources/engines/ctr/classicalTheory": "89cf86d743e02f554f24cf74ab0bc37c358195cdcc629205bb64e86e733a7cdf"
+  },
+  "limitations": [
+    "Mesher/exporter pipeline not compared",
+    "Changed polygon maps excluded from strict equivalence",
+    "No full convergence/scientific/platform qualification",
+    "OriginalGUI unavailable in checked local builds"
+  ],
+  "originalConfigsVerifiedAgainstSnapshots": true,
+  "sparseCorrectionControl": {
+    "oldNewDense1kHz": [
+      {
+        "file": "Punctual receivers/Hall listener-5696/Sound level.recp",
+        "status": "stable",
+        "numericValues": 160,
+        "maxAbsoluteDelta": 0.0,
+        "maxSymmetricRelativeDelta": 0.0,
+        "oldPositiveValues": 159,
+        "newPositiveValues": 159,
+        "byteIdentical": true,
+        "maxOutsideTolerance": 0,
+        "columnOrValidityDifferences": 0
+      },
+      {
+        "file": "Punctual receivers/Review listener-5067/Sound level.recp",
+        "status": "stable",
+        "numericValues": 160,
+        "maxAbsoluteDelta": 0.0,
+        "maxSymmetricRelativeDelta": 0.0,
+        "oldPositiveValues": 158,
+        "newPositiveValues": 158,
+        "byteIdentical": true,
+        "maxOutsideTolerance": 0,
+        "columnOrValidityDifferences": 0
+      },
+      {
+        "file": "Total energy.recp",
+        "status": "stable",
+        "numericValues": 160,
+        "maxAbsoluteDelta": 0.0,
+        "maxSymmetricRelativeDelta": 0.0,
+        "oldPositiveValues": 160,
+        "newPositiveValues": 160,
+        "byteIdentical": true,
+        "maxOutsideTolerance": 0,
+        "columnOrValidityDifferences": 0
+      }
+    ],
+    "newDenseVersusSparseSameSelectedPower": [
+      {
+        "file": "Punctual receivers/Hall listener-5696/Sound level.recp",
+        "status": "stable",
+        "numericValues": 160,
+        "maxAbsoluteDelta": 0.0,
+        "maxSymmetricRelativeDelta": 0.0,
+        "oldPositiveValues": 159,
+        "newPositiveValues": 159,
+        "byteIdentical": true,
+        "maxOutsideTolerance": 0,
+        "columnOrValidityDifferences": 0
+      },
+      {
+        "file": "Punctual receivers/Review listener-5067/Sound level.recp",
+        "status": "stable",
+        "numericValues": 160,
+        "maxAbsoluteDelta": 0.0,
+        "maxSymmetricRelativeDelta": 0.0,
+        "oldPositiveValues": 158,
+        "newPositiveValues": 158,
+        "byteIdentical": true,
+        "maxOutsideTolerance": 0,
+        "columnOrValidityDifferences": 0
+      },
+      {
+        "file": "Total energy.recp",
+        "status": "stable",
+        "numericValues": 160,
+        "maxAbsoluteDelta": 0.0,
+        "maxSymmetricRelativeDelta": 0.0,
+        "oldPositiveValues": 160,
+        "newPositiveValues": 160,
+        "byteIdentical": true,
+        "maxOutsideTolerance": 0,
+        "columnOrValidityDifferences": 0
+      }
+    ],
+    "passed": true,
+    "note": "Same selected1kHz emission/seed/mesh; only unused source-band rows differ in the sparse control. Old/new disagreement alone is not proof of correctness."
+  },
+  "historicalOutputRestorationVerified": true
+}

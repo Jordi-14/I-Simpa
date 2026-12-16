@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-02",
+  "status": "passed",
+  "scope": "Result-picker density and captured-data availability; native values, calculations and manual range state unchanged. No native run submitted.",
+  "checks": {
+    "compact_native_results_browser": 11,
+    "frequency_selection_native_browser": 10,
+    "native_legend_range_browser": 7,
+    "frequency_selection_demo_browser": 5
+  },
+  "total_checks": 33,
+  "layout_heights_css_px": {
+    "point1600": 75,
+    "map1600": 75,
+    "range1280": 137
+  },
+  "frontend_source_tree_sha256": "0d1cde67fea13112bfc357a4978c50ecbed6c60d9aa0584509c51bc800a62d02",
+  "standalone_sha256": "a6034a6a3d31af282e007b96d44f2161c16013a525639d83a4145cf5f821f3d0",
+  "source_sha256": {
+    "native-result-controls.tsx": "9753e23ff5ae150e24f9a9fef0c0ba91d87d78b3445bdcb117ce39fdc56aa2f5",
+    "native-result-controls.css": "dddbb0869b7d312aa4425a14430d10a094d103403c4fc5cb8a83f824f9b5366a",
+    "native-results.tsx": "643636f3f76d95b6a60e07c15398ceef2a5038be973602ca9d17fbc3d10e2f8c",
+    "frequency-selector.tsx": "712499f49b9e1cb26c7a026d3cdc8e27b4de234e19d5a607faed3bedcbc35de6"
+  },
+  "evidence": {
+    "compact-native-results-browser-results.json": {
+      "passed": 11,
+      "sha256": "5ebfacb7fa18b7ca89a82a505e38150b5d2e30b8e3d66f30fcb0b391730445ed"
+    },
+    "frequency-selection-browser-results.json": {
+      "passed": 10,
+      "sha256": "807e9405ef1272e2df915460a8d959aebb2139dd23cbc34a133c0cd441da9816"
+    },
+    "native-legend-range-browser-results.json": {
+      "passed": 7,
+      "sha256": "20637dade57a207ca49b102d5c186f2bb2b9f12fa427fb3b42c7254769e50288"
+    },
+    "frequency-selection-demo-browser-results.json": {
+      "passed": 5,
+      "sha256": "262373d2f0520e8206d805625f825e730d317a51d99fb76e281af25aaf9de6ca"
+    }
+  },
+  "decision": "../decisions/0031-compact-captured-result-controls.md",
+  "qualification": "UI review only; no scientific/platform/A07 acceptance."
+}

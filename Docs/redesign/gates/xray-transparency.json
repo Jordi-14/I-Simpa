@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-02",
+  "status": "passed",
+  "scope": "Order-independent X-ray presentation only. No geometry, acoustic input or stored native result changes.",
+  "checks": {
+    "transparency_gpu_and_export": 7,
+    "native_viewport_regressions": 15,
+    "geometry_presentation_contracts": 6
+  },
+  "browser": {
+    "passed": 7,
+    "checks": [
+      "A wall plus five reflectors reproduces a visible draw-order error under ordinary alpha blending",
+      "Reversing every surface draw order changes no meaningful pixels at three camera angles",
+      "Clipping planes preserve order-independent overlap behaviour",
+      "Opaque geometry still correctly occludes transparent surfaces",
+      "Actual Laboratori/F64 overlaps remain stable when all logical-surface draw orders are reversed",
+      "Rotation and display-mode changes render without an X-ray fallback or runtime error",
+      "Image export uses the same transparency pass and restores renderer size/state"
+    ],
+    "fixture": {
+      "sortedDifference": {
+        "max": 30,
+        "mean": 1.7749544270833333
+      },
+      "measurements": [
+        {
+          "angle": 0,
+          "max": 0,
+          "mean": 0
+        },
+        {
+          "angle": 0.18,
+          "max": 0,
+          "mean": 0
+        },
+        {
+          "angle": 0.4,
+          "max": 1,
+          "mean": 0.000234375
+        }
+      ],
+      "clipDiff": {
+        "max": 1,
+        "mean": 0.000234375
+      },
+      "opaque": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    "native": {
+      "max": 1,
+      "mean": 0.003115433673469388,
+      "hasF64": true,
+      "surfaces": 615,
+      "error": null
+    },
+    "errors": [],
+    "scope": "GPU pixel-order invariance and actual native F64 display; no geometry, acoustic input or solver changes."
+  },
+  "source_sha256": {
+    "xray-transparency.ts": "ca2bc6df24291e7eba60b5c3d304da2ee003a59bc89d9243583d57878817fd39",
+    "scene.ts": "903773c8103ed26c1b676386dcc9ca216c4a6f34957bca637c370b7a87f52a68",
+    "native-scene.tsx": "d48e6477df604b22938d39d0aa4bbd6a8d9ed2f5d125b65553af2038725347e6"
+  },
+  "frontend_source_tree_sha256": "29fd8358b45365aa29370b3d14104613d0fb33932c3d5639b65ff87b38ad3942",
+  "standalone_sha256": "116f9cab75a000350f2e8996d83702d5eb404e5973974872bc4a495dcbcb4213",
+  "gallery": "../../../../Native workflow review/X-ray overlaps/review.html",
+  "limitations": [
+    "Mixed transparent colours use an order-independent inspection approximation",
+    "Floating-point colour attachments are required for the corrected X-ray pass",
+    "No physical Safari/device/platform/scientific acceptance gate is promoted"
+  ]
+}

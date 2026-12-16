@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-02",
+  "status": "passed_bounded_native_workflow",
+  "scope": "Native calculation-only source/receiver selection, combined excitation, visible progress and layout corrections; no propagation/estimator or production qualification change.",
+  "preview": "http://127.0.0.1:4191/",
+  "decision": "../decisions/0039-native-calculation-scope-and-progress.md",
+  "frontend": {
+    "sha256": "a78c01efc6a3cd214818636daa86f2e98ad0684efb2624e814106b1163982bf4",
+    "sourceTreeSha256": "f6b0def540ccf0f39d19dce4281191e9cfe9441e9435a233ffebd8f416dd2a61",
+    "sourceFiles": 136,
+    "sourceManifest": "../../../../web-prototype-v2/qa/native-calculation-scope-build-inputs.json",
+    "build": "tsc -b / Vite production single-file; 1738 modules"
+  },
+  "backend": {
+    "sourceTreeSha256": "299aaf74567e094a913ae30d466766b8f06a49996e41ceaf7a5b222899fdeb08",
+    "sourceFiles": 37,
+    "sourceManifest": "../../../../web-prototype-v2/qa/native-calculation-scope-backend-inputs.json",
+    "fullSuiteBeforeFinalProcessIdentityFix": {
+      "scope": "Backend/native integration; optional historical Qt adapter excluded (PySide6 unavailable; active web frontend tested separately).",
+      "tests": 178,
+      "failures": [],
+      "errors": [],
+      "seconds": 217.939,
+      "passed": true
+    },
+    "postFixFocusedChecks": {
+      "jobProgressAndRunnerIdentity": 8,
+      "executionRegression": 20
+    },
+    "scopeIntegrationTests": 6
+  },
+  "browser": {
+    "checks": 22,
+    "evidence": {
+      "native-calculation-scope-browser-results.json": {
+        "passed": 15,
+        "checks": [
+          "Scope checkboxes are editable",
+          "Scope search matches sources without losing choices",
+          "An empty source selection blocks Run with an explanation",
+          "Preparation/running progress is visible without opening Calculations",
+          "Native run captures exactly the selected source and listener",
+          "Calculation exclusions leave both Model sources active",
+          "Combined excitation is explained in the scope UI",
+          "Selecting both sources creates one combined native run",
+          "Calculations lists newest runs first",
+          "Apply settings commits calculation-only selection to the project",
+          "Method fields fit at 1600px",
+          "Method fields fit at 1280px",
+          "Method fields fit at 1024px",
+          "No undefined/NaN text in Calculate",
+          "No runtime exceptions"
+        ],
+        "errors": []
+      },
+      "native-calculation-primary-check-results.json": {
+        "passed": 7,
+        "checks": [
+          "Primary preview shows running progress in Calculate",
+          "Toolbar clearly queues an additional run",
+          "Both real Laboratori sources have usable selection checkboxes",
+          "One combined source result is explained",
+          "Active ninth run appears before completed history",
+          "Existing user edits remain marked modified",
+          "No runtime exceptions"
+        ],
+        "errors": []
+      }
+    },
+    "noRuntimeExceptions": true,
+    "sizes": [
+      1600,
+      1280,
+      1024
+    ]
+  },
+  "semantics": {
+    "sources": "One SPPS run combines selected source energies; separate source-specific results require separate runs. No coherent phase interference.",
+    "scope": "Calculation-only selection, stable IDs, Model activation unchanged; output scopes filter actual recorder preparation.",
+    "bands": "Selected-source capabilities, not unselected-source restrictions.",
+    "persistence": "Undoable exclusions on the authoritative document; .isimpa required feature calculation-scope-v1; defaults include new enabled actors.",
+    "legacy": "Export refuses unsupported calculation-only exclusions.",
+    "progress": "Indeterminate preparation; observed SPPS percentages; active-before-queued-before-completed ordering; additional submission says Queue SPPS."
+  },
+  "deploymentPreservation": {
+    "allInputPropertiesAndGeometryUnchanged": true,
+    "dirtyStateRetained": true,
+    "allRunIdsAndRequestsRetained": true,
+    "capturedRuns": 9,
+    "attachedExistingRunnerPids": [
+      93062
+    ],
+    "statesAfter": [
+      [
+        "3a3e9b22-f231-4dfb-96e9-c5594bcb1c71",
+        "succeeded",
+        1.0
+      ],
+      [
+        "d64bf076-8455-437f-a9ea-8c84e24e4322",
+        "running",
+        0.6676000000000001
+      ]
+    ],
+    "serverPid": 94596
+  },
+  "runnerIdentity": "Existing durable runner 93062 / native child 93065 verified by nonce, PID, captured script/request, exact native command and preserved live process. No native rerun. Framework-launcher identity regression included.",
+  "planningTests": 11,
+  "remaining": "A07/A06, complete legacy/platform/scientific acceptance and the separately approved polygon-aware sampler remain pending."
+}
