@@ -2,8 +2,12 @@
 # minimum CMake version required for C++20 support, among other things
 cmake_minimum_required(VERSION 3.10 FATAL_ERROR)
 
-cmake_policy(SET CMP0177 NEW) # install() DESTINATION paths are normalized
-cmake_policy(SET CMP0175 NEW)
+if(POLICY CMP0177)
+    cmake_policy(SET CMP0177 NEW) # install() DESTINATION paths are normalized
+endif()
+if(POLICY CMP0175)
+    cmake_policy(SET CMP0175 NEW)
+endif()
 # Maps to a solution file (isimpa.sln). The solution will
 # have all targets (exe, lib, dll) as projects (.vcproj)
 project (isimpa VERSION 1.4.0)

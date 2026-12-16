@@ -1,5 +1,8 @@
+option(ISIMPA_PIN_BOOST "Build the hash-pinned Boost release instead of discovering a system version" OFF)
 macro(SetupBoost)
-    find_package(Boost 1.89.0 COMPONENTS system random filesystem regex thread chrono date_time python unit_test_framework)
+    if(NOT ISIMPA_PIN_BOOST)
+        find_package(Boost 1.89.0 COMPONENTS system random filesystem regex thread chrono date_time python unit_test_framework)
+    endif()
 
     if(NOT Boost_FOUND)
         find_package (Threads)

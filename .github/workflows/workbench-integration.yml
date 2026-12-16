@@ -1,0 +1,63 @@
+name: Workbench integration
+on:
+  push:
+    branches: [main, 'integration/**', 'feat/**']
+    paths: ['src/workbench/**', 'src/workbench-web/**', 'src/desktop/**', 'src/spps/**', 'src/lib_interface/**', 'scripts/**', 'tests/workbench/**', 'requirements/**', 'CMakeLists.txt', 'cmake/**', '.github/workflows/workbench-integration.yml']
+  pull_request:
+    paths: ['src/workbench/**', 'src/workbench-web/**', 'src/desktop/**', 'src/spps/**', 'src/lib_interface/**', 'scripts/**', 'tests/workbench/**', 'requirements/**', 'CMakeLists.txt', 'cmake/**', '.github/workflows/workbench-integration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: workbench-integration-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  frontend:
+    name: Complete frontend and UI contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: src/workbench-web/package-lock.json
+      - run: npm ci --ignore-scripts
+        working-directory: src/workbench-web
+      - run: python3 scripts/verify_workbench.py --frontend-only
+      - run: npm audit --audit-level=high
+        working-directory: src/workbench-web
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: workbench-frontend
+          path: |
+            src/workbench-web/dist/index.html
+            build/workbench-verification.json
+  native:
+    name: Fresh native engines and complete backend
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CPM_SOURCE_CACHE: ${{ github.workspace }}/build/deps
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14.4'
+      - run: python -m pip install cmake==4.4.4 ninja==1.13.2 swig==4.5.1
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: build/deps
+          key: workbench-boost-1.89.0-${{ runner.os }}-${{ hashFiles('cmake/SetupBoost.cmake', 'cmake/CPM.cmake') }}
+      - run: python scripts/bootstrap_workbench.py --jobs 2
+      - run: build/workbench-env/bin/python scripts/verify_workbench.py --backend-only
+      - run: ctest --test-dir build/legacy --output-on-failure
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: workbench-native-verification
+          path: |
+            build/workbench-verification.json
+            build/legacy/Testing/Temporary/LastTest.log
