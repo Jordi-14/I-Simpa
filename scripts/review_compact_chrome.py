@@ -6,6 +6,7 @@ import json, os, re, subprocess, sys, time, uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build/compact-chrome-20261216"
+OUT.mkdir(parents=True,exist_ok=True)
 packaged = "--packaged" in sys.argv
 res = ROOT / "build/desktop-compact-alpha/I-Simpa Alpha.app/Contents/Resources"
 env = dict(os.environ)

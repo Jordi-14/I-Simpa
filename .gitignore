@@ -70,3 +70,5 @@ src/workbench-web/qa/*.json
 src/workbench-web/qa/*.png
 src/workbench-web/qa/*.html
 src/workbench-web/qa/.*.mjs
+src/workbench-web/qa/.*.css
+src/workbench-web/qa/fixtures/

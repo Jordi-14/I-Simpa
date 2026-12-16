@@ -180,7 +180,7 @@ export function upgradeProject(p: Project): Project {
     p.settings.pressure ??= 101325;
     const baseline = initialProject();
     const imported = new Map(baseline.entities.map(e => [e.id, e]));
-    if (p.name === baseline.name && p.receiverModelVersion !== 2) {
+    if ((p.name === baseline.name || p.name === 'Laboratori · AE Theatre') && p.receiverModelVersion !== 2) {
         for (const receiver of baseline.entities.filter(e => e.kind === 'mapping')) if (!p.entities.some(e => e.id === receiver.id)) p.entities.push(clone(receiver));
         for (const e of p.entities.filter(e => e.kind === 'receiver')) { const correct = imported.get(e.id); if (correct && Math.abs(e.position[0]-correct.position[0])<1e-5 && Math.abs(e.position[1]-correct.position[1])<1e-5 && Math.abs(e.position[2]-(correct.position[2]-.9))<1e-5) e.position = clone(correct.position); }
         p.receiverModelVersion = 2;
