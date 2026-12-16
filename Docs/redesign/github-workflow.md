@@ -53,4 +53,3 @@ Do not publish fixture data merely because it exists in a development directory.
 ## Fork and upstream
 
 Daily work and review take place in this fork. Preserve upstream ancestry and attribution. Keep suitable fixes separable for potential upstream contribution. An internal fork PR is not an upstream submission, and upstream acceptance is not implied by a local check or merge.
-

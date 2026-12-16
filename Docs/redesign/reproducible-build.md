@@ -25,6 +25,9 @@ build/workbench-env/bin/python scripts/build_desktop_alpha.py \
   --build-number 20261216.4 \
   --output 'build/desktop-integrated-alpha/I-Simpa Alpha.app'
 codesign --verify --deep --strict 'build/desktop-integrated-alpha/I-Simpa Alpha.app'
+python3 scripts/check_packaged_workbench.py \
+  --app 'build/desktop-integrated-alpha/I-Simpa Alpha.app' \
+  --output build/packaged-native-verification
 ```
 
 The bundle includes its interpreter, geometry libraries, libsimpa and fresh SPPS/TetGen/classical engines. `bundle-manifest.json` records its source commit, Python dependency versions, requirements hash, frontend hash and native library hashes. The local signature is ad-hoc; no notarization or production qualification is implied. Do not use `--allow-dirty` for a release.
