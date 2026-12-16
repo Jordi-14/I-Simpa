@@ -1,0 +1,18 @@
+{
+  "acceptance.isimpa": {
+    "bytes": 2997608,
+    "sha256": "98dab0eeccf94da4d5ee024561bf784564022108a95e2cc45ee3a4cd511a481a"
+  },
+  "open-boundary-mesh.isimpa": {
+    "bytes": 3495263,
+    "sha256": "622d2117e07bbb74f3ebf06389eb2bba26772dbcaf2a220e26aa408f20d1079d"
+  },
+  "four-regions.isimpa": {
+    "bytes": 3475928,
+    "sha256": "bcd945035666c5c6997f5181526845622a46d0a16efeb107d640c94d604ca4ef"
+  },
+  "failed-scene-fitting.isimpa": {
+    "bytes": 3015238,
+    "sha256": "d0b53db8f0854fd5b53cc9b38293ecccbb0609f088cf62eed713aed14e0ba1b6"
+  }
+}

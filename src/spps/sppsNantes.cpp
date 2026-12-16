@@ -293,6 +293,14 @@ int MainProcess(int argc, char* argv[])
 	if (verbose_mode) { cout << "XML configuration file is currently loading..." << endl; }
 	Core_Configuration configManager(pathFichier, verbose_mode);
 	applicationToolBox.configurationTool=&configManager;
+	if(*configManager.FastGetConfigValue(Core_Configuration::I_PROP_SURFACE_RECEIVER_MODE)==1) {
+		for(const auto* receiver:configManager.recepteur_scut_List)if(receiver->polygonAware) {
+			for(const auto* source:configManager.srcList) {
+				if(std::abs(receiver->planeNormal.dot(source->Position-receiver->Bvert))<=1e-5*receiver->planeNormal.length())
+					throw std::runtime_error("Coplanar source and polygon pressure receiver: crossing-based sampling cannot resolve the direct grazing field. Separate the source and receiver plane.");
+			}
+		}
+	}
 	if (verbose_mode) { cout << "XML configuration file has been loaded." << endl; }
 
 	//**************************************************
@@ -316,6 +324,20 @@ int MainProcess(int argc, char* argv[])
 	if(!initTetraMesh(workingDir+*configManager.FastGetConfigValue(Core_Configuration::SPROP_TETRAHEDRALIZATION_FILE_PATH),sceneMesh,configManager.freqList.size(),sceneTetraMesh,configManager, verbose_mode))
 		return 1;
 
+	// Invalid placement must fail before TranslateSourceAtTetrahedronVertex
+	// dereferences the source's containing tetrahedron.
+	for (const auto* source : configManager.srcList) {
+		if (!source->currentVolume) {
+			std::cerr << "Source outside the meshed air volume: " << source->sourceName << std::endl;
+			return 1;
+		}
+	}
+	for (const auto* receiver : configManager.recepteur_p_List) {
+		if (receiver->indexTetra >= sceneTetraMesh.tetraedresSize) {
+			std::cerr << "Receiver outside the meshed air volume: " << receiver->lblRp << std::endl;
+			return 1;
+		}
+	}
 	// Attach the neighboring tetrahedron with all punctual receivers depending of punctual receiver radius.
     ExpandPunctualReceiverTetrahedronLocalisation(&sceneTetraMesh, &configManager.recepteur_p_List, configManager);
 	TranslateSourceAtTetrahedronVertex(configManager.srcList,&sceneTetraMesh);
@@ -448,7 +470,13 @@ int MainProcess(int argc, char* argv[])
 
 int main(int argc, char* argv[])
 {
-	MainProcess(argc,argv);
+	if(argc==2 && std::string(argv[1])=="--capabilities") {
+		std::cout << "{\"receiverEstimators\":[\"legacy-cover-grid-clipped-v2\",\"spps-polygon-area-v1\"],\"polygonSamplingVersion\":1}" << std::endl;
+		return 0;
+	}
+	int result=1;
+	try { result=MainProcess(argc,argv); }
+	catch(const std::exception& error) { std::cerr << "SPPS configuration/execution failed: " << error.what() << std::endl; }
 
     #ifdef _WIN32
 	#ifdef _DEBUG
@@ -456,6 +484,6 @@ int main(int argc, char* argv[])
 	#endif
 	#endif
 
-	return 0;
+	return result;
 }
 

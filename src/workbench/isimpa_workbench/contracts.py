@@ -5,6 +5,7 @@ must validate their complete input before mutating authoritative project state.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
@@ -123,10 +124,12 @@ class ValidationError(ValueError):
 
 class SelectionModel:
     """The sole selection authority for the currently editable context."""
-    def __init__(self, project_id: str, scenario_id: str) -> None:
+    def __init__(self, project_id: str, scenario_id: str,
+                 validator: Callable[[EntityRef], None] | None = None) -> None:
         self.project_id, self.scenario_id = project_id, scenario_id
         self.changed: EventHook[tuple[EntityRef, ...]] = EventHook()
         self._items: tuple[EntityRef, ...] = ()
+        self._validator = validator
 
     @property
     def items(self) -> tuple[EntityRef, ...]:
@@ -137,6 +140,9 @@ class SelectionModel:
         if any(item.project_id != self.project_id or
                item.scenario_id != self.scenario_id for item in unique):
             raise ValidationError("Selection belongs to a different project or scenario")
+        if self._validator is not None:
+            for item in unique:
+                self._validator(item)
         if unique != self._items:
             self._items = unique
             self.changed.emit(unique)
@@ -156,6 +162,7 @@ class CommandStack:
         self._commands: list[EditCommand] = []
         self._index = 0
         self._clean_index: int | None = 0
+        self._groups: list[list[EditCommand]] = []
 
     @property
     def dirty(self) -> bool:
@@ -171,12 +178,44 @@ class CommandStack:
 
     def execute(self, command: EditCommand) -> None:
         command.apply()
+        if self._groups:
+            self._groups[-1].append(command)
+            return
+        self._record(command)
+
+    def _record(self, command: EditCommand) -> None:
         if self._clean_index is not None and self._clean_index > self._index:
             self._clean_index = None
         del self._commands[self._index:]
         self._commands.append(command)
         self._index += 1
         self.changed.emit(None)
+
+    @contextmanager
+    def transaction(self, label: str):
+        """Apply validated component commands as one observable, reversible edit."""
+        commands=[];self._groups.append(commands)
+        try:
+            yield
+        except BaseException:
+            self._groups.pop()
+            for command in reversed(commands):command.revert()
+            raise
+        else:
+            self._groups.pop()
+            if not commands:return
+            def apply():
+                done=[]
+                try:
+                    for c in commands:c.apply();done.append(c)
+                except BaseException:
+                    for c in reversed(done):c.revert()
+                    raise
+            def revert():
+                for c in reversed(commands):c.revert()
+            combined=EditCommand(label,apply,revert)
+            if self._groups:self._groups[-1].append(combined)
+            else:self._record(combined)
 
     def undo(self) -> None:
         if self._index:
@@ -268,6 +307,7 @@ class ProcessStage:
     state: JobState
     argv: tuple[str, ...]
     expected_outputs: tuple[str, ...] = ()
+    python: bool = False
 
 
 @dataclass(frozen=True)
@@ -290,6 +330,7 @@ class ResultColumn:
     label: str
     values: tuple[float | int | str | None, ...]
     quantity: Quantity | None = None
+    axis: str | None = None
 
 
 @dataclass(frozen=True)
@@ -336,6 +377,8 @@ class ResultQueryController:
     def accept(self, generation: int, dataset: ResultDataset) -> bool:
         if generation != self.generation or dataset.run_id != self.query.run_id or \
                 (self.query.dataset_id is not None and dataset.dataset_id != self.query.dataset_id):
+            return False
+        if self.query.receiver_id is not None and dataset.receiver_id != self.query.receiver_id:
             return False
         self.dataset = dataset
         self.loaded.emit(dataset)

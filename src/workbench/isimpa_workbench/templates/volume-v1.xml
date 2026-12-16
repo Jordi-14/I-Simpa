@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<volume name="Volume 1" eid="86">
+          <position name="volpos" eid="22" label="Intérieur du volume" ex="1">
+            <p name="x" eid="25" label="x" ex="1" value="10.255782" pr="8" />
+            <p name="y" eid="25" label="y" ex="1" value="5.596019" pr="8" />
+            <p name="z" eid="25" label="z" ex="1" value="2.884007" pr="8" />
+          </position>
+          <p name="idvol" eid="24" hid="1" label="idvol" ex="1" value="1" />
+          <prop name="Propriétés" eid="88">
+            <p name="fcompute_mean_free_path" eid="26" label="Calculer libre parcourt moyen" ex="1" value="1" />
+            <p name="mean_free_path" eid="25" readonly="1" label="Libre parcourt moyen" ex="1" value="1.000000" pr="2" minValue="0.010000" />
+            <p name="propagation_volume" eid="26" label="Volume de propagation" ex="1" value="1" />
+          </prop>
+          <rendu name="Rendu" eid="87">
+            <p name="volcolor" eid="21" label="Couleur du volume" r="49" g="143" b="0" />
+          </rendu>
+          <gr name="Limites intérieures" eid="5" facesFile="8138.finfo" pointer="1">
+            <p name="aire" eid="25" readonly="1" label="Aire de la surface (m²)" value="0.000000" pr="2" />
+          </gr>
+        </volume>
+        

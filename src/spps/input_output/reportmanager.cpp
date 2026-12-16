@@ -1,5 +1,6 @@
 #include "reportmanager.h"
 #include "tools/collision.h"
+#include "receiver_incidence.h"
 #include <cmath>
 #ifdef WIN32
 #include "input_output/pugixml/src/pugixml.hpp"
@@ -179,15 +180,18 @@ void ReportManager::ParticuleFreeTranslation(CONF_PARTICULE& particleInfos, cons
 			float t,u,v;
 			if(collision_manager::intersect_parallelogram(particleInfos.position,direction,(*itrs)->Bvert,(*itrs)->Cvert,(*itrs)->Avert,&t,&u,&v) && t>=0 && t<=1)
 			{
-				uentier CellRow=(uentier)floorf(u*(*itrs)->NbCellU);
-				uentier CellCol=(uentier)floorf(v*(*itrs)->NbCellV);
+				// The new route owns each crossing on (0,1]; legacy recording is untouched.
+				if((*itrs)->polygonAware && !PolygonSegmentCrossing(t))continue;
+				uentier CellRow=std::min<uentier>((uentier)((*itrs)->polygonAware?floor((double)u*(*itrs)->NbCellU):floorf(u*(*itrs)->NbCellU)), (uentier)((*itrs)->NbCellU-1));
+				uentier CellCol=std::min<uentier>((uentier)((*itrs)->polygonAware?floor((double)v*(*itrs)->NbCellV):floorf(v*(*itrs)->NbCellV)), (uentier)((*itrs)->NbCellV-1));
+				if((*itrs)->polygonAware && !(*itrs)->polygonCells[CellRow*(*itrs)->NbCellV+CellCol].contains(u,v))continue;
 				vec3 normal=(*itrs)->planeNormal;
 				if(particleInfos.direction.dot(normal)<0) //si la face du recepteur est orient�e dans l'autre direction on inverse la normal
 					normal*=-1;
 				if (*(this->paramReport.configManager->FastGetConfigValue(Core_Configuration::I_PROP_SURFACE_RECEIVER_MODE)) == 0)
 					(*itrs)->data[particleInfos.frequenceIndex][CellRow][CellCol][particleInfos.pasCourant] += particleInfos.energie;
 				else
-					(*itrs)->data[particleInfos.frequenceIndex][CellRow][CellCol][particleInfos.pasCourant]+=particleInfos.energie / max(cosf(normal.angle(particleInfos.direction)), 0.000000001f);
+					(*itrs)->data[particleInfos.frequenceIndex][CellRow][CellCol][particleInfos.pasCourant]+=particleInfos.energie / ReceiverIncidenceCosine(normal, particleInfos.direction);
 			}
 		}
 	}
@@ -281,7 +285,7 @@ void ReportManager::ParticuleCollideWithSceneMesh(CONF_PARTICULE& particleInfos)
 		if (*(this->paramReport.configManager->FastGetConfigValue(Core_Configuration::I_PROP_SURFACE_RECEIVER_MODE)) == 0)
 			face->recepteurS->energieRecu[particleInfos.frequenceIndex][particleInfos.pasCourant] += particleInfos.energie;
 		else
-			face->recepteurS->energieRecu[particleInfos.frequenceIndex][particleInfos.pasCourant] += particleInfos.energie / max(cosf(normal.angle(particleInfos.direction)), 0.000000001f); 
+			face->recepteurS->energieRecu[particleInfos.frequenceIndex][particleInfos.pasCourant] += particleInfos.energie / ReceiverIncidenceCosine(normal, particleInfos.direction);
 	}
 }
 

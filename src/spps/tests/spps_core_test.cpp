@@ -1,11 +1,21 @@
 #define BOOST_TEST_MODULE spps core test
 #include <boost/test/included/unit_test.hpp>
 #include <tools/dotreflection.h>
+#include "../input_output/receiver_incidence.h"
 #include <iostream>
 #include <math.h>
 
 using namespace std;
 namespace utf = boost::unit_test;
+
+BOOST_AUTO_TEST_CASE(receiver_incidence_is_finite_at_normal_and_grazing_angles)
+{
+    const vec3 normal(.1234567f, .2345678f, .3456789f);
+    BOOST_CHECK_CLOSE(ReceiverIncidenceCosine(normal, normal * 343.2f), 1.f, .0001);
+    BOOST_CHECK_CLOSE(ReceiverIncidenceCosine(normal, normal * -343.2f), 1.f, .0001);
+    BOOST_CHECK(ReceiverIncidenceCosine(vec3(0,0,1), vec3(1,0,0)) > 0);
+    BOOST_CHECK(std::isfinite(1.f / ReceiverIncidenceCosine(vec3(0,0,1), vec3(1,0,0))));
+}
 
 BOOST_AUTO_TEST_CASE(test_dot_reflection_specular)
 {

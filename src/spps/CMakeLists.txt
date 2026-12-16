@@ -109,7 +109,8 @@ file(COPY
 
 # Test executable and folder
 set(SPPS_TESTS
-    tests/spps_core_test.cpp)
+    tests/spps_core_test.cpp
+    tests/frequency_config_test.cpp)
 
 add_executable(TEST_spps ${SPPS_TESTS}
     ${DATA_MANAGER_SOURCES}
