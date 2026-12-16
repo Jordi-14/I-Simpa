@@ -269,6 +269,33 @@ try:
     mark(
         "Detached 3D viewport retains its own view toolbar, local display menu and rendered geometry"
     )
+    previous_image = child_js(
+        'return document.querySelector("canvas[data-isimpa-navigation]").toDataURL()'
+    )
+    command("minimize-main")
+    time.sleep(0.3)
+    assert command("info")["mainMiniaturized"]
+    child_js(
+        """const e=document.querySelector('[aria-label="Model view"]');e.value="top";e.dispatchEvent(new Event("change",{bubbles:true}));return true"""
+    )
+    deadline = time.monotonic() + 15
+    while (
+        time.monotonic() < deadline
+        and child_js(
+            'return document.querySelector("canvas[data-isimpa-navigation]").toDataURL()'
+        )
+        == previous_image
+    ):
+        time.sleep(0.2)
+    assert (
+        child_js(
+            'return document.querySelector("canvas[data-isimpa-navigation]").toDataURL()'
+        )
+        != previous_image
+    )
+    command("restore-main")
+    mark("Detached 3D rendering continues while the main window is minimized")
+
     assert command("recover-all-windows")
     proof["recoveredWindows"] = command("info")["windows"]
     mark(

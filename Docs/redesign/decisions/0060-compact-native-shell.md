@@ -39,6 +39,10 @@ layout preferences for restart.
 Window recovery checks reachable title bars on connected screens. Renderer
 pixel density follows its owning window, including document adoption and
 resolution changes; navigation state clears when its owning window blurs.
+Native backing-scale changes also notify the view through a resize event;
+headless emulation can change reported density without emitting a media-query
+change. Detached rendering uses the panel's own animation-frame window,
+including after restoration and while the main window is minimized.
 Actual dual-monitor unplug/reconnect and physical-device feel remain separate
 human checks when only one display is attached.
 

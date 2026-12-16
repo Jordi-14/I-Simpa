@@ -195,6 +195,10 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
             if let name = window.identifier?.rawValue { window.saveFrame(usingName: name) }
             window.makeKeyAndOrderFront(nil); respond(["ok": true])
           } else { respond(["ok": false]) }
+        case "minimize-main":
+          self.mainWindow.performMiniaturize(nil); respond(["ok":true])
+        case "restore-main":
+          self.mainWindow.deminiaturize(nil); self.mainWindow.makeKeyAndOrderFront(nil); respond(["ok":true])
         case "recover-all-windows":
           let all = [self.mainWindow].compactMap { $0 } + self.windows
           all.forEach { $0.setFrameOrigin(NSPoint(x: -100000, y: -100000)) }
@@ -245,6 +249,7 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
             "hostPID": ProcessInfo.processInfo.processIdentifier,
             "backendPID": self.process?.processIdentifier ?? 0,
             "lastAction": self.qaLastAction,
+            "mainMiniaturized": self.mainWindow.isMiniaturized,
           ])
         default: respond(["ok": false])
         }
@@ -691,6 +696,13 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
         f.origin = NSPoint(x: safe.minX + 10, y: safe.maxY - f.height - 10)
         w.setFrame(f, display: true)
       }
+    }
+  }
+  func windowDidChangeBackingProperties(_ notification: Notification) {
+    guard let window = notification.object as? NSWindow,
+      let view = window.contentView as? WKWebView else { return }
+    DispatchQueue.main.asyncAfter(deadline: .now()+0.1) {
+      view.evaluateJavaScript("window.dispatchEvent(new Event('resize'))", completionHandler:nil)
     }
   }
   func registerPanel(_ panel: String, title: String, _ completion: @escaping (String?) -> Void) {

@@ -250,6 +250,7 @@ async function resultAction(label) {
     await text(".toolbar-overflow-menu button", label);
   }
 }
+
 try {
   await wait(`document.querySelector('[aria-label="Application menu"]')`);
   await open(file);
@@ -363,10 +364,14 @@ try {
   await mark(
     "Detached source editing and redocking retain the unapplied draft, apply to the shared model and share Undo",
   );
-  await b.send('Emulation.setDeviceMetricsOverride',{width:1450,height:1000,deviceScaleFactor:2,mobile:false});
+  await b.send('Page.bringToFront');
+  await b.send('Emulation.setDeviceMetricsOverride',{width:1000,height:800,deviceScaleFactor:1,mobile:false});await sleep(250);
+  await b.send('Emulation.setDeviceMetricsOverride',{width:1000,height:800,deviceScaleFactor:2,mobile:false});
+  proof.dpi=await b.evaluate(`(()=>{const c=document.querySelector('[data-panel="viewport"] canvas[data-isimpa-navigation]');return{ratio:devicePixelRatio,width:c?.width,rect:c?.getBoundingClientRect().width,visibility:document.visibilityState,media:matchMedia('(resolution: 2dppx)').matches}})()`);await fs.writeFile(out+'/browser-checks.json',JSON.stringify(proof,null,2));
+  await b.evaluate(`window.dispatchEvent(new Event('resize'));true`);
   await wait(`(()=>{const c=document.querySelector('[data-panel="viewport"] canvas[data-isimpa-navigation]');return !!c&&Math.abs(c.width/c.getBoundingClientRect().width-2)<.05})()`);
   await press('[aria-label="Open 3D model in a separate window"]');let viewTarget;for(let i=0;i<100;i++){viewTarget=(await(await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=>t.type==='page'&&t.id!==target.id&&t.title.includes('3D model'));if(viewTarget)break;await sleep(100)}assert(viewTarget);const view=await browser(viewTarget.id);await view.until(`document.querySelector('[data-native-ready]')?.getAttribute('data-native-ready')==='true'`);await view.until(`(()=>{const c=document.querySelector('canvas[data-isimpa-navigation]');return !!c&&Math.abs(c.width/c.getBoundingClientRect().width-Math.min(devicePixelRatio,2))<.05})()`);
-  await view.evaluate(`[...document.querySelectorAll('.responsive-viewport-toolbar button')].find(e=>e.textContent.trim()==='Display').click()`);await view.until(`!!document.querySelector('.viewport-display-options')`);const vshot=await view.send('Page.captureScreenshot',{format:'png'});await fs.writeFile(out+'/browser-detached-viewport.png',Buffer.from(vshot.data,'base64'));await view.key('Escape');try{await view.evaluate(`document.querySelector('[aria-label="Dock 3D model"]').click()`)}catch(e){if(!/closed|context|target/i.test(String(e)))throw e}view.close();await ready();await wait(`(()=>{const c=document.querySelector('[data-panel="viewport"] canvas[data-isimpa-navigation]');return !!c&&Math.abs(c.width/c.getBoundingClientRect().width-2)<.05})()`);await size(1450);await wait(`(()=>{const c=document.querySelector('[data-panel="viewport"] canvas[data-isimpa-navigation]');return !!c&&Math.abs(c.width/c.getBoundingClientRect().width-1)<.05})()`);await mark('Detached 3D controls and local menus follow the viewport; rendering adapts to owning-window and emulated pixel-density changes');
+  await view.evaluate(`[...document.querySelectorAll('.responsive-viewport-toolbar button')].find(e=>e.textContent.trim()==='Display').click()`);await view.until(`!!document.querySelector('.viewport-display-options')`);const vshot=await view.send('Page.captureScreenshot',{format:'png'});await fs.writeFile(out+'/browser-detached-viewport.png',Buffer.from(vshot.data,'base64'));await view.key('Escape');try{await view.evaluate(`document.querySelector('[aria-label="Dock 3D model"]').click()`)}catch(e){if(!/closed|context|target/i.test(String(e)))throw e}view.close();await ready();await wait(`(()=>{const c=document.querySelector('[data-panel="viewport"] canvas[data-isimpa-navigation]');return !!c&&Math.abs(c.width/c.getBoundingClientRect().width-2)<.05})()`);await size(1450);await b.evaluate(`window.dispatchEvent(new Event('resize'));true`);await wait(`(()=>{const c=document.querySelector('[data-panel="viewport"] canvas[data-isimpa-navigation]');return !!c&&Math.abs(c.width/c.getBoundingClientRect().width-1)<.05})()`);await mark('Detached 3D controls and local menus follow the viewport; rendering adapts to owning-window and emulated pixel-density changes');
 
   await press('[data-native-workspace="calculate"]');
   await twoRows("Calculate 1450");
