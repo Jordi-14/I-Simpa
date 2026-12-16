@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import shutil
 import struct
+import subprocess
 import sys
 import tempfile
 import time
@@ -43,6 +44,11 @@ def fixture(root: Path, processes: list[tuple[JobState, str, tuple[str, ...]]],
     directory.mkdir()
     executable = directory / ("python.exe" if sys.platform == "win32" else "python")
     shutil.copy2(sys.executable, executable)
+    if sys.platform=='darwin':
+        # Freeze the locally signed fixture bytes, as the shipped app does for
+        # its native tools; avoid revalidating copied Developer-ID launchers.
+        subprocess.run(['codesign','--force','--sign','-',str(executable)],check=True,
+                       stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     (directory / "input.txt").write_text(value)
     stages = []
     for index, (state, script, outputs) in enumerate(processes):
