@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-16",
+  "status": "bounded_compact_shell_intel_acceptance_passed",
+  "issue": "https://github.com/Jordi-14/I-Simpa/issues/3",
+  "pullRequest": "https://github.com/Jordi-14/I-Simpa/pull/4",
+  "decision": "Docs/redesign/decisions/0060-compact-native-shell.md",
+  "implementationCommit": "a7e734867a3ccb558f08366da65cefca2b8d5ada",
+  "frontendSha256": "3e38fd18d15020aaf740630dc0f1219b8839bf2b5bcbf1f2a34b493fe7505bbe",
+  "sourceIdentities": {
+    "compact-chrome.css": "2cca86c8a307d7a47161404865d3a75453e58c9a3c94064fe96d5c13c08708b7",
+    "lifecycle-ui.tsx": "aaa47d3ae8033d282d4b7dd0b44df0781d76985f6d7e6e41e5a8023f211989fd",
+    "model-commands.ts": "26209a35a427285bb34317d1429f40cba28c8b4e22575a48f33b907122e87429",
+    "panel-document.ts": "030395f17cdad9cfab5004b69f440feadb3b4070419dbb1d27f7353e62504633",
+    "compact-chrome.tsx": "a0b790589eee75acb05ff67f38bfbaea72564580146350b10794d7482d95126b",
+    "native-viewport-toolbar.tsx": "ffc582f70bce8a7e0b543f4b5deae03a8a5605f840da9f354cf219342bc139a1",
+    "workbench-chrome.tsx": "d2ebb88995c27df865e8d9e92a812a10aaa9cb5f92cb413b8829512d44742464",
+    "workbench-menus.ts": "1a99bb0f62dd465caaf1763e0332e281faa1eb481ac89f59d3f0e550fed82340",
+    "native-menus.ts": "4a4775e0060d50fd4c1d78e4e13e42317e7b4bf4c3a45dc801d1399a168fcf33",
+    "scene.ts": "b58e43592f2856a61b8f6c1a4df700a539eea4c6f906e41f4cc8c32556f44797",
+    "desktop-bridge.ts": "787e3987ed7165ead73a28b1eef2f13957265fd8282978d5f8b8caa87d1c5d66",
+    "native-workbench.tsx": "3eedad100e26a0a7a195ee23fc62313f642c1cb8f5744a7a2b6530e5a440114b",
+    "docking.tsx": "5173c9d45b52b55fda92fe000f73f8ed4354c8af16b8bae246ee3cee8e051d5f",
+    "context-menu.tsx": "14fa41649bf4893de33d7f75d697378afd23ca0eaef742ccdb1750e72251929b"
+  },
+  "build": "20261216.3",
+  "browser": {
+    "passed": true,
+    "checks": [
+      "Model uses two compact rows, retains project/scenario/save state and removes permanent engine branding",
+      "Compact application menu reaches the existing source creation workflow",
+      "Controls remain discoverable through View and the status bar",
+      "Narrow Model toolbar preserves labelled tools through keyboard-accessible overflow",
+      "Detached source editing and redocking retain the unapplied draft, apply to the shared model and share Undo",
+      "Detached 3D controls and local menus follow the viewport; rendering adapts to owning-window and emulated pixel-density changes",
+      "Results uses one contextual row at wide and narrow widths, retaining exports and history in overflow",
+      "Actual calculation progress remains visible in the compact workspace row",
+      "File Save and Open preserve the current study through the compact menu",
+      "Original theatre groups and frozen reflection results remain accessible with the compact shell"
+    ],
+    "measurements": {
+      "Model 1450": {
+        "nav": 42,
+        "bars": [
+          {
+            "height": 40,
+            "top": 42
+          }
+        ],
+        "header": false,
+        "bodyWidth": 1450,
+        "width": 1450
+      },
+      "Model 1000": {
+        "nav": 42,
+        "bars": [
+          {
+            "height": 40,
+            "top": 42
+          }
+        ],
+        "header": false,
+        "bodyWidth": 1000,
+        "width": 1000
+      },
+      "Model 760": {
+        "nav": 42,
+        "bars": [
+          {
+            "height": 40,
+            "top": 42
+          }
+        ],
+        "header": false,
+        "bodyWidth": 760,
+        "width": 760
+      },
+      "Calculate 1450": {
+        "nav": 42,
+        "bars": [
+          {
+            "height": 40,
+            "top": 42
+          }
+        ],
+        "header": false,
+        "bodyWidth": 1450,
+        "width": 1450
+      },
+      "Results 1450": {
+        "nav": 42,
+        "bars": [
+          {
+            "height": 40,
+            "top": 42
+          }
+        ],
+        "header": false,
+        "bodyWidth": 1450,
+        "width": 1450
+      },
+      "Results 1000": {
+        "nav": 42,
+        "bars": [
+          {
+            "height": 40,
+            "top": 42
+          }
+        ],
+        "header": false,
+        "bodyWidth": 1000,
+        "width": 1000
+      },
+      "Results 760": {
+        "nav": 42,
+        "bars": [
+          {
+            "height": 40,
+            "top": 42
+          }
+        ],
+        "header": false,
+        "bodyWidth": 760,
+        "width": 760
+      },
+      "Laboratori 1000": {
+        "nav": 42,
+        "bars": [
+          {
+            "height": 40,
+            "top": 42
+          }
+        ],
+        "header": false,
+        "bodyWidth": 1000,
+        "width": 1000
+      },
+      "Laboratori results 1000": {
+        "nav": 42,
+        "bars": [
+          {
+            "height": 40,
+            "top": 42
+          }
+        ],
+        "header": false,
+        "bodyWidth": 1000,
+        "width": 1000
+      }
+    }
+  },
+  "native": {
+    "passed": true,
+    "checks": [
+      "Native menu parity is complete; the duplicated menu row and browser fallback disappear after handshake",
+      "Native View/Help routes open the shared keyboard-accessible controls dialog",
+      "Native Undo targets text editing in the detached source window without changing the model",
+      "Closing a native panel redocks its unapplied source draft safely",
+      "Detached source window moves correctly across every currently connected screen",
+      "Native menu dialogs open in the focused secondary window",
+      "An open secondary-window dialog recovers to the main window when its panel closes",
+      "Detached 3D viewport retains its own view toolbar, local display menu and rendered geometry",
+      "Detached 3D rendering continues while the main window is minimized",
+      "Main and detached windows recover reachable title bars after simulated screen loss",
+      "Named detached panel and its native frame restore after app restart",
+      "Multiwindow native app closes cleanly after native Save As and reopen"
+    ],
+    "connectedScreenCount": 1,
+    "savedPanelRestored": true
+  },
+  "menuContractGroups": 7,
+  "documentRegressionTests": 2,
+  "scientificKernelsUnchanged": true,
+  "signatureVerifiedAfterRuntimeTests": true,
+  "shippingTestChannel": false,
+  "githubChecks": {
+    "name": "Workbench UI contracts",
+    "commit": "97fff38f2f215f541895273f07c5c713024310c7",
+    "conclusion": "success",
+    "url": "https://github.com/Jordi-14/I-Simpa/actions/runs/49712909293",
+    "jobs": [
+      {
+        "name": "Menu contract (Node 24)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Native menu and window bridge types",
+        "conclusion": "success"
+      },
+      {
+        "name": "Menu contract (Node 20.10.0)",
+        "conclusion": "success"
+      }
+    ],
+    "latestRevision": {
+      "commit": "a7e734867a3ccb558f08366da65cefca2b8d5ada",
+      "status": "queued",
+      "conclusion": "",
+      "url": "https://github.com/Jordi-14/I-Simpa/actions/runs/49826473212"
+    }
+  },
+  "limitations": [
+    "Only one physical display was connected. Window moves and off-screen recovery were tested on the available logical screen; actual dual-monitor unplug/reconnect and cross-DPI hardware behavior remain human acceptance.",
+    "Headless emulation changes density without a media-query event. The emulated test supplies the same resize notification as the native backing-scale fallback; this is not physical-monitor validation.",
+    "Source integration #1 remains open. Tracked affected UI snapshots match the active sibling frontend, but the complete frontend/backend/build layout must be integrated before merge or a source-based release tag.",
+    "The GitHub UI jobs check menu contracts and Swift types. They do not build or qualify the complete application. Wider platform/scientific/A06/A07 gates remain separate."
+  ],
+  "inheritedLegacyCI": {
+    "issue": "https://github.com/Jordi-14/I-Simpa/issues/5",
+    "name": "I-SIMPA main CI",
+    "conclusion": "failure",
+    "url": "https://github.com/Jordi-14/I-Simpa/actions/runs/49712909351",
+    "failedJobs": [
+      "Windows / MSW vs2022 DLL Release x64"
+    ]
+  }
+}
