@@ -9,5 +9,5 @@ inline decimal ReceiverIncidenceCosine(const vec3& normal, const vec3& direction
 {
     const decimal denominator = normal.length() * direction.length();
     const decimal value = denominator > 0 ? std::fabs(normal.dot(direction) / denominator) : 0;
-    return std::max((decimal)1e-9, std::min((decimal)1, value));
+    return (std::max)((decimal)1e-9, (std::min)((decimal)1, value));
 }
