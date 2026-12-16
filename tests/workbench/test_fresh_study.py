@@ -1,5 +1,6 @@
 from pathlib import Path
 import tempfile
+import shutil
 import math
 import time
 import unittest
@@ -62,7 +63,13 @@ class FreshStudyTests(unittest.TestCase):
             self.assertEqual(supervisor.state(snapshot.run_id).value,'succeeded',supervisor.drain_events())
             config=export_config(d)[0];source=config.find('sources/source');lw=float(source.find('bfreq[@freq="1000"]').get('db'))
             for path in snapshot.directory.rglob('Sound level.recp'):
-                raw=read_gabe(path);total=sum(raw.columns[1].values);observed=10*math.log10(total/(20e-6)**2)
+                raw=read_gabe(path);column=next(c for c in raw.columns if c.label=='1000 Hz');total=sum(column.values)
+                if total<=0:
+                    diagnostic=ROOT/'build/failed-direct-smoke'/snapshot.run_id
+                    diagnostic.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copytree(snapshot.directory,diagnostic)
+                self.assertGreater(total,0,f'No direct energy at {path.parent.name}; captured inputs/logs: build/failed-direct-smoke/{snapshot.run_id}')
+                observed=10*math.log10(total/(20e-6)**2)
                 receiver=next(n for n in config.findall('recepteursp/recepteur_ponctuel') if n.get('name')==path.parent.name)
                 distance=math.sqrt(sum((float(source.get(a))-float(receiver.get(a)))**2 for a in 'xyz'))
                 expected=10*math.log10((1e-12*10**(lw/10)*1.204*343.2/(4*math.pi*distance**2))/(20e-6)**2)

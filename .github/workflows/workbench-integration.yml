@@ -52,6 +52,11 @@ jobs:
           path: build/deps
           key: workbench-boost-1.89.0-${{ runner.os }}-${{ hashFiles('cmake/SetupBoost.cmake', 'cmake/CPM.cmake') }}
       - run: python scripts/bootstrap_workbench.py --jobs 2
+      - run: build/workbench-env/bin/python scripts/fetch_native_examples.py
+      - name: Native direct-field calibration smoke
+        run: build/workbench-env/bin/python -m unittest -v test_fresh_study.FreshStudyTests.test_fresh_mesh_without_any_historical_results_and_absolute_direct_field
+        env:
+          PYTHONPATH: src/workbench:tests/workbench
       - run: build/workbench-env/bin/python scripts/verify_workbench.py --backend-only
       - run: ctest --test-dir build/legacy --output-on-failure
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -61,3 +66,4 @@ jobs:
           path: |
             build/workbench-verification.json
             build/legacy/Testing/Temporary/LastTest.log
+            build/failed-direct-smoke/**

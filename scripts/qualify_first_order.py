@@ -265,7 +265,7 @@ try:
         if d["kind"] == "saved_paths" and d["receiverLabel"] == "Centre listener"
     )
     bundle = s.datasets[pd["datasetId"]]["bundle"]
-    path = next(x for x in bundle["paths"] if x["order"] == 1)
+    path = next(x for x in bundle["paths"] if x["order"] == 1 and x["receiverId"] == pd["receiverId"])
     view = dict(
         datasetId=pd["datasetId"],
         name="Centre listener · material reflections",

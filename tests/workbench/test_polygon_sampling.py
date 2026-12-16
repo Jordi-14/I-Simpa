@@ -53,7 +53,15 @@ class SamplingMigration(unittest.TestCase):
   for i in self.ids:self.doc.node_for(i).attrib.pop(WB+'sampling_estimator')
   cfg,*_=export_config(self.doc);self.assertFalse(any(n.get('estimator')for n in cfg.findall('recepteurss/*')))
   upgrade(self.doc,self.ids);cfg,*_=export_config(self.doc)
-  with self.assertRaisesRegex(ValidationError,'lacks polygon-aware'):require_engine(cfg,ROOT/'build/polygon-sampling-20261215/reference/spps-legacy')
+  # An old engine prints usage and exits for an unsupported --capabilities flag.
+  # Freeze that IPC response instead of depending on a machine-local executable.
+  from unittest.mock import patch
+  import subprocess
+  legacy=Path(self.tmp.name)/'legacy-engine';legacy.write_bytes(b'legacy capability protocol control')
+  response=subprocess.CompletedProcess([str(legacy),'--capabilities'],1,stdout='Usage: spps configuration.xml',stderr='')
+  with patch('isimpa_workbench.polygon_sampling.subprocess.run',return_value=response) as invoked:
+   with self.assertRaisesRegex(ValidationError,'lacks polygon-aware'):require_engine(cfg,legacy)
+   invoked.assert_called_once()
  def test_required_feature_persists_and_old_readers_reject_it(self):
   p=call(self.s,'project.save',{},self.p['context']);path=self.s.assets[p['asset']['assetId']]
   import zipfile
