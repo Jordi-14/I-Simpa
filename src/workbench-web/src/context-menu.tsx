@@ -4,7 +4,8 @@ export function ContextMenu({onClose,children,...props}:React.HTMLAttributes<HTM
     useEffect(()=>{
         const menu=ref.current,previous=menu?.ownerDocument.activeElement as HTMLElement|null;
         menu?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus({preventScroll:true});
-        return()=>{if(previous?.isConnected&&previous.getClientRects().length&&!previous.ownerDocument.querySelector('dialog[open]'))previous.focus({preventScroll:true});};
+        const owner=menu?.ownerDocument.defaultView;owner?.addEventListener('beforeunload',onClose);
+        return()=>{owner?.removeEventListener('beforeunload',onClose);if(previous?.isConnected&&previous.getClientRects().length&&!previous.ownerDocument.querySelector('dialog[open]'))previous.focus({preventScroll:true});};
     },[]);
     return <div role="menu" {...props} ref={ref} onKeyDown={event=>{
         event.stopPropagation();

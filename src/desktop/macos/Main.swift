@@ -51,7 +51,7 @@ class DesktopWebView: WKWebView {
   func ordinaryScroll(_ event: NSEvent) { super.scrollWheel(with: event) }
 }
 class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
-  WKScriptMessageHandler, NSWindowDelegate, WKDownloadDelegate
+  WKScriptMessageHandler, NSWindowDelegate, WKDownloadDelegate, NSMenuItemValidation
 {
   var splash: NSWindow?
   var mainWindow: NSWindow!
@@ -69,6 +69,11 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
     launchFiles: [String] = [], pageReady = false
   var savePanel: NSSavePanel?
   var downloadHandlers: [ObjectIdentifier: URL] = [:]
+  var menuDefinition = ""
+  var commandEnabled: [String: Bool] = [:]
+  var editingText = false
+  var projectTitle = "I-Simpa"
+  var panelTitles: [String: String] = [:]
   func applicationDidFinishLaunching(_ note: Notification) {
     root = Bundle.main.resourceURL!
     let env = ProcessInfo.processInfo.environment
@@ -95,6 +100,7 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
     var qaSaveURL: URL?
     let qaStarted = Date()
     var qaReadySeconds: Double?
+    var qaLastAction: [String: Any] = [:]
     func startQA() {
       guard let directory = ProcessInfo.processInfo.environment["ISIMPA_DESKTOP_QA"] else { return }
       let folder = URL(fileURLWithPath: directory)
@@ -131,7 +137,8 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
             respond(["ok": error == nil, "mode": mode, "handled": value as? Bool ?? false])
           }
         case "snapshot":
-          self.web.takeSnapshot(with: nil) { image, error in
+          let selectedView = d["child"] as? Bool == true ? self.windows.last?.contentView as? WKWebView : self.web
+          selectedView?.takeSnapshot(with: nil) { image, error in
             if let image = image, let tiff = image.tiffRepresentation,
               let rep = NSBitmapImageRep(data: tiff),
               let png = rep.representation(using: .png, properties: [:])
@@ -145,13 +152,59 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
         case "menu":
           self.action(d["action"] as? String ?? "")
           respond(["ok": true])
+        case "menu-inventory":
+          let items = NSApp.mainMenu?.items.compactMap { root -> [String: Any]? in
+            guard let menu = root.submenu else { return nil }
+            menu.update()
+            return ["title": root.title, "items": menu.items.compactMap { item -> [String: Any]? in
+              guard let id = item.representedObject as? String else { return nil }
+              return ["id": id, "title": item.title, "enabled": item.isEnabled]
+            }]
+          } ?? []
+          respond(["ok": true, "value": items])
+        case "native-menu":
+          let id = d["action"] as? String ?? ""
+          let menus = NSApp.mainMenu?.items.compactMap { $0.submenu } ?? []
+          if let menu = menus.first(where: { $0.items.contains(where: { $0.representedObject as? String == id }) }),
+            let index = menu.items.firstIndex(where: { $0.representedObject as? String == id }) {
+            menu.update()
+            if menu.items[index].isEnabled {
+              menu.performActionForItem(at: index); respond(["ok": true])
+            } else { respond(["ok": false, "error": "Native menu command is disabled: " + id]) }
+          } else { respond(["ok": false, "error": "Native menu command is missing: " + id]) }
         case "open-file":
           if let path = d["path"] as? String { self.openTicket(URL(fileURLWithPath: path)) }
           respond(["ok": true])
         case "activate":
           NSApp.activate(ignoringOtherApps: true)
-          self.mainWindow.makeKeyAndOrderFront(nil)
+          (d["child"] as? Bool == true ? self.windows.last : self.mainWindow)?.makeKeyAndOrderFront(nil)
           respond(["ok": true])
+        case "type-text":
+          guard let window = NSApp.keyWindow, let value = d["text"] as? String else { respond(["ok": false]); return }
+          for type in [NSEvent.EventType.keyDown, .keyUp] {
+            if let event = NSEvent.keyEvent(with:type,location:.zero,modifierFlags:[],timestamp:ProcessInfo.processInfo.systemUptime,windowNumber:window.windowNumber,context:nil,characters:value,charactersIgnoringModifiers:value,isARepeat:false,keyCode:0) { NSApp.sendEvent(event) }
+          }
+          respond(["ok": true])
+        case "move-to-screen":
+          let index = d["screen"] as? Int ?? 0
+          guard index >= 0, index < NSScreen.screens.count else { respond(["ok": false]); return }
+          let window = d["child"] as? Bool == true ? self.windows.last : self.mainWindow
+          if let window = window {
+            let frame = NSScreen.screens[index].visibleFrame
+            window.setFrameOrigin(NSPoint(x: frame.minX + 35, y: frame.maxY - min(frame.height,window.frame.height) - 35))
+            if let name = window.identifier?.rawValue { window.saveFrame(usingName: name) }
+            window.makeKeyAndOrderFront(nil); respond(["ok": true])
+          } else { respond(["ok": false]) }
+        case "recover-all-windows":
+          let all = [self.mainWindow].compactMap { $0 } + self.windows
+          all.forEach { $0.setFrameOrigin(NSPoint(x: -100000, y: -100000)) }
+          self.screensChanged()
+          respond(["ok": true,"value":all.allSatisfy { w in
+            NSScreen.screens.contains { s in
+              let title = NSRect(x:w.frame.minX,y:w.frame.maxY-30,width:w.frame.width,height:30)
+              return s.visibleFrame.intersection(title).width > 120 && s.visibleFrame.intersection(title).height > 15
+            }
+          }])
         case "panel-save":
           if let p = self.savePanel, let path = d["path"] as? String {
             self.qaSaveURL = URL(fileURLWithPath: path)
@@ -184,12 +237,14 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
         case "info":
           respond([
             "ok": true,
-            "windows": NSApp.windows.map { ["title": $0.title, "visible": $0.isVisible] },
+            "windows": NSApp.windows.map { ["title": $0.title, "visible": $0.isVisible,"id":$0.identifier?.rawValue ?? "main","frame":NSStringFromRect($0.frame),"screen":$0.screen?.localizedName ?? "","scale":$0.backingScaleFactor] as [String:Any] },
+            "screens": NSScreen.screens.map { ["name":$0.localizedName,"frame":NSStringFromRect($0.visibleFrame),"scale":$0.backingScaleFactor] as [String:Any] },
             "ready": self.pageReady,
             "elapsedSeconds": Date().timeIntervalSince(self.qaStarted),
             "firstReadySeconds": self.qaReadySeconds ?? -1,
             "hostPID": ProcessInfo.processInfo.processIdentifier,
             "backendPID": self.process?.processIdentifier ?? 0,
+            "lastAction": self.qaLastAction,
           ])
         default: respond(["ok": false])
         }
@@ -294,7 +349,8 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
       (()=>{const pending=new Map();let sequence=0;
       window.__isimpaReply=(id,ok,value)=>{const p=pending.get(id);if(p){pending.delete(id);ok?p.resolve(value):p.reject(Error(value));}};
       const appKey=\(json(hostToken));const fetchOriginal=window.fetch.bind(window);window.fetch=(input,init={})=>{const url=new URL(input instanceof Request?input.url:input,location.href);if(url.origin===location.origin){const headers=new Headers(input instanceof Request?input.headers:{});new Headers(init.headers||{}).forEach((v,k)=>headers.set(k,v));headers.set('X-Isimpa-App-Token',appKey);init={...init,headers};}return fetchOriginal(input,init);};
-      window.isimpaDesktop={request:(op,args={})=>new Promise((resolve,reject)=>{const id=++sequence;pending.set(id,{resolve,reject});window.webkit.messageHandlers.isimpa.postMessage({id,op,args});})};
+      window.isimpaDesktop={panelWindows:1,request:(op,args={})=>new Promise((resolve,reject)=>{const id=++sequence;pending.set(id,{resolve,reject});window.webkit.messageHandlers.isimpa.postMessage({id,op,args});})};
+      const reportEditing=()=>setTimeout(()=>window.isimpaDesktop.request('editing-context',{textEditing:!!document.activeElement?.closest('input,textarea,[contenteditable=true]')}).catch(()=>{}),0);document.addEventListener('focusin',reportEditing);document.addEventListener('focusout',reportEditing);window.addEventListener('focus',reportEditing);
       try{for(const [k,v]of Object.entries(\(json(prefs))))localStorage.setItem(k,v);const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){set.call(this,k,v);if(this===localStorage&&k.startsWith('isimpa'))window.isimpaDesktop.request('preferences',{key:k,value:String(v)}).catch(()=>{});};}catch{}
       try{Object.defineProperty(navigator,'clipboard',{value:{writeText:text=>window.isimpaDesktop.request('clipboard-text',{text})}});}catch{}
       window.__isimpaNativeScroll=d=>{const e=document.elementFromPoint(d.clientX,d.clientY);if(e?.tagName!=='CANVAS'||e.dataset.isimpaNavigation!=='true')return false;e.dispatchEvent(new CustomEvent('isimpa-native-wheel',{detail:d}));return true;};
@@ -395,7 +451,49 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
     switch op {
     case "state":
       mainWindow.isDocumentEdited = args["dirty"] as? Bool ?? false
-      mainWindow.title = (args["title"] as? String ?? "I-Simpa") + " — Desktop Alpha"
+      mainWindow.title = args["title"] as? String ?? "I-Simpa"
+      if projectTitle != mainWindow.title {
+        projectTitle = mainWindow.title
+        for window in windows {
+          if let key = window.identifier?.rawValue, let title = panelTitles[key] {
+            window.title = title + " — " + projectTitle
+          }
+        }
+      }
+      reply(v, id, [:])
+    case "menus":
+      guard v === web, args["version"] as? Int == 1,
+        let definitions = args["menus"] as? [[String: Any]],
+        definitions.count <= 8,
+        definitions.allSatisfy({ d in
+          guard let name = d["id"] as? String,
+            ["File", "Edit", "Create", "View", "Tools", "Help"].contains(name),
+            let label = d["label"] as? String, label.utf8.count < 256,
+            let items = d["items"] as? [[String: Any]], items.count <= 150 else { return false }
+          return items.allSatisfy { item in
+            guard let id = item["id"] as? String, !id.isEmpty, id.utf8.count <= 256,
+              let title = item["label"] as? String, title.utf8.count <= 4096,
+              item["enabled"] is Bool else { return false }
+            return true
+          }
+        }) else { reply(v, id, nil, "Invalid application menu definition"); return }
+      applyMenus(definitions)
+      reply(v, id, ["version": 1])
+    case "editing-context":
+      if v === (NSApp.keyWindow?.contentView as? WKWebView) { editingText = args["textEditing"] as? Bool ?? false }
+      reply(v, id, [:])
+    case "panel-window":
+      guard v === web, let panel = args["id"] as? String,
+        ["project", "properties", "worksheet", "viewport", "probe", "job", "room", "materials", "sources", "calculation", "calculation-project", "result-details", "run-history", "reflection-paths", "native-properties"].contains(panel),
+        let title = args["title"] as? String, title.utf8.count <= 256 else {
+        reply(v, id, nil, "Invalid panel window"); return
+      }
+      registerPanel(panel, title: title) { error in self.reply(v, id, [:], error) }
+    case "panel-editing-context":
+      if v === web, let panel = args["id"] as? String,
+        NSApp.keyWindow?.identifier?.rawValue == "WorkbenchPanel-" + panel {
+        editingText = args["textEditing"] as? Bool ?? false
+      }
       reply(v, id, [:])
     case "ready":
       pageReady = true
@@ -562,8 +660,12 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
     return true
   }
   func action(_ name: String) {
+    let panel = NSApp.keyWindow?.identifier?.rawValue.replacingOccurrences(of: "WorkbenchPanel-", with: "")
+    #if DESKTOP_QA
+      qaLastAction = ["action":name,"panel":panel ?? "main"]
+    #endif
     web?.evaluateJavaScript(
-      "window.dispatchEvent(new CustomEvent('isimpa-desktop-action',{detail:{action:\(json(name))}}))",
+      "window.dispatchEvent(new CustomEvent('isimpa-desktop-action',{detail:{action:\(json(name)),panelId:\(json(panel ?? ""))}}))",
       completionHandler: nil)
   }
   @objc func openAction() { action("open") }
@@ -578,9 +680,10 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
   @objc func screensChanged() {
     guard let safe = NSScreen.main?.visibleFrame else { return }
     for w in ([mainWindow].compactMap { $0 } + windows) {
+      let titleBar = NSRect(x: w.frame.minX, y: w.frame.maxY - 30, width: w.frame.width, height: 30)
       if !NSScreen.screens.contains(where: {
-        $0.visibleFrame.intersection(w.frame).width > 80
-          && $0.visibleFrame.intersection(w.frame).height > 50
+        $0.visibleFrame.intersection(titleBar).width > 120
+          && $0.visibleFrame.intersection(titleBar).height > 15
       }) {
         var f = w.frame
         f.size.width = min(f.width, safe.width)
@@ -590,10 +693,36 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
       }
     }
   }
+  func registerPanel(_ panel: String, title: String, _ completion: @escaping (String?) -> Void) {
+    let identifier = "WorkbenchPanel-" + panel
+    panelTitles[identifier] = title
+    if let existing = windows.first(where: { $0.identifier?.rawValue == identifier }) {
+      existing.title = title + " — " + projectTitle; completion(nil); return
+    }
+    func find(_ index: Int) {
+      guard index < windows.count else { completion("Panel window has closed"); return }
+      let candidate = windows[index]
+      guard let view = candidate.contentView as? WKWebView else { find(index + 1); return }
+      view.evaluateJavaScript("window.name") { name, _ in
+        if name as? String == "isimpa-panel-" + panel {
+          candidate.identifier = NSUserInterfaceItemIdentifier(identifier)
+          candidate.title = title + " — " + self.projectTitle
+          _ = candidate.setFrameUsingName(identifier)
+          candidate.setFrameAutosaveName(identifier)
+          self.screensChanged(); completion(nil)
+        } else { find(index + 1) }
+      }
+    }
+    find(0)
+  }
   @objc func undoAction() { editHistory(false) }
   @objc func redoAction() { editHistory(true) }
   func editHistory(_ redo: Bool) {
-    guard let w = (NSApp.keyWindow?.contentView as? WKWebView) else { return }
+    guard let w = (NSApp.keyWindow?.contentView as? WKWebView) else {
+      if redo { NSApp.keyWindow?.firstResponder?.undoManager?.redo() }
+      else { NSApp.keyWindow?.firstResponder?.undoManager?.undo() }
+      return
+    }
     w.evaluateJavaScript(
       "!!document.activeElement?.closest('input,textarea,[contenteditable=true]')"
     ) { value, error in
@@ -607,6 +736,84 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
   @objc func inputChoice(_ item: NSMenuItem) {
     UserDefaults.standard.set(item.representedObject as? String, forKey: "navigationDevice")
     for i in item.menu!.items { i.state = i === item ? .on : .off }
+  }
+  @objc func commandAction(_ item: NSMenuItem) {
+    guard let id = item.representedObject as? String else { return }
+    if id == "undo" { undoAction(); return }
+    if id == "redo" { redoAction(); return }
+    if id == "reset-panels" { resetPanels(); return }
+    action(id)
+  }
+  @objc func copyAction() {
+    guard let view = NSApp.keyWindow?.contentView as? WKWebView else {
+      NSApp.sendAction(#selector(NSText.copy(_:)), to: nil, from: self); return
+    }
+    view.evaluateJavaScript(
+      "!!document.activeElement?.closest('input,textarea,[contenteditable=true]') || !!window.getSelection()?.toString()"
+    ) { value, _ in
+      if value as? Bool == true {
+        NSApp.sendAction(#selector(NSText.copy(_:)), to: nil, from: self)
+      } else {
+        self.action("copy")
+      }
+    }
+  }
+  func validateMenuItem(_ item: NSMenuItem) -> Bool {
+    if item.action == #selector(commandAction(_:)), let id = item.representedObject as? String {
+      if (id == "undo" || id == "redo") && (editingText || NSApp.keyWindow?.firstResponder is NSTextView) { return true }
+      return pageReady && commandEnabled[id] == true
+    }
+    if item.action == #selector(copyAction) { return pageReady }
+    return true
+  }
+  func addInputMenu(_ parent: NSMenu) {
+    let input = NSMenu(title: "Navigation device")
+    let item = NSMenuItem(title: "Navigation device", action: nil, keyEquivalent: "")
+    item.submenu = input
+    parent.addItem(item)
+    for (title, value) in [("Automatic", "automatic"), ("Trackpad / precise scrolling", "trackpad"), ("Mouse wheel", "mouse")] {
+      let choice = input.addItem(withTitle: title, action: #selector(inputChoice(_:)), keyEquivalent: "")
+      choice.target = self; choice.representedObject = value
+      choice.state = (UserDefaults.standard.string(forKey: "navigationDevice") ?? "automatic") == value ? .on : .off
+    }
+  }
+  func applyMenus(_ definitions: [[String: Any]]) {
+    let signature = json(definitions)
+    if menuDefinition == signature { return }
+    menuDefinition = signature
+    guard let main = NSApp.mainMenu else { return }
+    for item in main.items where item.submenu?.title != "Window" && item !== main.items.first {
+      main.removeItem(item)
+    }
+    commandEnabled = [:]
+    var index = 1
+    for definition in definitions {
+      let id = definition["id"] as! String, title = definition["label"] as! String
+      let submenu = NSMenu(title: title), rootItem = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+      rootItem.submenu = submenu
+      for command in definition["items"] as! [[String: Any]] {
+        let name = command["id"] as! String
+        commandEnabled[name] = command["enabled"] as? Bool ?? false
+        let key = ["new-project": "n", "open": "o", "save": "s", "save-as": "S", "undo": "z", "redo": "Z"][name] ?? ""
+        let item = submenu.addItem(withTitle: command["label"] as! String, action: #selector(commandAction(_:)), keyEquivalent: key)
+        item.target = self; item.representedObject = name
+        item.isEnabled = commandEnabled[name] == true
+        item.toolTip = command["reason"] as? String
+        if command["checked"] as? Bool == true { item.state = .on }
+        if name == "redo" || name == "save-as" { item.keyEquivalentModifierMask = [.command, .shift]; item.keyEquivalent = key.lowercased() }
+      }
+      if id == "Edit" {
+        submenu.addItem(.separator())
+        for (title, action, key) in [("Cut", #selector(NSText.cut(_:)), "x"), ("Copy", #selector(copyAction), "c"), ("Paste", #selector(NSText.paste(_:)), "v"), ("Select All", #selector(NSText.selectAll(_:)), "a")] {
+          let item = submenu.addItem(withTitle: title, action: action, keyEquivalent: key)
+          if key == "c" { item.target = self }
+        }
+      }
+      if id == "View" { submenu.addItem(.separator()); addInputMenu(submenu) }
+      if id == "Help" { main.addItem(rootItem) }
+      else { main.insertItem(rootItem, at: index); index += 1 }
+      if id == "Help" { NSApp.helpMenu = submenu }
+    }
   }
   func menu() {
     let main = NSMenu()
@@ -687,6 +894,7 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
   }
   func windowShouldClose(_ sender: NSWindow) -> Bool {
     if sender !== mainWindow {
+      if stopping { return true }
       if closingChildren.contains(ObjectIdentifier(sender)) { return true }
       (sender.contentView as? WKWebView)?.evaluateJavaScript(
         "window.dispatchEvent(new Event('beforeunload'));window.close()", completionHandler: nil)
@@ -818,13 +1026,18 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
       return nil
     }
     let child = view(configuration)
+    let screen = mainWindow.screen ?? NSScreen.main
+    let bounds = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1400, height: 900)
+    let width = min(max(320, windowFeatures.width?.doubleValue ?? 900), bounds.width)
+    let height = min(max(240, windowFeatures.height?.doubleValue ?? 700), bounds.height - 30)
     let w = NSWindow(
-      contentRect: NSRect(x: 100, y: 100, width: 900, height: 700),
+      contentRect: NSRect(x: max(bounds.minX, mainWindow.frame.minX + 40), y: max(bounds.minY, mainWindow.frame.maxY - height - 60), width: width, height: height),
       styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false
     )
     w.isReleasedWhenClosed = false
     w.title = "I-Simpa panel"
     w.contentView = child
+    w.minSize = NSSize(width: 320, height: 240)
     w.delegate = self
     windows.append(w)
     w.makeKeyAndOrderFront(nil)

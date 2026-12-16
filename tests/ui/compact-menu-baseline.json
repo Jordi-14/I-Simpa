@@ -1,0 +1,359 @@
+{
+  "model/single": {
+    "File": [
+      "new-project",
+      "open",
+      "projects",
+      "save",
+      "save-as",
+      "import-geometry",
+      "update-geometry",
+      "scenarios",
+      "original-imports",
+      "recovery",
+      "examples"
+    ],
+    "Edit": [
+      "undo",
+      "redo",
+      "copy",
+      "delete"
+    ],
+    "Create": [
+      "new-source",
+      "point-receiver",
+      "plan-receiver",
+      "mapping-from-surfaces",
+      "fitting-zone",
+      "volume",
+      "create-room",
+      "array",
+      "source-line",
+      "import-sources"
+    ],
+    "View": [
+      "fit",
+      "fit-selection",
+      "properties",
+      "project-panel",
+      "named-views",
+      "reset-panels",
+      "viewport-panel",
+      "probe-panel",
+      "job-panel",
+      "dock-left",
+      "dock-right",
+      "table",
+      "screenshot"
+    ],
+    "Tools": [
+      "groups",
+      "region-tools",
+      "geometry-tools",
+      "receiver-properties",
+      "scene-binding",
+      "signals",
+      "source",
+      "measure",
+      "checks",
+      "store-set",
+      "extensions",
+      "preferences"
+    ],
+    "Help": [
+      "help",
+      "acceptance",
+      "offline-manual",
+      "about"
+    ]
+  },
+  "model/compare": {
+    "File": [
+      "new-project",
+      "open",
+      "projects",
+      "save",
+      "save-as",
+      "import-geometry",
+      "update-geometry",
+      "scenarios",
+      "original-imports",
+      "recovery",
+      "examples"
+    ],
+    "Edit": [
+      "undo",
+      "redo",
+      "copy",
+      "delete"
+    ],
+    "Create": [
+      "new-source",
+      "point-receiver",
+      "plan-receiver",
+      "mapping-from-surfaces",
+      "fitting-zone",
+      "volume",
+      "create-room",
+      "array",
+      "source-line",
+      "import-sources"
+    ],
+    "View": [
+      "fit",
+      "fit-selection",
+      "properties",
+      "project-panel",
+      "named-views",
+      "reset-panels",
+      "viewport-panel",
+      "probe-panel",
+      "job-panel",
+      "dock-left",
+      "dock-right",
+      "table",
+      "screenshot"
+    ],
+    "Tools": [
+      "groups",
+      "region-tools",
+      "geometry-tools",
+      "receiver-properties",
+      "scene-binding",
+      "signals",
+      "source",
+      "measure",
+      "checks",
+      "store-set",
+      "extensions",
+      "preferences"
+    ],
+    "Help": [
+      "help",
+      "acceptance",
+      "offline-manual",
+      "about"
+    ]
+  },
+  "calculate/single": {
+    "File": [
+      "new-project",
+      "open",
+      "projects",
+      "save",
+      "save-as",
+      "import-geometry",
+      "update-geometry",
+      "scenarios",
+      "original-imports",
+      "recovery",
+      "examples"
+    ],
+    "Edit": [
+      "undo",
+      "redo",
+      "copy",
+      "delete"
+    ],
+    "Create": [
+      "new-source",
+      "point-receiver",
+      "plan-receiver",
+      "mapping-from-surfaces",
+      "fitting-zone",
+      "volume",
+      "create-room",
+      "array",
+      "source-line",
+      "import-sources"
+    ],
+    "View": [
+      "properties",
+      "project-panel",
+      "reset-panels",
+      "probe-panel",
+      "job-panel",
+      "dock-left",
+      "dock-right"
+    ],
+    "Tools": [
+      "method-configurations",
+      "classical",
+      "meshing",
+      "signals",
+      "parameter-studies",
+      "extensions",
+      "preferences"
+    ],
+    "Help": [
+      "help",
+      "acceptance",
+      "offline-manual",
+      "about"
+    ]
+  },
+  "calculate/compare": {
+    "File": [
+      "new-project",
+      "open",
+      "projects",
+      "save",
+      "save-as",
+      "import-geometry",
+      "update-geometry",
+      "scenarios",
+      "original-imports",
+      "recovery",
+      "examples"
+    ],
+    "Edit": [
+      "undo",
+      "redo",
+      "copy",
+      "delete"
+    ],
+    "Create": [
+      "new-source",
+      "point-receiver",
+      "plan-receiver",
+      "mapping-from-surfaces",
+      "fitting-zone",
+      "volume",
+      "create-room",
+      "array",
+      "source-line",
+      "import-sources"
+    ],
+    "View": [
+      "properties",
+      "project-panel",
+      "reset-panels",
+      "probe-panel",
+      "job-panel",
+      "dock-left",
+      "dock-right"
+    ],
+    "Tools": [
+      "method-configurations",
+      "classical",
+      "meshing",
+      "signals",
+      "parameter-studies",
+      "extensions",
+      "preferences"
+    ],
+    "Help": [
+      "help",
+      "acceptance",
+      "offline-manual",
+      "about"
+    ]
+  },
+  "results/single": {
+    "File": [
+      "new-project",
+      "open",
+      "projects",
+      "save",
+      "save-as",
+      "import-geometry",
+      "update-geometry",
+      "scenarios",
+      "original-imports",
+      "recovery",
+      "examples"
+    ],
+    "Edit": [
+      "undo",
+      "redo",
+      "copy",
+      "delete"
+    ],
+    "Create": [
+      "new-source",
+      "point-receiver",
+      "plan-receiver",
+      "mapping-from-surfaces",
+      "fitting-zone",
+      "volume",
+      "create-room",
+      "array",
+      "source-line",
+      "import-sources"
+    ],
+    "View": [
+      "properties",
+      "project-panel",
+      "reset-panels",
+      "probe-panel",
+      "job-panel",
+      "dock-left",
+      "dock-right"
+    ],
+    "Tools": [
+      "result-catalog",
+      "reference-data",
+      "chart-tools",
+      "parameter-studies",
+      "extensions",
+      "preferences"
+    ],
+    "Help": [
+      "help",
+      "acceptance",
+      "offline-manual",
+      "about"
+    ]
+  },
+  "results/compare": {
+    "File": [
+      "new-project",
+      "open",
+      "projects",
+      "save",
+      "save-as",
+      "import-geometry",
+      "update-geometry",
+      "scenarios",
+      "original-imports",
+      "recovery",
+      "examples"
+    ],
+    "Edit": [
+      "undo",
+      "redo",
+      "copy",
+      "delete"
+    ],
+    "Create": [
+      "new-source",
+      "point-receiver",
+      "plan-receiver",
+      "mapping-from-surfaces",
+      "fitting-zone",
+      "volume",
+      "create-room",
+      "array",
+      "source-line",
+      "import-sources"
+    ],
+    "View": [
+      "reset-panels",
+      "job-panel"
+    ],
+    "Tools": [
+      "result-catalog",
+      "reference-data",
+      "chart-tools",
+      "parameter-studies",
+      "extensions",
+      "preferences"
+    ],
+    "Help": [
+      "help",
+      "acceptance",
+      "offline-manual",
+      "about"
+    ]
+  }
+}
