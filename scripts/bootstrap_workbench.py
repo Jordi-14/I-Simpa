@@ -25,6 +25,13 @@ def main():
         run('cmake','-S',ROOT,'-B',ROOT/'build/legacy','-G','Ninja','-DCMAKE_BUILD_TYPE=Release',
             '-DSKIPISIMPA=ON','-DBUILD_TESTING=ON','-DISIMPA_PIN_BOOST=ON',f'-DPython3_EXECUTABLE={python}')
         run('cmake','--build',ROOT/'build/legacy','--target','spps','tetgen','classicalTheory','libsimpa','TEST_spps','TEST_lib_interface','TEST_io_lib_interface','--parallel',a.jobs)
+        if sys.platform=='darwin':
+            # Match the packaged runtime: copied unsigned Intel Mach-O tools can
+            # repeatedly stall in macOS validation during sustained job tests.
+            for name in ('spps/spps','tetgen/tetgen','ctr/classicalTheory','python_bindings/_libsimpa.so','spps/TEST_spps','lib_interface/TEST_lib_interface','lib_interface/TEST_io_lib_interface'):
+                artifact=ROOT/'build/legacy/src'/name
+                run('codesign','--force','--sign','-',artifact)
+                run('codesign','--verify','--strict',artifact)
     print('Environment:',python)
     print('Frontend: cd src/workbench-web && npm ci && npm run build')
     print('Preview:',python,'scripts/run_native_web.py')
