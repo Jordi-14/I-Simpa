@@ -1,5 +1,24 @@
 # Redesign execution record
 
+**16 December 2026 — complete source integration and Intel Alpha:** the shared
+frontend, Python authority/schema, native changes, regression fixtures and build
+recipes now live in this repository. [Decision 0061](decisions/0061-reproducible-integrated-alpha.md)
+and the [qualification record](gates/integrated-alpha-20261216.json) identify the
+exact compiled source, dependency inputs, installer checksum and component CI.
+[PR #6](https://github.com/Jordi-14/I-Simpa/pull/6) is merged; the
+[tagged prerelease](https://github.com/Jordi-14/I-Simpa/releases/tag/workbench-alpha-2026.12.16)
+contains build 20261216.7, its checksums, evidence and a small calculated sample.
+The public demo is named **Example Theatre**, with its owner's permission.
+Full Linux/Intel backend suites pass 343 tests plus 9 native groups; 23 frontend
+suites, 9 packaged browser and 12 native window groups pass. The final package
+completes fresh SPPS and exact material/identity/result-buffer persistence.
+Original personal project bytes remain unchanged. Earlier unsigned-tool stress
+failures are retained; the corrected signed profile and independent Intel CI
+pass. Notarization, physical multiscreen transitions and wider scientific,
+platform and human-acceptance states remain separate. This integration does
+not advance unrelated scientific task states.
+
+
 **16 December 2026 — direct + first-order reflections:** the bounded native
 workflow is recorded in [Decision 0059](decisions/0059-first-order-reflection-workflow.md),
 its [acceptance profile](acceptance/first-order-reflections-v1.md) and
