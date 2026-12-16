@@ -1,0 +1,56 @@
+import {previewResultSetLabel} from './result-provenance';
+import {capturedBands} from './frequency-capabilities';
+import React,{useMemo,useRef,useState} from 'react';
+import type {Study} from './study-model';
+import {THIRD_OCTAVE_BANDS} from './bands';
+import {LifecycleModal} from './lifecycle-ui';
+import {ContextHelp} from './context-help';
+import {useDraftRegistration} from './drafts';
+import {buildStudyReportHtml,createReportDefinition,reportAvailability,reportLegend,reportProblems,reportQuantityLabel,type ReportDefinition,type ReportQuantity} from './study-report-data';
+import './study-report.css';
+export type {ReportDefinition} from './study-report-data';
+export interface StudyReportProps {
+ study:Study;onClose:()=>void;onExport:(name:string,text:string,type?:string)=>void;
+ onRemove?:(id:string)=>void;onSave?:(definition:ReportDefinition)=>void;saved?:ReportDefinition[];
+}
+const quantities:ReportQuantity[]=['direct','total','t20','c50','echogram'];
+export function StudyReport({study,onClose,onExport,onSave,onRemove,saved=[]}:StudyReportProps){
+ const [definition,setDefinition]=useState<ReportDefinition>(()=>saved.length?structuredClone(saved.at(-1)!):createReportDefinition(study)),[error,setError]=useState(''),[savedMessage,setSavedMessage]=useState('');
+ const baseline=useRef(JSON.stringify(definition)),dirty=JSON.stringify(definition)!==baseline.current;
+ const [pendingAction,setPendingAction]=useState<(()=>void)|null>(null),[removeReview,setRemoveReview]=useState(false);
+ const frame=useRef<HTMLIFrameElement>(null);
+ const update=(patch:Partial<ReportDefinition>)=>{setDefinition(old=>({...old,...patch}));setError('');setSavedMessage('')};
+ const problems=useMemo(()=>reportProblems(study,definition),[study,definition]);
+ const preview=useMemo(()=>problems.length?'':buildStudyReportHtml(study,definition),[study,definition,problems.join('|')]);
+ const selected=study.runs.filter(run=>definition.runIds.includes(run.id)),receivers=[...new Map(selected.flatMap(run=>run.samples.map(sample=>[sample.id,sample] as const))).values()];
+ const unavailable=definition.includeResults?selected.flatMap(run=>{const reason=reportAvailability(run,definition);return reason?[{run,reason}]:[]}):[];
+ const legend=definition.legend||reportLegend(definition.quantity);
+ const save=()=>{try{if(!onSave||problems.length)return false;const next={...structuredClone(definition),updatedAt:new Date().toISOString()};onSave(next);baseline.current=JSON.stringify(next);setDefinition(next);setSavedMessage('Report definition saved with this project.');return true}catch(e){setError((e as Error).message);return false}};
+ const requestAction=(action:()=>void)=>dirty?setPendingAction(()=>action):action();
+ useDraftRegistration('study-report',dirty,{label:'Study report',apply:onSave&&!problems.length?()=>{save()}:undefined,discard:()=>{setDefinition(JSON.parse(baseline.current));setPendingAction(null)},edit:()=>document.querySelector<HTMLInputElement>('[aria-label="Report title"]')?.focus()});
+ const load=(value:ReportDefinition)=>{
+  if(!value||typeof value.id!=='string'||typeof value.title!=='string'||typeof value.notes!=='string'||!Array.isArray(value.runIds)){setError('This saved report definition is unsupported. Its original data is retained.');return;}
+  requestAction(()=>{baseline.current=JSON.stringify(value);setDefinition(structuredClone(value));setError('');setSavedMessage('')});
+ };
+ const exportHtml=()=>{try{onExport((definition.title.trim()||'I-Simpa report').replace(/[<>:"/\\|?*]/g,'-')+'.html',buildStudyReportHtml(study,definition),'text/html');setError('')}catch(e){setError((e as Error).message)}};
+ const reportBands=[...new Set(selected.flatMap(run=>capturedBands(run,definition.quantity)))].sort((a,b)=>a-b);
+ return <LifecycleModal title="Study report" onClose={()=>requestAction(onClose)} wide>{pendingAction&&<div className="report-unsaved-review" role="alert"><strong>Save report changes?</strong><span>Keep this definition with the project before continuing.</span>{onSave&&<button disabled={!!problems.length} onClick={()=>{if(save()){const next=pendingAction;setPendingAction(null);next()}}}>Save and continue</button>}<button onClick={()=>{const next=pendingAction;setPendingAction(null);next()}}>Discard changes</button><button onClick={()=>setPendingAction(null)}>Keep editing</button></div>}{removeReview&&<div className="report-unsaved-review" role="alert"><strong>Remove saved report definition?</strong><span>Captured runs and exported reports stay intact.</span><button onClick={()=>setRemoveReview(false)}>Keep definition</button><button onClick={()=>{onRemove?.(definition.id);const next=createReportDefinition(study);baseline.current=JSON.stringify(next);setDefinition(next);setRemoveReview(false)}}>Remove definition</button></div>}<div className="study-report-layout">
+  <section className="study-report-editor" aria-label="Report settings">
+   <div className="study-report-heading"><strong>Report settings</strong><ContextHelp label="Study report"><p>Select captured runs. The report uses their frozen geometry, inputs and results, rather than the editable model.</p><p>Save definition stores the title, selections, notes and legend with this project. Export HTML creates a standalone printable report with inline figures and source context.</p><p>A missing run blocks export until removed or restored. Unavailable data is labelled in the report; it is never filled with zero.</p></ContextHelp></div>
+   {!!saved.length&&<label>Saved report<select aria-label="Saved report definition" value={saved.some(s=>s.id===definition.id)?definition.id:''} onChange={event=>{const item=saved.find(s=>s.id===event.target.value);if(item)load(item)}}><option value="">Unsaved report</option>{saved.map(s=><option key={s.id} value={s.id}>{s.title||'Untitled report'}</option>)}</select></label>}
+   <label>Title<input aria-label="Report title" maxLength={160} value={definition.title} onChange={e=>update({title:e.target.value})}/></label>
+   <fieldset className="report-run-selection"><legend>Captured runs</legend>{study.runs.map(run=><label key={run.id}><input type="checkbox" aria-label={'Include '+run.name+' in report'} checked={definition.runIds.includes(run.id)} onChange={e=>update({runIds:e.target.checked?[...definition.runIds,run.id]:definition.runIds.filter(id=>id!==run.id)})}/><span>{run.name} · {run.scenario}<small>{run.time} · {run.status}</small></span></label>)}
+   {definition.runIds.filter(id=>!study.runs.some(run=>run.id===id)).map(id=><label key={id} className="report-missing-run"><input type="checkbox" aria-label={'Remove missing report run '+id} checked onChange={()=>update({runIds:definition.runIds.filter(value=>value!==id)})}/><span>Missing run<small>{id}</small></span></label>)}
+   {!study.runs.length&&<p>No captured runs. Complete a calculation first.</p>}</fieldset>
+   <div className="report-toggle-row"><label><input type="checkbox" aria-label="Report include inputs" checked={definition.includeInputs} onChange={e=>update({includeInputs:e.target.checked})}/>Inputs</label><label><input type="checkbox" aria-label="Report include results" checked={definition.includeResults} onChange={e=>update({includeResults:e.target.checked})}/>Results</label></div>
+   {definition.includeResults&&<><label>Quantity<select aria-label="Report quantity" value={definition.quantity} onChange={e=>{const quantity=e.target.value as ReportQuantity;update({quantity,legend:reportLegend(quantity)})}}>{!quantities.includes(definition.quantity)&&<option value={definition.quantity}>Unsupported quantity</option>}{quantities.map(quantity=><option value={quantity} key={quantity}>{reportQuantityLabel(quantity)}</option>)}</select></label><label>Frequency band<select aria-label="Report frequency" value={definition.band} onChange={e=>update({band:Number(e.target.value)})}>{!reportBands.includes(definition.band)&&<option value={definition.band}>Unsupported frequency</option>}{reportBands.map(band=><option value={band} key={band}>{band>=1000?band/1000+'k':band} Hz</option>)}</select></label>
+   {definition.quantity==='echogram'?<label>Point receiver<select aria-label="Report point receiver" value={definition.receiverId||''} onChange={e=>update({receiverId:e.target.value})}><option value="">Choose a point receiver…</option>{receivers.map(sample=><option value={sample.id} key={sample.id}>{sample.name}</option>)}</select></label>:<><div className="report-two-fields"><label>Legend minimum<input type="number" aria-label="Report legend minimum" value={Number.isFinite(legend.min)?legend.min:''} step="any" onChange={e=>update({legend:{...legend,min:e.target.valueAsNumber}})}/></label><label>Maximum<input type="number" aria-label="Report legend maximum" value={Number.isFinite(legend.max)?legend.max:''} step="any" onChange={e=>update({legend:{...legend,max:e.target.valueAsNumber}})}/></label></div><label className="report-values-option"><input type="checkbox" aria-label="Report include sample values" checked={!!definition.includeValues} onChange={e=>update({includeValues:e.target.checked})}/>Include sample-value tables</label></>}
+   </>}
+   <label>Notes<textarea aria-label="Report notes" rows={3} value={definition.notes} onChange={e=>update({notes:e.target.value})}/></label>
+   {!!problems.length&&<div className="report-problems" role="status">{problems.map(message=><p key={message}>{message}</p>)}</div>}
+   {!!unavailable.length&&<details className="report-unavailable"><summary>{unavailable.length} unavailable run {unavailable.length===1?'section':'sections'}</summary>{unavailable.map(({run,reason})=><p key={run.id}><strong>{run.name}:</strong> {reason}</p>)}</details>}
+   {error&&<p className="inline-error" role="alert">{error}</p>}{savedMessage&&<p className="report-save-message" role="status">{savedMessage}</p>}
+  </section>
+  <section className="study-report-preview" aria-label="Report preview"><div className="report-preview-heading"><span>Preview · captured inputs</span><span className="pill amber">{previewResultSetLabel(selected)}</span></div>{preview?<iframe ref={frame} title="Printable study report preview" srcDoc={preview} sandbox="allow-same-origin allow-modals"/>:<div className="report-empty-preview"><strong>Report needs attention</strong><p>{problems[0]||'Select captured runs to build a report.'}</p></div>}</section>
+ </div><footer><button type="button" onClick={()=>requestAction(()=>{const next=createReportDefinition(study);baseline.current=JSON.stringify(next);setDefinition(next);setError('');setSavedMessage('')})}>New report</button><span className="report-footer-spacer"/>{onRemove&&saved.some(s=>s.id===definition.id)&&<button type="button" onClick={()=>requestAction(()=>setRemoveReview(true))}>Remove saved definition…</button>}{onSave&&<button type="button" disabled={!!problems.length} onClick={save}>Save definition</button>}<button type="button" disabled={!preview} onClick={()=>{try{frame.current?.contentWindow?.focus();frame.current?.contentWindow?.print()}catch{setError('Print preview is unavailable here. Export the HTML and print it from your browser.')}}}>Print / PDF</button><button type="button" className="primary" disabled={!!problems.length} onClick={exportHtml}>Export HTML</button></footer></LifecycleModal>;
+}

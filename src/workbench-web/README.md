@@ -1,25 +1,16 @@
-# Workbench frontend integration
+# Workbench frontend
 
-Issue #3 introduces the compact shell and native window/menu bridge here under
-version control. The preserved baseline commit makes the existing behavior and
-the feature diff reviewable. The implementation and validation still run from
-the existing local `web-prototype-v2` sibling while issue #1 integrates the rest
-of the frontend, Python services and build recipes into the repository.
+This is the complete canonical React/TypeScript/Three.js frontend shared by the browser and the Intel desktop host. The sibling `web-prototype-v2` directory is no longer a build input.
 
-These are tracked source snapshots of the active frontend, not a second
-independently maintained UI. Before committing a change, verify that each
-tracked source matches its active counterpart. The integration milestone must
-remove this transitional layout and establish one buildable source tree before
-the feature PR is merged or a source-based release is tagged.
-
-The portable menu checks run after `npm ci --ignore-scripts`:
+Use Node 20.10.0 and the committed npm lockfile:
 
 ```sh
-node qa/menu-contracts.mjs
+npm ci
+npm run build
 ```
 
-They preserve the pre-change application-menu routes across workspaces, check
-context-dependent disabled states and verify the native JSON representation.
-GitHub also type-checks the native Swift bridge. These checks do not build or
-qualify the complete application. Full frontend builds, browser/native UI
-walkthroughs and physical-monitor testing remain separate recorded evidence.
+The single-file artifact is `dist/index.html`. Serve it through the Python service (`../../scripts/run_native_web.py` from this directory, using the workbench virtual environment) for actual native calculations. `npm run dev` also supports the design laboratory with clearly labelled synthetic calculations.
+
+The bundled **Example Theatre** model, EASE material assignments and saved reflection examples originated in the author's Laboratori project and are included with the owner's explicit permission (16 December 2026). Their original filenames, hashes and source labels remain in provenance. They are demonstration inputs, not an independent scientific validation dataset.
+
+`qa/` contains the retained browser and contract review scripts. Historical walkthrough scripts may require the dated review artifacts named in those scripts. Required clean-checkout checks are listed by `scripts/verify_workbench.py`; they do not depend on those external folders.

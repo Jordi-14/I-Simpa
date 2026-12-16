@@ -1,0 +1,15 @@
+/* Dock placement changes order and width together; panel ownership is unchanged. */
+.native-layout[data-details-side=left]>.native-tree-dock{order:0}
+.native-layout[data-details-side=left]>.native-properties-dock{order:1}
+.native-layout[data-details-side=left]>.native-model-centre{order:2}
+.native-results-layout[data-details-side=left]>[data-panel=run-history],.native-baseline-calculate[data-details-side=left]>[data-panel=calculation-project]{order:0}
+.native-results-layout[data-details-side=left]>[data-panel=result-details],.native-baseline-calculate[data-details-side=left]>[data-panel=calculation]{order:1}
+.native-results-layout[data-details-side=left]>.native-results-main,.native-baseline-calculate[data-details-side=left]>.calculate-sheet{order:2}
+
+.native-surface-playback .native-actions { align-items: flex-end; }
+.native-surface-playback > input[type="range"] { width: 100%; }
+
+.native-side-slot{min-height:0;overflow:hidden;background:white}.native-side-slot>.dockable-container{height:100%}.native-side-slot .dockable-content{flex:1;min-height:0;overflow:auto}.native-room-properties{padding:16px;min-height:0}.native-room-tabs{display:flex;flex-wrap:wrap;gap:3px;border-bottom:1px solid var(--line);margin:12px 0}.native-room-tabs button{padding:8px 7px;font-size:12px}.native-room-tabs button[aria-selected=true]{color:var(--blue);background:var(--blue-soft);border-bottom:2px solid var(--blue)}.native-room-table{overflow:auto}.native-room-estimate-status{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:12px 0;font-size:12px}.native-side-slot:empty{display:none}.native-room-properties .rt-plot{width:100%;height:auto}.native-room-properties .native-input-editor h2{font-size:16px}
+.native-side-slot .new-material-browser{display:flex;flex-direction:column;height:100%;max-height:100%;min-height:0}.native-side-slot .new-material-browser .material-list{max-height:230px;min-height:120px;flex:0 0 auto;border-bottom:1px solid var(--line);border-right:0}.native-side-slot .native-material-detail{padding:12px;overflow:auto;min-height:0;flex:1}.native-side-slot .material-list-item{padding:8px 10px}.native-side-slot .material-project-caption{margin-top:8px}.native-side-slot .native-properties>.native-input-editor>h2{font-size:16px}
+
+.native-tool-fields{border:0;margin:0;padding:0;min-width:0}

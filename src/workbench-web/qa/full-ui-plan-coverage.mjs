@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+const root='../../Docs/redesign/',checks=[];
+const read=async path=>JSON.parse(await fs.readFile(root+path,'utf8'));
+const pass=name=>{checks.push(name);console.log('PASS '+name)};
+const ledger=await read('tasks.yaml'),matrix=await read('reviews/full-ui-readiness.json');
+const ids=ledger.tasks.map(task=>task.id).sort();
+assert.deepEqual(matrix.tasks.map(task=>task.id).sort(),ids);assert.equal(new Set(matrix.tasks.map(task=>task.id)).size,ids.length);pass('Readiness review accounts for every actual package exactly once');
+assert.deepEqual([...new Set(matrix.areas.flatMap(area=>area.tasks))].sort(),ids);pass('Every work package has a concrete UI destination or evidence responsibility');
+assert.deepEqual([...new Set(matrix.areas.flatMap(area=>area.legacy_families))].sort(),Array.from({length:35},(_,i)=>'P'+String(i+1).padStart(2,'0')));pass('All 35 native capability families are mapped without omissions');
+assert.deepEqual([...new Set(matrix.areas.flatMap(area=>area.ease_families))].sort(),Array.from({length:32},(_,i)=>'EP-'+String(i+1).padStart(2,'0')));pass('All EP-01 through EP-32 families are mapped without omissions');
+assert.ok(matrix.tasks.every(task=>task.areas.length&&task.areas.every(id=>matrix.areas.some(area=>area.id===id&&area.tasks.includes(task.id)))));pass('Task-to-area references point to the same readiness entries');
+assert.ok(matrix.tasks.every(task=>ledger.tasks.find(t=>t.id===task.id).state===task.ledger_state_at_review));assert.equal(matrix.qualification_states_changed,false);assert.equal(ledger.tasks.find(t=>t.id==='A07').state,'pending');pass('Agent design coverage does not promote task or acceptance states');
+assert.equal(matrix.navigation,'Model | Calculate | Results; Compare is a Results mode');assert.match(matrix.assessment,/incomplete/);pass('The review retains one shell and makes incomplete design readiness explicit');
+await fs.writeFile('qa/full-ui-plan-coverage-results.json',JSON.stringify({passed:checks.length,checks,errors:[],scope:'Review coverage consistency only'},null,2)+'\n');

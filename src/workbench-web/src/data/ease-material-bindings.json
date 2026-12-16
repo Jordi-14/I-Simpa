@@ -1,0 +1,5321 @@
+{
+  "driveFolder": "https://drive.google.com/drive/u/0/folders/1U44QS72Tg_zyzUcDDbfNux7u3WClyPeL",
+  "files": [
+    {
+      "file": "ffc",
+      "sha256": "2cd02f37c9cc6c4c09aeb432a9dc463fb55cef1c34faeb0882007199e50a1e70"
+    },
+    {
+      "file": "fvt",
+      "sha256": "08800b344b122476d30d2e6cb2fd1d3b02f0b6228d16259a6d8ea6a6b72f7122"
+    }
+  ],
+  "materialFilesVerified": 11,
+  "cadFaces": 572,
+  "easeFaces": 580,
+  "bindings": {
+    "cad-5A2": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F1"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.059375082160932e-07
+    },
+    "cad-5A3": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F2"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 1.440418946366472e-07
+    },
+    "cad-5A4": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F3"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.314454132575929e-07
+    },
+    "cad-5A5": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F4"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.314454132575929e-07
+    },
+    "cad-5A6": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F5"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 1.8755686490687545e-07
+    },
+    "cad-5A7": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F6"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.7054795449537876e-08
+    },
+    "cad-5A8": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F7"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.314454132575929e-07
+    },
+    "cad-5AC": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F8"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 7.697093101134304e-08
+    },
+    "cad-5B3": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F9"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.247172505518383e-07
+    },
+    "cad-5B4": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F10"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.211785284530316e-07
+    },
+    "cad-5B5": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F11"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.8923013966327913e-07
+    },
+    "cad-5B6": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F12"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.8923013966327913e-07
+    },
+    "cad-5B7": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F13"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6616745751132265e-07
+    },
+    "cad-5BF": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F14"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.294431909693369e-07
+    },
+    "cad-5C0": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F15"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.24717250526385e-07
+    },
+    "cad-5C1": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F16"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.24717250526385e-07
+    },
+    "cad-5C2": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F17"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.2117852845167717e-07
+    },
+    "cad-5C3": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F18"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.51117715600125e-07
+    },
+    "cad-5C4": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F19"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.51117715600125e-07
+    },
+    "cad-5C5": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F20"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.873765171236941e-07
+    },
+    "cad-5C6": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F21"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.142153950353439e-07
+    },
+    "cad-5CA": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F22"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.340180803469769e-07
+    },
+    "cad-5CB": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F23"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.340180803469769e-07
+    },
+    "cad-5CC": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F24"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1950484322824733e-07
+    },
+    "cad-5CD": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F25"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.419675248422936e-07
+    },
+    "cad-5CE": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F26"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.419675248422936e-07
+    },
+    "cad-5CF": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F27"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.291815791234986e-07
+    },
+    "cad-5D0": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F28"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2883276988128425e-07
+    },
+    "cad-5D1": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F29"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.142153950353439e-07
+    },
+    "cad-5D2": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F30"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.722750681403784e-07
+    },
+    "cad-5D3": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F31"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.722750681403784e-07
+    },
+    "cad-5D4": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F32"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.942672124725732e-07
+    },
+    "cad-5D5": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F33"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.942672124725732e-07
+    },
+    "cad-5D6": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F34"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.942672124725732e-07
+    },
+    "cad-5D7": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F35"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.142263358652928e-07
+    },
+    "cad-5D8": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F36"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.438747077728631e-07
+    },
+    "cad-5D9": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F37"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.438747077728631e-07
+    },
+    "cad-5DA": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F38"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.393526918548714e-07
+    },
+    "cad-5DB": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F39"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1150892205133625e-07
+    },
+    "cad-5DC": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F40"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.85829093804478e-07
+    },
+    "cad-5DD": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F41"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.354228552282545e-07
+    },
+    "cad-5DE": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F42"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.0045004166833277e-07
+    },
+    "cad-5DF": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F43"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.942672124725732e-07
+    },
+    "cad-5E0": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F44"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.0045004166833277e-07
+    },
+    "cad-5E1": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F45"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.354228552282545e-07
+    },
+    "cad-5E2": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F46"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.734459969250017e-07
+    },
+    "cad-5E3": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F47"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.239978230122771e-07
+    },
+    "cad-5E4": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F48"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.239978230122771e-07
+    },
+    "cad-5E5": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F49"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.814697269180762e-07
+    },
+    "cad-14B4": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F50"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.889953705074564e-07
+    },
+    "cad-14BA": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F51"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.814697269194626e-07
+    },
+    "cad-14C0": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F52"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.889958194997081e-07
+    },
+    "cad-5E6": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F53"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.965522267000842e-07
+    },
+    "cad-5E7": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F54"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.409906377495563e-07
+    },
+    "cad-5E8": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F55"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.142153950353439e-07
+    },
+    "cad-5E9": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F56"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.409906377495563e-07
+    },
+    "cad-5EA": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F57"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6622649160209335e-07
+    },
+    "cad-5EB": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F58"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.291815791234986e-07
+    },
+    "cad-5EC": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F59"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.419675248422936e-07
+    },
+    "cad-5ED": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F60"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.484731033935387e-07
+    },
+    "cad-5EE": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F61"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.484731033935387e-07
+    },
+    "cad-5EF": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F62"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.340180803469769e-07
+    },
+    "cad-5F0": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F63"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.340180803469769e-07
+    },
+    "cad-5F1": {
+      "front": "ease-dif-blk1",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F64"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.889958194997081e-07
+    },
+    "cad-5F3": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F65"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.409906377495563e-07
+    },
+    "cad-5F8": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F66"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 1.4404133598909904e-07
+    },
+    "cad-5F9": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F67"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.3144478275865813e-07
+    },
+    "cad-5FA": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F68"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.3144478275865813e-07
+    },
+    "cad-5FB": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F69"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 1.875575719499846e-07
+    },
+    "cad-5FC": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F70"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.7054795449555035e-08
+    },
+    "cad-608": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F71"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.2471772294501836e-07
+    },
+    "cad-609": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F72"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.2117856565812867e-07
+    },
+    "cad-60A": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F73"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.89229634479246e-07
+    },
+    "cad-60B": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F74"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.89229634479246e-07
+    },
+    "cad-60C": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F75"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.968005133470547e-07
+    },
+    "cad-60D": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F76"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.968005133470547e-07
+    },
+    "cad-616": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F77"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.2944305099492614e-07
+    },
+    "cad-617": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F78"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.247177229195651e-07
+    },
+    "cad-618": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F79"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.247177229195651e-07
+    },
+    "cad-619": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F80"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.2117856565677426e-07
+    },
+    "cad-61A": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F81"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.5111803231075626e-07
+    },
+    "cad-61B": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F82"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.5111803231075626e-07
+    },
+    "cad-61C": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F83"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.8737722569265914e-07
+    },
+    "cad-61D": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F84"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.789212306901143e-07
+    },
+    "cad-61E": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F85"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.068146619560198e-07
+    },
+    "cad-61F": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F86"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.068146619560198e-07
+    },
+    "cad-620": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F87"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.496828130056556e-07
+    },
+    "cad-621": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F88"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.2726860388896013e-07
+    },
+    "cad-622": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F89"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.456495873376039e-07
+    },
+    "cad-623": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F90"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1150877676489523e-07
+    },
+    "cad-624": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F91"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.393523854211406e-07
+    },
+    "cad-625": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F92"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.438747865956632e-07
+    },
+    "cad-626": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F93"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.438747865956632e-07
+    },
+    "cad-627": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F94"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.142261838011214e-07
+    },
+    "cad-628": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F95"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.942380828303484e-07
+    },
+    "cad-629": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F96"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.233944672856598e-07
+    },
+    "cad-62A": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F97"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.233944672856598e-07
+    },
+    "cad-62B": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F98"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.340181557089904e-07
+    },
+    "cad-62C": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F99"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.340181557089904e-07
+    },
+    "cad-62D": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F100"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1950489726806003e-07
+    },
+    "cad-62E": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F101"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.419673451312814e-07
+    },
+    "cad-62F": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F102"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.419673451312814e-07
+    },
+    "cad-630": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F103"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.291814242986436e-07
+    },
+    "cad-631": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F104"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2883283205505943e-07
+    },
+    "cad-632": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F105"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.142148683987553e-07
+    },
+    "cad-633": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F106"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.722744953304896e-07
+    },
+    "cad-634": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F107"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.722744953304896e-07
+    },
+    "cad-635": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F108"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.942667031042156e-07
+    },
+    "cad-636": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F109"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.942667031042156e-07
+    },
+    "cad-637": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F110"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.942667031042156e-07
+    },
+    "cad-638": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F111"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.142261838011214e-07
+    },
+    "cad-639": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F112"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.438747865956632e-07
+    },
+    "cad-63A": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F113"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.438747865956632e-07
+    },
+    "cad-63B": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F114"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.393523854211406e-07
+    },
+    "cad-63C": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F115"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1150877676489523e-07
+    },
+    "cad-63D": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F116"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.85829296561561e-07
+    },
+    "cad-63E": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F117"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.354230484658386e-07
+    },
+    "cad-63F": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F118"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.004502458821594e-07
+    },
+    "cad-640": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F119"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.942667031042156e-07
+    },
+    "cad-641": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F120"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.004502458821594e-07
+    },
+    "cad-642": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F121"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.354230484658386e-07
+    },
+    "cad-643": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F122"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.177247405259595e-07
+    },
+    "cad-644": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F123"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.734452996948605e-07
+    },
+    "cad-645": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F124"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.239982849317628e-07
+    },
+    "cad-646": {
+      "front": "concrete",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F125"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.239982849317628e-07
+    },
+    "cad-647": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F126"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.142148683987553e-07
+    },
+    "cad-648": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F127"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.965527384607253e-07
+    },
+    "cad-649": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F128"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.409902631860032e-07
+    },
+    "cad-64A": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F129"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.142148683987553e-07
+    },
+    "cad-64B": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F130"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.409902631860032e-07
+    },
+    "cad-64C": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F131"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.662263910756833e-07
+    },
+    "cad-64D": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F132"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.291814242986436e-07
+    },
+    "cad-64E": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F133"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.419673451312814e-07
+    },
+    "cad-64F": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F134"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.484729522052121e-07
+    },
+    "cad-650": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F135"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.484729522052121e-07
+    },
+    "cad-651": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F136"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.340181557089904e-07
+    },
+    "cad-652": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F137"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.340181557089904e-07
+    },
+    "cad-653": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F138"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.909096747559285e-07
+    },
+    "cad-654": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F139"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.103216051206119e-07
+    },
+    "cad-655": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F140"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.484729522052121e-07
+    },
+    "cad-656": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F141"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.484729522052121e-07
+    },
+    "cad-657": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F142"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.249469718946366e-07
+    },
+    "cad-658": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F143"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.8358097448967015e-07
+    },
+    "cad-659": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F144"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.662263910756833e-07
+    },
+    "cad-65A": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F145"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.662263910756833e-07
+    },
+    "cad-65B": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F146"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.657425989530972e-07
+    },
+    "cad-65D": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F147"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.896684697586993e-07
+    },
+    "cad-65E": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F148"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.873587461107562e-07
+    },
+    "cad-660": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F149"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.420431294356484e-07
+    },
+    "cad-661": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F150"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.420431294356484e-07
+    },
+    "cad-662": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F151"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.420431294356484e-07
+    },
+    "cad-664": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F152"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.462421116145764e-07
+    },
+    "cad-665": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F153"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.177247405259595e-07
+    },
+    "cad-666": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F154"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2795913773672085e-07
+    },
+    "cad-667": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F155"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2795913773672085e-07
+    },
+    "cad-668": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F156"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1698099121721515e-07
+    },
+    "cad-669": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F157"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1287080265981237e-07
+    },
+    "cad-66A": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F158"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1287080265981237e-07
+    },
+    "cad-673": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F159"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.834444664067917e-07
+    },
+    "cad-675": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F160"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.516484696602715e-07
+    },
+    "cad-676": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F161"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.516484696602715e-07
+    },
+    "cad-677": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F162"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.776925876000689e-07
+    },
+    "cad-678": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F163"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.9210120681621323e-07
+    },
+    "cad-679": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F164"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.9210120681621323e-07
+    },
+    "cad-67A": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F165"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.958445519704453e-07
+    },
+    "cad-67B": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F166"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.8068767020193e-07
+    },
+    "cad-67C": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F167"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.8068767020193e-07
+    },
+    "cad-67D": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F168"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.554013866020411e-07
+    },
+    "cad-67E": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F169"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.062090469984668e-07
+    },
+    "cad-67F": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F170"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.67834969571978e-07
+    },
+    "cad-680": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F171"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.67834969571978e-07
+    },
+    "cad-681": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F172"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.693927084764882e-07
+    },
+    "cad-682": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F173"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.872662202368377e-07
+    },
+    "cad-683": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F174"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.36227990521579e-07
+    },
+    "cad-684": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F175"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.36227990521579e-07
+    },
+    "cad-686": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F176"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.409902631860032e-07
+    },
+    "cad-68B": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F177"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.8146972869441366e-07
+    },
+    "cad-68C": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F178"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 1.4053966216560717e-07
+    },
+    "cad-6A7": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F179"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.211785284530316e-07
+    },
+    "cad-6A8": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F180"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 1.8752595313727683e-07
+    },
+    "cad-6A9": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F181"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 1.7867824893641963e-07
+    },
+    "cad-6AA": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F182"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 1.849005074539176e-07
+    },
+    "cad-6AB": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F183"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.8737651712520787e-07
+    },
+    "cad-6AC": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F184"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.511177156010893e-07
+    },
+    "cad-6AD": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F185"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.511177156010893e-07
+    },
+    "cad-6AE": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F186"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.211785284530316e-07
+    },
+    "cad-6AF": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F187"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.218230541923879e-07
+    },
+    "cad-6B0": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F188"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.247172505518383e-07
+    },
+    "cad-6B1": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F189"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.247172505518383e-07
+    },
+    "cad-6B2": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F190"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6616878545319104e-07
+    },
+    "cad-6B3": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F191"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6616878545319104e-07
+    },
+    "cad-6B4": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F192"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.068143577948699e-07
+    },
+    "cad-6B5": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F193"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.068143577948699e-07
+    },
+    "cad-6B6": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F194"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.8451909590455645e-07
+    },
+    "cad-6B7": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F195"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.272684860827178e-07
+    },
+    "cad-6B8": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F196"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.272684860827178e-07
+    },
+    "cad-6B9": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F197"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.294431909693369e-07
+    },
+    "cad-6BA": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F198"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.4838272461493013e-07
+    },
+    "cad-6BB": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F199"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.4838272461493013e-07
+    },
+    "cad-6BC": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F200"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.2117856565812867e-07
+    },
+    "cad-6BD": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F201"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 1.8752524710465124e-07
+    },
+    "cad-6BE": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F202"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 1.7867770264991836e-07
+    },
+    "cad-6BF": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F203"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 1.8490118600945337e-07
+    },
+    "cad-6C0": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F204"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.8737722569417284e-07
+    },
+    "cad-6C1": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F205"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.511180315219174e-07
+    },
+    "cad-6C2": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F206"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.511180315219174e-07
+    },
+    "cad-6C3": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F207"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.2117856565812867e-07
+    },
+    "cad-6C4": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F208"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.443826559202493e-08
+    },
+    "cad-6C5": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F209"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.255975860413266e-07
+    },
+    "cad-6C6": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F210"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.2182330267863512e-07
+    },
+    "cad-6C7": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F211"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.24717722358922e-07
+    },
+    "cad-6C8": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F212"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.24717722358922e-07
+    },
+    "cad-6C9": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F213"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.661693345847172e-07
+    },
+    "cad-6CA": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F214"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.661693345847172e-07
+    },
+    "cad-6CB": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F215"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.068146619560198e-07
+    },
+    "cad-6CC": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F216"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.068146619560198e-07
+    },
+    "cad-6CD": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F217"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.8451869060423653e-07
+    },
+    "cad-6CE": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F218"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.2726860388896013e-07
+    },
+    "cad-6CF": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F219"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.2726860388896013e-07
+    },
+    "cad-6D0": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F220"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.2944303588709381e-07
+    },
+    "cad-6D1": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F221"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.483824474888852e-07
+    },
+    "cad-6D2": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F222"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.483824474888852e-07
+    },
+    "cad-6D4": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F223"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.661684255522804e-07
+    },
+    "cad-6D6": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F224"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.776925876000689e-07
+    },
+    "cad-6DA": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F225"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.965704616404668e-07
+    },
+    "cad-6DB": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F226"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.965704616404668e-07
+    },
+    "cad-6DC": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F227"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.965704616404668e-07
+    },
+    "cad-6DD": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F228"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.5146332647967115e-07
+    },
+    "cad-6DE": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F229"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.062090469984668e-07
+    },
+    "cad-6DF": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F230"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6229411061216773e-07
+    },
+    "cad-6E0": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F231"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.868788868666614e-07
+    },
+    "cad-6E1": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F232"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.868788868666614e-07
+    },
+    "cad-6E2": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F233"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.254732306064213e-07
+    },
+    "cad-6E3": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F234"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.7000691274718235e-07
+    },
+    "cad-6E4": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F235"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.8254549583430836e-07
+    },
+    "cad-6E5": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F236"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.551596722519796e-07
+    },
+    "cad-6E6": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F237"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.1648947560431475e-07
+    },
+    "cad-6E7": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F238"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6204245883935374e-07
+    },
+    "cad-6E8": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F239"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6204245883935374e-07
+    },
+    "cad-6E9": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F240"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6390956804511445e-07
+    },
+    "cad-6EA": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F241"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6390956804511445e-07
+    },
+    "cad-6EB": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F242"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.538206514538273e-07
+    },
+    "cad-6EC": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F243"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.426988029341065e-07
+    },
+    "cad-6ED": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F244"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.339524555093381e-07
+    },
+    "cad-6EE": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F245"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.906591815518254e-07
+    },
+    "cad-6EF": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F246"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.426988029341065e-07
+    },
+    "cad-6F0": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F247"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.359259066034504e-07
+    },
+    "cad-6F2": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F248"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.5146332647967115e-07
+    },
+    "cad-6F5": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F249"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.352757393231256e-07
+    },
+    "cad-6F7": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F250"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.7079286664788636e-07
+    },
+    "cad-6F9": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F251"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.19898906795412e-07
+    },
+    "cad-6FB": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F252"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.1648947560431475e-07
+    },
+    "cad-6FD": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F253"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6204245883935374e-07
+    },
+    "cad-6FF": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F254"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.2535108250327743e-07
+    },
+    "cad-701": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F255"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.160875690935546e-07
+    },
+    "cad-703": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F256"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.562192547938579e-07
+    },
+    "cad-705": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F257"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.217558144617195e-07
+    },
+    "cad-706": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F258"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6662696819462795e-07
+    },
+    "cad-709": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F259"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.217665605727302e-07
+    },
+    "cad-70A": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F260"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.396383846159459e-07
+    },
+    "cad-70D": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F261"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.525560705580336e-07
+    },
+    "cad-70E": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F262"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.732830145946431e-07
+    },
+    "cad-70F": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F263"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.819774103450927e-07
+    },
+    "cad-710": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F264"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.878832559110122e-07
+    },
+    "cad-711": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F265"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.332619065878621e-07
+    },
+    "cad-712": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F266"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.102408567981003e-07
+    },
+    "cad-713": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F267"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.840436463563203e-07
+    },
+    "cad-714": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F268"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.757370720657919e-07
+    },
+    "cad-715": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F269"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.642564059067628e-07
+    },
+    "cad-721": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F270"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.183427196373935e-07
+    },
+    "cad-722": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F271"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.396383846159459e-07
+    },
+    "cad-723": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F272"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1479729563988656e-07
+    },
+    "cad-724": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F273"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.189334776552193e-07
+    },
+    "cad-725": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F274"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.827438755068353e-07
+    },
+    "cad-726": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F275"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.914410277221392e-07
+    },
+    "cad-727": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F276"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.238912140289119e-07
+    },
+    "cad-728": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F277"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.332619065878621e-07
+    },
+    "cad-729": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F278"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.280568301652744e-07
+    },
+    "cad-72A": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F279"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2794029218653085e-07
+    },
+    "cad-72B": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F280"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.795049759459434e-07
+    },
+    "cad-72C": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F281"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.682137605076476e-07
+    },
+    "cad-72D": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F282"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.9401875050058837e-07
+    },
+    "cad-72E": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F283"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.757370720657919e-07
+    },
+    "cad-72F": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F284"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2794029218653085e-07
+    },
+    "cad-730": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F285"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.936647113261053e-07
+    },
+    "cad-731": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F286"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.332619065878621e-07
+    },
+    "cad-732": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F287"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.238912140289119e-07
+    },
+    "cad-733": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F288"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.351629717289313e-07
+    },
+    "cad-734": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F289"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.827438755068353e-07
+    },
+    "cad-735": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F290"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.732830145946431e-07
+    },
+    "cad-736": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F291"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.582891735543284e-07
+    },
+    "cad-737": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F292"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.396383846159459e-07
+    },
+    "cad-738": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F293"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.12934834794022e-07
+    },
+    "cad-739": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F294"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.693927084764882e-07
+    },
+    "cad-14CF": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F295"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.693927084764882e-07
+    },
+    "cad-14D0": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F296"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.693927084764882e-07
+    },
+    "cad-14D1": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F297"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.352757393231256e-07
+    },
+    "cad-14D2": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F298",
+        "F299"
+      ],
+      "method": "triangle-union",
+      "matchingTolerance_m": 0.0001
+    },
+    "cad-14D3": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F300",
+        "F301"
+      ],
+      "method": "triangle-union",
+      "matchingTolerance_m": 0.0001
+    },
+    "cad-14D4": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F302",
+        "F303"
+      ],
+      "method": "triangle-union",
+      "matchingTolerance_m": 0.0001
+    },
+    "cad-14D5": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F304",
+        "F305"
+      ],
+      "method": "triangle-union",
+      "matchingTolerance_m": 0.0001
+    },
+    "cad-14D6": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F306"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.217558042265786e-07
+    },
+    "cad-14D7": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F307"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.217558042265786e-07
+    },
+    "cad-14D8": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F308",
+        "F309"
+      ],
+      "method": "triangle-union",
+      "matchingTolerance_m": 0.0001
+    },
+    "cad-14D9": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F310"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.160875690935546e-07
+    },
+    "cad-14DA": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F311"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.562192448251785e-07
+    },
+    "cad-746": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F312"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.531180137726018e-07
+    },
+    "cad-14DB": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F313"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.531180137726018e-07
+    },
+    "cad-14DC": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F314"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.062090469984668e-07
+    },
+    "cad-14DD": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F315"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.868788868666614e-07
+    },
+    "cad-14DE": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F316"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.531180137726018e-07
+    },
+    "cad-14DF": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F317"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.639095678500165e-07
+    },
+    "cad-14E0": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F318"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.426988029341065e-07
+    },
+    "cad-14E1": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F319",
+        "F320"
+      ],
+      "method": "triangle-union",
+      "matchingTolerance_m": 0.0001
+    },
+    "cad-14E2": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F321"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.35925906827874e-07
+    },
+    "cad-14E3": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F322"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.906591815518254e-07
+    },
+    "cad-14E4": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F323"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.0520998353653624e-07
+    },
+    "cad-14E5": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F324"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.531180137726018e-07
+    },
+    "cad-14E6": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F325"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.868788868666614e-07
+    },
+    "cad-753": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F326"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.183427198829338e-07
+    },
+    "cad-14E7": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F327"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.036222335429122e-07
+    },
+    "cad-14E8": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F328"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.036222335429122e-07
+    },
+    "cad-14E9": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F329"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.560229096615321e-07
+    },
+    "cad-14EA": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F330"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6616519700270113e-07
+    },
+    "cad-14EB": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F331"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.653714276147281e-07
+    },
+    "cad-14EC": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F332"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.615559774523441e-07
+    },
+    "cad-14ED": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F333"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.632173467025307e-07
+    },
+    "cad-14EE": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F334"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.280568301652744e-07
+    },
+    "cad-14EF": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F335"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1692451861263594e-07
+    },
+    "cad-14F0": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F336"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.927905186629176e-07
+    },
+    "cad-14F1": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F337"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.682137605076476e-07
+    },
+    "cad-14F2": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F338",
+        "F339"
+      ],
+      "method": "triangle-union",
+      "matchingTolerance_m": 0.0001
+    },
+    "cad-761": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F340"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.7777337803226047e-07
+    },
+    "cad-762": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F341"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.2730233122459694e-07
+    },
+    "cad-76A": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F342"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.789212306901143e-07
+    },
+    "cad-76B": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F343"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.255975860413266e-07
+    },
+    "cad-76C": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F344"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.633261452007884e-07
+    },
+    "cad-76D": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F345"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.298157250505705e-07
+    },
+    "cad-76F": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F346"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.9199964871381156e-07
+    },
+    "cad-770": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F347"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 7.911449515719863e-07
+    },
+    "cad-771": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F348"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.789212306901143e-07
+    },
+    "cad-772": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F349"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.789212306901143e-07
+    },
+    "cad-773": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F350"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.931678749078307e-07
+    },
+    "cad-774": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F351"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.931678749078307e-07
+    },
+    "cad-775": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F352"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.255975860413266e-07
+    },
+    "cad-776": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F353"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.421577582012201e-07
+    },
+    "cad-777": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F354"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.456495873376039e-07
+    },
+    "cad-778": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F355"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.446087870458774e-07
+    },
+    "cad-779": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F356"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.86980821656902e-07
+    },
+    "cad-77A": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F357"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.86980821656902e-07
+    },
+    "cad-77B": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F358"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.9679979793379635e-07
+    },
+    "cad-77C": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F359"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.9679979793379635e-07
+    },
+    "cad-77D": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F360"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.789210937966709e-07
+    },
+    "cad-77E": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F361"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.068143577948699e-07
+    },
+    "cad-77F": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F362"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.068143577948699e-07
+    },
+    "cad-780": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F363"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.272684860827178e-07
+    },
+    "cad-781": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F364"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.456495873376039e-07
+    },
+    "cad-782": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F365"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1150892205133625e-07
+    },
+    "cad-783": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F366"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.393526918548714e-07
+    },
+    "cad-784": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F367"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.438747077728631e-07
+    },
+    "cad-785": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F368"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.438747077728631e-07
+    },
+    "cad-786": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F369"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.142263358652928e-07
+    },
+    "cad-787": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F370"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.9423777154873286e-07
+    },
+    "cad-788": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F371"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2339507447474594e-07
+    },
+    "cad-789": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F372"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2339507447474594e-07
+    },
+    "cad-78B": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F373"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.443795670578111e-08
+    },
+    "cad-78C": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F374"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2559730814122297e-07
+    },
+    "cad-78D": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F375"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.789210937966709e-07
+    },
+    "cad-78E": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F376"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2559730814122297e-07
+    },
+    "cad-78F": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F377"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.6332685277561364e-07
+    },
+    "cad-790": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F378"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.9199898486595554e-07
+    },
+    "cad-791": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F379"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 7.911451080725479e-07
+    },
+    "cad-792": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F380"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.789210937966709e-07
+    },
+    "cad-793": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F381"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.789210937966709e-07
+    },
+    "cad-794": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F382"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.931672130324801e-07
+    },
+    "cad-795": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F383"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.931672130324801e-07
+    },
+    "cad-796": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F384"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2559730814122297e-07
+    },
+    "cad-797": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F385"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.421573038089407e-07
+    },
+    "cad-798": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F386"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.456495873376039e-07
+    },
+    "cad-799": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F387"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.446087870458774e-07
+    },
+    "cad-79A": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F388"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.869811610455302e-07
+    },
+    "cad-79B": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F389"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.869811610455302e-07
+    },
+    "cad-79D": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F390"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6235079053226514e-07
+    },
+    "cad-7A7": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F391"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.177252457022228e-07
+    },
+    "cad-7A8": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F392"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.9090951214911923e-07
+    },
+    "cad-7A9": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F393"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.103217449488492e-07
+    },
+    "cad-7AA": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F394"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.484731033935387e-07
+    },
+    "cad-7AB": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F395"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.484731033935387e-07
+    },
+    "cad-7AC": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F396"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.2494735310450765e-07
+    },
+    "cad-7AD": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F397"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.835810970196952e-07
+    },
+    "cad-7AE": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F398"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6622649160209335e-07
+    },
+    "cad-7AF": {
+      "front": "ease-perfpanel4",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F399"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6622649160209335e-07
+    },
+    "cad-7B2": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F400"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.8966845136977336e-07
+    },
+    "cad-7B3": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F401"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.8735829871776e-07
+    },
+    "cad-7B5": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F402"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.42042680498579e-07
+    },
+    "cad-7B6": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F403"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.42042680498579e-07
+    },
+    "cad-7B9": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F404"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.4624191263784604e-07
+    },
+    "cad-7BA": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F405"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.177252457022228e-07
+    },
+    "cad-7BB": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F406"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2795894664961166e-07
+    },
+    "cad-7BC": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F407"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2795894664961166e-07
+    },
+    "cad-7BD": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F408"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.169807583591484e-07
+    },
+    "cad-7BE": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F409"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1287061318257257e-07
+    },
+    "cad-7BF": {
+      "front": "ease-omniffusor",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F410"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1287061318257257e-07
+    },
+    "cad-7C8": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F411"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.516483288292049e-07
+    },
+    "cad-7C9": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F412"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.516483288292049e-07
+    },
+    "cad-7CA": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F413"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.776925564521374e-07
+    },
+    "cad-7CB": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F414"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.921012175448071e-07
+    },
+    "cad-7CC": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F415"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.921012175448071e-07
+    },
+    "cad-7CD": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F416"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.958448183611514e-07
+    },
+    "cad-7CE": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F417"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.806871151448986e-07
+    },
+    "cad-7CF": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F418"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.806871151448986e-07
+    },
+    "cad-7D0": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F419"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.554012599615561e-07
+    },
+    "cad-7D1": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F420"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.062092921968164e-07
+    },
+    "cad-7D2": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F421"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.678348672142172e-07
+    },
+    "cad-7D3": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F422"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.678348672142172e-07
+    },
+    "cad-7D4": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F423"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.693927198646247e-07
+    },
+    "cad-7D5": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F424"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.872663588358437e-07
+    },
+    "cad-7D6": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F425"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.362278696732635e-07
+    },
+    "cad-7D7": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F426"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.362278696732635e-07
+    },
+    "cad-7DF": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F427"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.661690361669088e-07
+    },
+    "cad-7E1": {
+      "front": "plaster",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F428"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.776925564521374e-07
+    },
+    "cad-7E5": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F429"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.9657023730356054e-07
+    },
+    "cad-7E6": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F430"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.9657023730356054e-07
+    },
+    "cad-7E7": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F431"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.9657023730356054e-07
+    },
+    "cad-7E8": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F432"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.5146328342415037e-07
+    },
+    "cad-7E9": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F433"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.062092921968164e-07
+    },
+    "cad-7EA": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F434"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.622939115573839e-07
+    },
+    "cad-7EB": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F435"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.86878697158711e-07
+    },
+    "cad-7EC": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F436"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.86878697158711e-07
+    },
+    "cad-7ED": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F437"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2547291151599493e-07
+    },
+    "cad-7EE": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F438"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.700070286994217e-07
+    },
+    "cad-7EF": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F439"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.825452386552634e-07
+    },
+    "cad-7F0": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F440"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.551591460224974e-07
+    },
+    "cad-7F1": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F441"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.1648951493654134e-07
+    },
+    "cad-7F2": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F442"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6204264595759704e-07
+    },
+    "cad-7F3": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F443"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6204264595759704e-07
+    },
+    "cad-7F4": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F444"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6390951523916496e-07
+    },
+    "cad-7F5": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F445"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6390951523916496e-07
+    },
+    "cad-7F6": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F446"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.53820844562031e-07
+    },
+    "cad-7F7": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F447"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.426987250644754e-07
+    },
+    "cad-7F8": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F448"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.339525468180999e-07
+    },
+    "cad-7F9": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F449"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.906593643599844e-07
+    },
+    "cad-7FA": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F450"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.426987250644754e-07
+    },
+    "cad-7FB": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F451"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.359259976074653e-07
+    },
+    "cad-7FD": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F452"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.5146328342415037e-07
+    },
+    "cad-800": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F453"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.352753680959438e-07
+    },
+    "cad-802": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F454"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.7079298240655206e-07
+    },
+    "cad-804": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F455"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.198986796462347e-07
+    },
+    "cad-806": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F456"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.1648951493654134e-07
+    },
+    "cad-808": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F457"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6204264595759704e-07
+    },
+    "cad-80A": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F458"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.253507426945559e-07
+    },
+    "cad-80C": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F459"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.16087771117491e-07
+    },
+    "cad-80E": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F460"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.562192208523269e-07
+    },
+    "cad-810": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F461"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.217556231408463e-07
+    },
+    "cad-811": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F462"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.217661070079222e-07
+    },
+    "cad-812": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F463"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.396379437239798e-07
+    },
+    "cad-815": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F464"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.52556550810291e-07
+    },
+    "cad-816": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F465"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.732834774834811e-07
+    },
+    "cad-817": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F466"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.819780870239172e-07
+    },
+    "cad-818": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F467"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.878828824168674e-07
+    },
+    "cad-819": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F468"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.332623733059693e-07
+    },
+    "cad-81A": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F469"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.102413455759425e-07
+    },
+    "cad-81B": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F470"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.840442272365267e-07
+    },
+    "cad-81C": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F471"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.7573709066989006e-07
+    },
+    "cad-81D": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F472"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6425644255843555e-07
+    },
+    "cad-829": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F473"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1834332436429263e-07
+    },
+    "cad-82A": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F474"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.396379437239798e-07
+    },
+    "cad-82B": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F475"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1479765630776424e-07
+    },
+    "cad-82C": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F476"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.1893406903530206e-07
+    },
+    "cad-82D": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F477"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.827445511112805e-07
+    },
+    "cad-82E": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F478"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.9144139989944984e-07
+    },
+    "cad-82F": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F479"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.238908652294408e-07
+    },
+    "cad-830": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F480"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.332623733059693e-07
+    },
+    "cad-831": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F481"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.280570097831787e-07
+    },
+    "cad-832": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F482"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2793969312436196e-07
+    },
+    "cad-833": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F483"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.795054169833609e-07
+    },
+    "cad-834": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F484"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6821379670711204e-07
+    },
+    "cad-835": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F485"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.940185438754244e-07
+    },
+    "cad-836": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F486"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.7573709066989006e-07
+    },
+    "cad-837": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F487"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.2793969312436196e-07
+    },
+    "cad-838": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F488"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.936652808855112e-07
+    },
+    "cad-839": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F489"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.332623733059693e-07
+    },
+    "cad-83A": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F490"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.238908652294408e-07
+    },
+    "cad-83B": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F491"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.3516297112083604e-07
+    },
+    "cad-83C": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F492"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.827445511112805e-07
+    },
+    "cad-83D": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F493"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.732834774834811e-07
+    },
+    "cad-83E": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F494"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.5828855617630044e-07
+    },
+    "cad-83F": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F495"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.396379437239798e-07
+    },
+    "cad-840": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F496"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.129347468184446e-07
+    },
+    "cad-841": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F497"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.693927198646247e-07
+    },
+    "cad-14F3": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F498"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.693927198646247e-07
+    },
+    "cad-14F4": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F499"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.693927198646247e-07
+    },
+    "cad-14F5": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F500"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.352753680959438e-07
+    },
+    "cad-14F6": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F501"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.7079298240655206e-07
+    },
+    "cad-14F7": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F502"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.700070286994217e-07
+    },
+    "cad-14F8": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F503"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.693927198646247e-07
+    },
+    "cad-14F9": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F504"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.693927198646247e-07
+    },
+    "cad-14FA": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F505"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.217556204447852e-07
+    },
+    "cad-14FB": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F506"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.217556229161746e-07
+    },
+    "cad-14FC": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F507"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.693927198646247e-07
+    },
+    "cad-14FD": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F508"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.160877713681416e-07
+    },
+    "cad-14FE": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F509"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.562192108836471e-07
+    },
+    "cad-84E": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F510"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.531179803746286e-07
+    },
+    "cad-14FF": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F511"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.531179803746286e-07
+    },
+    "cad-1500": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F512"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.062092921968164e-07
+    },
+    "cad-1501": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F513"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.86878697158711e-07
+    },
+    "cad-1502": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F514"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.531179803746286e-07
+    },
+    "cad-1503": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F515"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6390951523916496e-07
+    },
+    "cad-1504": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F516"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.426987250644754e-07
+    },
+    "cad-1505": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F517"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.359259976074653e-07
+    },
+    "cad-1506": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F518"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.359259976074653e-07
+    },
+    "cad-1507": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F519"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.906593643599844e-07
+    },
+    "cad-1508": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F520"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.052103965227288e-07
+    },
+    "cad-1509": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F521",
+        "F522"
+      ],
+      "method": "triangle-union",
+      "matchingTolerance_m": 0.0001
+    },
+    "cad-150A": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F523"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.86878697158711e-07
+    },
+    "cad-85B": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F524"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.1834332460983255e-07
+    },
+    "cad-150B": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F525"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.036226171058585e-07
+    },
+    "cad-150C": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F526"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.036226171058585e-07
+    },
+    "cad-150D": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F527"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.5602350557665234e-07
+    },
+    "cad-150E": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F528"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6616554759272797e-07
+    },
+    "cad-150F": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F529"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6537177880274486e-07
+    },
+    "cad-1510": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F530"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.6155638039259724e-07
+    },
+    "cad-1511": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F531"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.6321764189067136e-07
+    },
+    "cad-1512": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F532"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.280570097831787e-07
+    },
+    "cad-1513": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F533"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.169247030265201e-07
+    },
+    "cad-1514": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F534"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.927906554248205e-07
+    },
+    "cad-1515": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F535"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6821379670711204e-07
+    },
+    "cad-1516": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F536"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6821379670711204e-07
+    },
+    "cad-869": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F537"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.777739581510837e-07
+    },
+    "cad-86A": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F538"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.2730174618342097e-07
+    },
+    "cad-873": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F539"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6235021346158816e-07
+    },
+    "cad-87D": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F540"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.773686023775062e-07
+    },
+    "cad-87E": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F541"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.773686023775062e-07
+    },
+    "cad-87F": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F542"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.773684650388204e-07
+    },
+    "cad-880": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F543"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.773684650388204e-07
+    },
+    "cad-881": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F544"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.496828132010803e-07
+    },
+    "cad-882": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F545"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.496828132010803e-07
+    },
+    "cad-884": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F546"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.496828132010803e-07
+    },
+    "cad-885": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F547"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.496828132010803e-07
+    },
+    "cad-886": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F548"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.496827972742676e-07
+    },
+    "cad-887": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F549"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.298155768207636e-07
+    },
+    "cad-889": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F550"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.496827973719763e-07
+    },
+    "cad-88A": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F551"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.496827973719763e-07
+    },
+    "cad-88B": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F552"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.880329181251566e-07
+    },
+    "cad-88C": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F553"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.67834969571978e-07
+    },
+    "cad-88D": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F554"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.678349708514533e-07
+    },
+    "cad-88E": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F555"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.399665004048367e-07
+    },
+    "cad-88F": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F556"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.872662221190415e-07
+    },
+    "cad-890": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F557"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.36227990521579e-07
+    },
+    "cad-891": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F558"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 2.88032460909656e-07
+    },
+    "cad-892": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F559"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.678348672142172e-07
+    },
+    "cad-893": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F560"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 9.678348672142172e-07
+    },
+    "cad-894": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F561"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.3996584734572445e-07
+    },
+    "cad-895": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F562"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.872663588358437e-07
+    },
+    "cad-896": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F563"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.362278696732635e-07
+    },
+    "cad-897": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F564"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.834442343904242e-07
+    },
+    "cad-899": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F565"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 4.6662650092438087e-07
+    },
+    "cad-89C": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F566"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.49682797391518e-07
+    },
+    "cad-89D": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F567"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 8.49682797391518e-07
+    },
+    "cad-89F": {
+      "front": "ease-opening",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F568"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.142153950353439e-07
+    },
+    "cad-8A5": {
+      "front": "wood",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F569"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 3.7054795449537876e-08
+    },
+    "cad-8A8": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F570"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.629073533935627e-07
+    },
+    "cad-1517": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F571"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.36227990521579e-07
+    },
+    "cad-8AA": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F572"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 5.629072062107659e-07
+    },
+    "cad-1518": {
+      "front": "carpet",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F573"
+      ],
+      "method": "vertex-set",
+      "maxVertexError_m": 6.362278696732635e-07
+    },
+    "cad-1523": {
+      "front": "ease-reflector",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F577"
+      ],
+      "method": "unique-near-panel",
+      "maxVertexError_m": 0.006714371912180337
+    },
+    "cad-1524": {
+      "front": "ease-reflector",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F574"
+      ],
+      "method": "unique-near-panel",
+      "maxVertexError_m": 0.00526076326910441
+    },
+    "cad-1525": {
+      "front": "ease-reflector",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F575"
+      ],
+      "method": "unique-near-panel",
+      "maxVertexError_m": 0.005260763268239996
+    },
+    "cad-1526": {
+      "front": "ease-reflector",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F576"
+      ],
+      "method": "unique-near-panel",
+      "maxVertexError_m": 0.00526076326910441
+    },
+    "cad-1527": {
+      "front": "ease-reflector",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F578"
+      ],
+      "method": "unique-near-panel",
+      "maxVertexError_m": 0.006714371912180337
+    },
+    "cad-1629": {
+      "front": "panel",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F579"
+      ],
+      "method": "unique-near-panel",
+      "maxVertexError_m": 0.00661608616219418
+    },
+    "cad-162A": {
+      "front": "panel",
+      "rear": "ease-wdpanel-18",
+      "easeFaces": [
+        "F580"
+      ],
+      "method": "unique-near-panel",
+      "maxVertexError_m": 0.00661608616219418
+    }
+  },
+  "panelGeometryDifferences": [
+    {
+      "cadId": "cad-1523",
+      "easeFace": "F577",
+      "cadArea_m2": 11.880436925964517,
+      "easeArea_m2": 11.886865496479082,
+      "maxVertexError_m": 0.006714371912180337
+    },
+    {
+      "cadId": "cad-1524",
+      "easeFace": "F574",
+      "cadArea_m2": 15.400000000000006,
+      "easeArea_m2": 15.387527390927502,
+      "maxVertexError_m": 0.00526076326910441
+    },
+    {
+      "cadId": "cad-1525",
+      "easeFace": "F575",
+      "cadArea_m2": 15.40000000000001,
+      "easeArea_m2": 15.387527390927502,
+      "maxVertexError_m": 0.005260763268239996
+    },
+    {
+      "cadId": "cad-1526",
+      "easeFace": "F576",
+      "cadArea_m2": 15.400000000000006,
+      "easeArea_m2": 15.387527390927502,
+      "maxVertexError_m": 0.00526076326910441
+    },
+    {
+      "cadId": "cad-1527",
+      "easeFace": "F578",
+      "cadArea_m2": 11.880436925964517,
+      "easeArea_m2": 11.886865496479082,
+      "maxVertexError_m": 0.006714371912180337
+    },
+    {
+      "cadId": "cad-1629",
+      "easeFace": "F579",
+      "cadArea_m2": 8.639999999999997,
+      "easeArea_m2": 8.676224403638125,
+      "maxVertexError_m": 0.00661608616219418
+    },
+    {
+      "cadId": "cad-162A",
+      "easeFace": "F580",
+      "cadArea_m2": 8.639999999999997,
+      "easeArea_m2": 8.676224403638123,
+      "maxVertexError_m": 0.00661608616219418
+    }
+  ],
+  "referenceAreas_m2": {
+    "WOOFLR HWD": 206.16691696446787,
+    "GYP 12.5MM": 747.881004409793,
+    "PUBLIC TNC": 450.5988753833917,
+    "Opening": 182.18721059608433,
+    "CONCRETE S": 140.20383787278885,
+    "DIF BLK1": 49.57198499943843,
+    "PERFPANEL4": 148.28986074591506,
+    "OMNIFFUSOR": 28.61433937478688,
+    "Reflector": 69.93631316574067,
+    "WDPANEL 18": 87.28876197301693,
+    "ROCKWOOL 3": 17.352448807276247
+  },
+  "cadAreas_m2": {
+    "WOOFLR HWD": 206.16692415155893,
+    "GYP 12.5MM": 747.8810073141265,
+    "PUBLIC TNC": 450.5988577523273,
+    "Opening": 182.18721526266899,
+    "CONCRETE S": 140.2038246754862,
+    "DIF BLK1": 49.571992867855144,
+    "PERFPANEL4": 148.28985939779682,
+    "OMNIFFUSOR": 28.614336446890256,
+    "Reflector": 69.96087385192905,
+    "WDPANEL 18": 87.24087385192905,
+    "ROCKWOOL 3": 17.279999999999994
+  },
+  "frequencies_hz": [
+    100,
+    125,
+    160,
+    200,
+    250,
+    315,
+    400,
+    500,
+    630,
+    800,
+    1000,
+    1250,
+    1600,
+    2000,
+    2500,
+    3150,
+    4000,
+    5000,
+    6300,
+    8000,
+    10000
+  ],
+  "referenceAbsorption_m2": [
+    681.9756469177786,
+    681.9756469177786,
+    699.4572442387349,
+    716.8941963159862,
+    734.3757936369426,
+    732.3360506983668,
+    730.2353943870986,
+    728.1956514485229,
+    713.3129931453503,
+    698.4443834553986,
+    683.5617251522261,
+    675.5149237978618,
+    668.8399808461933,
+    662.1919057551437,
+    662.3415489591056,
+    662.4619124510591,
+    662.611555655021,
+    661.5914604605834,
+    658.7556949115349,
+    657.7355997170973,
+    657.7355997170973
+  ],
+  "cadAbsorption_m2": [
+    681.952576532217,
+    681.952576532217,
+    699.4243436522798,
+    716.8514679824121,
+    734.3232351024751,
+    732.2764039350857,
+    730.1686641826465,
+    728.1218330152573,
+    713.2397336901462,
+    698.3716854314426,
+    683.4895861063316,
+    675.4442340191509,
+    668.7712315473626,
+    662.1250969372206,
+    662.276751569851,
+    662.3991215790153,
+    662.5507762116457,
+    661.53068091869,
+    658.6949152226435,
+    657.6748199296878,
+    657.6748199296878
+  ],
+  "maximumRelativeAbsorptionDifference": 0.00010553406260203991
+}

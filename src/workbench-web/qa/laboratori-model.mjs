@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {browser,sleep} from './browser.mjs';
+const model=JSON.parse(await fs.readFile('src/data/laboratori.json','utf8'));
+const b=await browser(),checks=[];
+const pass=name=>{checks.push(name);console.log('PASS '+name)};
+try{
+ await b.send('Emulation.setDeviceMetricsOverride',{width:1512,height:982,deviceScaleFactor:1,mobile:false});
+ const old=await b.evaluate('performance.timeOrigin');await b.send('Page.navigate',{url:'http://127.0.0.1:4174/?qa=laboratori-'+Date.now()+'#model'});
+ await b.until(`performance.timeOrigin!==${old}&&Boolean(window.__lab?.scene)`);await sleep(500);
+ const project=await b.evaluate('__lab.store.getSnapshot().project');
+ assert.equal(project.name,'Laboratori · AE Theatre');assert.equal(project.entities.filter(e=>e.kind==='surface').length,572);pass('Demo opens the current EASE theatre model');
+ assert.ok(!model.surfaces.some(s=>s.cadLayer.includes('no EASE')||s.cadLayer==='EASE-AREAS'));pass('Architectural additions and audience helper patches are excluded');
+ for(const face of model.surfaces){const entity=project.entities.find(e=>e.id===face.id);assert.ok(entity,face.id);face.points.forEach((p,i)=>p.forEach((v,j)=>assert.ok(Math.abs(v-entity.position[j]-entity.polygon[i][j])<1e-10,face.id+' coordinate')))}pass('All CAD face vertices retain original world coordinates');
+ const meshes=await b.evaluate('[...__lab.scene.groups.entries()].filter(([id,g])=>id.startsWith("cad-")).map(([id,g])=>{const m=g.children.find(c=>c.userData.pick);return{id,vertices:Array.from(m.geometry.attributes.position.array),indices:Array.from(m.geometry.index.array)}})');
+ let maxError=0;for(const mesh of meshes){let triangleArea=0;const v=mesh.vertices;for(let i=0;i<mesh.indices.length;i+=3){const [a,b,c]=mesh.indices.slice(i,i+3).map(index=>v.slice(index*3,index*3+3));const u=b.map((n,j)=>n-a[j]),w=c.map((n,j)=>n-a[j]);triangleArea+=Math.hypot(u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0])/2}const expected=project.entities.find(e=>e.id===mesh.id).area;const error=Math.abs(triangleArea-expected)/Math.max(expected,1e-9);maxError=Math.max(maxError,error);assert.ok(error<1e-4,mesh.id+' triangulated area mismatch '+error)}pass('Rendered triangulation preserves every CAD face area (max relative error '+maxError.toExponential(2)+')');
+ assert.equal(project.entities.filter(e=>e.layer.startsWith('Reflectors /')).length,5);pass('Five EASE reflectors are present');
+ assert.equal(project.entities.filter(e=>e.kind==='receiver').length,7);assert.ok(Math.abs(project.entities.find(e=>e.id==='L01').position[2]-1.46)<1e-6);pass('Seven listeners use the original EASE FST coordinates');
+ const visible=await b.evaluate('(()=>{const s=__lab.scene;return [...s.groups.entries()].filter(([id,g])=>id.startsWith("cad-")&&g.visible).length})()');assert.ok(visible>500);pass('Theatre surfaces are visible after initial framing');
+ await b.screenshot('laboratori-model');
+ await b.click('[data-group="Reflectors"]');await b.until('__lab.store.getSnapshot().selection.length===5');pass('CAD layer hierarchy selects the five reflectors together');
+ if(await b.evaluate('document.querySelector(".selection-worksheet").classList.contains("collapsed")'))await b.click('[title="Open selection worksheet"]');assert.equal(await b.evaluate('document.querySelectorAll("tr[data-entity-row]").length'),5);pass('Selection worksheet follows the imported reflector group');
+ await b.evaluate('__lab.store.patch(__lab.store.getSnapshot().selection,{material:"panel"},"Assign treatment to reflectors")');await b.evaluate('__lab.store.undo()');assert.ok(await b.evaluate('__lab.store.getSnapshot().project.entities.filter(e=>e.layer.startsWith("Reflectors /")).every(e=>e.material==="wood")'));pass('Imported faces remain editable with atomic undo');
+ await b.click('[data-workspace="results"]');await b.select('[aria-label="Receiver type"]','points');assert.equal(await b.evaluate('document.querySelectorAll(".map-marker").length'),7);pass('Synthetic results map uses all seven theatre listeners');
+ const coords=await b.evaluate('Array.from(document.querySelectorAll(".map-marker"),e=>e.getBoundingClientRect()).map(r=>({x:r.x,y:r.y,w:r.width,h:r.height}))');assert.ok(coords.every(p=>Number.isFinite(p.x)&&p.x>=0&&p.y>=0));pass('Result map handles the negative-X CAD frame');await b.screenshot('laboratori-results');
+ await b.click('[data-workspace="compare"]');assert.ok(await b.evaluate('document.querySelector(".comparison-summary").textContent.includes("7 matching")'));pass('Theatre treatment comparison retains listener correspondence');
+ await b.click('[data-workspace="model"]');await b.evaluate('__lab.store.select([])');
+ assert.deepEqual(b.errors,[]);pass('No runtime exceptions');
+ await fs.writeFile('qa/laboratori-results.json',JSON.stringify({passed:checks.length,checks,errors:b.errors},null,2)+'\n');
+}catch(error){await b.screenshot('laboratori-failure');console.error(error);process.exitCode=1}finally{b.close()}

@@ -4,7 +4,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import { browser, sleep } from "./browser.mjs";
 import { randomUUID, createHash } from "node:crypto";
-const out = path.resolve("../I-Simpa/build/compact-chrome-20261216"),
+const out = path.resolve("../../build/compact-chrome-20261216"),
   config = JSON.parse(await fs.readFile(out + "/browser-process.json", "utf8")),
   base = config.base,
   port = config.cdpPort;
@@ -154,7 +154,7 @@ async function output(label) {
 }
 const qualification = JSON.parse(
     await fs.readFile(
-      path.resolve("../I-Simpa/build/first-order-20261216/qualification.json"),
+      path.resolve("../../build/first-order-20261216/qualification.json"),
       "utf8",
     ),
   ),
@@ -425,7 +425,7 @@ try {
     const lab = JSON.parse(
       await fs.readFile(
         path.resolve(
-          "../I-Simpa/build/first-order-20261216/laboratori-qualification.json",
+          "../../build/first-order-20261216/laboratori-qualification.json",
         ),
         "utf8",
       ),

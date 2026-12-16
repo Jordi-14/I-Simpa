@@ -1,0 +1,26 @@
+.native-authoring-panel fieldset{margin:0;padding:0;border:0;min-width:0}.native-authoring-panel h2{margin-bottom:14px}.native-authoring-panel h3{margin:14px 0 8px}.native-authoring-panel h3 small{font-weight:400;color:var(--muted)}
+.native-xyz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.native-xyz .field{min-width:0}.native-xyz input{width:100%;min-width:0}.native-vertices input{width:100%;min-width:0;padding:5px}.native-vertices td{padding:4px}.native-vertices th{font-size:11px}
+.native-authoring-panel .native-editor-actions{position:sticky;bottom:0;background:var(--panel,#fff);padding-top:12px}.native-authoring-panel .native-source-tabs{margin-bottom:16px}.native-import-table{max-height:300px;overflow:auto}.native-review-values{display:grid;grid-template-columns:1fr auto;gap:8px;margin:16px 0}.native-review-values dd{margin:0}.native-project-list{display:grid;gap:8px;max-height:55vh;overflow:auto}.native-project-list article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;padding:12px 0;border-bottom:1px solid var(--line)}.native-project-list article span{grid-row:2;color:var(--muted);font-size:12px}.native-project-list article button{grid-row:1/3;grid-column:2}.automatic-coordinate{background:#e8f4fa}
+@media(max-width:700px){.native-xyz{gap:5px}.native-authoring-panel .native-source-tabs{flex-wrap:wrap}}
+.native-geometry-review{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,1fr);gap:18px;margin-top:12px}.native-geometry-preview{min-height:320px;display:flex;min-width:0}.native-geometry-preview>.native-scene{flex:1;min-width:0}.native-empty-actions{display:flex;gap:12px;padding:12px;justify-content:center;flex-wrap:wrap;background:var(--panel,#fff)}
+@media(max-width:800px){.native-geometry-review{grid-template-columns:1fr}.native-geometry-preview{min-height:260px}}
+
+.native-geometry-preview>div{flex:1;min-width:0;min-height:320px}
+
+/* Calculation inputs use the same compact scope controls as the design baseline. */
+.native-baseline-calculate .calculate-sheet{display:flex;flex-direction:column;min-height:0}
+.native-baseline-calculate .calculation-main{flex:1;min-height:0;overflow:auto}
+.native-calculation-live{display:flex;align-items:center;gap:18px;padding:10px 24px;border-bottom:1px solid var(--line);background:#f5f9fc;flex:none}
+.native-calculation-live>div{flex:1;min-width:0}.native-calculation-live .native-job-progress{margin:0}.native-calculation-live small{font-size:11px;color:var(--muted)}
+.native-global-progress{display:flex;align-items:center;gap:8px;min-width:90px;font-size:12px;color:var(--muted)}.native-global-progress progress{width:100px;height:7px;accent-color:var(--blue)}
+.native-baseline-calculate .two-fields{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.native-baseline-calculate .two-fields .field{min-width:0;display:flex;flex-direction:column;gap:7px;line-height:1.45}
+.native-baseline-calculate .two-fields input,.native-baseline-calculate .two-fields select{width:100%;min-width:0;box-sizing:border-box}
+.native-baseline-calculate .scope-object{align-items:flex-start;line-height:1.5}.native-baseline-calculate .scope-object>span{min-width:0;overflow-wrap:anywhere}.native-baseline-calculate .scope-object input{flex:0 0 15px;margin-top:3px}
+.native-baseline-calculate .scope-object small{display:block;color:var(--muted);font-size:11px;font-weight:400}.native-scope-objects{max-height:300px;overflow:auto}
+.native-baseline-calculate .scope-actions{flex-wrap:wrap;gap:8px}.native-baseline-calculate .scope-columns>details{min-width:0}.native-baseline-calculate .scope-columns summary{display:flex;gap:12px;align-items:center;line-height:1.5}.native-baseline-calculate .scope-columns summary>span{margin-left:auto;white-space:nowrap;flex-shrink:0}
+.native-baseline-calculate .method-used-by{line-height:1.6;overflow-wrap:anywhere}.native-baseline-calculate .output-choice>label>span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:900px){.native-calculation-live{padding:10px 16px}.native-global-progress span{display:none}.native-global-progress progress{width:65px}.native-baseline-calculate .two-fields{grid-template-columns:minmax(0,1fr)}}
+.native-baseline-calculate .calculation-main,.native-baseline-calculate .calculation-sections{width:100%;box-sizing:border-box}
+.native-baseline-calculate .calculate-sheet{overflow:hidden}.native-baseline-calculate .calculation-sections{position:static;flex:none}
+.native-baseline-calculate .calculation-section{scroll-margin-top:0}
+.native-material-detail .native-editor-actions{flex-wrap:wrap;align-items:center;background:var(--panel,#fff);z-index:1}.native-material-detail .native-editor-actions>.primary:last-child{margin-left:auto;max-width:100%;white-space:normal}
