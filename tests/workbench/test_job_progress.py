@@ -31,6 +31,24 @@ class JobProgressTests(unittest.TestCase):
             self.assertFalse(runner_command_matches(snapshot,record,{**status,'nonce':'wrong'},observed,processes))
             self.assertFalse(runner_command_matches(snapshot,record,status,observed+' different',processes))
             self.assertFalse(runner_command_matches(snapshot,record,status,observed,[]))
+    def test_venv_framework_runner_can_reconnect_after_native_child_exits(self):
+        from isimpa_workbench.native_recovery import runner_command_matches
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);snapshot,_=self.runner_fixture(root,"Path('result.txt').write_text('actual')")
+            logs=snapshot.directory/'logs';logs.mkdir();request=logs/'00-runner.json'
+            argv=[str(snapshot.executable),str(snapshot.directory/'config.xml')]
+            request.write_text(json.dumps({'nonce':'proof','argv':argv,'directory':str(snapshot.directory)}))
+            record={'pid':123,'nonce':'proof','command':'/venv/bin/python different','statusFile':'00-runner.status.json'}
+            status={'runnerPid':123,'nativePid':456,'nonce':'proof'}
+            base=root/'Python.framework/Versions/3.14';framework=base/'Resources/Python.app/Contents/MacOS/Python'
+            framework.parent.mkdir(parents=True);framework.write_bytes(b'framework interpreter control')
+            observed=' '.join([str(framework),'-B',str(snapshot.directory/'process_runner.py'),str(request)])
+            with patch.object(sys,'platform','darwin'),patch.object(sys,'prefix',str(root/'venv')),patch.object(sys,'base_prefix',str(base)):
+                self.assertTrue(runner_command_matches(snapshot,record,status,observed,[]))
+                self.assertFalse(runner_command_matches(snapshot,record,{},observed,[]))
+                self.assertFalse(runner_command_matches(snapshot,record,{**status,'nonce':'wrong'},observed,[]))
+                self.assertFalse(runner_command_matches(snapshot,record,status,observed+' different',[]))
     def test_python_executable_alias_preserves_exact_runner_arguments(self):
         with tempfile.TemporaryDirectory() as tmp:
             alias=Path(tmp)/'python-alias';alias.symlink_to(sys.executable)

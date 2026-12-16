@@ -47,8 +47,9 @@ def runner_command_matches(snapshot,process,status,observed,processes):
         import sys
         interpreters={str(Path(sys.executable)),str(Path(sys.executable).resolve())}
         if sys.platform=='darwin':
-            framework=Path(sys.prefix)/'Resources/Python.app/Contents/MacOS/Python'
-            if framework.is_file():interpreters.update((str(framework),str(framework.resolve())))
+            for prefix in {sys.prefix,sys.base_prefix}:
+                framework=Path(prefix)/'Resources/Python.app/Contents/MacOS/Python'
+                if framework.is_file():interpreters.update((str(framework),str(framework.resolve())))
         trusted_wrapper=(_hash(snapshot.directory/'process_runner.py')==_hash(Path(__file__).with_name('process_runner.py'))
                          and any(observed==' '.join([exe,'-B',str(snapshot.directory/'process_runner.py'),str(request_path)])for exe in interpreters))
         return (status.get('nonce')==process['nonce']==request.get('nonce')

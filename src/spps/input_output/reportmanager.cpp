@@ -40,7 +40,7 @@ l_decimal to_deciBel(const l_decimal& wjVal,const l_decimal&  Rho)
 	   c -= 2 * (sc.x * p1.x + sc.y * p1.y + sc.z * p1.z);
 	   c -= r * r;
 	   bb4ac = b * b - 4 * a * c;
-	   if (abs(a) < EPSILON || bb4ac < 0) {
+	   if (std::fabs(a) < EPSILON || bb4ac < 0) {
 		  *mu1 = 0;
 		  *mu2 = 0;
 		  return false;
@@ -220,7 +220,7 @@ void ReportManager::ParticuleFreeTranslation(CONF_PARTICULE& particleInfos, cons
 					else if(mu1>1)
 						mu1=1;
 					float norm_dir=(direction).length();
-					l_decimal Lintersect=abs(mu2-mu1)*norm_dir;
+					l_decimal Lintersect=std::fabs(mu2-mu1)*norm_dir;
 					if(Lintersect>0)
 					{
 						l_decimal cosphi=cos(M_PIDIV2-direction.angle(currentRecp->orientation));

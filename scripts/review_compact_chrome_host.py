@@ -156,14 +156,12 @@ try:
     )
     inventory = command("menu-inventory")
     proof["menuInventory"] = inventory
-    expected = json.loads((OUT / "menu-contracts.json").read_text())["inventories"][
-        "model/single"
-    ]
-    for m in expected:
-        observed = next(x for x in inventory if x["title"] == m["label"])
-        assert {
-            x["id"] for x in m["items"] if not x["id"].startswith("user-tool:")
-        } <= {x["id"] for x in observed["items"]}, m["id"]
+    expected = json.loads((ROOT / "tests/ui/compact-menu-baseline.json").read_text())["model/single"]
+    for label,ids in expected.items():
+        observed = next(x for x in inventory if x["title"] == label)
+        assert set(ids) <= {x["id"] for x in observed["items"]},label
+    file_menu=next(x for x in inventory if x["title"]=="File")
+    assert {"cad-layout","export-legacy"} <= {x["id"] for x in file_menu["items"]}
     snapshot("native-model-two-rows")
     mark(
         "Native menu parity is complete; the duplicated menu row and browser fallback disappear after handshake"
