@@ -1,0 +1,87 @@
+{
+  "status": "bounded_intel_alpha_qualified",
+  "date": "2026-12-16",
+  "sourceCommit": "d9b62ee765c38b8d89ae475a9eace1a5deedaf0d",
+  "ciRevision": "62083b9aafa93c4809a0d02d2d4b65c889b59ad5",
+  "tracking": {
+    "integration": "https://github.com/Jordi-14/I-Simpa/pull/6",
+    "source": "https://github.com/Jordi-14/I-Simpa/issues/1",
+    "windows": "https://github.com/Jordi-14/I-Simpa/issues/5",
+    "flatpak": "https://github.com/Jordi-14/I-Simpa/issues/7"
+  },
+  "artifact": {
+    "sourceCommit": "d9b62ee765c38b8d89ae475a9eace1a5deedaf0d",
+    "build": "20261216.7",
+    "frontendSha256": "a896db38e23393acb103a381bfdd9d3af85ebd08b64efc2622fd6676bf9d23e7",
+    "sourceClean": true,
+    "nativeObjects": 112,
+    "installerBytes": 113437262,
+    "installerSha256": "fdf539fab6c11c8790db7fc7446d897bb7edd047024adb0b0e9618add6f6b1e0",
+    "installer": "I-Simpa-Workbench-Alpha-Intel-20261216.dmg",
+    "signature": "ad-hoc; strict deep verification passed",
+    "notarized": false
+  },
+  "checks": {
+    "frontendContractSuites": 23,
+    "backendTestsLinux": 343,
+    "nativeCtest": 9,
+    "packagedBrowserGroups": 9,
+    "nativeHostGroups": 12,
+    "nativeProjectRoundtripChecks": 8,
+    "planConsistencyChecks": 807,
+    "packagedSppsFreshMeshAndPersistence": true,
+    "intelCi": "passed",
+    "finalPlatformCi": "Qualified focused component builds; combined final package and native tests passed",
+    "backendTestsIntel": 343
+  },
+  "numericalStability": {
+    "passed": true,
+    "scope": "Same captured Linux mesh/config/seed on Intel Mac, before and after explicit floating-point abs fix",
+    "beforeEngine": "af483fb5cfeeba3d96864e4dbca6329b26f04e86de8e05375e36c00eeafbed1a",
+    "afterEngine": "af483fb5cfeeba3d96864e4dbca6329b26f04e86de8e05375e36c00eeafbed1a",
+    "receivers": [
+      {
+        "receiver": "Receiver 2-1632",
+        "samples": 100,
+        "exactNativeValues": true,
+        "maxAbsoluteDifference": 0.0
+      },
+      {
+        "receiver": "Receiver 1-1473",
+        "samples": 100,
+        "exactNativeValues": true,
+        "maxAbsoluteDifference": 0.0
+      }
+    ]
+  },
+  "originalStudy": {
+    "sha256": "181bdff5be22eed7c2781ffc7aaa5657cf6b0d529a1d49d7d75d1070a9b96ad9",
+    "matchesPreIntegrationOriginal": true,
+    "scope": "Original user study was read-only during this integration phase"
+  },
+  "limits": [
+    "Ad-hoc signed Intel macOS 26 Alpha; not notarized.",
+    "One physical Retina screen; offscreen-frame recovery was simulated.",
+    "Earlier unsigned developer-tool stress failures remain archived; signed-profile corrections and full Intel CI passed.",
+    "Wider scientific, platform and human-acceptance gates remain separate."
+  ],
+  "tag": "workbench-alpha-2026.12.16",
+  "verificationSources": {
+    "signedIntelAndLinux": "https://github.com/Jordi-14/I-Simpa/actions/runs/49878112868",
+    "windows": "https://github.com/Jordi-14/I-Simpa/actions/runs/49876192424",
+    "flatpakBothArchitectures": "https://github.com/Jordi-14/I-Simpa/actions/runs/49870080553",
+    "frontend": "https://github.com/Jordi-14/I-Simpa/actions/runs/49870081022",
+    "windowsFix": "https://github.com/Jordi-14/I-Simpa/pull/8",
+    "signedMacBuild": "https://github.com/Jordi-14/I-Simpa/pull/9"
+  },
+  "stressResolution": {
+    "earlierFailuresRetained": true,
+    "signedProcessFixtureTests": 9,
+    "signedNativeRegressionTests": 3,
+    "fullSignedIntelBackend": 343,
+    "nativeCtest": 9,
+    "allPassed": true
+  },
+  "release": "https://github.com/Jordi-14/I-Simpa/releases/tag/workbench-alpha-2026.12.16",
+  "integrationMerge": "98a336dda730861934c6b6bea7299551eb281b94"
+}
