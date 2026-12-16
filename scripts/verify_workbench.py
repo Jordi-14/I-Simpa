@@ -9,7 +9,7 @@ import sys
 import time
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
-CONTRACTS=['menu','band','geometry','source','mapping-polygon','mapping-coverage','fitting','frequency-capability','frequency-selection','result-group','result-discovery','reflection','native-wire','native-baseline','native-viewport','native-picking','calculation-jobs','calculation-plan','calculation-study','response-report','section','normals']
+CONTRACTS=['example-project','menu','band','geometry','source','mapping-polygon','mapping-coverage','fitting','frequency-capability','frequency-selection','result-group','result-discovery','reflection','native-wire','native-baseline','native-viewport','native-picking','calculation-jobs','calculation-plan','calculation-study','response-report','section','normals']
 
 def backend(require_native=True):
     if require_native:

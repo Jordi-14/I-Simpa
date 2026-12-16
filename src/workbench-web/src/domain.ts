@@ -530,7 +530,7 @@ export function syntheticRun(project: Project, name: string): Run {
 export function seedRuns() { const base = initialProject(), treatment = clone(base); treatment.scenario = 'Ceiling treatment'; treatment.entities.filter(e => treatment.sets.find(s => s.id === 'ceiling-treatment')?.ids.includes(e.id)).forEach(e => e.material = 'panel'); return [syntheticRun(base, 'Run 01'), syntheticRun(treatment, 'Run 02')]; }
 export function exampleStudy(input:Project=upgradeProject(initialProject()),samples=true):Study {
     const study=createStudy(input);
-    if(samples&&input.name==='Laboratori · AE Theatre'){
+    if(samples&&['Example Theatre','Laboratori · AE Theatre'].includes(input.name)){
         const base=studyProject(study),id=newIdentity('scenario'),project=clone(base);project.scenario='Ceiling treatment';project.scenarioId=id;
         project.entities.filter(e=>project.sets.find(s=>s.id==='ceiling-treatment')?.ids.includes(e.id)).forEach(e=>e.material='panel');
         study.scenarios.push({id,name:project.scenario,project,createdAt:now(),parentId:study.activeScenarioId});study.runs=[syntheticRun(base,'Run 01'),syntheticRun(project,'Run 02')];
