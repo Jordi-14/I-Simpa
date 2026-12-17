@@ -35,6 +35,7 @@ try{
  await pressText('Check model');await wait(`!!document.querySelector('.native-check-summary')`);
  assert.equal(await b.evaluate(`document.querySelector('.native-check-summary strong').textContent`),'No errors found');
  await b.click('.native-boundary-roles summary');await wait(`document.querySelectorAll('.native-boundary-row select').length===2`);
+ assert.ok(await b.evaluate(`(()=>{const d=document.querySelector('dialog[open]');return d.getBoundingClientRect().height-d.querySelector('header').getBoundingClientRect().height-d.querySelector('.native-model-checks').getBoundingClientRect().height<8})()`),'Model checks must fit their content without a large empty area');
  await shot('01-air-and-solid-boundaries');
  await mark('Check model exposes both closed boundaries and their automatic roles');
  const solid=await b.evaluate(`[...document.querySelectorAll('.native-boundary-row select')].find(e=>e.options[0].text.includes('solid')).getAttribute('aria-label')`);
