@@ -51,7 +51,7 @@ class NativeService:
         self.storage = storage.resolve()
         self.storage.mkdir(parents=True, exist_ok=True)
         self.engine = engine.resolve()
-        self.mesher = (mesher or self.engine.parent.parent / "tetgen" / "tetgen").resolve()
+        self.mesher = (mesher or self.engine.parent.parent / "tetgen" / ("tetgen.exe" if self.engine.suffix.lower() == ".exe" else "tetgen")).resolve()
         self.session_id = identity()
         self.lock = threading.RLock()
         self.assets = {}

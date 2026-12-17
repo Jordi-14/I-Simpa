@@ -115,7 +115,7 @@ try {
     await press(text('button', 'Results'));
     await press(text('button', 'Compare values'));
     await b.select('[aria-label="Saved comparison"]', comparison.id);
-    await wait('document.querySelectorAll(".native-comparison-pair svg").length>=2');
+    await wait('document.querySelectorAll(".native-comparison-pair canvas, .native-comparison-pair svg").length>=2');
     await shot('06-captured-cad-comparison');
     await mark('Compared compatible captured maps at shared frequency and colour limits');
     project = (await state()).project;

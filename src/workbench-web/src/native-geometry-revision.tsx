@@ -1,7 +1,7 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import type {GeometryReview, GeometryRevision, WorkspaceReport} from './native-contract.generated';
 import type {NativeClient, ProjectSnapshot} from './native-client';
-import {NativeScene} from './native-scene';
+import {NativeScene, type NativeDisplayOptions} from './native-scene';
 import type {SceneEngine} from './scene';
 import './native-geometry-revision.css';
 
@@ -25,7 +25,11 @@ export function NativeGeometryRevision({report, project, client, review, onChang
 }) {
     const revision = report.geometryRevision!;
     const [selected, setSelected] = useState(revision.rows.find(row => row.status !== 'unchanged')?.index || 0);
-    const [filter, setFilter] = useState(revision.rows.some(row => row.status !== 'unchanged') ? 'changes' : 'all');
+    const statuses = [...new Set(revision.rows.filter(row => row.status !== 'unchanged').map(row => row.status))];
+    const [filter, setFilter] = useState(statuses.length > 1 ? 'changes' : statuses[0] || 'all');
+    const [showReceivers, setShowReceivers] = useState(false);
+    const display: NativeDisplayOptions = {style: 'xray', colorBy: 'material', grid: true, tool: 'select', filter: 'all', chooseBehind: false,
+        hiddenIds: showReceivers ? [] : project.entities.filter(entity => entity.ref.kind === 'surface_receiver').map(entity => entity.ref.entityId)};
     const [beforeEngine, setBeforeEngine] = useState<SceneEngine | null>(null);
     const [afterEngine, setAfterEngine] = useState<SceneEngine | null>(null);
     const [fitBefore, setFitBefore] = useState<((ids: string[]) => void) | null>(null);
@@ -74,17 +78,18 @@ export function NativeGeometryRevision({report, project, client, review, onChang
     return <section className="geometry-revision" aria-label="Reviewed geometry update">
         <details><summary>Import details</summary>{report.notices.filter(value => !value.startsWith('Source SHA-256:')).map(value => <p key={value}>{value}</p>)}</details>
         <div className="geometry-revision-summary">
-            {['changes', 'unchanged', 'changed', 'new', 'split', 'merge', 'ambiguous', 'all'].filter(status => status === 'all' || status === 'changes' && revision.rows.some(row => row.status !== 'unchanged') || revision.rows.some(row => row.status === status)).map(status =>
+            {['changes', 'unchanged', 'changed', 'new', 'split', 'merge', 'ambiguous', 'all'].filter(status => status === 'all' || status === 'changes' && statuses.length > 1 || revision.rows.some(row => row.status === status)).map(status =>
                 <button key={status} aria-pressed={filter === status} onClick={() => setFilter(status)}>
                     {status === 'all' ? revision.rows.length : status === 'changes' ? revision.rows.filter(value => value.status !== 'unchanged').length : revision.rows.filter(value => value.status === status).length} {status}
                 </button>)}
         </div>
+        <label className="check"><input type="checkbox" checked={showReceivers} onChange={event => setShowReceivers(event.target.checked)}/>Show receiving areas</label>
         <div className="geometry-revision-views">
-            <div><strong>Current geometry</strong><NativeScene client={client} project={before} onReady={setBeforeEngine} onFitReady={fn => setFitBefore(() => fn)} onPick={id => {
+            <div><strong>Current geometry</strong><NativeScene client={client} project={before} display={display} onReady={setBeforeEngine} onFitReady={fn => setFitBefore(() => fn)} onPick={id => {
                 const index = revision.rows.findIndex(value => value.previousIds.includes(id));
                 if (index >= 0) setSelected(index);
             }}/></div>
-            <div><strong>Incoming geometry</strong><NativeScene client={client} project={incoming} onReady={setAfterEngine} onFitReady={fn => setFitAfter(() => fn)} onPick={id => {
+            <div><strong>Incoming geometry</strong><NativeScene client={client} project={incoming} display={display} onReady={setAfterEngine} onFitReady={fn => setFitAfter(() => fn)} onPick={id => {
                 const index = report.geometry!.surfaces.findIndex(value => value.entity.entityId === id);
                 if (index >= 0) setSelected(index);
             }}/></div>

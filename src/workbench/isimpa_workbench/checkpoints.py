@@ -10,8 +10,9 @@ from .model import ProjectDocument
 
 def sha(data):return hashlib.sha256(data).hexdigest()
 def atomic(path,data):
- path.parent.mkdir(parents=True,exist_ok=True);tmp=path.with_name(path.name+'.tmp');tmp.write_bytes(data)
- with tmp.open('rb') as f:os.fsync(f.fileno())
+ path.parent.mkdir(parents=True,exist_ok=True);tmp=path.with_name(path.name+'.tmp')
+ with tmp.open('wb') as stream:
+  stream.write(data);stream.flush();os.fsync(stream.fileno())
  os.replace(tmp,path)
 def obj(storage,data):
  key=sha(data);path=storage/'checkpoints/objects'/key

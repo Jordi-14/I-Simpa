@@ -109,7 +109,7 @@ def write(path,members,document_member,project_id,scenario_id,name,originals=(),
  try:
   with zipfile.ZipFile(staging,'w',zipfile.ZIP_DEFLATED,allowZip64=True) as z:
    for k,v in payload.items():z.writestr(k,v)
-  with staging.open('rb') as f:os.fsync(f.fileno())
+  with staging.open('r+b') as f:os.fsync(f.fileno())
   with zipfile.ZipFile(staging) as z:
    if z.testzip():raise ValidationError('Saved project failed CRC validation')
    checked={n:z.read(n) for n in z.namelist()};decode(checked)

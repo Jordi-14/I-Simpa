@@ -344,7 +344,7 @@ def prepare_fresh(document, executable, storage_root, mesher, *, source_ids=None
     # Failed preparation remains an inspectable private diagnostic, never a successful run.
     (directory/'logs').mkdir(); (directory/'engine').mkdir(); (directory/'meshing').mkdir()
     frozen_exe = directory/'engine'/executable.name; shutil.copy2(executable,frozen_exe)
-    frozen_mesher = directory/'engine'/'tetgen'; shutil.copy2(mesher,frozen_mesher)
+    frozen_mesher = directory/'engine'/mesher.name; shutil.copy2(mesher,frozen_mesher)
     from .referenced_directivity import referenced_balloon
     active={int(n.get('freq')) for n in config.findall('simulation/freq_enum/bfreq') if n.get('docalc')=='1'}
     for entity in document.entities(EntityKind.SOURCE):

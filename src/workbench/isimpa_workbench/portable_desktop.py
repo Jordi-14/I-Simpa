@@ -54,7 +54,8 @@ def main(argv=None):
                     '--ready-file', str(ready), '--host-pipe'])
     log = (storage / 'desktop-service.log').open('ab')
     process = subprocess.Popen(command, env={**os.environ, **runtime_environment, 'ISIMPA_DESKTOP_TOKEN': token},
-                               stdin=subprocess.PIPE, stdout=log, stderr=subprocess.STDOUT)
+                               stdin=subprocess.PIPE, stdout=log, stderr=subprocess.STDOUT,
+                               creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
     try:
         deadline = time.monotonic() + 60
         while not ready.exists():

@@ -325,7 +325,7 @@ def apply(service, did, doc, args):
         if len(parents) == 1:
             previous = old_rows[parents[0]]
             incoming = incoming_rows[answer['index']]
-            if physical_signature([previous]) == physical_signature([incoming]) or boundary_equivalent(previous, incoming):
+            if not incoming.get('appearance', {}).get('uvTriangles') and (physical_signature([previous]) == physical_signature([incoming]) or boundary_equivalent(previous, incoming)):
                 incoming['trianglesM'] = retained_triangulation(previous, incoming)
         resolved.append({'index': answer['index'], 'previousIds': parents,
                          **({'materialId': decision['materialId']} if decision and decision.get('materialId') else {})})
