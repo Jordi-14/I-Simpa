@@ -14,14 +14,20 @@
       "log": "build/cad-focused-final.log",
       "additionalWorkspaceChecks": 17,
       "workspaceLog": "build/cad-revision-verification.log",
-      "invocationCorrection": "A nonexistent test module was removed from the later focused invocation. All 43 actual tests in the earlier invocation passed."
+      "invocationCorrection": "A nonexistent test module was removed from the later focused invocation. All 43 actual tests in the earlier invocation passed.",
+      "latestGeometryTests": {
+        "tests": 15,
+        "passed": true,
+        "elapsedSeconds": 92.537,
+        "log": "build/cad-revision-complete-regressions.log"
+      }
     },
     "portableHost": {
       "host": "Intel macOS, Qt 6.12.1, normal graphics",
       "checks": 7,
       "state": "passed",
-      "elapsedSeconds": 17.695,
-      "log": "build/portable-host-tests-hardware.log"
+      "elapsedSeconds": 14.83,
+      "log": "build/portable-native-network-final.log"
     },
     "frontend": "TypeScript and production build passed",
     "autocad": {
@@ -73,22 +79,27 @@
     "intelAppKit": {
       "checks": 12,
       "state": "passed",
-      "artifact": "build/everyday-native-host-review/native-host-checks.json",
+      "artifact": "build/everyday-final-native-host/native-host-checks.json",
       "physicalScreens": 1
     },
     "intelPackage": {
       "passed": true,
-      "package": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-everyday-beta/I-Simpa Alpha.app",
-      "backendModule": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-everyday-beta/I-Simpa Alpha.app/Contents/Resources/service/isimpa_workbench/__init__.py",
-      "pythonBasePrefix": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-everyday-beta/I-Simpa Alpha.app/Contents/Resources/runtime/Python.framework/Versions/3.14",
+      "package": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-everyday-final/I-Simpa Alpha.app",
+      "backendModule": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-everyday-final/I-Simpa Alpha.app/Contents/Resources/service/isimpa_workbench/__init__.py",
+      "pythonBasePrefix": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-everyday-final/I-Simpa Alpha.app/Contents/Resources/runtime/Python.framework/Versions/3.14",
       "freshMeshing": true,
-      "runId": "d9495300-9dca-4f6e-9f25-acdb3b873333",
+      "runId": "47519b49-444c-4a91-8c71-df0e0810899a",
       "datasets": 2,
       "exactResultBuffersAfterReopen": true,
       "materialAssignmentAfterReopen": true,
       "stableEntityIdentities": true,
-      "savedStudy": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/everyday-package-check/session/exports/.assets/91096a78d5b26690fd04ed9a7555f38b1b83d7a1031f4d21b03e6cab1da05495.isimpa",
-      "sourceCommit": "05b4d442560a7e2bd02a40e40400a956c79aae12"
+      "savedStudy": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/everyday-final-package-check/session/exports/.assets/5ab6742d37f6ddb5f6dc91fe82993513d127a3f1032a3766dc11dfe9a9275045.isimpa",
+      "sourceCommit": "cee28420dcc3e93977aafa9fff77111abddaa7ef"
+    },
+    "wireNewlineIdentity": {
+      "tests": 20,
+      "passed": true,
+      "log": "build/wire-newline-regressions.log"
     }
   },
   "pending": [
@@ -100,5 +111,6 @@
     "The theatre run uses 10,000 particles and one 1 kHz band to exercise the workflow. It does not establish sampling convergence for a 150 mm treatment change.",
     "The comparison retains 53 unmatched or unavailable reference observations and reports them explicitly.",
     "Classification of small nested closed components as solid treatments or air spaces remains in the earlier A07 findings."
-  ]
+  ],
+  "demo": "build/cad-revision-20261217/Example Theatre CAD demo.html"
 }

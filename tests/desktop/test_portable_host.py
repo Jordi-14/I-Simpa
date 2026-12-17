@@ -37,7 +37,8 @@ class PortableDesktopTests(unittest.TestCase):
         cls.application = QApplication.instance() or QApplication(['portable-host-review'])
         ready = cls.directory / 'ready.json'
         cls.log = (cls.directory / 'service.log').open('w')
-        cls.server = subprocess.Popen([sys.executable, str(ROOT / 'scripts/run_native_web.py'), '--port', '0',
+        launcher = "import faulthandler,runpy,sys; faulthandler.dump_traceback_later(20,repeat=True); script=sys.argv.pop(1); sys.argv[0]=script; runpy.run_path(script,run_name='__main__')"
+        cls.server = subprocess.Popen([sys.executable, '-c', launcher, str(ROOT / 'scripts/run_native_web.py'), '--port', '0',
             '--storage', str(cls.directory / 'session'), '--engine', str(cls.directory / 'unavailable-engine'),
             '--ready-file', str(ready), '--host-pipe'], stdin=subprocess.PIPE, stdout=cls.log,
             stderr=subprocess.STDOUT, env={**os.environ, 'ISIMPA_DESKTOP_TOKEN': cls.token})
@@ -54,6 +55,8 @@ class PortableDesktopTests(unittest.TestCase):
                 print('Native request', operation, flush=True)
             return original_request(bridge, identifier, operation, args)
         cls.host.request = traced
+        cls.host.window.bridge.reply.connect(lambda identifier,ok,value: print('Bridge reply',identifier,ok,len(value),flush=True))
+        cls.host.network.finished.connect(lambda reply: print('Native network finished',reply.url().path(),reply.errorString(),flush=True))
         cls.host.window.show()
         print('Portable page', cls.host.window.view.url().toString(), flush=True)
         cls.host.window.view.loadFinished.connect(lambda ok: print('Page loaded', ok, cls.host.window.view.url().toString(), flush=True))
@@ -79,13 +82,28 @@ class PortableDesktopTests(unittest.TestCase):
             if cls.js(expression):
                 return
             time.sleep(.05)
+        print((cls.directory / 'service.log').read_text(errors='replace')[-16000:],flush=True)
         body = cls.js('document.body.innerText.slice(0,4000)')
         raise TimeoutError(expression + '\n' + str(cls.host.console_errors) + '\n' + str(body))
 
     def test_01_native_menus_open_actual_project(self):
         from PySide6.QtWidgets import QFileDialog
-        with patch.object(QFileDialog, 'getOpenFileName', return_value=(str(self.project_file), '')):
-            self.host.action('open')
+        deadline = time.monotonic() + 30
+        action = None
+        while time.monotonic() < deadline:
+            self.application.processEvents()
+            action = next((item for menu in self.host.window.menuBar().actions() if menu.menu()
+                           for item in menu.menu().actions() if item.text().startswith('Open project')), None)
+            if action is not None and action.isEnabled():
+                break
+            time.sleep(.05)
+        self.assertIsNotNone(action)
+        self.assertTrue(action.isEnabled())
+        def choose_project(*args, **kwargs):
+            print('Native project chooser returned its selected path', flush=True)
+            return str(self.project_file), ''
+        with patch.object(QFileDialog, 'getOpenFileName', side_effect=choose_project):
+            action.trigger()
             self.wait("document.querySelector('[data-native-ready]')?.getAttribute('data-native-ready') === 'true'")
         self.assertEqual(len(self.host.window.menuBar().actions()), 6)
         self.assertTrue(self.js("['Model','Calculate','Results'].every(label=>Array.from(document.querySelectorAll('button')).some(button=>button.textContent.trim()===label))"))
