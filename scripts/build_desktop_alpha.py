@@ -6,7 +6,7 @@ from importlib import metadata, util
 ROOT=Path(__file__).resolve().parents[1]
 def run(*args):subprocess.run(list(map(str,args)),check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
 def macho(p):
- if p.suffix=='.a':return False
+ if p.suffix in ('.o','.a'):return False
  try:return p.open('rb').read(4) in (b'\xcf\xfa\xed\xfe',b'\xfe\xed\xfa\xcf',b'\xca\xfe\xba\xbe',b'\xbe\xba\xfe\xca')
  except OSError:return False
 def main():
@@ -33,7 +33,7 @@ def main():
  res=out/'Contents/Resources';exe=out/'Contents/MacOS';exe.mkdir(parents=True);res.mkdir();(out/'.desktop-build-in-progress').write_text(identifier)
  run('xcrun','swiftc','-swift-version','5','-target',platform.machine()+'-apple-macosx15.0',ROOT/'src/desktop/macos/Main.swift','-o',exe/'I-Simpa','-framework','Cocoa','-framework','WebKit')
  version=Path(sys.base_prefix).resolve();runtime=res/'runtime/Python.framework/Versions/3.14'
- shutil.copytree(version,runtime,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','site-packages','test','tests','idlelib','Headers','Frameworks','_tkinter*','_test*'))
+ shutil.copytree(version,runtime,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','site-packages','test','tests','idlelib','Headers','Frameworks','*.o','*.a','_tkinter*','_test*'))
  (runtime/'lib/python3.14/site-packages').mkdir(exist_ok=True)
  (res/'runtime/Python.framework/Versions/Current').symlink_to('3.14')
  for name in ['Python','Resources']:(res/'runtime/Python.framework'/name).symlink_to('Versions/Current/'+name)

@@ -1,6 +1,7 @@
 name: Workbench UI contracts
 on:
   push:
+    branches: [main]
     paths:
       - 'src/workbench-web/**'
       - 'src/desktop/macos/Main.swift'

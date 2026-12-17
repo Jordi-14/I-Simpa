@@ -1,7 +1,7 @@
 name: Workbench integration
 on:
   push:
-    branches: [main, 'integration/**', 'feat/**']
+    branches: [main]
     paths: ['src/workbench/**', 'src/workbench-web/**', 'src/desktop/**', 'src/spps/**', 'src/lib_interface/**', 'scripts/**', 'tests/workbench/**', 'requirements/**', 'CMakeLists.txt', 'cmake/**', '.github/workflows/workbench-integration.yml']
   pull_request:
     paths: ['src/workbench/**', 'src/workbench-web/**', 'src/desktop/**', 'src/spps/**', 'src/lib_interface/**', 'scripts/**', 'tests/workbench/**', 'requirements/**', 'CMakeLists.txt', 'cmake/**', '.github/workflows/workbench-integration.yml']

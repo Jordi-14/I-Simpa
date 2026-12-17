@@ -26,7 +26,11 @@
 
 name: I-SIMPA main CI
 
-on: [workflow_dispatch, push, pull_request]
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
 
 concurrency:
   group: IS-CI-${{ github.event.pull_request.number || github.ref }}
