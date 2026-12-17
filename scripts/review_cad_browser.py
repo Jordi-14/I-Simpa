@@ -41,8 +41,8 @@ try:
     else:
         raise TimeoutError('CAD Chromium startup')
     (OUT / 'browser-process.json').write_text(json.dumps({'base': match.group(), 'cdpPort': int((profile / 'DevToolsActivePort').read_text().splitlines()[0])}))
-    subprocess.run(['/usr/local/bin/node', '--experimental-websocket', 'qa/cad-revision-browser.mjs'], cwd=ROOT / 'src/workbench-web', check=True,
-                   stdout=(OUT / 'browser-checks.log').open('w'), stderr=subprocess.STDOUT)
+    subprocess.run(['/usr/local/bin/node', '--experimental-websocket', 'qa/cad-revision-browser.mjs', *(['--review-only'] if '--review-only' in sys.argv else [])], cwd=ROOT / 'src/workbench-web', check=True,
+                   stdout=(OUT / ('browser-review-checks.log' if '--review-only' in sys.argv else 'browser-checks.log')).open('w'), stderr=subprocess.STDOUT)
 finally:
     for process in (chrome, server):
         if process and process.poll() is None:

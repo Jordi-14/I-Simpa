@@ -2,11 +2,12 @@
 """Native compact-shell and multiwindow/multiscreen verification."""
 
 from pathlib import Path
-import json, os, plistlib, subprocess, sys, time, uuid
+import json, os, plistlib, subprocess, sys, time, uuid, platform
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "build/compact-chrome-20261216"
-APP = ROOT / "build/desktop-compact-alpha/I-Simpa Alpha.app"
+OUT = Path(os.environ.get("ISIMPA_QA_OUT", ROOT / "build/compact-chrome-20261216"))
+OUT.mkdir(parents=True,exist_ok=True)
+APP = Path(os.environ.get("ISIMPA_QA_APP", ROOT / "build/desktop-compact-alpha/I-Simpa Alpha.app"))
 QA = OUT / "Compact Qualification.app"
 CHANNEL = OUT / "host-controls"
 os.environ["ISIMPA_QA_CHANNEL"] = str(CHANNEL)
@@ -62,7 +63,7 @@ subprocess.run(
         "-swift-version",
         "5",
         "-target",
-        "x86_64-apple-macosx15.0",
+        platform.machine() + "-apple-macosx15.0",
         str(ROOT / "src/desktop/macos/Main.swift"),
         "-o",
         str(QA / "Contents/MacOS/I-Simpa"),

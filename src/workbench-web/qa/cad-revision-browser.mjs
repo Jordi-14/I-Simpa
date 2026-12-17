@@ -22,10 +22,11 @@ const command = async (op, args, context) => {
 };
 const tab = await (await fetch('http://127.0.0.1:' + config.cdpPort + '/json/new?' + base + '/?native=1', {method: 'PUT'})).json();
 const b = await browser(tab.id);
+const reviewOnly = process.argv.includes('--review-only');
 const evidence = {checks: [], frontendSha256: session.frontendSha256, backendSha256: session.backendSha256};
 const mark = async message => {
     evidence.checks.push(message);
-    await fs.writeFile(output + '/browser-proof.json', JSON.stringify(evidence, null, 2));
+    await fs.writeFile(output + (reviewOnly ? '/browser-review-proof.json' : '/browser-proof.json'), JSON.stringify(evidence, null, 2));
     console.log('PASS', message);
 };
 const wait = (expression, timeout = 120000) => b.until('!!(' + expression + ')', timeout);
@@ -70,7 +71,15 @@ try {
     await press('[...document.querySelectorAll(".native-workspace-tools button")].find(e=>e.textContent.trim().startsWith("Preview"))');
     await wait(selector('[aria-label="Reviewed geometry update"]') + ' && document.querySelectorAll(".geometry-revision-views canvas").length===2');
     await wait('document.querySelectorAll(".geometry-revision-list button").length===6');
+    await wait('document.querySelectorAll(".geometry-revision-views [data-native-ready=true]").length===2');
+    await sleep(350);
     await shot('02-linked-cad-review');
+    if (reviewOnly) {
+        await press(text('.geometry-revision-detail button', 'Locate'));
+        await sleep(500);
+        await shot('02b-reflector-detail');
+        await mark('Reviewed the compact controls and unobstructed linked geometry views');
+    } else {
     for (let index = 0; index < 6; index++) {
         await press('document.querySelectorAll(".geometry-revision-list button")[' + index + ']');
         await press(selector('[aria-label="Confirm surface correspondence"]'));
@@ -132,6 +141,7 @@ try {
     await mark('Saved and reopened both scenarios, their runs and the comparison definition');
     assert.deepEqual(b.errors, []);
     await mark('No uncaught browser errors during the complete review');
+    }
 } finally {
     b.close();
 }

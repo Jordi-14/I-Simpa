@@ -108,6 +108,11 @@ jobs:
         working-directory: src/workbench-web
       - run: build/workbench-env/bin/python scripts/build_desktop_alpha.py --build-number 20261217.1 --output 'build/desktop-arm64/I-Simpa Alpha.app'
       - run: build/workbench-env/bin/python scripts/check_packaged_workbench.py --app 'build/desktop-arm64/I-Simpa Alpha.app' --output build/arm64-package-check
+      - name: Native AppKit menus and detached windows
+        run: build/workbench-env/bin/python scripts/review_compact_chrome_host.py
+        env:
+          ISIMPA_QA_APP: ${{ github.workspace }}/build/desktop-arm64/I-Simpa Alpha.app
+          ISIMPA_QA_OUT: ${{ github.workspace }}/build/arm64-native-ui
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -115,3 +120,5 @@ jobs:
           path: |
             build/desktop-arm64/**
             build/arm64-package-check/verification.json
+            build/arm64-native-ui/*.json
+            build/arm64-native-ui/*.png

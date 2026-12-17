@@ -98,6 +98,14 @@ def main():
  for f in [version/'LICENSE.txt',version/'Resources/English.lproj/License.rtf']:
   if f.exists():shutil.copy2(f,res/f.name)
  (out/'.desktop-build-in-progress').unlink(missing_ok=True)
- run('codesign','--force','--deep','--sign','-',out);run('codesign','--verify','--deep','--strict',out)
+ run('codesign','--force','--deep','--sign','-',out)
+ broken=[str(p.relative_to(out))+' -> '+str(p.readlink()) for p in out.rglob('*') if p.is_symlink() and not p.exists()]
+ if broken:raise RuntimeError('Dangling bundle symlinks: '+json.dumps(broken))
+ try:run('codesign','--verify','--deep','--strict','--verbose=4',out)
+ except subprocess.CalledProcessError:
+  for bundle in [*runtime.rglob('*.app'),res/'runtime/Python.framework']:
+   result=subprocess.run(['codesign','--verify','--strict','--verbose=4',str(bundle)],capture_output=True,text=True)
+   sys.stderr.write(str(bundle)+'\n'+result.stdout+result.stderr)
+  raise
  print(out)
 if __name__=='__main__':main()

@@ -43,7 +43,8 @@ def main(root: Path):
     backend_files=[*sorted(Path(__file__).parent.glob('*.py')),Path(__file__).parent/'schemas/workbench-wire-v1.schema.json',a.engine,a.mesher,a.engine.parent.parent/('ctr/classicalTheory.exe' if os.name=='nt' else 'ctr/classicalTheory')]
     backend_sha=__import__('hashlib').sha256(b''.join(p.read_bytes() for p in backend_files if p.is_file())).hexdigest()
     frontend_sha=__import__('hashlib').sha256(a.frontend.read_bytes()).hexdigest()
-    schema_sha=__import__('hashlib').sha256(files('isimpa_workbench').joinpath('schemas/workbench-wire-v1.schema.json').read_bytes()).hexdigest()
+    from .wire_contract import schema_fingerprint
+    schema_sha=schema_fingerprint(files('isimpa_workbench').joinpath('schemas/workbench-wire-v1.schema.json').read_bytes())
 
     class Handler(BaseHTTPRequestHandler):
 

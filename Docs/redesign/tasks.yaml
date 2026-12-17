@@ -568,7 +568,7 @@
     {
       "id": "B1-01",
       "title": "Authoritative model access, commands, identities, and selection",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "A06",
         "A07"
@@ -605,7 +605,7 @@
         }
       ],
       "limitations": [],
-      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
+      "next_action": "Finish the remaining acceptance criteria using the implemented native paths and the everyday beta evidence. Retain all unrun hardware, accessibility, exporter and user-review cases.",
       "related_specifications": [
         "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
@@ -621,7 +621,7 @@
     {
       "id": "B1-02",
       "title": "Workspace shell, outliner, inspector hosts, docking, and project/run context",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "A06",
         "A07"
@@ -646,7 +646,7 @@
         }
       ],
       "limitations": [],
-      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
+      "next_action": "Finish the remaining acceptance criteria using the implemented native paths and the everyday beta evidence. Retain all unrun hardware, accessibility, exporter and user-review cases.",
       "related_specifications": [
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -659,7 +659,7 @@
     {
       "id": "B1-03",
       "title": "Persistence, migration, asset resolution, safe saving, and recovery",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B1-01",
         "A07",
@@ -696,7 +696,7 @@
         }
       ],
       "limitations": [],
-      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
+      "next_action": "Finish the remaining acceptance criteria using the implemented native paths and the everyday beta evidence. Retain all unrun hardware, accessibility, exporter and user-review cases.",
       "related_specifications": [
         "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -724,7 +724,7 @@
     {
       "id": "B1-04",
       "title": "Shared controls, units, mixed values, validation, themes, density, and focus",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "A06",
         "A07"
@@ -744,7 +744,7 @@
         }
       ],
       "limitations": [],
-      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
+      "next_action": "Finish the remaining acceptance criteria using the implemented native paths and the everyday beta evidence. Retain all unrun hardware, accessibility, exporter and user-review cases.",
       "workstream": "application",
       "work_mode": "production_integration",
       "related_specifications": [
@@ -794,7 +794,7 @@
     {
       "id": "B2-01",
       "title": "Viewport interaction and rendering behavior",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "A06",
         "B1-01",
@@ -816,7 +816,7 @@
         }
       ],
       "limitations": [],
-      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
+      "next_action": "Finish the remaining acceptance criteria using the implemented native paths and the everyday beta evidence. Retain all unrun hardware, accessibility, exporter and user-review cases.",
       "related_specifications": [
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md"
@@ -827,7 +827,7 @@
     {
       "id": "B2-02",
       "title": "Import preview and actionable geometry diagnostics",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B1-01",
         "B1-03",
@@ -868,7 +868,7 @@
         }
       ],
       "limitations": [],
-      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
+      "next_action": "Finish the remaining acceptance criteria using the implemented native paths and the everyday beta evidence. Retain all unrun hardware, accessibility, exporter and user-review cases.",
       "related_specifications": [
         "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -891,7 +891,7 @@
     {
       "id": "B2-03",
       "title": "Materials browser, editor, assignment, and provenance",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B1-01",
         "B1-04",
@@ -930,7 +930,7 @@
         }
       ],
       "limitations": [],
-      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
+      "next_action": "Finish the remaining acceptance criteria using the implemented native paths and the everyday beta evidence. Retain all unrun hardware, accessibility, exporter and user-review cases.",
       "related_specifications": [
         "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -944,7 +944,7 @@
     {
       "id": "B2-04",
       "title": "Source, receiver, fitting-zone, and other acoustic-object editors",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B1-01",
         "B1-04",
@@ -984,7 +984,7 @@
         }
       ],
       "limitations": [],
-      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
+      "next_action": "Finish the remaining acceptance criteria using the implemented native paths and the everyday beta evidence. Retain all unrun hardware, accessibility, exporter and user-review cases.",
       "workstream": "application",
       "work_mode": "production_integration",
       "related_specifications": [
@@ -998,7 +998,7 @@
     {
       "id": "B2-05",
       "title": "Focused geometry editing and safe reimport",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B2-01",
         "B2-02",
@@ -1042,7 +1042,7 @@
         "CAD update implementation and exporter qualification are pending; neither prototype establishes a supported round trip.",
         "Stable source IDs depend on the actual CAD/exporter path; unresolved correspondence must not inherit properties silently."
       ],
-      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
+      "next_action": "Finish the remaining acceptance criteria using the implemented native paths and the everyday beta evidence. Retain all unrun hardware, accessibility, exporter and user-review cases.",
       "specification": "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
       "acceptance_checks": [
         "CAD-01",

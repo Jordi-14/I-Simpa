@@ -15,6 +15,11 @@ from typing import Any
 SCHEMA = json.loads(files(__package__).joinpath('schemas/workbench-wire-v1.schema.json').read_text())
 
 
+def schema_fingerprint(data: bytes) -> str:
+    """A text checkout's newline convention does not change the wire contract."""
+    return sha256(data.replace(b'\r\n', b'\n')).hexdigest()
+
+
 # These reads address immutable captures. A changed input revision does not
 # change the requested document identity or invalidate an in-flight result read.
 RESULT_READ_OPS=frozenset({'result.list','result.query','result.details','result.context','result.inspect'})

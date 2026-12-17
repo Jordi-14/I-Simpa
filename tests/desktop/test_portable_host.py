@@ -78,7 +78,8 @@ class PortableDesktopTests(unittest.TestCase):
             if cls.js(expression):
                 return
             time.sleep(.05)
-        raise TimeoutError(expression + '\n' + str(cls.host.console_errors))
+        body = cls.js('document.body.innerText.slice(0,4000)')
+        raise TimeoutError(expression + '\n' + str(cls.host.console_errors) + '\n' + str(body))
 
     def test_01_native_menus_open_actual_project(self):
         from PySide6.QtWidgets import QFileDialog
@@ -150,7 +151,18 @@ class PortableDesktopTests(unittest.TestCase):
                 cls.server.terminate()
                 cls.server.wait(timeout=10)
         cls.log.close()
-        cls.temp.cleanup()
+        from PySide6.QtCore import QCoreApplication, QEvent
+        cls.host.profile.deleteLater()
+        QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+        for attempt in range(50):
+            cls.application.processEvents()
+            try:
+                cls.temp.cleanup()
+                break
+            except PermissionError:
+                if attempt == 49:
+                    raise
+                time.sleep(.1)
 
 
 if __name__ == '__main__':
