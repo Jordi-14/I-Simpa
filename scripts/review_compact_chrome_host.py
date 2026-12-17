@@ -283,9 +283,13 @@ try:
     mark(
         "Detached 3D viewport retains its own view toolbar, local display menu and rendered geometry"
     )
+    # Establish a distinct, rendered baseline rather than assuming a restored
+    # camera is not already Top. Two child-owned frames flush the camera change.
+    child_js("""const e=document.querySelector('[aria-label="Model view"]');e.value="front";e.dispatchEvent(new Event("change",{bubbles:true}));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return true""")
     previous_image = child_js(
         'return document.querySelector("canvas[data-isimpa-navigation]").toDataURL()'
     )
+    proof["detachedRenderBeforeMinimize"] = child_js('return {visibility:document.visibilityState,caption:document.querySelector(".cube-caption")?.textContent,width:document.querySelector("canvas[data-isimpa-navigation]").width,height:document.querySelector("canvas[data-isimpa-navigation]").height}')
     command("minimize-main")
     time.sleep(0.3)
     assert command("info")["mainMiniaturized"]
@@ -301,12 +305,13 @@ try:
         == previous_image
     ):
         time.sleep(0.2)
+    proof["detachedRenderAfterMinimize"] = child_js('return {visibility:document.visibilityState,caption:document.querySelector(".cube-caption")?.textContent,width:document.querySelector("canvas[data-isimpa-navigation]").width,height:document.querySelector("canvas[data-isimpa-navigation]").height}')
     assert (
         child_js(
             'return document.querySelector("canvas[data-isimpa-navigation]").toDataURL()'
         )
         != previous_image
-    )
+    ), "Detached viewport did not render Front → Top while the main window was minimized"
     command("restore-main")
     mark("Detached 3D rendering continues while the main window is minimized")
 
