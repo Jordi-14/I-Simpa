@@ -441,6 +441,11 @@
           "kind": "directional_actor_markers",
           "artifact": "Docs/redesign/gates/actor-markers-20261217.json",
           "result": "Display-only shared source/receiver symbols retain exact anchors, headings, colours, picking and native input state; 12 contracts, six browser checks and 12 native-window observations plus packaged persistence pass. Full acceptance criteria stay open."
+        },
+        {
+          "kind": "refined_actor_palette",
+          "artifact": "Docs/redesign/gates/actor-palette-20261218.json",
+          "result": "Legacy actor defaults use one muted palette with accurate sRGB label inks. Custom fills and stored colour/input values are retained; 16 contracts, actual browser pixels/picking, native-window and packaged persistence checks pass. No broader gate promotion."
         }
       ],
       "limitations": [
@@ -888,6 +893,11 @@
           "kind": "directional_actor_markers",
           "artifact": "Docs/redesign/gates/actor-markers-20261217.json",
           "result": "Display-only shared source/receiver symbols retain exact anchors, headings, colours, picking and native input state; 12 contracts, six browser checks and 12 native-window observations plus packaged persistence pass. Full acceptance criteria stay open."
+        },
+        {
+          "kind": "refined_actor_palette",
+          "artifact": "Docs/redesign/gates/actor-palette-20261218.json",
+          "result": "Legacy actor defaults use one muted palette with accurate sRGB label inks. Custom fills and stored colour/input values are retained; 16 contracts, actual browser pixels/picking, native-window and packaged persistence checks pass. No broader gate promotion."
         }
       ],
       "limitations": [],
