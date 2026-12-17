@@ -1,6 +1,19 @@
-## Redesigned workbench Alpha
+## Modern workbench candidate
 
-This fork includes the complete shared web/Intel desktop workbench, native calculation services and Example Theatre demonstration. Start with the [clean-checkout build and verification instructions](Docs/redesign/reproducible-build.md). The upstream I-Simpa documentation follows below.
+This fork contains the shared React/Three.js interface, Python project authority,
+native calculation services and Example Theatre demonstration. The canonical
+source and build recipe live in this repository. macOS uses AppKit/WKWebView;
+Windows and Linux use Qt WebEngine.
+
+Start with the [implementation status](Docs/redesign/current-status.md),
+[clean-checkout build](Docs/redesign/reproducible-build.md) and
+[desktop guide](Docs/redesign/desktop/README.md). Local qualification, current
+limits and the candidate acceptance walkthrough are linked there. Routine
+verification runs locally under the owner's limited GitHub Actions budget.
+
+## Upstream I-Simpa reference
+
+The installation links and badges below describe upstream I-Simpa releases.
 
 | Linux/Windows build status| CII Best Practices | Documentation |
 |--------------------------|--------------------|---------------|

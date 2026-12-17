@@ -1,12 +1,14 @@
 # Workbench design baseline — WB-A07-C2
 
+The accepted three-workspace design is implemented in the canonical React frontend and native hosts. Current source, scope and qualification are in the [implementation overview](current-status.md). The C2 values below retain the dated browser-design reference. The compact two-row native shell is recorded in [Decision 0060](decisions/0060-compact-native-shell.md), and the later model checks in [Decision 0065](decisions/0065-dependable-air-regions-and-local-beta.md). A07 human acceptance remains open.
+
 Version: **WB-A07-C2**. Date: 2026-12-01 (Europe/Madrid).
 State: **published candidate for review; A07 remains pending**.
 
 This records the single current browser design, including its component and
 interaction conventions. It introduces no new visual direction or workflow
 preset. Candidate source/standalone hashes and final checks are recorded in the
-sibling prototype's [verification manifest](../../../web-prototype-v2/qa/verification.json).
+historical sibling prototype's `qa/verification.json`; the canonical repository retains the [native baseline record](gates/native-ui-baseline.json).
 Use that revision together with this document; a mutable preview URL alone does
 not identify the reviewed candidate. The [C2 browser register](reviews/2026-12-01-a07-browser-register.md) records
 current coverage and exact evidence. The [earlier C1 baseline review](reviews/2026-11-30-a07-baseline-review.md)
@@ -258,20 +260,23 @@ title/help stacks, static cube behavior, an opaque single-method calculation
 picker, Model editing panels in Calculate, separate Compare navigation and
 overlay section card are superseded by the recorded decisions and this candidate.
 
-## Source anchors
+## Canonical locations for the retained component code
 
-- [Shared shell, tokens and controls](../../../web-prototype-v2/src/styles.css),
-  [compact hierarchy overrides](../../../web-prototype-v2/src/compact-ui.css),
-  [workspace routing and actions](../../../web-prototype-v2/src/main.tsx).
-- [Help behavior](../../../web-prototype-v2/src/context-help.tsx),
-  [shared panels](../../../web-prototype-v2/src/docking.tsx),
-  [lifecycle components](../../../web-prototype-v2/src/project-lifecycle.css).
-- [Viewport interaction](../../../web-prototype-v2/src/scene.ts),
-  [section controls](../../../web-prototype-v2/src/section-controls.css).
-- [Calculation manager](../../../web-prototype-v2/src/calculation-manager.css),
-  [advanced fixtures](../../../web-prototype-v2/src/advanced-calculation.css),
-  [response comparison](../../../web-prototype-v2/src/response-comparison.css),
-  [report editor](../../../web-prototype-v2/src/study-report.css).
+These links identify the canonical copies of the retained component files.
+The dated evidence records identify the original snapshot hashes.
+
+- [Shared shell, tokens and controls](../../src/workbench-web/src/styles.css),
+  [compact hierarchy overrides](../../src/workbench-web/src/compact-ui.css),
+  [workspace routing and actions](../../src/workbench-web/src/main.tsx).
+- [Help behavior](../../src/workbench-web/src/context-help.tsx),
+  [shared panels](../../src/workbench-web/src/docking.tsx),
+  [lifecycle components](../../src/workbench-web/src/project-lifecycle.css).
+- [Viewport interaction](../../src/workbench-web/src/scene.ts),
+  [section controls](../../src/workbench-web/src/section-controls.css).
+- [Calculation manager](../../src/workbench-web/src/calculation-manager.css),
+  [advanced fixtures](../../src/workbench-web/src/advanced-calculation.css),
+  [response comparison](../../src/workbench-web/src/response-comparison.css),
+  [report editor](../../src/workbench-web/src/study-report.css).
 
 Report definitions reopen the latest saved selection. Modified report drafts use
 the shared navigation/reload guard and an explicit save/discard/keep-editing review

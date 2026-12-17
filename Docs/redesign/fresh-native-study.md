@@ -1,8 +1,10 @@
-# Fresh native study workflow
+# Historical fresh native study — 1 December 2026
+
+Current setup uses the canonical in-repository frontend and locked environment. Start with the [build recipe](reproducible-build.md) and [authoring guide](native-authoring.md). The dated studies below retain their original numerical observations.
 
 Date: 2026-12-01. Decision [0027](decisions/0027-fresh-native-study.md).
 
-## Open and try
+## Historical launch and workflow
 
 Start from the repository root:
 

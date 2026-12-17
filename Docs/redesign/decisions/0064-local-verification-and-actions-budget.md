@@ -26,9 +26,8 @@ and reproduce locally before considering another selected job. Preserve the
 last qualified source/artifact identities; a new local change is not implicitly
 qualified on every OS.
 
-The repository's existing workflow entries are disabled immediately while this
-manual-only configuration is awaiting merge. This prevents the older default
-branch triggers from continuing to consume the allowance. Re-enable a selected
-entry only after verifying its default-branch configuration is manual-only.
-Existing logs and artifacts are retained. GitHub commits, PR review and issue
-tracking continue normally.
+PR #12 merged the manual-only configuration into `main` on 17 December 2026.
+The repository workflow entries remain disabled under the owner's limited
+budget. A selected entry can be enabled for an intentional manual checkpoint.
+Existing logs and artifacts retain their recorded identities. GitHub commits,
+PR review and issue tracking continue normally.

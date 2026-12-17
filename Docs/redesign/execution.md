@@ -1,10 +1,11 @@
-# Frozen execution adapter — A05 and early B3 implementation
+# Native execution adapters
+
+Current native runs use `fresh_preparation.prepare_fresh` with current inputs, fresh TetGen and the shared supervisor. The [implementation overview](current-status.md) and [authoring guide](native-authoring.md) describe the active routes. The archived-recipe adapter below retains its supported compatibility boundary.
 
 `src/workbench/isimpa_workbench/execution.py` executes the original native CTR
-and SPPS programs. It contains no replacement acoustics solver. The production
-geometry preparation/meshing and full engine-export adapters remain unfinished;
-this implementation makes the integration prototype's supported calculation
-path real, isolated and observable.
+and SPPS programs. It contains no replacement acoustics solver. The historical archived-recipe path below is retained alongside the fresh
+preparation adapter. Each recipe freezes its supported effective inputs and
+retains process/output validation.
 
 ## Supported preparation boundary
 
