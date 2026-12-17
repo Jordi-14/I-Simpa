@@ -32,7 +32,7 @@ const centres=async rgb=>b.evaluate(`(()=>{
  const canvas=document.querySelector('canvas[data-isimpa-navigation]'),r=canvas.getBoundingClientRect();
  const c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;const g=c.getContext('2d');g.drawImage(canvas,0,0);const {data}=g.getImageData(0,0,c.width,c.height),found=[];
  const colour=${JSON.stringify(rgb)},same=(x,y)=>{const i=(y*c.width+x)*4;return colour.every((n,k)=>Math.abs(data[i+k]-n)<4)};
- for(let y=2;y<c.height-2;y++)for(let x=2;x<c.width-2;x++)if(same(x,y)&&same(x-1,y)&&same(x+1,y)&&same(x,y-1)&&same(x,y+1)&&!found.some(p=>Math.hypot(p[0]-x,p[1]-y)<12))found.push([x,y]);
+ for(let y=2;y<c.height-2;y++)for(let x=2;x<c.width-2;x++)if(same(x,y)&&same(x-2,y)&&same(x+2,y)&&same(x,y-2)&&same(x,y+2)&&!found.some(p=>Math.hypot(p[0]-x,p[1]-y)<12))found.push([x,y]);
  return found.map(([x,y])=>({x:r.x+x/c.width*r.width,y:r.y+y/c.height*r.height}));
 })()`);
 try{
@@ -50,7 +50,7 @@ try{
   const rgb=channels.every(v=>typeof v==='number')?channels:kind==='source'?[188,122,44]:[40,138,114];
   const positions=await centres(rgb);assert.ok(positions.length>=2,kind+' solid anchors must be visible');
   let selected=false;
-  for(const p of positions){await b.mouse(p.x,p.y);const s=(await state()).project;if(s.selection.length===1&&s.selection[0].kind===kind){selected=true;proof[kind+'Click']=p;break}}
+  for(const p of positions){await b.mouse(p.x,p.y);const s=(await state()).project;if(s.selection.length===1&&s.selection[0].kind===kind){selected=true;proof[kind+'Click']=p;const close=await b.send('Page.captureScreenshot',{format:'png',clip:{x:p.x-45,y:p.y-50,width:170,height:110,scale:3}});await fs.writeFile(out+'/'+kind+'-detail.png',Buffer.from(close.data,'base64'));break}}
   assert.ok(selected,'The solid '+kind+' anchor must be clickable');
   mark('Actual '+kind+' anchor pixels select exactly one correct actor');
   await sleep(300);await shot(kind==='source'?'03-selected-source':'04-selected-receiver');

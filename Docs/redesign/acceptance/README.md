@@ -1,5 +1,7 @@
 # Workbench acceptance
 
+The owner reports that the 20261217.15 installer works well; [recorded feedback](beta-installer-feedback.json) keeps the remaining clean-machine and physical checks separate.
+
 Current Intel beta: [short acceptance guide](distributable-beta.md) and [source-pinned evidence](../gates/distributable-beta-20261217.json).
 
 Updated 17 December 2026. Start with the
