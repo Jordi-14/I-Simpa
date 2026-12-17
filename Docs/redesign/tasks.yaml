@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "integration_branch": "feat/loading-and-compatibility-closeout",
+  "integration_branch": "main",
   "tasks": [
     {
       "id": "A01",
@@ -1212,7 +1212,7 @@
     {
       "id": "B3-01",
       "title": "Simulation setup, capabilities, presets, output requests, and preflight",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B1-01",
         "B1-04",
@@ -1242,10 +1242,15 @@
           "kind": "local_beta_qualification",
           "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Native output/capability setup, selected actors/bands and model preflight are implemented and tested. Remaining method, legacy and acceptance scope stays open. Full package acceptance remains open."
         }
       ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Qualify the remaining method/legacy setup requirements and integrate the loading/compatibility closeout evidence.",
       "workstream": "application",
       "work_mode": "production_integration",
       "related_specifications": [
@@ -1258,7 +1263,7 @@
     {
       "id": "B3-02",
       "title": "Immutable run inputs and isolated execution context",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B1-03",
         "A07",
@@ -1288,13 +1293,18 @@
           "result": "Implemented native specialist commands, broader input editing, geometry exchange/revision, fitting-region SPPS, classical theory, historical readers/recorded playback and Python/libsimpa utilities. Scoped evidence and remaining gaps are explicit; no full checklist/A07/scientific/platform completion or feature removal."
         },
         {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/native-calculation-scope.json",
+          "result": "Frozen native input export, fresh preparation and actor-scope isolation are implemented with retained captures. Full package acceptance remains open."
+        },
+        {
           "kind": "local_loading_compatibility_closeout",
           "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
           "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Complete remaining immutable-input and execution-context requirements across the supported methods and hosts.",
       "related_specifications": [
         "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
@@ -1370,7 +1380,7 @@
     {
       "id": "B3-04",
       "title": "Provenance, change tracking, rerun, and run-storage lifecycle",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B1-01",
         "B3-02",
@@ -1391,13 +1401,18 @@
           "result": "Independent native scenarios, captured 2D/3D patch inspection, real map/response/metric comparisons, changed inputs, self-contained reports and complete .isimpa reopen demonstrated. Exact evidence and exclusions in gate record; production/scientific/A07/A06/platform qualification not promoted."
         },
         {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/native-studies.json",
+          "result": "Captured provenance, changed inputs, retry and persisted run state are implemented at the bounded study scope. Full package acceptance remains open."
+        },
+        {
           "kind": "local_loading_compatibility_closeout",
           "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
           "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Qualify remaining run-storage, cleanup, provenance and lifecycle requirements.",
       "related_specifications": [
         "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -1547,7 +1562,7 @@
     {
       "id": "B4-02",
       "title": "Plots, tables, supported metrics, and exact numerical export",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B4-01",
         "B1-02",
@@ -1598,13 +1613,18 @@
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         },
         {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Actual response/metric/value views, exports and comparisons have local evidence. Full package acceptance remains open."
+        },
+        {
           "kind": "local_loading_compatibility_closeout",
           "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
           "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [],
-      "next_action": "Connect supported scalar/response comparisons to common frequency/time/measurement definitions and per-metric validity; qualify any conversion before automatic differences.",
+      "next_action": "Qualify remaining quantities, metric definitions, reference conversions and result-reader coverage.",
       "workstream": "application",
       "work_mode": "production_integration",
       "related_specifications": [
@@ -1620,7 +1640,7 @@
     {
       "id": "B4-03",
       "title": "Maps, legends, spatial context, and linked selection",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B4-01",
         "B2-01",
@@ -1665,10 +1685,15 @@
           "kind": "native_feature_connections",
           "artifact": "Docs/redesign/gates/native-feature-connections.json",
           "result": "Implemented native specialist commands, broader input editing, geometry exchange/revision, fitting-region SPPS, classical theory, historical readers/recorded playback and Python/libsimpa utilities. Scoped evidence and remaining gaps are explicit; no full checklist/A07/scientific/platform completion or feature removal."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/native-studies.json",
+          "result": "Captured 2D/3D maps, linked inspection, group selection and shared/difference scales are implemented. Full package acceptance remains open."
         }
       ],
       "limitations": [],
-      "next_action": "Connect matched-support difference maps and visible common/excluded coverage; retain changed-room comparisons at fixed observations and reject invented cell matching.",
+      "next_action": "Qualify remaining map quantities, unsupported-support cases and platform/human inspection workflows.",
       "workstream": "application",
       "work_mode": "production_integration",
       "related_specifications": [
@@ -1712,7 +1737,7 @@
     {
       "id": "B5-01",
       "title": "Scenarios and changed-input summaries",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B1-03",
         "B3-02",
@@ -1744,10 +1769,15 @@
           "kind": "native_feature_connections",
           "artifact": "Docs/redesign/gates/native-feature-connections.json",
           "result": "Implemented native specialist commands, broader input editing, geometry exchange/revision, fitting-region SPPS, classical theory, historical readers/recorded playback and Python/libsimpa utilities. Scoped evidence and remaining gaps are explicit; no full checklist/A07/scientific/platform completion or feature removal."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/native-studies.json",
+          "result": "Native scenario isolation and changed-input summaries are implemented and survive complete study round trips. Full package acceptance remains open."
         }
       ],
       "limitations": [],
-      "next_action": "Qualify the implemented native scenario/input-summary subset against remaining legacy/production requirements and representative-user/platform acceptance; retain real isolation and roundtrip evidence.",
+      "next_action": "Complete remaining scenario/input-summary acceptance and representative-user/platform checks.",
       "workstream": "application",
       "work_mode": "production_integration",
       "related_specifications": [
@@ -1761,7 +1791,7 @@
     {
       "id": "B5-02",
       "title": "Comparison workspace",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B5-01",
         "B4-02",
@@ -1787,10 +1817,15 @@
           "kind": "bounded_native_study_integration",
           "artifact": "Docs/redesign/gates/native-studies.json",
           "result": "Independent native scenarios, captured 2D/3D patch inspection, real map/response/metric comparisons, changed inputs, self-contained reports and complete .isimpa reopen demonstrated. Exact evidence and exclusions in gate record; production/scientific/A07/A06/platform qualification not promoted."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/native-studies.json",
+          "result": "Captured map/value/response comparisons enforce their bounded compatibility policy. Full package acceptance remains open."
         }
       ],
       "limitations": [],
-      "next_action": "Extend and independently qualify the implemented native comparison policy for remaining methods/quantities and declared conversions; retain existing common-support native differences and coverage reasons.",
+      "next_action": "Extend qualification to the remaining methods/quantities and declared conversions.",
       "related_specifications": [
         "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -1804,7 +1839,7 @@
     {
       "id": "B5-03",
       "title": "Reports, figures, saved views, and portable study packages",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B4-02",
         "B4-03",
@@ -1845,13 +1880,18 @@
           "result": "Implemented native specialist commands, broader input editing, geometry exchange/revision, fitting-region SPPS, classical theory, historical readers/recorded playback and Python/libsimpa utilities. Scoped evidence and remaining gaps are explicit; no full checklist/A07/scientific/platform completion or feature removal."
         },
         {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Reports, figures, saved views and portable comparison studies have bounded native evidence. Full package acceptance remains open."
+        },
+        {
           "kind": "local_loading_compatibility_closeout",
           "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
           "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [],
-      "next_action": "Qualify the implemented native report/portable-study subset for remaining report catalog, large-study performance, desktop printing and required platforms.",
+      "next_action": "Qualify remaining report catalog, large-study performance, printing and supported-host cases.",
       "related_specifications": [
         "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -1869,7 +1909,7 @@
     {
       "id": "B5-04",
       "title": "Parameter studies and supported reference-data workflows",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B5-01",
         "B3-02",
@@ -1891,10 +1931,15 @@
           "kind": "approved_requirements",
           "artifact": "Docs/redesign/decisions/0041-native-comparison-rules.md",
           "result": "User-approved comparison policy documented and allocated to existing work packages. Requirements/planning record only; native comparison implementation, scientific/runtime tests and qualification are not claimed."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/native-feature-connections.json",
+          "result": "Bounded native parameter-case creation and queued SPPS requests are connected. Full package acceptance remains open."
         }
       ],
       "limitations": [],
-      "next_action": "Implement supported parameter/reference workflows against the approved comparison policy; establish reference basis and correspondence before numerical differences.",
+      "next_action": "Complete the parameter/reference workflow scope, validated reference basis and comparison correspondence.",
       "workstream": "application",
       "work_mode": "production_integration",
       "related_specifications": [
@@ -1905,7 +1950,7 @@
     {
       "id": "B5-05",
       "title": "Expert actions and extension compatibility",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B1-01",
         "B3-02",
@@ -1932,10 +1977,15 @@
           "kind": "native_feature_connections",
           "artifact": "Docs/redesign/gates/native-feature-connections.json",
           "result": "Implemented native specialist commands, broader input editing, geometry exchange/revision, fitting-region SPPS, classical theory, historical readers/recorded playback and Python/libsimpa utilities. Scoped evidence and remaining gaps are explicit; no full checklist/A07/scientific/platform completion or feature removal."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/native-feature-connections.json",
+          "result": "Native tools, trust/hook handling and undoable library utilities are connected at their declared subset. Full package acceptance remains open."
         }
       ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Complete GUI-toolkit/custom-element migration, extension API and expert-workflow compatibility requirements.",
       "related_specifications": [
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -1982,7 +2032,7 @@
     {
       "id": "B6-01",
       "title": "Performance and resource qualification",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B5-06",
         "A07",
@@ -1999,6 +2049,11 @@
           "kind": "local_beta_qualification",
           "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Local latency/resource observations and direct retained-settings access are implemented. Full package acceptance remains open."
         },
         {
           "kind": "local_loading_compatibility_closeout",
@@ -2018,7 +2073,7 @@
     {
       "id": "B6-02",
       "title": "Accessibility, guidance, and usability qualification",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B5-06",
         "A07",
@@ -2030,9 +2085,15 @@
       "integrated_prerequisite_commits": [],
       "owned_modules": [],
       "acceptance_criteria": "See plan.md section for B6-02 Required lanes: Windows, macOS Intel x86_64, macOS Apple Silicon native arm64 and Linux; apply the platform qualification matrix and record pass/fail/not-run evidence within this task scope.",
-      "validation": [],
+      "validation": [
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Keyboard/focus, compact layout, offline guidance and agent walkthroughs have bounded evidence. Full package acceptance remains open."
+        }
+      ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Record representative-user, screen-reader/contrast/scaling, device and remaining usability acceptance.",
       "related_specifications": [
         "Docs/redesign/gates/platform-qualification.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md"
@@ -2043,7 +2104,7 @@
     {
       "id": "B6-03",
       "title": "Project, migration, result, and extension compatibility qualification",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B5-06",
         "A07",
@@ -2068,13 +2129,18 @@
           "result": "Implemented versioned passive polygon-cell SPPS measurement, explicit migration, true area normalization, physical-row/drawing ownership, provenance and persistence. Scoped analytical/native/UI and full Laboratori comparison/reopen evidence; original files and old captures retained. Other scientific/platform/human gates remain open."
         },
         {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Versioned containers, guarded legacy export and preserved assets/captures have regression evidence. Full package acceptance remains open."
+        },
+        {
           "kind": "local_loading_compatibility_closeout",
           "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
           "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Complete the declared project, migration, historical-result and extension compatibility corpus.",
       "related_specifications": [
         "Docs/redesign/gates/platform-qualification.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -2104,7 +2170,7 @@
     {
       "id": "B6-04",
       "title": "Packaging and documentation",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B5-06",
         "A07",
@@ -2123,13 +2189,18 @@
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         },
         {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
+          "result": "Shared-host packages and current Intel candidate are built with pinned dependencies and qualification records. Full package acceptance remains open."
+        },
+        {
           "kind": "local_loading_compatibility_closeout",
           "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
           "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Qualify later revisions on each supported lane at selected checkpoints, including clean installation and distribution signing/documentation.",
       "related_specifications": [
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
         "Docs/redesign/gates/platform-qualification.md",
@@ -2360,7 +2431,7 @@
     {
       "id": "S00",
       "title": "Native extraction/reuse audit and scientific scope",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "A01",
         "A03"
@@ -2389,13 +2460,18 @@
           "kind": "coherent_first_order_v1",
           "artifact": "Docs/redesign/gates/first-order-reflections-20261216.json",
           "result": "Bounded first-order conventional specular workflow implemented and tested: physical patch unions, two-leg visibility, declared complex/approximate boundary response, captured paths, component maps/transfers, shared comparisons/reports/persistence, independent PRA and actual-theatre Trimesh references, packaged runtime and native WKWebView smoke. Full task/platform/scientific prerequisites remain open."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/coherent-direct-20261216.json",
+          "result": "Native reuse and source/result assumptions have bounded audit records alongside the current engine slices. Full package acceptance remains open."
         }
       ],
       "limitations": [
-        "Planned package reconciled on 2026-11-28; no implementation or qualification is inferred.",
+        "The 28 November planning snapshot is preserved. Later bounded implementation evidence is recorded here; full package qualification remains open.",
         "Independent numerical/electroacoustic review and applicable platform evidence remain required; frontend checks do not qualify this package."
       ],
-      "next_action": "Audit native extraction, STI/surface estimators and reuse candidates against the pinned checkout; bound scope to the claimed delivery. No backend adoption or runtime pass is inferred.",
+      "next_action": "Complete the package-wide native/STI/receiver reuse audit and license/API/platform inventory for the claimed delivery.",
       "workstream": "scientific",
       "specification": "Docs/redesign/plan.md#1412-scientific-work-packages-and-dependencies",
       "work_mode": "discovery_and_contracts",
@@ -2410,7 +2486,7 @@
     {
       "id": "S01",
       "title": "Scientific project, engine, and result contracts",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "S00",
         "A02",
@@ -2466,13 +2542,18 @@
           "kind": "polygon_sampler_v1",
           "artifact": "Docs/redesign/gates/polygon-sampling-20261215.json",
           "result": "Implemented versioned passive polygon-cell SPPS measurement, explicit migration, true area normalization, physical-row/drawing ownership, provenance and persistence. Scoped analytical/native/UI and full Laboratori comparison/reopen evidence; original files and old captures retained. Other scientific/platform/human gates remain open."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/native-wire-v1.json",
+          "result": "Versioned command/result/engine contracts, units/bands and container/estimator feature identities are implemented. Full package acceptance remains open."
         }
       ],
       "limitations": [
-        "Planned package reconciled on 2026-11-28; no implementation or qualification is inferred.",
+        "The 28 November planning snapshot is preserved. Later bounded implementation evidence is recorded here; full package qualification remains open.",
         "Independent numerical/electroacoustic review and applicable platform evidence remain required; frontend checks do not qualify this package."
       ],
-      "next_action": "Specify the approved comparison semantics alongside existing format/estimator contracts; distinguish deliberate input changes from incompatible measurement definitions.",
+      "next_action": "Finish the wider scientific calibration, geometry/source/result and migration contracts with their required review.",
       "workstream": "scientific",
       "specification": "Docs/redesign/plan.md#1412-scientific-work-packages-and-dependencies",
       "work_mode": "discovery_and_contracts",
@@ -2496,7 +2577,7 @@
     {
       "id": "S02",
       "title": "Independent analytical and reference corpus",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "S00",
         "A03"
@@ -2543,13 +2624,18 @@
           "kind": "coherent_first_order_v1",
           "artifact": "Docs/redesign/gates/first-order-reflections-20261216.json",
           "result": "Bounded first-order conventional specular workflow implemented and tested: physical patch unions, two-leg visibility, declared complex/approximate boundary response, captured paths, component maps/transfers, shared comparisons/reports/persistence, independent PRA and actual-theatre Trimesh references, packaged runtime and native WKWebView smoke. Full task/platform/scientific prerequisites remain open."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/free-reference-direct-20261216.json",
+          "result": "Independent direct-point, atmospheric and native/sampler references have frozen bounded evidence. Full package acceptance remains open."
         }
       ],
       "limitations": [
-        "Planned package reconciled on 2026-11-28; no implementation or qualification is inferred.",
+        "The 28 November planning snapshot is preserved. Later bounded implementation evidence is recorded here; full package qualification remains open.",
         "Independent numerical/electroacoustic review and applicable platform evidence remain required; frontend checks do not qualify this package."
       ],
-      "next_action": "Freeze approved comparison/reference and conversion tolerances alongside the existing polygon-sampler corpus; no scientific pass is inferred from documentation.",
+      "next_action": "Expand the independent corpus and tolerances to the remaining claimed scientific methods and performance cases.",
       "workstream": "scientific",
       "specification": "Docs/redesign/plan.md#1412-scientific-work-packages-and-dependencies",
       "work_mode": "discovery_and_contracts",
@@ -2569,7 +2655,7 @@
     {
       "id": "S03",
       "title": "Signal buses, DSP, calibrated source assets, and arrays",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "S01",
         "B1-01",
@@ -2596,13 +2682,18 @@
           "kind": "free_direct_reference",
           "artifact": "Docs/redesign/gates/free-reference-direct-20261216.json",
           "result": "Passed 21 matched Pyroomacoustics 0.11 cases, four sample-rate controls and 450 independent Acoustic-Toolbox ISO checks. Retained default-filter/default-resolution mismatches, refined reference, checksum-verified captures and exact point-coordinate evidence. Production unchanged. Bounded direct-model agreement only; full theatre visibility, reflected SPPS, source/wave/array and broader qualification remain open."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/coherent-direct-20261216.json",
+          "result": "The coherent-direct-point slice includes calibrated ideal/complex source assets, processing and signal/coherence declarations. Full package acceptance remains open."
         }
       ],
       "limitations": [
-        "Planned package reconciled on 2026-11-28; no implementation or qualification is inferred.",
+        "The 28 November planning snapshot is preserved. Later bounded implementation evidence is recorded here; full package qualification remains open.",
         "Independent numerical/electroacoustic review and applicable platform evidence remain required; frontend checks do not qualify this package."
       ],
-      "next_action": "Extend the implemented coherent-direct-point-v1 slice through the remaining qualified source/directivity/DSP and scientific/platform requirements; preserve exact calibration, input coherence, tone/band distinctions, frozen evidence and explicit model limitations.",
+      "next_action": "Extend through the remaining source/directivity/DSP/array requirements and qualification.",
       "workstream": "scientific",
       "specification": "Docs/redesign/plan.md#1412-scientific-work-packages-and-dependencies",
       "work_mode": "production_integration",
@@ -2615,7 +2706,7 @@
     {
       "id": "S04",
       "title": "Method geometry adapters and Mapping surface sampling",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "S01",
         "B2-02",
@@ -2665,13 +2756,18 @@
           "kind": "local_beta_qualification",
           "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/polygon-sampling-20261215.json",
+          "result": "Polygon-aware SPPS area sampling, explicit legacy upgrades and stable physical-cell definitions are implemented. Full package acceptance remains open."
         }
       ],
       "limitations": [
-        "Planned package reconciled on 2026-11-28; no implementation or qualification is inferred.",
+        "The 28 November planning snapshot is preserved. Later bounded implementation evidence is recorded here; full package qualification remains open.",
         "Independent numerical/electroacoustic review and applicable platform evidence remain required; frontend checks do not qualify this package."
       ],
-      "next_action": "Extend the implemented spps-polygon-area-v1 evidence to remaining platform and scientific cases; retain the physical-cell/drawing distinction, explicit legacy upgrades and unsupported-case preflight.",
+      "next_action": "Complete remaining method geometry, CAD/sample preservation, platform and scientific cases.",
       "workstream": "scientific",
       "specification": "Docs/redesign/plan.md#1412-scientific-work-packages-and-dependencies",
       "work_mode": "production_integration",
@@ -2689,7 +2785,7 @@
     {
       "id": "S05",
       "title": "Integrate and qualify coherent direct-pressure calculation",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "S02",
         "S03",
@@ -2723,13 +2819,18 @@
           "kind": "coherent_first_order_v1",
           "artifact": "Docs/redesign/gates/first-order-reflections-20261216.json",
           "result": "Bounded first-order conventional specular workflow implemented and tested: physical patch unions, two-leg visibility, declared complex/approximate boundary response, captured paths, component maps/transfers, shared comparisons/reports/persistence, independent PRA and actual-theatre Trimesh references, packaged runtime and native WKWebView smoke. Full task/platform/scientific prerequisites remain open."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/free-reference-direct-20261216.json",
+          "result": "Coherent direct-point calculation has analytical and independent free-software reference evidence. Full package acceptance remains open."
         }
       ],
       "limitations": [
-        "Planned package reconciled on 2026-11-28; no implementation or qualification is inferred.",
+        "The 28 November planning snapshot is preserved. Later bounded implementation evidence is recorded here; full package qualification remains open.",
         "Independent numerical/electroacoustic review and applicable platform evidence remain required; frontend checks do not qualify this package."
       ],
-      "next_action": "Extend the implemented coherent-direct-point-v1 slice through the remaining qualified source/directivity/DSP and scientific/platform requirements; preserve exact calibration, input coherence, tone/band distinctions, frozen evidence and explicit model limitations.",
+      "next_action": "Complete the wider source/directivity/domain and supported-platform scope while retaining the point-model profile.",
       "workstream": "scientific",
       "specification": "Docs/redesign/plan.md#1412-scientific-work-packages-and-dependencies",
       "work_mode": "production_integration",
@@ -2805,7 +2906,7 @@
     {
       "id": "S08",
       "title": "Reuse/integrate qualified specular early reflections",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "S05",
         "S06",
@@ -2825,13 +2926,18 @@
           "kind": "coherent_first_order_v1",
           "artifact": "Docs/redesign/gates/first-order-reflections-20261216.json",
           "result": "Bounded first-order conventional specular workflow implemented and tested: physical patch unions, two-leg visibility, declared complex/approximate boundary response, captured paths, component maps/transfers, shared comparisons/reports/persistence, independent PRA and actual-theatre Trimesh references, packaged runtime and native WKWebView smoke. Full task/platform/scientific prerequisites remain open."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/first-order-reflections-20261216.json",
+          "result": "The conventional first-order specular slice has bounded independent, native and theatre evidence. Full package acceptance remains open."
         }
       ],
       "limitations": [
-        "Planned package reconciled on 2026-11-28; no implementation or qualification is inferred.",
+        "The 28 November planning snapshot is preserved. Later bounded implementation evidence is recorded here; full package qualification remains open.",
         "Independent numerical/electroacoustic review and applicable platform evidence remain required; frontend checks do not qualify this package."
       ],
-      "next_action": "Extend the qualified first-order slice through remaining independent geometry/material, higher-order and platform requirements. Retain the conventional baseline separately from finite-boundary S20\u2013S23 and hybrid S10.",
+      "next_action": "Complete the declared conventional geometry/material, higher-order and platform requirements.",
       "workstream": "scientific",
       "specification": "Docs/redesign/plan.md#1412-scientific-work-packages-and-dependencies",
       "work_mode": "production_integration",
@@ -3133,7 +3239,7 @@
     {
       "id": "S17",
       "title": "Geometric-response extensions, local decay and shared room/speech metrics",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "S15",
         "S02",
@@ -3161,13 +3267,18 @@
           "kind": "polygon_sampler_v1",
           "artifact": "Docs/redesign/gates/polygon-sampling-20261215.json",
           "result": "Implemented versioned passive polygon-cell SPPS measurement, explicit migration, true area normalization, physical-row/drawing ownership, provenance and persistence. Scoped analytical/native/UI and full Laboratori comparison/reopen evidence; original files and old captures retained. Other scientific/platform/human gates remain open."
+        },
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/gates/native-feature-connections.json",
+          "result": "Native energy responses, guarded shared metrics and polygon-sampler integration supply an implemented subset. Full package acceptance remains open."
         }
       ],
       "limitations": [
         "Added by the 2026-11-29 planning reconciliation; implementation and scientific qualification are not claimed.",
         "Independent references and applicable runtime/platform evidence remain required."
       ],
-      "next_action": "Retain the integrated polygon sampler v1 evidence; qualify the other geometric-response, local-decay and metric requirements independently.",
+      "next_action": "Qualify the remaining geometric-response extensions, local-decay jobs and shared room/speech metrics.",
       "workstream": "scientific",
       "specification": "Docs/redesign/plan.md#1412-scientific-work-packages-and-dependencies",
       "work_mode": "production_integration",
@@ -3444,7 +3555,7 @@
     {
       "id": "U02",
       "title": "Maintain a modular, reviewable contribution series",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "U00",
         "A06"
@@ -3455,11 +3566,17 @@
       "integrated_prerequisite_commits": [],
       "owned_modules": [],
       "acceptance_criteria": "Task-scoped commits/branches, purpose and evidence per change, upstream reconciliation record, separated native/scientific fixes and an overall redesign narrative. Each production change also satisfies its own task prerequisites.",
-      "validation": [],
-      "limitations": [
-        "Planned package reconciled on 2026-11-28; no implementation or qualification is inferred."
+      "validation": [
+        {
+          "kind": "implementation_reconciliation_20261217",
+          "artifact": "Docs/redesign/github-workflow.md",
+          "result": "Task-scoped source commits and reviewed integration PRs are now maintained in the public fork. Full package acceptance remains open."
+        }
       ],
-      "next_action": "Review prerequisites and scope before starting; record actual evidence without claiming a pass.",
+      "limitations": [
+        "The 28 November planning snapshot is preserved. Later bounded implementation evidence is recorded here; full package qualification remains open."
+      ],
+      "next_action": "Complete upstream-base/provenance reconciliation and the release-scoped reviewable contribution series.",
       "workstream": "upstream",
       "specification": "Docs/redesign/plan.md#155-upstream-work-packages-and-submission-evidence",
       "work_mode": "local_preparation",
@@ -3529,7 +3646,7 @@
       ]
     }
   ],
-  "implementation_policy": "Browser-first design: finish the existing-study workbench, then project-lifecycle flows in the web prototype. Maintain legacy compatibility fixtures/contracts early. A07 precedes A05; A04 includes S01. Production beta/science integration requires A07/A06. Decision 0002 remains authoritative; runtime packaging and all four platforms remain mandatory. No outreach, publication or agreements are performed by reconciliation. S16 has independent acceptance stages; full completion consumes their additional dependencies. S15 discovery and bounded S02 reference work start early. FP-01 gates only production finite-boundary tasks; no native/qualification pass is inferred.",
+  "implementation_policy": "Browser-first design: finish the existing-study workbench, then project-lifecycle flows in the web prototype. Maintain legacy compatibility fixtures/contracts early. A07 precedes A05; A04 includes S01. Production beta/science integration requires A07/A06. Decision 0002 remains authoritative; runtime packaging and all four platforms remain mandatory. No outreach, publication or agreements are performed by reconciliation. S16 has independent acceptance stages; full completion consumes their additional dependencies. S15 discovery and bounded S02 reference work start early. FP-01 gates only production finite-boundary tasks; no native/qualification pass is inferred. Current state records work begun and bounded implementations as in_progress. Full package completion retains its declared prerequisites and acceptance criteria; historical evidence stays source-pinned.",
   "architecture_decision": "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
   "required_platforms": [
     "Windows",
@@ -3537,7 +3654,7 @@
     "macOS Apple Silicon (native arm64)",
     "Linux"
   ],
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "work_package_count": 70,
   "reconciliation_input": "Docs/redesign/gates/reconciliation-input-2026-11-29.json",
   "development_order": [
@@ -3546,7 +3663,7 @@
     "real_legacy_project_integration",
     "desktop_and_release_qualification"
   ],
-  "current_focus": "existing_study_web_workbench",
+  "current_focus": "Close loading/compatibility and remaining legacy acceptance against the integrated native candidate; prepare upstream architecture and contribution evidence.",
   "release_milestones": {
     "Q0": {
       "requires": [

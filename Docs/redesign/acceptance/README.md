@@ -1,51 +1,37 @@
-# Human acceptance package
+# Workbench acceptance
 
-Use **http://127.0.0.1:4199/?native=1** and the workspace folder
-`Native workflow review/Human acceptance`. Start with `START.html` or
-[the complete protocol](human-acceptance.md). File has one **Open project…**
-command for `.isimpa` and `.proj` files.
+Updated 17 December 2026. Start with the
+[local beta walkthrough](local-beta-20261217.md) for the recorded candidate and
+[implementation status](../current-status.md) for supported scope.
+The [full H01–H13 protocol](human-acceptance.md) retains the 35 legacy workflow
+families and 246 required cases. Each acceptance item keeps its own Pass, Fail,
+Blocked or not-run observation and revision identity.
 
-The agent exercised H01–H13 in isolated Chromium copies: 61 browser observations
-passed after fixes and retests, with 30 screenshots. Action/build identities are
-retained in `Agent review 2026-12-04/review.json`; the self-contained screenshot
-gallery is `Agent review 2026-12-04/review.html`. This is an incremental review,
-not one uninterrupted run of every action on the final hash. Final-build smoke
-checks cover the unified menu, receiver-link preload/Undo, large mesh report and
-full JSON export, manual/About and acceptance metadata.
+The latest local beta evidence records 383 backend tests, 23 frontend suites,
+nine native test groups, ten browser checks and 12 native window checks. It also
+records real theatre runs, an exact packaged recalculation and backend-loss
+recovery. Representative-user, physical monitor/device, screen-reader and
+clean-machine acceptance remain open. [Dated evidence](../gates/dependable-beta-20261217.json)
 
-Safari is **partial, not qualified**. H02/H03 have recorded passes. Later file
-picker/save and interpolation attempts failed or did not complete and require
-follow-up. Some file intake used DOM FileList injection, which verifies the
-reader but does not qualify the OS picker. Chromium does not establish Safari
-coverage.
+A clean checkout starts its own service using the
+[build recipe](../reproducible-build.md). Use the printed loopback URL and a
+separate review workspace. On the original development machine, the recorded
+preloaded session uses `http://127.0.0.1:4196/?native=1`. Preview processes and
+ports are session-specific. File → Open uses one command for `.isimpa` and `.proj`.
 
-The full backend run passed 248 tests before the final bounded presentation and
-mesh-report changes; 26 delta checks and one focused mesh-report test passed
-separately. These overlapping counts are not added. TypeScript, generated wire
-contracts and 787 planning checks pass. The served build identities and exact
-scope are pinned in [the readiness record](../gates/human-acceptance-readiness.json).
+## Historical 4–5 December walkthrough
 
-The 13 sessions explain destinations, purpose, actions and expected results.
-The appendix retains all 35 families and 246 required cases. **Help → Human
-acceptance** records Pass, Fail, Blocked and not run with frontend/backend build
-identities; automated results never create human acceptance.
+The original review package is in `Native workflow review/Human acceptance` on
+the development machine. H01–H13 recorded 61 Chromium observations and 30
+screenshots through incremental fixes. The 248-test backend result, 26 delta
+checks, 787 planning checks and port 4199 belong to that revision.
+[Historical readiness record](../gates/human-acceptance-readiness.json)
 
-The [controlled fixture](../gates/human-acceptance-fixture.json), original files
-and existing user study remain protected. The final preview update preserved
-its physical inputs, active scenario, three runs and clean state. Use a separate
-Laboratori copy for destructive/Undo/failure tests and repeat the navigation,
-mapping, comparison and report sessions there after the controlled pass.
+Safari has recorded partial observations from that earlier walkthrough. The
+later native WKWebView and package tests retain their own scope. Representative
+Safari browser file-picker/save, physical input and full protocol observations
+still need their specific evidence.
 
-Full preservation acceptance remains open. Current-standard STI, complete legacy
-preprocessing/debug equivalence, GUI-toolkit/custom-element extensions, installed
-OS/device/monitor behaviour and stock-versus-new human observations require
-separate evidence. Desktop packaging has not started; no removal is approved.
-
-
-The active preview was updated on 2026-12-05 after the
-[HTML baseline regression repair](../decisions/0047-html-baseline-regression-repair.md).
-Use the new screenshot package at
-`Native workflow review/HTML baseline regression review 2026-12-05/review.html`.
-Earlier review counts above are historical evidence on their recorded builds.
-The current scope and build identities are in the readiness/regression gates;
-full H01–H13 and all 246 cases are not claimed rerun on this final hash.
+Current-standard STI, complete legacy preprocessing/debug equivalence and
+GUI-toolkit/custom-element extension migration retain their declared requirements.
+The full inventory remains the reference for preservation acceptance.

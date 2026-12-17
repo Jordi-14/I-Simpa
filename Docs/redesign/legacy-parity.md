@@ -1,4 +1,6 @@
-# Legacy capability coverage and usability qualification
+# Legacy workflow preservation
+
+The [implementation overview](current-status.md) and [acceptance index](acceptance/README.md) identify current native coverage and the remaining acceptance inventory. The dated reconciliation and initial discovery table below retain their recorded scope.
 
 Updated 2026-11-29. Baseline: the actual 1.4 preview checkout identified in
 [audit.md](audit.md), with historical projects in [baselines.md](baselines.md).
@@ -17,7 +19,7 @@ parity. The reconciliation below separates working subsets, retained data and
 unconnected operations. No full parity, design-readiness pass or beta
 qualification is claimed.
 
-## Current reconciliation — 2026-12-03
+## Historical reconciliation — 2026-12-03
 
 Use the [current feature-preservation review](reviews/2026-12-03-feature-preservation.md)
 and its [35-family native/HTML ledger](reviews/2026-12-03-feature-preservation.json).
@@ -29,13 +31,13 @@ required checks are not claimed as executed acceptance. No removal is approved.
 The table below is historical discovery evidence from 2026-11-29, not a current
 statement that all native readers, meshing, jobs or save/reopen are missing.
 
-## Current coverage inventory
+## Initial browser coverage inventory — 2026-11-29
 
 This initial inventory groups 35 capabilities, grounded in the checked-in
 manual and source. It is not a completed command-by-command audit. Expand each
 group into individual actions, property families, formats and acceptance cases.
 
-Status describes **the current web prototype**:
+Status in this initial table describes **the browser prototype on 29 November 2026**:
 
 - **Interaction:** available with fixture data; production qualification pending.
 - **Partial:** only the specifically named part is available.
@@ -103,14 +105,15 @@ audit during design and maintain it through R01, rather than waiting for R01.
 
 ## Immediate user testing
 
-Use the web prototype's [ten-task session](../../../web-prototype-v2/TESTING.md).
+Use the [local beta walkthrough](acceptance/local-beta-20261217.md) and
+[full acceptance protocol](acceptance/human-acceptance.md).
 Prioritize physical trackpad navigation, cube predictability, group/face
 selection, worksheet stability, materials, batch edits/undo and finding results.
 Record time, failed attempts, accidental edits and assistance, with device/browser
 and explicit tests not run. These observations establish interaction problems,
 not native/scientific/extension compatibility.
 
-## Next implementation and acceptance sequence
+## Historical implementation sequence — 2026-11-29
 
 1. **Test and complete the design (A02/A03/A07).** Expand this inventory to
    concrete actions and place the missing workflows in the existing workspaces:

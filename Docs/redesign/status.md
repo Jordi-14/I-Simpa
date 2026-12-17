@@ -4,6 +4,8 @@
 
 The verified upstream 1.4 native source is compiled with pinned local dependencies. Omnidirectional SPPS and classical controls match exactly. A diagnostic upstream build containing only the established directivity-pole corrections reproduces the directed theatre output files exactly. The legacy corpus opens ten projects and preserves both exercised round trips. The complete backend suite passes 388 tests, and all 23 frontend suites pass. Eleven browser checks cover the workspaces, keyboard focus, a narrow window and simulated scaling. Twelve native checks cover menus, focused detached rendering and window recovery. Physical extra displays, clean-machine installation, screen-reader and representative-user observations remain pending. The ten dynamic source entries are classified as nine property-factory definitions and one localized band-sum command. [Dated evidence](gates/loading-closeout-20261217.json)
 
+**17 December 2026 — integrated source and documentation reconciliation.** PR #12 merged as `67de1e1`, followed by PR #14 as `ac90c80`. The live guides now point to the canonical frontend, fresh preparation, shared desktop hosts and the recorded local beta. Earlier dated walkthroughs retain their original observations. Working execution, analysis, study, packaging and bounded scientific packages are recorded as `in_progress`; their full acceptance criteria remain open. The active loading/compatibility follow-up remains on its own branch. [Current implementation overview](current-status.md)
+
 **17 December 2026 — local beta candidate verified.** Enclosed-air classification now excludes nested solid treatments, retains explicit air/solid roles, preserves their history and connects geometry/material/placement findings to selection and gap highlights. Concave receiving polygons use an interior domain point. The named-space review and detached render owner follow the current document. Actual backend loss recovers unsaved inputs and permits a fresh calculation. [Decision 0065](decisions/0065-dependable-air-regions-and-local-beta.md)
 
 The worked Example Theatre study retains 695 identities, assignments and all prior report members. Eighteen particle/seed cases and two longer-window controls expose the remaining sampling variation. Packaged recalculation reproduces 6,629 retained values exactly. The live preview is preloaded with both scenarios, 29 runs, two comparisons and one report. The initial open of this complete study takes about 54 seconds. Physical displays/devices, clean-machine installation, accessibility, representative-user acceptance and wider scientific qualification remain open. The final local suite passes 383 backend tests, all 23 frontend suites and all nine native test groups. The final native window walkthrough passes 12 checks, and the browser walkthrough passes 10. Source trees, retries and limits are recorded in the dated gate. [Qualification record](gates/dependable-beta-20261217.json)
@@ -466,8 +468,8 @@ and captured inputs. Full portable studies retain the journal, reports and fixtu
 and DES-01–09. A07 remains pending: fitting-zone/industrial and remaining legacy
 editor/format designs, measured user baselines, technical target review and final
 whole-candidate acceptance remain required. Native/scientific/platform gates are
-not promoted. Exact current checks, hashes and carried history are recorded in
-[the prototype verification manifest](../../../web-prototype-v2/qa/verification.json).
+not promoted. The original workstation's `web-prototype-v2/qa/verification.json` retains the
+checks, hashes and carried history for this dated prototype snapshot.
 
 Fitting-zone review follow-up (2026-11-30): [cuboid creation/editing](fitting-zone-workflow.md) now supports activation, centre/size and 27-band alpha/lambda/reflection laws, portable persistence and Undo. Scene-bound zones, industrial walkthrough and native binding remain pending; A07 stays open.
 

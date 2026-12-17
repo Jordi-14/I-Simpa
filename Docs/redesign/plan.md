@@ -1,22 +1,19 @@
 # I-Simpa fork redesign plan
 
-**Execution milestone — 16 December 2026:** the bounded direct + first-order
-specular workflow is implemented under [Decision 0059](decisions/0059-first-order-reflection-workflow.md)
-and the [frozen acceptance profile](acceptance/first-order-reflections-v1.md).
-Its [scoped evidence](gates/first-order-reflections-20261216.json) covers physical
-patches, complex pressure components, captured reflection inspection,
-comparisons, persistence and the separate Laboratori treatment demonstration.
-This is the initial conventional S08 slice. Higher orders, the finite-boundary
-S20–S23 engine, hybrid S10, wider platform qualification and task closures retain
-their existing requirements.
+**Execution status — 17 December 2026.** PRs #12 and #14 are merged into this
+fork's `main`. The shared native workbench implements the project/edit/run/read/
+comparison/report/save workflow with fresh meshing and reviewed CAD updates.
+The latest local candidate has 383 backend tests and source-pinned browser,
+native-window and packaged calculation evidence. Loading and compatibility
+closeout is the active follow-up. [Current implementation](current-status.md)
 
-Updated 2026-12-03 (Europe/Madrid). This execution plan contains **70 planned work
-packages: 41 application tasks, 24 scientific tasks (S00–S23), and five upstream
-contribution tasks (U00–U04)**. All 61 previously planned task IDs are retained;
-nine new packages, S15–S23, add explicit EASE calculation coverage, authorized
-Soundvision exchange, and the frequency-dependent 3D finite-boundary path engine.
-It retains the design-readiness gate, architecture alpha, six cumulative betas,
-and release readiness.
+This plan contains **70 work packages** comprising 41 application tasks,
+24 scientific packages S00–S23 and five upstream packages U00–U04. Implemented
+subsets and their remaining qualification are reconciled in [tasks.yaml](tasks.yaml).
+The six betas retain their cumulative acceptance criteria. The initial coherent
+direct-point and conventional first-order slices have bounded evidence; the
+advanced source, hybrid, finite-boundary, diffraction and wave scope retains
+its declared requirements. [Execution evidence](status.md)
 
 **Project direction:** develop an open-source modernization in a traceable
 I-Simpa fork, reuse suitable open-source components, and make a genuine attempt
@@ -24,22 +21,22 @@ to contribute the major redesign upstream. An independently hosted application
 can remain an I-Simpa fork. A new repository, abandonment of upstream history,
 or a rewrite of working numerical engines is not the default next step.
 
-**Planning status:** EASE acoustic-calculation coverage and the new 3D path
-engine are explicit planned scope alongside the existing acoustic expansion
-and upstream contribution. Backend choices remain conditional on qualification;
-this document does not claim implementation, scientific validation, a reviewed
-design, a signed contributor agreement, or maintainer acceptance. Reconcile
-actual execution states with the checkout before marking tasks complete.
+**Planning and acceptance.** EASE calculation coverage and the frequency-dependent
+3D path engine remain explicit scope. The current native application, polygon
+sampler, direct-point model and first-order slice have their own bounded evidence.
+Their wider package, scientific and platform acceptance remains open. A complete
+package requires its declared criteria and prerequisites. Contributor agreements
+and upstream submission keep their own review process.
 
-**Approved additions — 2026-12-02:** [`.isimpa` as the default project format](decisions/0036-isimpa-project-format.md) and [polygon-aware SPPS receiver sampling](decisions/0037-spps-polygon-aware-receiver-sampling.md). These are allocated to existing packages. The bounded native `.isimpa` implementation is now recorded in [Decision 0038](decisions/0038-native-project-authoring.md); polygon-aware SPPS sampling and full format/platform qualification remain pending. Package count, task states and release dependencies remain unchanged.
+**Approved additions — 2026-12-02:** [`.isimpa` as the default project format](decisions/0036-isimpa-project-format.md) and [polygon-aware SPPS receiver sampling](decisions/0037-spps-polygon-aware-receiver-sampling.md). These are allocated to existing packages. The versioned native container and polygon-aware SPPS sampler are implemented with their declared identities and acceptance profiles. Existing receiving definitions retain their estimator until explicitly upgraded. Full format/platform and scientific package qualification remains open. [Sampler evidence](gates/polygon-sampling-20261215.json)
 
 Task dependencies and execution states belong in [tasks.yaml](tasks.yaml);
 evidence and limitations belong in [status.md](status.md). The earlier
 2026-11-28 reconciliation described 61 packages; preserve its recorded states
 and evidence. The 2026-11-29 scope is integrated with the repository ledger,
 status, decisions and planning validator under
-[Decision 0010](decisions/0010-expanded-scope-staging-and-geometry.md). S15–S23
-are pending; existing task states and evidence are preserved in the
+[Decision 0010](decisions/0010-expanded-scope-staging-and-geometry.md). The current ledger records implementation progress and remaining acceptance.
+The original task states and evidence remain preserved in the
 [reconciliation record](reconciliation-2026-11-29.md). See the prior
 [reconciliation record](reconciliation-2026-11-28.md). The originally linked
 external Library brief was not supplied and is not a hidden source of requirements.
@@ -70,12 +67,11 @@ QP and QS milestones identify that extension, EASE calculation coverage and
 authorized manufacturer exchange independently. None silently becomes a
 prerequisite for the original native-workflow betas.
 
-**Current direction: validate a strong design before implementing betas in the
-fork.** The sibling web prototypes explore interaction and visual design with
-illustrative data. Existing native work is preserved as technical evidence.
-The production language direction is accepted below; desktop hosting,
-scientific parity and beta readiness remain unqualified. New beta feature implementation waits for A07 and A06; bounded
-technical experiments may resolve design feasibility without completing beta tasks.
+**Current direction.** Close performance, compatibility and legacy-workflow gaps
+against the functioning native candidate. Ordinary frontend iteration uses the
+canonical browser workbench. A06/A07 and beta integration gates retain their
+physical, human, platform and scientific acceptance criteria. Bounded implemented
+subsets are tracked as `in_progress`; completion requires the full package scope.
 
 **Working order accepted 2026-11-28:** finish everything practical in the browser
 workbench first, then prioritize project opening/import/update and recovery flows,
@@ -97,7 +93,8 @@ record scope and evidence. This does not close native compatibility or A07/A05/A
 [Decision 0020](decisions/0020-device-navigation-and-trackpad-demo.md) records
 application navigation by input device: free two-finger pan and pinch zoom for
 trackpads, wheel/surface zoom for mice and Magic Mouse, with existing orbit/pan
-fallbacks. Production host identification/overrides remain planned. The browser
+fallbacks. Native hosts implement device identification/overrides at their recorded scope.
+Physical device acceptance remains open. The browser
 demo deliberately uses only the trackpad scroll mapping for the user's current
 frontend review; no Auto detector or input-profile setting is added there.
 

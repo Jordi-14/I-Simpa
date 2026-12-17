@@ -1,4 +1,10 @@
-# Native study demonstration
+# Native scenarios, comparisons and reports
+
+The [current overview](current-status.md) records the integrated workflows and
+latest qualification. The study walkthrough below describes the 3 December
+implementation and its original files, counts and limitations.
+
+## Historical native-study demonstration — 3 December 2026
 
 Date: 2026-12-03 (Europe/Madrid).
 [Implementation decisions](decisions/0042-native-scenarios-inspection-comparisons-reports.md).
@@ -8,8 +14,9 @@ existing working inputs and runs. The separate demonstrated study is available a
 **http://127.0.0.1:4196/?native=1**; its edits do not modify the primary session.
 Use `scripts/run_native_web.py --port 4196 --storage PATH` to run a separate review.
 
-Open the workspace [screenshot walkthrough](../../../Native%20workflow%20review/Native%20studies/review.html)
-for the actual screenshots, portable study and self-contained HTML/PDF report.
+The original workstation retains the screenshot walkthrough at
+`Native workflow review/Native studies/review.html`, alongside its portable study
+and self-contained HTML/PDF report. [Dated study evidence](gates/native-studies.json)
 
 1. **Model → scenario selector / File → Scenarios.** Baseline and Absorptive
    ceiling retain separate inputs. Duplicate the active case, then edit its

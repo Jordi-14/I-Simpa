@@ -1,55 +1,71 @@
 # GitHub delivery workflow
 
-Adopted 16 December 2026 for the modernization work in this fork.
+Updated 17 December 2026 after PRs #12 and #14 merged into the fork's `main`.
+The active source includes the frontend, Python services, schemas, tests and build
+recipes. [Implementation status](current-status.md)
 
-## Normal delivery
+## Delivery sequence
 
-1. Open a phase issue before implementation. Define the user-visible result, acceptance checks, relevant plan IDs and exclusions.
-2. Create a focused branch from the current integration baseline. Keep changes from separate phases reviewable.
-3. Commit working increments as they are completed. Include implementation, meaningful tests and associated decisions together. Checkpoint before large experiments or refactors.
-4. Open a draft pull request early, linking the issue. Update its description around the final change, test evidence, screenshots and remaining limitations.
-5. Run checks against the PR head. Distinguish CI results from local native-host, scientific and human acceptance. A test passing locally is not a GitHub Actions pass.
-6. Merge after applicable checks and review. Release tags and downloadable builds identify the exact complete source commit and build recipe.
+1. Track a concrete deliverable with its user-visible result, relevant plan IDs,
+   acceptance checks and expected scope in an issue.
+2. Create a focused branch from the integration baseline. Stacked PRs record their
+   prerequisite PR and are retargeted once that prerequisite reaches `main`.
+3. Commit working implementation, meaningful regression checks and decisions in
+   reviewable increments.
+4. Keep the PR description aligned with the final behaviour, tested source,
+   screenshots and remaining acceptance work.
+5. Run affected checks locally. Use previously qualified evidence only for its
+   recorded revision and scope. Preserve the local/hosted/human distinction.
+6. Merge the reviewed result after the applicable checks. Keep release builds
+   tied to the exact source and recipe that produced them.
 
-Do not wait through several implementation phases before committing. Do not invent historical commits for already accumulated work. A recovery/catch-up baseline is labelled as such.
+All five hosted entry workflows are manual-only and their repository entries
+remain disabled under the owner's limited Actions budget. Routine pushes, PR
+updates and merges keep that budget intact. Selected platform/release checks can
+use a chosen workflow when its scope warrants the cost.
+[Actions policy](decisions/0064-local-verification-and-actions-budget.md)
 
-## Immediate catch-up
+## Current integration
 
-The audit on 16 December found a local `redesign/1.4` branch at `b055ea2`, modified tracked files and 320 untracked new files. The frontend is outside the Git repository, and the remote fork has no redesign branch. Most recent tested functionality is therefore not represented by the remote source.
+- The integrated alpha source and Intel release are recorded by
+  [Decision 0061](decisions/0061-reproducible-integrated-alpha.md).
+- [PR #12](https://github.com/Jordi-14/I-Simpa/pull/12) merged reviewed CAD revisions
+  and shared hosts as `67de1e1`.
+- [PR #14](https://github.com/Jordi-14/I-Simpa/pull/14) was retargeted to `main` and
+  merged the locally verified air-region candidate as `ac90c80`.
+- Loading/compatibility closeout is the active follow-up. Its implementation and
+  verification reach `main` through its own review.
 
-Complete a dedicated integration milestone before another large feature phase:
+Issues #11 and #13 retain their remaining human/platform acceptance items after
+these implementation merges. An issue closes when its own deliverable is met.
+The [task ledger](tasks.yaml) carries the full dependency and acceptance graph.
 
-- Preserve the tested local state, including frontend source and its lockfile.
-- Bring frontend, Python services, schemas, tests and build recipes into one reproducible source layout. Update sibling-directory assumptions without changing accepted behavior.
-- Review content for public distribution. Keep private project fixtures, generated studies, credentials, caches and build outputs outside source commits.
-- Integrate the accumulated work in reviewable dependency groups, recording the real catch-up history.
-- Add appropriate frontend, contract, Python and native checks to CI. Keep heavier scientific/device qualification explicitly identified.
-- Attach phase evidence to the exact commit it tested and publish reproducible build instructions.
-- Tag a release only after its complete source and build recipe are tracked.
+## Review and provenance
 
-Current planning/scientific task states are not advanced by this documentation change. The existing locally tested application remains the behavior baseline.
+A PR description leads with the concrete problem and resulting behaviour, then
+records relevant tests, source identity and material limitations. Historical
+logs, qualification records and release hashes retain their dates and scope.
+Public source includes reviewed example data, attribution and required license
+notices. Generated builds, working studies, caches and private fixtures stay in
+their designated output locations.
 
-## Issues and project tracking
+Use a separate worktree for documentation/integration work alongside another
+active branch. Keep uncommitted changes with their owner. Merge commits preserve
+ancestry when later stacked work depends on the earlier branch.
 
-Use one issue per deliverable phase, with linked child issues when distinct changes need separate PRs. Keep each issue's acceptance checklist current. Do not duplicate every implementation detail in a separate tracker.
+## Upstream contribution
 
-Issues were disabled on this fork during the audit and have now been enabled. [Issue #1](https://github.com/Jordi-14/I-Simpa/issues/1) tracks the integration milestone. Keep that issue open until its source, reproducibility and CI acceptance criteria are met; documenting this policy does not complete the milestone.
+Daily delivery uses this fork. Suitable native fixes, reusable service/build
+boundaries and application changes form the proposed contribution sequence.
+Prepare the architecture/demo and migration/maintenance package early. The
+[upstream workstream](plan.md#15-reuse-fork-strategy-and-upstream-contribution)
+records the actual contribution process and submission evidence. Upstream
+submission and maintainer acceptance keep their own recorded outcomes.
 
-Use the repository plan for the full dependency graph and scientific qualification requirements; use issues and PRs for the work currently being delivered.
+## Historical catch-up
 
-## Commit and PR boundaries
-
-A normal PR contains a concrete behavior change and its required tests/documentation. Separate unrelated fixes and infrastructure changes when they can stand alone. The accumulated baseline may need larger commits; explain their dependency groups rather than representing them as historical incremental deliveries.
-
-A PR description should state:
-- The problem and resulting behavior.
-- Relevant issue and plan IDs.
-- The exact checks run, with links to evidence or artifacts.
-- Screenshots for visible changes.
-- Remaining limitations that affect acceptance.
-
-Do not publish fixture data merely because it exists in a development directory. Review data rights and user project content as part of source integration.
-
-## Fork and upstream
-
-Daily work and review take place in this fork. Preserve upstream ancestry and attribution. Keep suitable fixes separable for potential upstream contribution. An internal fork PR is not an upstream submission, and upstream acceptance is not implied by a local check or merge.
+The 16 December audit found the frontend in a sibling directory and an
+accumulated local source tree. The integrated alpha milestone subsequently
+brought the canonical source, dependency locks and build recipe into this
+repository and recorded its real catch-up history. The original integration
+records remain in the dated [execution record](status.md).

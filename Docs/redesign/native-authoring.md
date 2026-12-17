@@ -1,8 +1,10 @@
 # Native authoring workflow
 
-Current local preview: **http://127.0.0.1:4191/** (redirects to native mode).
-Updated 2026-12-02 (Europe/Madrid). [Decision 0038](decisions/0038-native-project-authoring.md)
-records implementation and qualification boundaries.
+Updated 17 December 2026. The current workflow and source-pinned qualification
+are recorded in the [implementation overview](current-status.md),
+[desktop guide](desktop/README.md) and [clean-checkout recipe](reproducible-build.md).
+The local service prints its URL. The recorded development session uses port
+4196; preview addresses identify processes on that machine.
 
 ## Start or reopen a study
 
@@ -11,16 +13,15 @@ dimensions in metres. A new room contains real physical surfaces and native
 reference materials, with no inherited tutorial sources, listeners or results.
 
 File → Open project accepts `.isimpa` and legacy `.proj`. Imported originals are
-protected; normal Save downloads a complete separate `.isimpa`. File → Save As
-chooses its download name. The Python service also retains a managed saved copy.
-File → Recent projects opens managed studies; File → Recovery restores committed
-working inputs. File → Original imports downloads retained input bytes.
+protected. In the browser, Save downloads a complete separate `.isimpa` and
+retains a managed copy. Native desktop Save/Save As uses guarded filesystem
+paths and detects external changes. Recent projects and Recovery use the host's
+recorded paths and checkpoints. File → Original imports downloads retained input bytes.
 
-The running primary preview contains the preserved Laboratori working state:
-615 physical face groups, one source, seven listeners, 46 receiving polygons,
-23 material definitions and seven captured runs. The portable copy and review
-gallery are in the workspace's `Native workflow review/Native authoring` folder.
-Historical captures keep their original receiving layouts and band definitions.
+The recorded local beta study contains two scenarios, 29 runs, two comparisons
+and one report. The initial 29-run opening takes about 54 seconds on the recorded
+machine. Loading/compatibility closeout is the active follow-up. Historical
+captures retain their geometry, receiving layout, estimator and band definitions.
 
 ## Build a new calculation
 
@@ -50,15 +51,25 @@ The verified quick room uses 10 × 8 × 3 m, a source at (2,2,1.5), a listener a
 
 ## Initial geometry and source imports
 
-Room intake supports acoustic ASCII DXF `3DFACE` and closed planar 3D polylines.
-It requires empty current room geometry. Declared units or an explicit m/mm/cm/
-ft/in override are converted to native metres. Review bounds, boundary/receiver
-classification, mesh preview and edge diagnostics before importing. EASE-AREAS
-and supported receiver XDATA identify mappings separately from physical walls;
-explicit original-parent metadata recovers eligible triangular receiving domains.
-The room and receiving layout are one Undo action. Unsupported solids, blocks,
-polyface meshes, automatic topology repair and replacement-room reconciliation
-are outside this intake subset.
+Initial DXF intake imports room geometry into an empty scene. Existing projects
+use **Update geometry** to stage the replacement bytes, coordinate conversion,
+correspondence and conflict decisions. Review occurs before one atomic Apply.
+Unchanged boundaries retain their acoustic data; split/merge, retirement and
+reference decisions are recorded with Undo/Redo and save/reopen.
+
+The reviewed ASCII DXF adapter supports 3DFACE, closed 3D POLYLINE, polyface,
+MESH and transformed nested/arrayed INSERT content. Units, up-axis and origin
+conversion share the same review. EASE-AREAS and supported receiver metadata
+identify receiving domains. Unsupported spatial entities and external references
+receive diagnostics. Other declared geometry formats use their existing staged
+adapters. [CAD revision specification](decisions/0062-reviewed-cad-revisions.md)
+
+Check model reports air/solid boundaries, gaps, coplanar overlaps, assignments
+and placements. Locate selects the actual owners and frames the finding.
+Nested solids are excluded from enclosed air; ambiguous closed boundaries have
+an explicit role. The preflight uses the selected actor scope and accepts a
+representative interior point for concave mapping domains.
+[Air-region behaviour](decisions/0065-dependable-air-regions-and-local-beta.md)
 
 The source editor's Import path supports:
 
@@ -84,8 +95,9 @@ schemas. Current upload limits are 256 MiB for project archives, 64 MiB DXF,
 8 MiB CSV and 32 MiB native balloons; expanded-project budgets also apply.
 
 Legacy `.proj` export is an explicit core-input compatibility operation. It is
-blocked for triangle/nonrectangular footprints that legacy receivers cannot
-faithfully rerun. Warnings describe annotation limitations. Export does not clear
+checked for receiving footprints, sampling versions, air/solid domains,
+scenario/report state and other required semantics. Unsupported legacy profiles
+receive explicit blockers. Warnings describe annotation limitations. Export does not clear
 unsaved edits or replace the modern save point. Full legacy-GUI resave equivalence
 and four-platform file associations remain unqualified.
 
