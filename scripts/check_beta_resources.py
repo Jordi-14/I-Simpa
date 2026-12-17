@@ -5,6 +5,7 @@ import gc
 import hashlib
 import json
 import os
+import platform
 from pathlib import Path
 import subprocess
 import sys
@@ -81,7 +82,7 @@ def main():
     if args.cycles<3 or args.inspections<1:parser.error('Use at least three cycles and one inspection')
     args.output.mkdir(parents=True,exist_ok=True)
     original=hashlib.sha256(args.source.read_bytes()).hexdigest()
-    report={'sourceSha256':original,'cycles':[],'scope':'Same-process serial open/inspection/comparison/report/save/reopen and service shutdown. RSS includes allocator retention, excludes host/WebKit. Open sessions and idempotent command receipts are intentionally retained until shutdown. No user storage is deleted.','passed':False}
+    report={'sourceSha256':original,'sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'platform':platform.platform(),'pythonVersion':platform.python_version(),'cycles':[],'scope':'Same-process serial open/inspection/comparison/report/save/reopen and service shutdown. RSS includes allocator retention, excludes host/WebKit. Open sessions and idempotent command receipts are intentionally retained until shutdown. No user storage is deleted.','passed':False}
     try:
         for i in range(args.cycles):
             with tempfile.TemporaryDirectory(prefix='beta-resource-',dir=args.output) as folder:
@@ -97,6 +98,9 @@ def main():
         if values:assert report['postWarmupRetainedGrowthBytes']<=report['retainedGrowthBudgetBytes'],'Retained RSS exceeds the declared operational budget'
         assert hashlib.sha256(args.source.read_bytes()).hexdigest()==original
         report.update(passed=True,originalUnchanged=True)
+    except BaseException as error:
+        report['error']=str(error)
+        raise
     finally:(args.output/'resources.json').write_text(json.dumps(report,indent=2)+'\n')
 
 

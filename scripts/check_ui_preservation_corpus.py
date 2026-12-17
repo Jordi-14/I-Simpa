@@ -2,7 +2,7 @@
 """Read legacy corpus and exercise bounded preservation, without launching solvers."""
 from pathlib import Path
 from collections import Counter
-import argparse,hashlib,json,tempfile,uuid,sys,zipfile
+import argparse,hashlib,json,tempfile,uuid,sys,zipfile,subprocess
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src/workbench'))
 from isimpa_workbench.native_service import NativeService
 from isimpa_workbench.model import ProjectDocument
@@ -40,6 +40,6 @@ def main():
     rec['originalUnchanged']=sha(path)==before;assert rec['originalUnchanged'];records.append(rec)
    assert not any((s.storage/'runs').glob('*/snapshot.json'))
   finally:s.close()
- result={'passed':True,'scope':'Open and roundtrip all legacy corpus projects without launching solvers. Exact readable inputs, geometry buffers and retained non-document members. Full historical-reader, extension-host and scientific parity have separate checks.','solversLaunched':0,'projects':records}
+ result={'passed':True,'sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'scope':'Open and roundtrip all legacy corpus projects without launching solvers. Exact readable inputs, geometry buffers and retained non-document members; the generated migration report records its container transition. Full historical-reader, extension-host and scientific parity have separate checks.','solversLaunched':0,'projects':records}
  out=args.output;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({'projects':len(records),'roundtrips':sum(isinstance(r['roundtrip'],dict) for r in records),'originalsUnchanged':all(r['originalUnchanged'] for r in records),'solversLaunched':0,'output':str(out)},indent=2))
 if __name__=='__main__':main()
