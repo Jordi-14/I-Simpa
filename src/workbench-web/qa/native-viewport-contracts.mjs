@@ -8,6 +8,15 @@ for(const role of ['roof','floor','wall','treatment'])assert.equal(d.surfacePres
 assert.equal(d.nativeMaterialColor('WOOFLR HWD'),'#b7a184');assert.equal(d.nativeMaterialColor('unknown material'),'#b8b6a8');checks.push('Known native materials use the reference display palette; unknown names remain neutral');
 
 const T=await import('three');
+for(const [kind,legacy,expected] of [['source','#ff0000',{fill:'#b0824d',label:'#775b3c'}],['receiver','#00ff00',{fill:'#56878b',label:'#3d646a'}]])assert.deepEqual(d.actorMarkerPresentation(kind,legacy),expected);
+checks.push('Legacy red/green defaults use the single muted amber/blue-green presentation with darker labels');
+for(const kind of ['source','receiver']){const custom=new T.Color('#824b9c'),before=custom.getHexString(),presentation=d.actorMarkerPresentation(kind,custom);assert.equal(presentation.fill,'#824b9c');assert.notEqual(presentation.label,presentation.fill);assert.equal(custom.getHexString(),before)}
+checks.push('Explicit custom colour fills and input objects stay unchanged; labels use a quieter ink tone');
+assert.deepEqual(d.actorMarkerPresentation('source'),d.actorMarkerPresentation('source','#d59b46'));assert.deepEqual(d.actorMarkerPresentation('receiver'),d.actorMarkerPresentation('receiver','#4f88b9'));
+checks.push('Native and reference-view default palettes resolve identically');
+
+for(const kind of ['source','receiver']){const light=d.actorMarkerPresentation(kind),dark=d.actorMarkerPresentation(kind,undefined,true);assert.equal(dark.fill,light.fill);assert.notEqual(dark.label,light.label)}
+checks.push('Existing dark views retain legible labels without changing the muted symbol fills');
 for(const kind of ['source','receiver'])for(const vector of [[1,0,0],[0,-1,0],[0,0,1],[0,0,-1],[3,4,5]]){
  const marker=d.createActorMarker(kind,'#bc7a2c',vector,'actor');marker.position.set(12,9,1.2);marker.updateMatrixWorld(true);
  const direction=new T.Vector3(0,1,0).applyQuaternion(marker.quaternion),expected=new T.Vector3(...vector).normalize();assert.ok(direction.distanceTo(expected)<1e-10);

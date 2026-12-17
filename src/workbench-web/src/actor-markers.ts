@@ -3,6 +3,21 @@ import * as THREE from 'three';
 export type ActorMarkerKind = 'source' | 'receiver';
 const forwardAxis = new THREE.Vector3(0, 1, 0);
 
+export const actorMarkerPalette = {
+  source: { fill: '#b0824d', label: '#775b3c' },
+  receiver: { fill: '#56878b', label: '#3d646a' },
+} as const;
+
+/** Refine legacy display defaults without rewriting a project's colour values. */
+export function actorMarkerPresentation(kind: ActorMarkerKind, stored?: THREE.ColorRepresentation, dark = false): { fill: string; label: string } {
+  const palette={...actorMarkerPalette[kind],...(dark?{label:kind==='source'?'#d4b28b':'#98c2c6'}:{})};
+  if(stored===undefined)return {...palette};
+  const colour=new THREE.Color(stored),hex='#'+colour.getHexString();
+  const defaults=kind==='source'?['#ff0000','#bc7a2c','#d59b46',palette.fill]:['#00ff00','#288a72','#4f88b9',palette.fill];
+  if(defaults.includes(hex))return {...palette};
+  return {fill:hex,label:'#'+colour.clone().lerp(new THREE.Color(dark?'#e5edf2':'#20384e'),.5).getHexString()};
+}
+
 /** Display symbols only. Their fixed horn shape is not acoustic coverage. */
 export function actorOrientation(direction: readonly number[] | null): THREE.Quaternion | null {
   if (!direction || direction.length !== 3 || !direction.every(Number.isFinite)) return null;

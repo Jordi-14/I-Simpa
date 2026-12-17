@@ -39,7 +39,7 @@ try{
  await b.send('Emulation.setDeviceMetricsOverride',{width:1600,height:1000,deviceScaleFactor:2,mobile:false});
  await open(out+'/Marker room.isimpa');
  const initial=(await state()).project;
- proof.actorInputs=initial.entities.filter(e=>['source','point_receiver'].includes(e.ref.kind)).map(e=>({id:e.ref.entityId,kind:e.ref.kind,name:e.label,properties:e.properties.filter(p=>['u','v','w','position.x','position.y','position.z'].includes(p.spec.key))}));
+ proof.actorInputs=initial.entities.filter(e=>['source','point_receiver'].includes(e.ref.kind)).map(e=>({id:e.ref.entityId,kind:e.ref.kind,name:e.label,properties:e.properties.filter(p=>['u','v','w','position.x','position.y','position.z','couleur.r','couleur.g','couleur.b'].includes(p.spec.key))}));
  await shot('01-marker-isometric');await view('top');
  const projection=await b.evaluate(`(()=>{const e=Array.from(document.querySelectorAll('select')).find(e=>Array.from(e.options).some(o=>o.textContent==='Orthographic'));if(!e)return null;return {label:e.getAttribute('aria-label'),value:Array.from(e.options).find(o=>o.textContent==='Orthographic').value}})()`);
  assert.ok(projection);await b.select('[aria-label='+JSON.stringify(projection.label)+']',projection.value);await sleep(500);
@@ -47,7 +47,8 @@ try{
  for(const kind of ['source','point_receiver']){
   const entity=initial.entities.find(e=>e.ref.kind===kind);
   const channels=['r','g','b'].map(c=>entity.properties.find(p=>p.spec.key==='couleur.'+c)?.value);
-  const rgb=channels.every(v=>typeof v==='number')?channels:kind==='source'?[188,122,44]:[40,138,114];
+  const rgb=kind==='source'?[176,130,77]:[86,135,139];
+  assert.deepEqual(channels,kind==='source'?[255,0,0]:[0,255,0],'Fixture retains its stored legacy colour');
   const positions=await centres(rgb);assert.ok(positions.length>=2,kind+' solid anchors must be visible');
   let selected=false;
   for(const p of positions){await b.mouse(p.x,p.y);const s=(await state()).project;if(s.selection.length===1&&s.selection[0].kind===kind){selected=true;proof[kind+'Click']=p;const close=await b.send('Page.captureScreenshot',{format:'png',clip:{x:p.x-45,y:p.y-50,width:170,height:110,scale:3}});await fs.writeFile(out+'/'+kind+'-detail.png',Buffer.from(close.data,'base64'));break}}
@@ -64,9 +65,9 @@ try{
  await sleep(500);await shot('06-marker-orbit');
  mark('Perspective/orthographic, top/front and right-drag orbit render the anchored directional symbols');
  const final=(await state()).project;
- for(const before of proof.actorInputs){const e=final.entities.find(e=>e.ref.entityId===before.id);assert.deepEqual(e.properties.filter(p=>['u','v','w','position.x','position.y','position.z'].includes(p.spec.key)),before.properties)}
+ for(const before of proof.actorInputs){const e=final.entities.find(e=>e.ref.entityId===before.id);assert.deepEqual(e.properties.filter(p=>['u','v','w','position.x','position.y','position.z','couleur.r','couleur.g','couleur.b'].includes(p.spec.key)),before.properties)}
  assert.equal(final.dirty,initial.dirty);mark('View changes and selection do not modify native coordinates, aiming vectors or project dirty state');
- if(process.env.ISIMPA_QA_THEATRE){await open(path.resolve(process.env.ISIMPA_QA_THEATRE));await wait(`!!document.querySelector('[data-testid="project-volume"]')`);await b.click('[aria-label="Home view"]');await sleep(600);await shot('07-theatre-markers');mark('Existing theatre opens with original marker colours, identities and captured studies retained')}
+ if(process.env.ISIMPA_QA_THEATRE){await open(path.resolve(process.env.ISIMPA_QA_THEATRE));await wait(`!!document.querySelector('[data-testid="project-volume"]')`);await b.click('[aria-label="Home view"]');await sleep(600);await shot('07-theatre-markers');mark('Existing theatre opens with stored colour settings, identities and captured studies retained under the refined display palette')}
  assert.deepEqual(b.errors,[]);mark('No uncaught browser errors');proof.passed=true;
 }catch(error){proof.passed=false;proof.error=String(error);await shot('failure');throw error}
 finally{proof.errors=b.errors;await fs.writeFile(out+'/actor-marker-proof.json',JSON.stringify(proof,null,2));try{await b.send('Browser.close')}catch{}b.close()}

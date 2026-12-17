@@ -33,3 +33,16 @@ retain input/dirty-state equality, with screenshots from the existing theatre.
 The owner reports that the previous installer works well. This is recorded as
 successful installer use on the owner's Mac; another clean machine and the full
 physical/accessibility walkthrough remain separate acceptance observations.
+
+## 18 December — quieter default palette
+
+Owner feedback found the legacy bright red/green too harsh. One shared display
+palette now uses muted amber (`#b0824d`) for sources and blue-green (`#56878b`)
+for receivers. Labels use darker related inks (`#775b3c`, `#3d646a`), with lighter
+inks in the existing dark reference view. Solid centres and translucent shells
+keep their existing opacity and orientation behaviour.
+
+Known legacy default colours are mapped only for presentation. Stored project
+colour values are not rewritten; non-default custom fills remain as assigned.
+The native and reference 3D views use the same presentation function. Tests also
+check that palette changes leave stored colour values and dirty state unchanged.

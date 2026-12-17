@@ -1,4 +1,4 @@
-import {createActorMarker,setActorMarkerState,updateActorMarker} from './actor-markers';
+import {createActorMarker,setActorMarkerState,updateActorMarker,actorMarkerPresentation} from './actor-markers';
 import{bitmapUrl}from'./view-image';
 import {XrayTransparency} from './xray-transparency';
 import {surfacePresentation} from './surface-presentation';
@@ -410,7 +410,7 @@ export class SceneEngine {
     private label(text: string, color = '#456076') { const canvas = document.createElement('canvas'); canvas.width = 192; canvas.height = 64; const ctx = canvas.getContext('2d')!; ctx.fillStyle = color; ctx.font = '600 40px -apple-system, BlinkMacSystemFont, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 96, 32); const texture = new THREE.CanvasTexture(canvas); const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, depthTest: false, transparent: true, sizeAttenuation: false })); sprite.scale.set(.078, .026, 1); sprite.renderOrder = 50; return sprite; }
     private makeObject(e: Entity) {
         const group = new THREE.Group();
-        const color = e.kind === 'surface' ? surfaceColor(e, this.project!, this.options.colorBy) : e.kind === 'source' ? '#d59b46' : e.kind === 'mapping' ? '#4397be' : e.kind === 'receiver' ? '#4f88b9' : '#9b8dba';
+        const color = e.kind === 'surface' ? surfaceColor(e, this.project!, this.options.colorBy) : e.kind === 'source' ? actorMarkerPresentation('source').fill : e.kind === 'mapping' ? '#4397be' : e.kind === 'receiver' ? actorMarkerPresentation('receiver').fill : '#9b8dba';
         if (e.kind === 'source' || e.kind === 'receiver') {
             const rotation = new THREE.Euler(...e.rotation.map(rad) as Vec3);
             const direction = e.kind === 'source' ? [0,1,0] : receiverDirection(e, this.project!)?.map(v=>v);
@@ -418,7 +418,7 @@ export class SceneEngine {
             const marker = createActorMarker(e.kind, color, localDirection, e.id, this.selected.includes(e.id), this.options.showAim);
             marker.traverse(part=>{if((part as THREE.Mesh).isMesh)this.pickable.push(part as THREE.Mesh)});
             group.add(marker);
-            const label=this.label(e.kind==='source'?'S'+String(this.project!.entities.filter(x=>x.kind==='source').findIndex(x=>x.id===e.id)+1).padStart(2,'0'):e.name.replace('Receiver ','R'),color);
+            const label=this.label(e.kind==='source'?'S'+String(this.project!.entities.filter(x=>x.kind==='source').findIndex(x=>x.id===e.id)+1).padStart(2,'0'):e.name.replace('Receiver ','R'),actorMarkerPresentation(e.kind,undefined,this.options.dark).label);
             label.position.z=.45;label.userData.pointLabel=true;group.add(label);
             const stem=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-e.position[2]).applyQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(...e.rotation.map(rad) as Vec3,e.kind==='source'?'ZXY':'XYZ')).invert())]),new THREE.LineDashedMaterial({color:'#8299aa',dashSize:.08,gapSize:.06,transparent:true,opacity:.45}));
             stem.computeLineDistances();stem.userData.actorPositionStem=true;group.add(stem);

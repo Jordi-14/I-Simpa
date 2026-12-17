@@ -1,4 +1,4 @@
-import {createActorMarker,markerWorldUnitsPerPixel} from './actor-markers';
+import {createActorMarker,markerWorldUnitsPerPixel,actorMarkerPresentation} from './actor-markers';
 import {desktop} from './desktop-bridge';
 import {nativePickOrder,type NativePickHit} from './native-picking';
 import { t } from './native-i18n';
@@ -190,7 +190,10 @@ export function NativeScene({ client, project, onPick, overlay, onReady, onConte
             const xyz = 'xyz'.split('').map(a => Number(value('position.' + a)));
             if (xyz.some(v => !Number.isFinite(v)))
                 continue;
-            const rgb = ['r', 'g', 'b'].map(c => value('couleur.' + c)), colour = rgb.every(v => typeof v === 'number') ? '#' + new THREE.Color().setRGB(Number(rgb[0]) / 255, Number(rgb[1]) / 255, Number(rgb[2]) / 255, THREE.SRGBColorSpace).getHexString() : e.ref.kind === 'source' ? '#bc7a2c' : '#288a72', r = radius * (selected ? 1.7 : 1);
+            const rgb = ['r','g','b'].map(c=>value('couleur.'+c));
+            const storedColour=rgb.every(v=>typeof v==='number')?'#'+new THREE.Color().setRGB(Number(rgb[0])/255,Number(rgb[1])/255,Number(rgb[2])/255,THREE.SRGBColorSpace).getHexString():undefined;
+            const presentation=e.ref.kind==='source'||e.ref.kind==='point_receiver'?actorMarkerPresentation(e.ref.kind==='source'?'source':'receiver',storedColour):{fill:storedColour||'#288a72',label:storedColour||'#288a72'};
+            const colour=presentation.fill,r=radius*(selected?1.7:1);
             const direction = ['u','v','w'].map(k=>Number(value(k)));
             const object = ['source','point_receiver'].includes(e.ref.kind)
                 ? createActorMarker(e.ref.kind==='source'?'source':'receiver',colour,direction,e.ref.entityId,selected,!!display.showAim)
@@ -208,7 +211,7 @@ export function NativeScene({ client, project, onPick, overlay, onReady, onConte
             const text=e.label.slice(0,18);
             canvas.width=Math.ceil(ctx.measureText(text).width)+8;
             ctx.font='26px '+(display.labelFont||'system-ui');
-            ctx.fillStyle = colour;
+            ctx.fillStyle = presentation.label;
             ctx.fillText(text, 4, 32);
             const texture = new THREE.CanvasTexture(canvas), label = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, depthTest: false }));
             label.position.copy(object.position).add(new THREE.Vector3(r * 2, 0, r * 3));
