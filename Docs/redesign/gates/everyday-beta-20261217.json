@@ -100,6 +100,26 @@
       "tests": 20,
       "passed": true,
       "log": "build/wire-newline-regressions.log"
+    },
+    "windows": {
+      "state": "passed",
+      "sourceCommit": "9445402105c748f2cd5ce4313eb1414e147d90cc",
+      "runId": 49991271468,
+      "jobId": 154095245359,
+      "nativeUiChecks": 7,
+      "packagedFreshMeshSpps": true,
+      "exactSaveReopen": true,
+      "artifact": "shared-desktop-windows-2022"
+    },
+    "linux": {
+      "state": "passed",
+      "sourceCommit": "9445402105c748f2cd5ce4313eb1414e147d90cc",
+      "runId": 49991271468,
+      "jobId": 154095245315,
+      "nativeUiChecks": 7,
+      "packagedFreshMeshSpps": true,
+      "exactSaveReopen": true,
+      "artifact": "shared-desktop-ubuntu-24.04"
     }
   },
   "pending": [
