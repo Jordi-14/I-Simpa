@@ -32,6 +32,8 @@ def validate_physical_enclosure(doc):
     No source is required for standalone meshing, and source scope cannot hide
     a different opened room.
     """
+    from .native_air import preparation_metadata
+    preparation_metadata(doc)
     from .native_project_overview import physical_enclosure
     geometry, enclosed, status, issue_ids = physical_enclosure(doc)
     if status != 'closed':
@@ -42,16 +44,7 @@ def validate_physical_enclosure(doc):
     return geometry, enclosed
 
 
-def validate_enclosure(doc, source_ids=None):
+def validate_enclosure(doc, source_ids=None, receiver_ids=None):
     geometry, enclosed = validate_physical_enclosure(doc)
-    if not any(n.get(WB+'surface_enabled') == '0' for n in doc.root.iter()):
-        return
-    from .native_regions import contains
-    regions = [[[geometry.vertices[v] for v in geometry.faces[i].vertices] for i in part['faces']] for part in enclosed]
-    for source in doc.entities(EntityKind.SOURCE):
-        if source_ids is not None and source.ref.entity_id not in source_ids:continue
-        if source.properties.get('enable') and source.properties['enable'].value is False:
-            continue
-        point = [float(source.properties['position.'+a].value) for a in 'xyz']
-        if not any(contains(point, boundary) for boundary in regions):
-            raise ValidationError(source.label+': source is outside the closed active air volumes after disabling surfaces')
+    from .native_model_checks import validate_objects
+    validate_objects(doc, enclosed, source_ids, receiver_ids)

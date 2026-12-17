@@ -5,7 +5,8 @@ from .native_surface_state import active_geometry
 
 def signature(doc):
  g=active_geometry(doc)
- data={'vertices':g.vertices,'faces':[(f.vertices,f.entity_id) for f in g.faces],'materials':[(e.native_key,[(k,p.value) for k,p in e.properties.items() if k.endswith('.absorb')]) for e in doc.materials()],'assignments':[(e.ref.entity_id,e.properties['idmat'].value) for e in doc.entities(EntityKind.SURFACE) if 'idmat' in e.properties],'environment':[(k,p.value) for e in doc.entities(EntityKind.OTHER) for k,p in e.properties.items() if k in ('temperature','humidite','pression','absatmo','disable_absatmo_computation')]}
+ from .native_workspace import retained
+ data={'boundaryRoles':retained(doc,'boundary-roles',{}),'vertices':g.vertices,'faces':[(f.vertices,f.entity_id) for f in g.faces],'materials':[(e.native_key,[(k,p.value) for k,p in e.properties.items() if k.endswith('.absorb')]) for e in doc.materials()],'assignments':[(e.ref.entity_id,e.properties['idmat'].value) for e in doc.entities(EntityKind.SURFACE) if 'idmat' in e.properties],'environment':[(k,p.value) for e in doc.entities(EntityKind.OTHER) for k,p in e.properties.items() if k in ('temperature','humidite','pression','absatmo','disable_absatmo_computation')]}
  return hashlib.sha256(json.dumps(data,sort_keys=True,allow_nan=False).encode()).hexdigest()
 
 def query(service,did,doc,space=None,recalculate=False):

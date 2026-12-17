@@ -8,7 +8,7 @@ import hashlib,json,os,tempfile,zipfile
 from .contracts import ValidationError
 FORMAT='org.isimpa.project'
 VERSION=1
-SUPPORTED=frozenset({'reviewed-cad-revisions-v1','first-order-specular-v1','source-processing-v1','coherent-direct-v1','polygon-sampling-v1','native-document-v1','captured-runs-v1','cad-lineage-v1','receiving-polygons-v1','legacy-grid-clipping-v2','receiving-holes-v1','surface-activation-v1','detached-regions-v1','native-appearance-v1','method-instances-v1','orientation-modes-v1','python-tools-v1','derived-tables-v1','calculation-scope-v1','native-study-v1'})
+SUPPORTED=frozenset({'air-region-roles-v1','reviewed-cad-revisions-v1','first-order-specular-v1','source-processing-v1','coherent-direct-v1','polygon-sampling-v1','native-document-v1','captured-runs-v1','cad-lineage-v1','receiving-polygons-v1','legacy-grid-clipping-v2','receiving-holes-v1','surface-activation-v1','detached-regions-v1','native-appearance-v1','method-instances-v1','orientation-modes-v1','python-tools-v1','derived-tables-v1','calculation-scope-v1','native-study-v1'})
 MAX_TOTAL=2*1024**3
 MAX_MEMBER=512*1024**2
 
@@ -25,7 +25,7 @@ def encode(members,document_member,project_id,scenario_id,name,originals=(),mani
   sha=digest(data);objects['objects/'+sha]=data;return {'sha256':sha,'bytes':len(data),'object':'objects/'+sha}
  records=[{**(member_extra or {}).get(k,{}),'name':safe_name(k),**ref(v)} for k,v in sorted(members.items())]
  original_records=[{**o.get('metadata',{}),'name':o['name'],'role':o.get('role','legacy_input'),**ref(o['data'])} for o in originals]
- features=['native-document-v1']
+ features=['native-document-v1','air-region-roles-v1']
  if any('coherent-early'in k or b'coherent_early'in v for k,v in members.items()if k.endswith(('.xml','.json'))):features.append('first-order-specular-v1')
  if any(b'source_processing' in v for k,v in members.items()if k.endswith('.xml')):features.append('source-processing-v1')
  if any('coherent-direct'in k or b'coherent_direct'in v for k,v in members.items()if k.endswith(('.xml','.json'))):features.append('coherent-direct-v1')

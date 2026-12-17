@@ -75,7 +75,7 @@ def export_config(document, method_id='spps', *, source_ids=None, receiver_ids=N
             raise ValidationError(entity.label + ': review the geometry binding before calculating.')
 
     from .native_surface_state import validate_enclosure
-    validate_enclosure(document,source_ids)
+    validate_enclosure(document,source_ids,receiver_ids)
     if document.read_only:
         raise ValidationError('Future-schema projects remain read-only')
     root = ET.Element('configuration')
@@ -213,7 +213,7 @@ def export_config(document, method_id='spps', *, source_ids=None, receiver_ids=N
     return root, maps, assignments, face_receivers
 
 
-def write_poly(geometry, path, face_receivers=None, max_receiver_area=None):
+def write_poly(geometry, path, face_receivers=None, max_receiver_area=None, holes=()):
     # Coordinate duplicates are common in legacy face groups; weld exact values only.
     vertices, lookup, remap = [], {}, []
     for v in geometry.vertices:
@@ -265,7 +265,9 @@ def write_poly(geometry, path, face_receivers=None, max_receiver_area=None):
     lines += [f'{i+1} {x:.17g} {y:.17g} {z:.17g}' for i,(x,y,z) in enumerate(vertices)]
     lines.append(f'{len(facets)} 1')
     for marker,face in facets:lines += [f'1 0 {marker}', '3 '+' '.join(str(v+1) for v in face)]
-    lines += ['0','0']
+    lines.append(str(len(holes)))
+    lines += [f'{i+1} '+ ' '.join(format(v,'.17g') for v in point) for i,point in enumerate(holes)]
+    lines.append('0')
     path.write_text('\n'.join(lines)+'\n')
 
 
@@ -373,7 +375,9 @@ def prepare_fresh(document, executable, storage_root, mesher, *, source_ids=None
         poly.with_suffix('.var').write_text(str(len(face_receivers))+'\n'+'\n'.join(f'{i+1} {face+1} {area}' for i,face in enumerate(sorted(face_receivers)))+'\n0\n')
     from .native_regions import augmented
     geometry,assignments,fitting_ids,regions=augmented(document,assignments)
-    write_poly(geometry,poly,face_receivers,max_area)
+    from .native_air import solid_seeds, preparation_metadata
+    holes=solid_seeds(document)
+    write_poly(geometry,poly,face_receivers,max_area,holes)
     # Shell/additional command text is never executed. Explicit supported controls only.
     extra=option('appendparams','').strip()
     import shlex,re
@@ -386,7 +390,7 @@ def prepare_fresh(document, executable, storage_root, mesher, *, source_ids=None
     if result.returncode: raise ValidationError('TetGen could not mesh the current geometry; see '+str(directory/'logs/meshing.log'))
     core,tetra,summary = convert_mesh(directory/'meshing'/'scene.1',assignments,face_receivers,geometry,fitting_ids,regions)
     (directory/'mesh.cbin').write_bytes(core); (directory/'tetramesh.mbin').write_bytes(tetra)
-    summary.update(strategy='fresh_tetgen',mesherSha256=_hash(frozen_mesher),settings=args[1:-1],geometryCorrection='none; current geometry unchanged')
+    summary.update(strategy='fresh_tetgen',mesherSha256=_hash(frozen_mesher),settings=args[1:-1],geometryCorrection='none; current geometry unchanged',airRegionPolicy='nested-shells-v1',excludedSolidRegions=len(holes),airRegions=preparation_metadata(document))
     _write_json(directory/'preparation.json',summary)
     maps.update(project_id=document.project_id,scenario_id=document.scenario_id)
     _write_json(directory/'entity-map.json',maps)

@@ -45,10 +45,12 @@ def prepare(service,doc):
                     if pair in indexes:face_receivers[indexes[pair]]=int(receiver.native_key)
     assignments=[int(doc.entity(f.entity_id).properties['idmat'].value) if f.entity_id else 0 for f in geometry.faces];geometry,assignments,fitting,regions=augmented(doc,assignments);poly=directory/'scene.poly';max_area=float(option('constraintrecepteurss','1')) if option('isareaconstraint','0')=='1' and face_receivers else None
     if max_area is not None and max_area<=0:raise ValidationError('Receiver surface-area constraint must be positive')
-    write_poly(geometry,poly,face_receivers,max_area);args.append(str(poly))
+    from .native_air import solid_seeds
+    holes=solid_seeds(doc)
+    write_poly(geometry,poly,face_receivers,max_area,holes);args.append(str(poly))
     with (directory/'meshing.log').open('wb') as log:result=subprocess.run(args,cwd=directory,stdout=log,stderr=subprocess.STDOUT,timeout=120,env={**os.environ,'LANG':'C','LC_ALL':'C'})
     if result.returncode:raise ValidationError('Meshing failed; diagnostic log retained at '+str(directory/'meshing.log'))
-    core,tetra,summary=convert_mesh(directory/'scene.1',assignments,face_receivers,geometry,fitting,regions);summary.update(strategy='standalone_fresh_tetgen',acousticSolversLaunched=0,mesherSha256=hashlib.sha256(mesher.read_bytes()).hexdigest(),settings=args[1:-1]);prefix='workbench/meshes/'+directory.name+'/'
+    core,tetra,summary=convert_mesh(directory/'scene.1',assignments,face_receivers,geometry,fitting,regions);summary.update(strategy='standalone_fresh_tetgen',acousticSolversLaunched=0,mesherSha256=hashlib.sha256(mesher.read_bytes()).hexdigest(),settings=args[1:-1],airRegionPolicy='nested-shells-v1',excludedSolidRegions=len(holes));prefix='workbench/meshes/'+directory.name+'/'
     data={doc.base_prefix+prefix+'mesh.cbin':core,doc.base_prefix+prefix+'tetramesh.mbin':tetra,doc.base_prefix+prefix+'preparation.json':json.dumps(summary).encode(),doc.base_prefix+prefix+'meshing.log':(directory/'meshing.log').read_bytes()};before={k:doc._extension_assets.get(k) for k in data}
     def undo():
         for key,value in before.items():

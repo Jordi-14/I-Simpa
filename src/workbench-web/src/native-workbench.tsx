@@ -150,6 +150,8 @@ export function NativeWorkbench({ onExit }: { onExit: () => void }) {
       : "native-properties";
   const nativeDockLayout = panels.layout[nativeDockId];
   const [modelChecks, setModelChecks] = useState(false);
+  const [modelIssueEdges, setModelIssueEdges] = useState<[number,number,number][][]>([]);
+  useEffect(() => setModelIssueEdges([]), [project?.context.documentId, project?.context.revision]);
   const [exampleManager, setExampleManager] = useState(false);
   const [acceptance, setAcceptance] = useState(false);
   const [referenceHelp, setReferenceHelp] = useState<"about" | "manual" | null>(
@@ -1826,6 +1828,7 @@ export function NativeWorkbench({ onExit }: { onExit: () => void }) {
                   }}
                 >
                   <NativeScene
+                    diagnosticEdges={modelIssueEdges}
                     client={client}
                     project={project}
                     onPick={pick}
@@ -2765,6 +2768,8 @@ export function NativeWorkbench({ onExit }: { onExit: () => void }) {
 
       {modelChecks && project && (
         <NativeModelChecks
+          onProject={accept}
+          onHighlight={setModelIssueEdges}
           client={client}
           project={project}
           onSelect={(ids) => {
