@@ -49,8 +49,7 @@ class NativeAdapter(unittest.TestCase):
     def test_capability_cache_drops_obsolete_revisions_without_losing_undo(self):
         project=self.p
         for duration in [1.1,1.2,1.3]:
-            self.call('engine.list',{},project['context'])
-            method=next(e['ref'] for e in project['entities'] if e['ref']['kind']=='method')
+            method=self.call('engine.list',{},project['context'])[0]['methodEntity']
             project=self.call('property.set',{'entities':[method],'propertyKey':'duree_simulation','value':duration},project['context'])
             self.call('engine.list',{},project['context'])
             self.assertTrue(all(k[1]==project['context']['revision'] for k in self.s.probes if k[0]==project['context']['documentId']))
