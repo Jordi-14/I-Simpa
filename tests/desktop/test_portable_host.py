@@ -58,6 +58,7 @@ class PortableDesktopTests(unittest.TestCase):
         print('Portable page', cls.host.window.view.url().toString(), flush=True)
         cls.host.window.view.loadFinished.connect(lambda ok: print('Page loaded', ok, cls.host.window.view.url().toString(), flush=True))
         cls.wait("!!window.__isimpaDesktopState && !!document.querySelector('[aria-label=\"Application menu\"]') === false && document.readyState==='complete'")
+        cls.wait("!window.__isimpaDesktopState().busy && Array.from(document.querySelectorAll('button')).some(button=>button.textContent.trim().startsWith('Open project')&&!button.disabled)")
 
     @classmethod
     def js(cls, expression):

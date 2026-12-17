@@ -2,7 +2,7 @@
 """Native compact-shell and multiwindow/multiscreen verification."""
 
 from pathlib import Path
-import json, os, plistlib, subprocess, sys, time, uuid, platform
+import json, os, plistlib, subprocess, sys, time, uuid, platform, hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(os.environ.get("ISIMPA_QA_OUT", ROOT / "build/compact-chrome-20261216"))
@@ -138,14 +138,15 @@ try:
     js(
         "window.__qaErrors=[];window.addEventListener('error',e=>window.__qaErrors.push(String(e.message)));return true"
     )
-    q = json.loads((ROOT / "build/first-order-20261216/qualification.json").read_text())
-    source_id = q["sourceId"]
-    command("open-file", path=q["study"])
+    fixture = ROOT / "tests/workbench/fixtures/projects/acceptance.isimpa"
+    proof["fixture"] = {"path":str(fixture.relative_to(ROOT)),"sha256":hashlib.sha256(fixture.read_bytes()).hexdigest()}
+    command("open-file", path=str(fixture))
     wait(
         '!window.__isimpaDesktopState().busy&&document.querySelector("[data-native-ready]")?.getAttribute("data-native-ready")==="true"',
         timeout=180,
     )
     wait('document.querySelector(".native-workbench")?.dataset.nativeMenus==="ready"')
+    source_id = next(entity["ref"]["entityId"] for entity in state()["project"]["entities"] if entity["ref"]["kind"] == "source")
     assert not js(
         "return !!document.querySelector('[aria-label=\"Application menu\"]')"
     )
