@@ -1,0 +1,89 @@
+{
+  "sourceDeclarationsReviewed": 10,
+  "propertyFactoryDefinitions": 9,
+  "localizedBandSumCommands": 1,
+  "unknownCommandIdentities": 0,
+  "entries": [
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1371,
+      "declaration": "Element* Element::AppendPropertyText(wxString propertyName,wxString propertyLabel,wxString propertyDefaultValue,bool readOnly,bool exportToCore)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection.",
+      "classification": "property_factory_definition",
+      "review": "Generic property construction API definition."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1384,
+      "declaration": "Element* Element::AppendPropertyPosition(wxString propertyName,wxString propertyLabel,vec3 propertyDefaultValue,bool exportToCore)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection.",
+      "classification": "property_factory_definition",
+      "review": "Generic property construction API definition."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1395,
+      "declaration": "Element* Element::AppendPropertyList(wxString propertyName,wxString propertyLabel,const std::vector<wxString> &values,long defaultValue, bool asTitle, int hSize,const std::vector<int> indiceValues,bool exportToCore)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection.",
+      "classification": "property_factory_definition",
+      "review": "Generic property construction API definition."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1416,
+      "declaration": "Element* Element::AppendPropertyColor(wxString propertyName,wxString propertyLabel,long defaultRed,long defaultGreen,long defaultBlue)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection.",
+      "classification": "property_factory_definition",
+      "review": "Generic property construction API definition."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1425,
+      "declaration": "Element* Element::AppendPropertyFile(wxString propertyName, wxString propertyLabel, wxString storageFolder, wxString _dialogTitle, wxString _fileExtension)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection.",
+      "classification": "property_factory_definition",
+      "review": "Generic property construction API definition."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1434,
+      "declaration": "Element* Element::AppendPropertyInteger(wxString propertyName,wxString propertyLabel,int propertyDefaultValue,bool exportToCore,bool isMaxValue,bool isMinValue,int maxValue,int minValue)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection.",
+      "classification": "property_factory_definition",
+      "review": "Generic property construction API definition."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1450,
+      "declaration": "Element* Element::AppendPropertyDecimal(wxString propertyName,wxString propertyLabel,float propertyDefaultValue,bool readOnly,int precision,bool isMaxValue,bool isMinValue,float maxValue,float minValue,bool exportToCore)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection.",
+      "classification": "property_factory_definition",
+      "review": "Generic property construction API definition."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1468,
+      "declaration": "Element* Element::AppendPropertyBool(wxString propertyName,wxString propertyLabel,bool propertyDefaultValue,bool exportToCore)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection.",
+      "classification": "property_factory_definition",
+      "review": "Generic property construction API definition."
+    },
+    {
+      "source": "src/isimpa/data_manager/element.cpp",
+      "line": 1483,
+      "declaration": "Element* Element::AppendPropertyFont(wxString propertyName,wxString propertyLabel,wxFont propertyDefaultValue)",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection.",
+      "classification": "property_factory_definition",
+      "review": "Generic property construction API definition."
+    },
+    {
+      "source": "src/isimpa/data_manager/tree_rapport/e_report_recepteurssvisualisation.h",
+      "line": 182,
+      "declaration": "subMenuSimu->Append(Element::GetMenuItem(subMenuSimu,IDEVENT_LOAD_RECEPTEURSS_SIMULATION_SUM,libelCumul));",
+      "reason": "Dynamic key/label or multi-line registration; needs reference-GUI inspection.",
+      "classification": "localized_band_sum_menu_label",
+      "review": "IDEVENT_LOAD_RECEPTEURSS_SIMULATION_SUM maps to captured band-energy aggregation in Results."
+    }
+  ],
+  "scope": "Declaration review. Extension runtime compatibility retains its existing acceptance criteria."
+}

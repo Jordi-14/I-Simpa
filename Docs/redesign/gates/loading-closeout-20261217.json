@@ -113,9 +113,6 @@
   "acceptance": "Docs/redesign/acceptance/loading-closeout-20261217.md",
   "migrationNotes": "Docs/redesign/acceptance/loading-migration-notes.md",
   "pending": [
-    "Physical extra-monitor and input-device observations",
-    "Clean-machine installation and delivery signing",
-    "Screen-reader and representative-user acceptance",
     "Ten dynamic plugin registrations need representative runtime coverage"
   ],
   "attempts": [
@@ -140,5 +137,11 @@
     "comparisons": 2,
     "reports": 1
   },
-  "localReviewSha256": "398b70a6e679d19f66b4e8062b92e8a9a2d748dc79849ee95acda7aecc854679"
+  "localReviewSha256": "153aee42a3a21d955d11348e414eff874772f1ccc7d54ce660b05797cc93d3f9",
+  "legacySourceAudit": {
+    "propertyFactoryDefinitions": 9,
+    "localizedBandSumCommands": 1,
+    "unknownCommandIdentities": 0,
+    "artifact": "Docs/redesign/reviews/loading-closeout-registration-review.json"
+  }
 }

@@ -20,8 +20,9 @@ dependencies. Omnidirectional SPPS and classical controls match exactly.
 The directed theatre control includes established directivity-pole corrections;
 a diagnostic upstream build with those corrections reproduces current values.
 
-The legacy source inventory retains 35 workflow families. Ten dynamic plugin
-registrations still require representative runtime coverage. The legacy corpus
+The legacy source inventory retains 35 workflow families. The ten dynamic declarations are nine property-factory definitions and one
+localized band-sum command. Extension runtime compatibility keeps its acceptance
+criteria. The legacy corpus
 opens ten projects, with exact tutorial/Industrial round trips. Fresh calculation
 availability follows the geometry and method prerequisites reported by the app.
 Physical multi-display transitions, clean-machine installation, screen-reader
