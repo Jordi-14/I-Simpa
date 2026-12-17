@@ -4,7 +4,11 @@ from pathlib import Path
 import argparse,hashlib,json,os,plistlib,shutil,subprocess,sys,platform
 from importlib import metadata, util
 ROOT=Path(__file__).resolve().parents[1]
-def run(*args):subprocess.run(list(map(str,args)),check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+def run(*args):
+ result=subprocess.run(list(map(str,args)),stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+ if result.returncode:
+  sys.stderr.write(result.stdout.decode(errors='replace')+result.stderr.decode(errors='replace'))
+  result.check_returncode()
 def macho(p):
  if p.suffix in ('.o','.a'):return False
  try:return p.open('rb').read(4) in (b'\xcf\xfa\xed\xfe',b'\xfe\xed\xfa\xcf',b'\xca\xfe\xba\xbe',b'\xbe\xba\xfe\xca')
@@ -33,7 +37,7 @@ def main():
  res=out/'Contents/Resources';exe=out/'Contents/MacOS';exe.mkdir(parents=True);res.mkdir();(out/'.desktop-build-in-progress').write_text(identifier)
  run('xcrun','swiftc','-swift-version','5','-target',platform.machine()+'-apple-macosx15.0',ROOT/'src/desktop/macos/Main.swift','-o',exe/'I-Simpa','-framework','Cocoa','-framework','WebKit')
  version=Path(sys.base_prefix).resolve();runtime=res/'runtime/Python.framework/Versions/3.14'
- shutil.copytree(version,runtime,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','site-packages','test','tests','idlelib','Headers','Frameworks','*.o','*.a','_tkinter*','_test*'))
+ shutil.copytree(version,runtime,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','site-packages','test','tests','idlelib','Headers','Frameworks','_CodeSignature','*.o','*.a','_tkinter*','_test*'))
  (runtime/'lib/python3.14/site-packages').mkdir(exist_ok=True)
  (res/'runtime/Python.framework/Versions/Current').symlink_to('3.14')
  for name in ['Python','Resources']:(res/'runtime/Python.framework'/name).symlink_to('Versions/Current/'+name)
@@ -85,6 +89,9 @@ def main():
   # Python's own framework ID is harmless but must not claim the source install.
   if f.name=='Python':run('install_name_tool','-id','@rpath/Python',f)
   run('codesign','--force','--sign','-',f)
+ for bundle in sorted(runtime.rglob('*.app'),key=lambda p:len(p.parts),reverse=True):
+  run('codesign','--force','--deep','--sign','-',bundle)
+ run('codesign','--force','--deep','--sign','-',res/'runtime/Python.framework')
  run('codesign','--force','--deep','--sign','-',out)
  manifest={'sourceCommit':commit,'sourceClean':not dirty,'pythonVersion':platform.python_version(),'pythonPackages':{n:metadata.version(n) for n in package_inputs},'requirementsSha256':hashlib.sha256((ROOT/'requirements/workbench.txt').read_bytes()).hexdigest(),'architecture':platform.machine(),'testedTarget':'Built on macOS '+platform.machine()+'; see the qualification record for tested hosts','signing':'ad-hoc; not notarized','frontendSha256':hashlib.sha256((res/'frontend/index.html').read_bytes()).hexdigest(),'files':{str(f.relative_to(out)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(done) if f.parent!=exe}}
  (res/'bundle-manifest.json').write_text(json.dumps(manifest,indent=2));shutil.copy2(ROOT/'LICENSE.md',res/'COPYING.md')
