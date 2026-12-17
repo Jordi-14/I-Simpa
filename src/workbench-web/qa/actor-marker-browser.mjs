@@ -18,7 +18,7 @@ const open=async file=>{
  const {root}=await b.send('DOM.getDocument'),{nodeId}=await b.send('DOM.querySelector',{nodeId:root.nodeId,selector:'[aria-label="Open native project file"]'});
  await b.send('DOM.setFileInputFiles',{nodeId,files:[file]});
  const deadline=Date.now()+180000;
- while(Date.now()<deadline){const s=await state();if(s.project?.context.documentId!==before&&s.project){await wait(`document.querySelector('[data-native-ready]')?.getAttribute('data-native-ready')==='true'`);await wait('!window.__isimpaDesktopState().busy');await sleep(600);return}await sleep(100)}
+ while(Date.now()<deadline){const s=await state();if(s.project?.context.documentId!==before&&s.project){await wait(`document.querySelector('[data-native-ready]')?.getAttribute('data-native-ready')==='true'`);await wait(`Array.from(document.querySelectorAll('footer [role="status"]')).every(e=>e.textContent.trim()!=='Working…')`);await sleep(600);return}await sleep(100)}
  throw Error('Project did not open');
 };
 const view=async name=>{

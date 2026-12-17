@@ -436,6 +436,11 @@
           "kind": "distributable_beta_local_qualification",
           "artifact": "Docs/redesign/gates/distributable-beta-20261217.json",
           "result": "Ten legacy save/reopen cases, sustained exact theatre inspection and teardown, bounded disposable caches, final installed TetGen/SPPS/libsimpa and guarded native-window/browser evidence. Physical, clean-machine, other-platform, extension and full release criteria stay explicit."
+        },
+        {
+          "kind": "directional_actor_markers",
+          "artifact": "Docs/redesign/gates/actor-markers-20261217.json",
+          "result": "Display-only shared source/receiver symbols retain exact anchors, headings, colours, picking and native input state; 12 contracts, six browser checks and 12 native-window observations plus packaged persistence pass. Full acceptance criteria stay open."
         }
       ],
       "limitations": [
@@ -878,6 +883,11 @@
           "kind": "local_beta_qualification",
           "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        },
+        {
+          "kind": "directional_actor_markers",
+          "artifact": "Docs/redesign/gates/actor-markers-20261217.json",
+          "result": "Display-only shared source/receiver symbols retain exact anchors, headings, colours, picking and native input state; 12 contracts, six browser checks and 12 native-window observations plus packaged persistence pass. Full acceptance criteria stay open."
         }
       ],
       "limitations": [],
@@ -1700,6 +1710,11 @@
           "kind": "implementation_reconciliation_20261217",
           "artifact": "Docs/redesign/gates/native-studies.json",
           "result": "Captured 2D/3D maps, linked inspection, group selection and shared/difference scales are implemented. Full package acceptance remains open."
+        },
+        {
+          "kind": "directional_actor_markers",
+          "artifact": "Docs/redesign/gates/actor-markers-20261217.json",
+          "result": "Display-only shared source/receiver symbols retain exact anchors, headings, colours, picking and native input state; 12 contracts, six browser checks and 12 native-window observations plus packaged persistence pass. Full acceptance criteria stay open."
         }
       ],
       "limitations": [],
