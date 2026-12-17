@@ -11,7 +11,9 @@ from isimpa_workbench.model import ProjectDocument
 from isimpa_workbench.native_surface_state import set_enabled
 from test_air_regions import box
 
-OUT = ROOT / "build/dependable-beta-review"
+OUT = Path(
+    os.environ.get("ISIMPA_QA_OUT", ROOT / "build/dependable-beta-review")
+).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 doc = new_project(OUT / "fixtures", "Beta review room")
 install_geometry(
