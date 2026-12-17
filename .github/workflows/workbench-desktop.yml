@@ -81,12 +81,17 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then task_python=build/workbench-env/Scripts/python.exe; else task_python=build/workbench-env/bin/python; fi
           "$task_python" scripts/build_portable_desktop.py
           "$task_python" scripts/check_packaged_workbench.py --app build/portable-desktop/dist/I-Simpa --output build/portable-package-check
+      - name: Archive the portable application
+        shell: bash
+        run: |
+          python -c "import os,shutil; kind='zip' if os.name=='nt' else 'gztar'; print(shutil.make_archive('build/I-Simpa-'+os.environ['RUNNER_OS'],kind,'build/portable-desktop/dist','I-Simpa'))"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: shared-desktop-${{ matrix.os }}
           path: |
-            build/portable-desktop/dist/**
+            build/I-Simpa-*.zip
+            build/I-Simpa-*.tar.gz
             build/portable-host-review/**
             build/portable-package-check/verification.json
   apple-silicon:
@@ -129,12 +134,14 @@ jobs:
         env:
           ISIMPA_QA_APP: ${{ github.workspace }}/build/desktop-arm64/I-Simpa Alpha.app
           ISIMPA_QA_OUT: ${{ github.workspace }}/build/arm64-native-ui
+      - name: Archive the native app with its executable modes and symlinks
+        run: ditto -c -k --sequesterRsrc --keepParent 'build/desktop-arm64/I-Simpa Alpha.app' build/I-Simpa-Apple-Silicon.zip
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: shared-desktop-apple-silicon
           path: |
-            build/desktop-arm64/**
+            build/I-Simpa-Apple-Silicon.zip
             build/arm64-package-check/verification.json
             build/arm64-native-ui/*.json
             build/arm64-native-ui/*.png

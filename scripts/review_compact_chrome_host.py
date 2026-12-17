@@ -354,6 +354,7 @@ try:
     proof["savedPanel"] = before[0]
     assert after[0]["frame"] == before[0]["frame"]
     mark("Named detached panel and its native frame restore after app restart")
+    wait("!window.__isimpaDesktopState().busy&&window.__isimpaDesktopState().drafts===0",timeout=180)
     command("close", replies=[1])
     p.wait(timeout=30)
     assert p.returncode == 0
@@ -363,6 +364,9 @@ except BaseException as e:
     try:
         proof["browserErrors"] = js("return window.__qaErrors||[]")
         proof["failureWindows"] = command("info")
+        proof["failureState"] = js("return window.__isimpaDesktopState?.()")
+        proof["alerts"] = command("alerts")
+        print(json.dumps({key:proof[key] for key in ("failureState","alerts")}),flush=True)
     except Exception:
         pass
     proof.update(passed=False, error=str(e))

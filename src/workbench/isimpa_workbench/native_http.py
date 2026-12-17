@@ -30,6 +30,11 @@ def main(root: Path):
     p.add_argument('--ready-file',type=Path)
     p.add_argument('--host-pipe',action='store_true')
     a = p.parse_args()
+    # Initialize numerical DLLs on the owning thread before HTTP workers start.
+    # Windows can otherwise block during a first NumPy import in a request thread.
+    import numpy
+    from .native_planar import geometry_library
+    geometry_library()
     desktop_key=os.environ.get('ISIMPA_DESKTOP_TOKEN')
     from .desktop import DesktopFiles
 
