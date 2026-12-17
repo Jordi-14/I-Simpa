@@ -113,7 +113,9 @@
   "acceptance": "Docs/redesign/acceptance/loading-closeout-20261217.md",
   "migrationNotes": "Docs/redesign/acceptance/loading-migration-notes.md",
   "pending": [
-    "Ten dynamic plugin registrations need representative runtime coverage"
+    "Physical extra-monitor and input-device observations",
+    "Clean-machine installation and delivery signing",
+    "Screen-reader and representative-user acceptance"
   ],
   "attempts": [
     {
