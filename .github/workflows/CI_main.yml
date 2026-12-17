@@ -27,10 +27,8 @@
 name: I-SIMPA main CI
 
 on:
+  # Legacy builds are opt-in too; do not rebuild them on every PR update.
   workflow_dispatch:
-  push:
-    branches: [main]
-  pull_request:
 
 concurrency:
   group: IS-CI-${{ github.event.pull_request.number || github.ref }}

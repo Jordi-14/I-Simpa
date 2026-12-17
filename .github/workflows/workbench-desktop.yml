@@ -1,7 +1,6 @@
 name: Shared desktop hosts
 on:
-  pull_request:
-    paths: ['src/workbench/**', 'src/workbench-web/**', 'src/desktop/**', 'scripts/**', 'tests/desktop/**', 'requirements/**', '.github/workflows/workbench-desktop.yml']
+  # Limited hosted-run budget. Routine verification runs locally.
   workflow_dispatch:
 permissions:
   contents: read

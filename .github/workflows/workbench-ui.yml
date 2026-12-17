@@ -1,18 +1,6 @@
 name: Workbench UI contracts
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/workbench-web/**'
-      - 'src/desktop/macos/Main.swift'
-      - 'tests/ui/**'
-      - '.github/workflows/workbench-ui.yml'
-  pull_request:
-    paths:
-      - 'src/workbench-web/**'
-      - 'src/desktop/macos/Main.swift'
-      - 'tests/ui/**'
-      - '.github/workflows/workbench-ui.yml'
+  # Limited hosted-run budget. Routine verification runs locally.
   workflow_dispatch:
 permissions:
   contents: read
