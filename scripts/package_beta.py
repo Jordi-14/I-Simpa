@@ -26,6 +26,7 @@ def sha(path):
 
 
 def audit(app):
+    app=app.resolve()
     run('codesign','--verify','--deep','--strict',app)
     res=app/'Contents/Resources';manifest=json.loads((res/'bundle-manifest.json').read_text())
     if not manifest['sourceClean']:raise RuntimeError('Distribution requires committed source')
@@ -72,7 +73,7 @@ Source: {manifest['sourceCommit']}
     image=out/'I-Simpa-Beta.dmg'
     run('hdiutil','create','-volname','I-Simpa Beta','-srcfolder',stage,'-format','UDZO',image)
     run('hdiutil','verify',image)
-    mount=Path(tempfile.mkdtemp(prefix='isimpa-beta-install-'));attached=False
+    mount=Path(tempfile.mkdtemp(prefix='isimpa-beta-install-')).resolve();attached=False
     try:
         run('hdiutil','attach','-nobrowse','-readonly','-mountpoint',mount,image);attached=True
         mounted=mount/'I-Simpa Beta.app';audit(mounted)
