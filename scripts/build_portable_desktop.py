@@ -14,7 +14,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = [('numpy', 'numpy', '2.3.2'), ('shapely', 'shapely', '2.1.2'),
             ('ezdxf', 'ezdxf', '1.4.5'), ('fonttools', 'fontTools', '4.69.1'),
-            ('pyparsing', 'pyparsing', '3.3.4'), ('typing_extensions', 'typing_extensions', '4.16.0')]
+            ('pyparsing', 'pyparsing', '3.3.4'), ('typing_extensions', 'typing_extensions', '4.16.0'),
+            ('certifi', 'certifi', '2026.11.20')]
 
 
 def main():

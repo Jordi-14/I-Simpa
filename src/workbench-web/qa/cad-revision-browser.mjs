@@ -143,5 +143,6 @@ try {
     await mark('No uncaught browser errors during the complete review');
     }
 } finally {
+    try {await b.send('Browser.close');} catch {}
     b.close();
 }

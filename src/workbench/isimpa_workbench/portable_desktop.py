@@ -374,6 +374,7 @@ def create_host(application, base, token, storage):
 
         def request(self, bridge, identifier, operation, args):
             reply = lambda value=None: bridge.reply.emit(identifier, True, json.dumps(value or {}))
+            dialog_parent = application.activeWindow() or self.window
             if operation == 'menus':
                 if args.get('version') != 1:
                     raise ValueError('Unsupported menu protocol')
@@ -398,7 +399,7 @@ def create_host(application, base, token, storage):
             elif operation == 'open':
                 path = self.tickets.pop(args.get('ticket'), None)
                 if path is None:
-                    path, _ = QFileDialog.getOpenFileName(self.window, 'Open I-Simpa project', '', 'I-Simpa projects (*.isimpa *.proj)')
+                    path, _ = QFileDialog.getOpenFileName(dialog_parent, 'Open I-Simpa project', '', 'I-Simpa projects (*.isimpa *.proj)')
                 if path:
                     self.async_api(bridge, identifier, 'open', {'path': str(path)})
                 else:
@@ -406,7 +407,7 @@ def create_host(application, base, token, storage):
             elif operation == 'save':
                 destination = self.api('recent', {'context': args['context']}).get('destination')
                 if not destination or args.get('force'):
-                    destination, _ = QFileDialog.getSaveFileName(self.window, 'Save I-Simpa study', args.get('name', 'Study') + '.isimpa', 'I-Simpa study (*.isimpa)')
+                    destination, _ = QFileDialog.getSaveFileName(dialog_parent, 'Save I-Simpa study', args.get('name', 'Study') + '.isimpa', 'I-Simpa study (*.isimpa)')
                 if destination:
                     if not destination.lower().endswith('.isimpa'):
                         destination += '.isimpa'
@@ -415,13 +416,13 @@ def create_host(application, base, token, storage):
                     reply({'cancelled': True})
             elif operation == 'recent':
                 paths = self.api('recent', {})['paths']
-                path, ok = QInputDialog.getItem(self.window, 'Recent projects', 'Project', paths, 0, False) if paths else ('', False)
+                path, ok = QInputDialog.getItem(dialog_parent, 'Recent projects', 'Project', paths, 0, False) if paths else ('', False)
                 if ok:
                     self.async_api(bridge, identifier, 'open', {'path': path})
                 else:
                     reply({'cancelled': True})
             elif operation == 'download':
-                destination, _ = QFileDialog.getSaveFileName(self.window, 'Export', Path(args['name']).name)
+                destination, _ = QFileDialog.getSaveFileName(dialog_parent, 'Export', Path(args['name']).name)
                 if destination:
                     self.async_api(bridge, identifier, 'export', {'assetId': args['assetId'], 'path': destination})
                 else:
@@ -459,7 +460,8 @@ def create_host(application, base, token, storage):
                 raise ValueError('Unsupported native action')
 
         def print_pdf(self, page):
-            path, _ = QFileDialog.getSaveFileName(self.window, 'Save report as PDF', 'Report.pdf', 'PDF (*.pdf)')
+            dialog_parent = application.activeWindow() or self.window
+            path, _ = QFileDialog.getSaveFileName(dialog_parent, 'Save report as PDF', 'Report.pdf', 'PDF (*.pdf)')
             if path:
                 page.printToPdf(path)
 

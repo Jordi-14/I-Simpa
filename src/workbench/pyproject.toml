@@ -7,7 +7,7 @@ name = "isimpa-workbench"
 version = "1.4.0a0"
 description = "Native I-Simpa workbench integration candidate"
 requires-python = ">=3.11"
-dependencies = ["numpy==2.3.2", "shapely==2.1.2", "ezdxf==1.4.5"]
+dependencies = ["numpy==2.3.2", "shapely==2.1.2", "ezdxf==1.4.5", "certifi==2026.11.20"]
 license = "GPL-3.0-or-later"
 
 [project.optional-dependencies]

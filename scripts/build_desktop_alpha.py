@@ -22,7 +22,7 @@ def main():
  if dirty and not a.allow_dirty:raise RuntimeError('Commit the source first, or use --allow-dirty for an explicitly unqualified development build')
  if not a.frontend.is_file():raise RuntimeError('Build src/workbench-web before packaging')
  package_inputs={}
- for name,module,expected in [('numpy','numpy','2.3.2'),('shapely','shapely','2.1.2'),('ezdxf','ezdxf','1.4.5'),('fonttools','fontTools','4.69.1'),('pyparsing','pyparsing','3.3.4'),('typing_extensions','typing_extensions','4.16.0')]:
+ for name,module,expected in [('numpy','numpy','2.3.2'),('shapely','shapely','2.1.2'),('ezdxf','ezdxf','1.4.5'),('fonttools','fontTools','4.69.1'),('pyparsing','pyparsing','3.3.4'),('typing_extensions','typing_extensions','4.16.0'),('certifi','certifi','2026.11.20')]:
   distribution=metadata.distribution(name)
   if distribution.version != expected:raise RuntimeError(f'{name} must be {expected}; install requirements/workbench.txt in an isolated environment')
   spec=util.find_spec(module)
@@ -38,12 +38,10 @@ def main():
  run('xcrun','swiftc','-swift-version','5','-target',platform.machine()+'-apple-macosx15.0',ROOT/'src/desktop/macos/Main.swift','-o',exe/'I-Simpa','-framework','Cocoa','-framework','WebKit')
  version=Path(sys.base_prefix).resolve();runtime=res/'runtime/Python.framework/Versions/3.14'
  shutil.copytree(version,runtime,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','site-packages','test','tests','idlelib','Headers','Frameworks','_CodeSignature','*.o','*.a','_tkinter*','_test*'))
- # Some official Python installers link their CA file into site-packages.
- # Preserve the selected trust bundle when that build-only folder is omitted.
- certificate=version/'etc/openssl/cert.pem'
- if certificate.is_file():
-  destination=runtime/'etc/openssl/cert.pem';destination.parent.mkdir(parents=True,exist_ok=True)
-  destination.unlink(missing_ok=True);shutil.copyfile(certificate,destination)
+ # Replace the installer's optional site-packages link with the pinned CA data.
+ import certifi
+ destination=runtime/'etc/openssl/cert.pem';destination.parent.mkdir(parents=True,exist_ok=True)
+ destination.unlink(missing_ok=True);shutil.copyfile(certifi.where(),destination)
  (runtime/'lib/python3.14/site-packages').mkdir(exist_ok=True)
  (res/'runtime/Python.framework/Versions/Current').symlink_to('3.14')
  for name in ['Python','Resources']:(res/'runtime/Python.framework'/name).symlink_to('Versions/Current/'+name)

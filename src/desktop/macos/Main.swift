@@ -283,6 +283,9 @@ class Host: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate,
       ]
       var env = ProcessInfo.processInfo.environment
       env["PYTHONHOME"] = root.appendingPathComponent("runtime/Python.framework/Versions/3.14").path
+      if env["SSL_CERT_FILE"] == nil {
+        env["SSL_CERT_FILE"] = root.appendingPathComponent("runtime/Python.framework/Versions/3.14/etc/openssl/cert.pem").path
+      }
       env["PYTHONPATH"] =
         root.appendingPathComponent("service").path + ":"
         + root.appendingPathComponent("python-deps").path

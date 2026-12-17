@@ -3,6 +3,7 @@
 from pathlib import Path
 import json
 import os
+import signal
 import re
 import subprocess
 import sys
@@ -17,7 +18,7 @@ mesher = engine.parent.parent / 'tetgen/tetgen'
 tag = uuid.uuid4().hex
 log = OUT / ('browser-service-' + tag + '.log')
 server = subprocess.Popen([sys.executable, str(ROOT / 'scripts/run_native_web.py'), '--port', '0', '--storage', str(OUT / ('browser-session-' + tag)),
-                           '--engine', str(engine), '--mesher', str(mesher)], stdout=log.open('w'), stderr=subprocess.STDOUT)
+                           '--engine', str(engine), '--mesher', str(mesher)], stdout=log.open('w'), stderr=subprocess.STDOUT, start_new_session=True)
 chrome = None
 try:
     for _ in range(300):
@@ -33,7 +34,7 @@ try:
     chrome = subprocess.Popen(['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '--headless=new',
         '--remote-debugging-port=0', '--user-data-dir=' + str(profile), '--renderer-process-limit=1', '--no-first-run',
         '--disable-background-networking', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', 'about:blank'],
-        stdout=(OUT / 'browser-chrome.log').open('w'), stderr=subprocess.STDOUT)
+        stdout=(OUT / 'browser-chrome.log').open('w'), stderr=subprocess.STDOUT, start_new_session=True)
     for _ in range(300):
         if (profile / 'DevToolsActivePort').exists():
             break
@@ -46,9 +47,12 @@ try:
 finally:
     for process in (chrome, server):
         if process and process.poll() is None:
-            process.terminate()
+            os.killpg(process.pid, signal.SIGTERM)
             try:
-                process.wait(timeout=30)
+                process.wait(timeout=10)
             except subprocess.TimeoutExpired:
-                process.kill()
-                process.wait(timeout=30)
+                os.killpg(process.pid, signal.SIGKILL)
+                try:
+                    process.wait(timeout=30)
+                except subprocess.TimeoutExpired:
+                    print('The isolated process is still exiting: ' + str(process.pid), file=sys.stderr)
