@@ -46,6 +46,19 @@ class NativeAdapter(unittest.TestCase):
         self.assertEqual(self.p['geometry']['triangles']['shape'], [12, 3])
         self.assertEqual({e['nativeScope'] for e in self.p['entities'] if e['ref']['kind'] == 'surface'}, {'face_group'})
 
+    def test_capability_cache_drops_obsolete_revisions_without_losing_undo(self):
+        project=self.p
+        for duration in [1.1,1.2,1.3]:
+            self.call('engine.list',{},project['context'])
+            method=next(e['ref'] for e in project['entities'] if e['ref']['kind']=='method')
+            project=self.call('property.set',{'entities':[method],'propertyKey':'duree_simulation','value':duration},project['context'])
+            self.call('engine.list',{},project['context'])
+            self.assertTrue(all(k[1]==project['context']['revision'] for k in self.s.probes if k[0]==project['context']['documentId']))
+        project=self.call('project.undo',{},project['context'])
+        capabilities=self.call('engine.list',{},project['context'])
+        self.assertTrue(capabilities)
+        self.assertEqual(self.s.method(self.s.documents[project['context']['documentId']]).properties['duree_simulation'].value,1.2)
+
     def test_live_working_copy_recovers_applied_inputs(self):
         with tempfile.TemporaryDirectory() as t:
             storage=Path(t);service=NativeService(storage,ROOT/'build/legacy/src/spps/spps',resume=True)

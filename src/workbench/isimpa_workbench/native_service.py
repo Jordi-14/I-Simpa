@@ -338,7 +338,13 @@ class NativeService:
         from .native_early import capability as early_capability
         early=early_capability(self,did,scope,direct,prepared.get('data'))
         result=[cap]+([direct]if direct else[])+([early]if early else[])
-        if reason is None:self.probes[cache_key]=copy.deepcopy(result)
+        if reason is None:
+            # Old revisions cannot be queried with the current command context.
+            # Keep current-scope probes bounded without discarding model history.
+            for key in list(self.probes):
+                if key[0]==did and key[1]!=self.revisions[did]:self.probes.pop(key)
+            self.probes[cache_key]=copy.deepcopy(result)
+            while len(self.probes)>64:self.probes.pop(next(iter(self.probes)))
         return result
 
     def _record_receipts(self):

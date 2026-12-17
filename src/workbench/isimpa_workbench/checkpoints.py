@@ -25,6 +25,39 @@ def get(storage,ref):
  if len(data)!=ref['bytes'] or sha(data)!=key:raise ValidationError('Checkpoint object integrity mismatch')
  return data
 
+def prune_unreferenced(storage):
+ """Collect only internal blobs unreachable from the retained checkpoint set.
+
+ A malformed record cancels collection: recovery evidence must never be guessed.
+ Project files, exports, uploads and native run directories are outside this scope.
+ Call under the service command lock, after the new latest record is committed.
+ """
+ folder=storage/'checkpoints';objects=set();bases=set()
+ records=[folder/'latest.json',*sorted((folder/'history').glob('*.json'))]
+ def key(value):
+  if not isinstance(value,str) or len(value)!=64 or any(c not in '0123456789abcdef' for c in value):raise ValueError('Invalid checkpoint blob identity')
+  return value
+ try:
+  for path in records:
+   record=json.loads(path.read_text())
+   if record['schema']!=1:raise ValueError('Unknown checkpoint schema')
+   base=record['base'];extension=base['extension']
+   if extension not in ('.proj','.isimpa'):raise ValueError('Unknown checkpoint base format')
+   bases.add(key(base['sha256'])+extension)
+   refs=[*record['delta'].values(),*record.get('opaque',{}).values(),*(o['object'] for o in record['originals'])]
+   objects.update(key(r['sha256']) for r in refs)
+ except (OSError,ValueError,KeyError,TypeError):
+  return {'skipped':True,'removedBytes':0,'removedFiles':0}
+ removed=0;size=0
+ for name,live in [('objects',objects),('bases',bases)]:
+  for path in (folder/name).glob('*'):
+   stem=path.stem if name=='bases' else path.name
+   if len(stem)!=64 or any(c not in '0123456789abcdef' for c in stem):continue
+   if path.is_symlink() or not path.is_file() or path.name in live:continue
+   if name=='bases' and path.suffix not in ('.proj','.isimpa'):continue
+   count=path.stat().st_size;path.unlink();removed+=1;size+=count
+ return {'skipped':False,'removedBytes':size,'removedFiles':removed}
+
 def persist(service,did):
  doc=service.documents[did];storage=service.storage
  baseline=getattr(doc,'_checkpoint_baseline',doc._members)
@@ -43,6 +76,10 @@ def persist(service,did):
   old=previous.read_bytes();key=sha(old);atomic(folder/'history'/(str(time.time_ns())+'-'+key+'.json'),old)
   for p in sorted((folder/'history').glob('*.json'))[:-9]:p.unlink()
  atomic(previous,data);doc._checkpoint_baseline=baseline
+ try:prune_unreferenced(storage)
+ except OSError as error:
+  warning='Obsolete checkpoint cache could not be cleaned: '+str(error)
+  if warning not in service.recovery_warnings:service.recovery_warnings.append(warning)
  return record
 
 def load(service,checkpoint='latest',as_recovery=False):
