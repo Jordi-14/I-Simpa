@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "integration_branch": "feat/dependable-local-beta",
+  "integration_branch": "feat/loading-and-compatibility-closeout",
   "tasks": [
     {
       "id": "A01",
@@ -228,6 +228,11 @@
           "kind": "local_beta_qualification",
           "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        },
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [
@@ -421,6 +426,11 @@
           "kind": "local_beta_qualification",
           "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        },
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [
@@ -508,6 +518,11 @@
           "kind": "local_beta_qualification",
           "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        },
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [
@@ -571,6 +586,11 @@
           "kind": "local_beta_qualification",
           "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        },
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [
@@ -718,6 +738,11 @@
           "kind": "local_beta_qualification",
           "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        },
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [],
@@ -1261,6 +1286,11 @@
           "kind": "native_feature_connections",
           "artifact": "Docs/redesign/gates/native-feature-connections.json",
           "result": "Implemented native specialist commands, broader input editing, geometry exchange/revision, fitting-region SPPS, classical theory, historical readers/recorded playback and Python/libsimpa utilities. Scoped evidence and remaining gaps are explicit; no full checklist/A07/scientific/platform completion or feature removal."
+        },
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [],
@@ -1315,6 +1345,11 @@
           "kind": "local_beta_qualification",
           "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        },
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [
@@ -1354,6 +1389,11 @@
           "kind": "bounded_native_study_integration",
           "artifact": "Docs/redesign/gates/native-studies.json",
           "result": "Independent native scenarios, captured 2D/3D patch inspection, real map/response/metric comparisons, changed inputs, self-contained reports and complete .isimpa reopen demonstrated. Exact evidence and exclusions in gate record; production/scientific/A07/A06/platform qualification not promoted."
+        },
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [],
@@ -1468,6 +1508,11 @@
           "kind": "polygon_sampler_v1",
           "artifact": "Docs/redesign/gates/polygon-sampling-20261215.json",
           "result": "Implemented versioned passive polygon-cell SPPS measurement, explicit migration, true area normalization, physical-row/drawing ownership, provenance and persistence. Scoped analytical/native/UI and full Laboratori comparison/reopen evidence; original files and old captures retained. Other scientific/platform/human gates remain open."
+        },
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [
@@ -1551,6 +1596,11 @@
           "kind": "local_beta_qualification",
           "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        },
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [],
@@ -1793,6 +1843,11 @@
           "kind": "native_feature_connections",
           "artifact": "Docs/redesign/gates/native-feature-connections.json",
           "result": "Implemented native specialist commands, broader input editing, geometry exchange/revision, fitting-region SPPS, classical theory, historical readers/recorded playback and Python/libsimpa utilities. Scoped evidence and remaining gaps are explicit; no full checklist/A07/scientific/platform completion or feature removal."
+        },
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [],
@@ -1944,10 +1999,15 @@
           "kind": "local_beta_qualification",
           "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        },
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [],
-      "next_action": "Reduce the approximately 54-second initial open of the complete 29-run study and qualify remaining memory, interaction and cleanup workloads.",
+      "next_action": "Continue remaining memory and startup workloads from the measured 12\u201315-second complete-study intake, with archived decoding performed on inspection.",
       "related_specifications": [
         "Docs/redesign/gates/platform-qualification.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md"
@@ -2006,6 +2066,11 @@
           "kind": "polygon_sampler_v1",
           "artifact": "Docs/redesign/gates/polygon-sampling-20261215.json",
           "result": "Implemented versioned passive polygon-cell SPPS measurement, explicit migration, true area normalization, physical-row/drawing ownership, provenance and persistence. Scoped analytical/native/UI and full Laboratori comparison/reopen evidence; original files and old captures retained. Other scientific/platform/human gates remain open."
+        },
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [],
@@ -2056,6 +2121,11 @@
           "kind": "local_beta_qualification",
           "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
           "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        },
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
         }
       ],
       "limitations": [],
@@ -2111,7 +2181,13 @@
       "integrated_prerequisite_commits": [],
       "owned_modules": [],
       "acceptance_criteria": "See plan.md section for R01",
-      "validation": [],
+      "validation": [
+        {
+          "kind": "local_loading_compatibility_closeout",
+          "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
+          "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
+        }
+      ],
       "limitations": [],
       "next_action": "Reconcile dependencies and verify real bindings before completion",
       "workstream": "application",
