@@ -1,16 +1,25 @@
 # Required desktop platform qualification
 
-Updated 2026-11-28 (Europe/Madrid). Requirement accepted; qualification pending.
+Updated 17 December 2026. All four lanes retain their full acceptance criteria.
+Recorded automated passes are tied to the source revisions below.
 
-| Required lane | Execution requirement | Current qualification |
-|---|---|---|
-| Windows | Packaged local application and compatible engines/dependencies; architecture and minimum OS recorded at A07. | not run |
-| macOS Intel | Native x86_64 application runtime, dependencies and engines. | not run |
-| macOS Apple Silicon | Native arm64 application runtime, dependencies and engines; emulation alone is insufficient. | not run |
-| Linux | Packaged local application and compatible engines/dependencies; distributions, architecture and formats recorded at A07. | not run |
+| Required lane | Recorded environment and source | Observed automated evidence | Remaining lane acceptance |
+| --- | --- | --- | --- |
+| Windows | Windows Server 2022 x86_64, Qt WebEngine, `bc72910` | Seven native UI checks, self-contained fresh TetGen/SPPS and exact save/reopen | Later candidate revision, physical devices/displays and clean-machine/product acceptance |
+| macOS Intel | macOS 26 x86_64, AppKit/WKWebView, candidate `ab3f31e` | 383 local backend tests, 12 native window checks, packaged theatre values and recovery | Clean installation, distribution signing/notarization, accessibility and representative-user/device/display acceptance |
+| macOS Apple Silicon | Native arm64 macOS 26, AppKit/WKWebView, `bc72910` | Twelve native window checks, packaged fresh TetGen/SPPS and exact save/reopen | Later candidate revision, physical devices/displays and clean-machine/product acceptance |
+| Linux | Ubuntu 24.04 x86_64, Qt WebEngine under Xvfb, `bc72910` | Seven native UI checks, packaged fresh TetGen/SPPS and exact save/reopen | Later candidate revision, physical graphics/devices/displays and clean-machine/product acceptance |
 
-These states concern the redesigned product. Historical builds or focused
-engine tests do not establish redesigned application qualification.
+Windows/Linux automation used software graphics. Intel/Apple Silicon backend
+and native engine checks retain their own recorded scope. The native Intel
+window walkthrough used one built-in Retina display with simulated offscreen
+recovery. Physical monitor unplug/replug remains open.
+
+The [shared-host record](everyday-beta-20261217.json) and
+[local candidate record](dependable-beta-20261217.json) preserve source, job,
+package and result identities. Routine checks now run locally under the owner's
+Actions budget. The workflow entry points remain disabled/manual-only.
+[Verification policy](../decisions/0064-local-verification-and-actions-budget.md)
 
 ## Evidence required per lane
 

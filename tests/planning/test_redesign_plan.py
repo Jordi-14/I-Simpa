@@ -1,5 +1,6 @@
 """Planning invariants: these tests do not qualify software or acoustics."""
 import copy
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -16,10 +17,28 @@ class PlanConsistencyTests(unittest.TestCase):
         self.text=(ROOT/'Docs/redesign/plan.md').read_text()
 
     def test_actual_reconciliation_and_history(self):
-        report=v.validate(self.ledger,self.text,reconciliation_audit=True)
+        report=v.validate(self.ledger,self.text)
         self.assertEqual(report['errors'],[])
         self.assertEqual(report['work_packages'],70)
         self.assertEqual(report['qualification_gates'],{'FP-01':'pending'})
+        # Execution advances the current states while the original evidence
+        # prefixes and frozen reconciliation records remain available.
+        for source in self.ledger['reconciliation_inputs']:
+            snapshot=json.loads((ROOT/source).read_text())
+            for ident,record in snapshot['original_records'].items():
+                current=self.tasks[ident]
+                self.assertEqual(current['base_commit'],record['base_commit'])
+                prefix=current['validation'][:record['validation_count']]
+                digest=hashlib.sha256(json.dumps(prefix,sort_keys=True).encode()).hexdigest()
+                self.assertEqual(digest,record['validation_sha256'])
+            introduced=snapshot.get('new_task_ids',[f'S{n:02}' for n in range(15)]+[f'U{n:02}' for n in range(5)])
+            self.assertTrue(set(introduced) <= set(self.tasks))
+
+    def test_explicit_historical_audit_checks_the_frozen_state(self):
+        ledger=copy.deepcopy(self.ledger)
+        next(t for t in ledger['tasks'] if t['id']=='A01')['state']='pending'
+        errors=v.validate(ledger,self.text,reconciliation_audit=True)['errors']
+        self.assertTrue(any('A01 preserved state' in error for error in errors))
 
     def test_statistical_start_has_no_hybrid_prerequisite(self):
         parent=self.tasks['S16'];early=parent['stages'][0]

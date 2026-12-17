@@ -1,31 +1,29 @@
 # A07 — Design readiness before beta implementation
 
-State: pending. Updated 2026-12-01 (Europe/Madrid).
+State: acceptance open. Updated 2026-12-17 (Europe/Madrid).
 Owner: UX/integration. Prerequisites: A02 and A03.
 
-This gate records evidence for a strong design before implementation of betas
-in the fork. A written checklist alone is not a passing design review. Existing
-web and native candidates remain exploratory. No user review is inferred from
-the instruction to prepare the design.
+This gate retains its whole-candidate design and usability acceptance criteria.
+The canonical frontend and native workflows are implemented at their recorded
+scope. The [current overview](../current-status.md) identifies source-pinned
+native/browser evidence and the remaining acceptance work.
 
-The table distinguishes supporting browser-design progress from a gate pass.
-“Partial” credits implemented/source-reviewed work and recorded agent checks;
-“review required” identifies missing acceptance. None is a passing qualification.
-See the [candidate baseline review](../reviews/2026-11-30-a07-baseline-review.md)
-for exact scope, the 35-family reconciliation, findings and review script.
-The [versioned component and interaction baseline](../design-baseline.md)
-publishes candidate WB-A07-C1 for review; it does not freeze or pass the design.
+WB-A07-C2 records the earlier component reference. The compact native shell in
+[Decision 0060](../decisions/0060-compact-native-shell.md) and local beta in
+[Decision 0065](../decisions/0065-dependable-air-regions-and-local-beta.md) supply
+later technical observations. Representative-user completion and comparative
+old/new usability measurements remain open.
 
 | ID | Required evidence | Current supporting evidence / outstanding condition | State |
 |---|---|---|---|
 | DES-01 | One versioned component/interaction/layout baseline tied to exact source and standalone identity. | WB-A07-C2 is published with Decisions 0022/0023 and the current verification manifest; final user review remains. | review required |
 | DES-02 | Ordinary and industrial end-to-end browser walkthrough, including model, fitting regions, runs, comparison, report and persistence. | Interactive industrial/theatre workflows and representative unavailable/error states are implemented and agent-tested. Representative-user completion is not inferred. | browser evidence; user review required |
-| DES-03 | Reviewed DXF import/update, correspondence conflicts, split/merge/removal/ambiguity, cancel/Undo and provenance. | Dedicated browser cases and pure correspondence tests exist, including rear-finish conflicts and Space/binding retention. Exporter/native qualification is separate. | browser evidence; technical review required |
+| DES-03 | Reviewed DXF import/update, correspondence conflicts, split/merge/removal/ambiguity, cancel/Undo and provenance. | Reviewed native CAD updates cover correspondence, split/merge/retirement, rollback and Space/binding retention, including a real AutoCAD 2026 export/update. Remaining exporter and human cases keep their own criteria. | browser/native evidence; acceptance open |
 | DES-04 | Concrete empty/loading/missing/validation/job/unavailable/comparison/stale/save/recovery states and actions. | C2 covers model references, invalid holes/inside points, original-byte failures, guarded/stale drafts, jobs, missing captures/reports and native unavailable capabilities. | browser evidence; user review required |
 | DES-05 | Keyboard/focus, readable units, contrast/scaling and minimum/ordinary layouts; prototype limits explicit. | Native HTML-dialog/menu and zoom-equivalent checks, wrapped controls and core-text contrast support recorded. Full graphics/accessibility, physical inputs/monitors and representative tasks remain unqualified. | partial; qualification open |
 | DES-06 | Measured old-UI baseline followed by representative ordinary/industrial comparative sessions; criteria set from baseline. | Agent evidence is supporting only. No participants, baseline measurements, numerical improvement claims or comparative acceptance invented. | not run |
 | DES-07 | Findings register with no unresolved essential design blocker/data-loss/false-meaning/false-success issue. | Enumerated browser design routes and reproduced issues are reconciled in the C2 register. Native feature parity and human findings remain separate; no claim that no usability issue can remain. | browser review complete; acceptance open |
-| DES-08 | Technical review against accepted stack/contracts, real native capabilities, platform/scope/effort/risk decisions. | C2 has typed browser intent and explicit native capability seams. Minimum OS/package/host/transport and qualified S01/native/scientific integration are still required. | partial; technical review open |
+| DES-08 | Technical review against accepted stack/contracts, real native capabilities, platform/scope/effort/risk decisions. | Shared Python contracts and AppKit/Qt WebEngine hosts have source-pinned native checks. Wider S01, platform/product and human acceptance remain required. | partial; technical review open |
 | DES-09 | Present concrete revision/findings and record explicit whole-candidate user acceptance and conditions. | WB-A07-C2 is reviewable through the pinned manifest and walkthrough. Prior positive Model feedback does not accept all new workflows. | review required |
 
 Record sessions and findings in this directory with dates, revision identifiers,

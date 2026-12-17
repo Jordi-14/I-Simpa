@@ -1,4 +1,6 @@
-# Real native workflow review
+# Historical first native workflow — 1 December 2026
+
+The current launcher and package recipe are in [reproducible-build.md](reproducible-build.md). The [implementation overview](current-status.md) records the current fresh-mesh and authoring scope.
 
 **Historical first slice.** The current workflow uses fresh meshing and declared
 native units, plus new projects, initial DXF intake, native actor imports and
@@ -7,7 +9,7 @@ portable `.isimpa` save/reopen/recovery. Start with [native-authoring.md](native
 
 Date: 2026-12-01 (Europe/Madrid). Decision [0026](decisions/0026-real-native-web-workflow.md).
 
-## Start the preview
+## Historical preview recipe
 
 From the I-Simpa repository root, using the existing native SPPS build:
 

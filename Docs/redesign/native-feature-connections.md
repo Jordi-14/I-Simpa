@@ -1,5 +1,9 @@
 # Native feature-connection implementation
 
+The [implementation overview](current-status.md) records the current integrated
+source, local candidate and remaining acceptance. The sections below preserve
+their dated implementation observations.
+
 ## First-order connection — 16 December 2026
 
 The [first-order milestone](gates/first-order-reflections-20261216.json) uses the
@@ -25,6 +29,8 @@ document revision and actor scope. Candidate/path/complex/visibility budgets
 fail explicitly. See [Decision 0059](decisions/0059-first-order-reflection-workflow.md)
 for the model conventions and qualification boundaries. The dated sections below
 describe earlier previews; they do not identify the latest desktop app.
+
+## Historical 3–5 December connection notes
 
 Updated: 2026-12-03 (Europe/Madrid).
 [Decision 0043](decisions/0043-native-feature-connections.md).

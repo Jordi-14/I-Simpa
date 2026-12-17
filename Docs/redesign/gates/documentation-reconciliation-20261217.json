@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-17",
+  "state": "documentation_reconciled",
+  "integrationBase": "ac90c80bbde7dd490e0d9dfebd5d4d51f7aeea0d",
+  "integratedPullRequests": [
+    {
+      "number": 12,
+      "mergeCommit": "67de1e19e0c494b92cb6ae9aa732f629fab22630"
+    },
+    {
+      "number": 14,
+      "mergeCommit": "ac90c80bbde7dd490e0d9dfebd5d4d51f7aeea0d"
+    }
+  ],
+  "applicationCandidateSource": "ab3f31e073fe0ac4f5674c38a9ed637a0a3fe548",
+  "runtimePathsUnchanged": [
+    "src/workbench/isimpa_workbench",
+    "src/workbench-web/src",
+    "src/desktop",
+    "src/spps",
+    "src/tetgen",
+    "src/lib_interface",
+    "requirements",
+    ".github/workflows"
+  ],
+  "ledgerStatesBefore": {
+    "complete": 1,
+    "in_progress": 17,
+    "pending": 52
+  },
+  "ledgerStatesAfter": {
+    "complete": 1,
+    "in_progress": 40,
+    "pending": 29
+  },
+  "stateTransitions": [
+    {
+      "id": "B3-01",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "B3-02",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "B3-04",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "B4-02",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "B4-03",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "B5-01",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "B5-02",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "B5-03",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "B5-04",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "B5-05",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "B6-01",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "B6-02",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "B6-03",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "B6-04",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "S00",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "S01",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "S02",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "S03",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "S04",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "S05",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "S08",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "S17",
+      "from": "pending",
+      "to": "in_progress"
+    },
+    {
+      "id": "U02",
+      "from": "pending",
+      "to": "in_progress"
+    }
+  ],
+  "completionBoundary": "Packages with bounded implementation are in_progress. Full acceptance, integration gates and advanced unimplemented scope retain their criteria.",
+  "historicalRecords": "Frozen reconciliation records and existing validation prefixes are retained and checked by planning tests.",
+  "checks": {
+    "planConsistency": 807,
+    "planningTests": 12,
+    "relativeMarkdownTargets": 374,
+    "runtimeSourceDiff": "empty"
+  },
+  "hostedActionsRuns": 0,
+  "concurrentWork": "Documentation edited in an isolated worktree. The active loading/compatibility worktree was not switched, stashed, rebased or edited."
+}
