@@ -44,6 +44,9 @@ try{
  const projection=await b.evaluate(`(()=>{const e=Array.from(document.querySelectorAll('select')).find(e=>Array.from(e.options).some(o=>o.textContent==='Orthographic'));if(!e)return null;return {label:e.getAttribute('aria-label'),value:Array.from(e.options).find(o=>o.textContent==='Orthographic').value}})()`);
  assert.ok(projection);await b.select('[aria-label='+JSON.stringify(projection.label)+']',projection.value);await sleep(500);
  await shot('02-marker-plan');
+ const labelPixels=await b.evaluate(`(()=>{const canvas=document.querySelector('canvas[data-isimpa-navigation]'),c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;const g=c.getContext('2d');g.drawImage(canvas,0,0);const data=g.getImageData(0,0,c.width,c.height).data;return [[119,91,60],[61,100,106]].map(rgb=>{let count=0;for(let i=0;i<data.length;i+=4)if(rgb.every((v,k)=>Math.abs(data[i+k]-v)<5))count++;return count})})()`);
+ assert.ok(labelPixels.every(n=>n>10),'Actual label pixels must retain the intended dark sRGB inks');proof.labelPixels=labelPixels;mark('Darker label inks render correctly without colour-space washout');
+
  for(const kind of ['source','point_receiver']){
   const entity=initial.entities.find(e=>e.ref.kind===kind);
   const channels=['r','g','b'].map(c=>entity.properties.find(p=>p.spec.key==='couleur.'+c)?.value);
@@ -66,7 +69,7 @@ try{
  mark('Perspective/orthographic, top/front and right-drag orbit render the anchored directional symbols');
  const final=(await state()).project;
  for(const before of proof.actorInputs){const e=final.entities.find(e=>e.ref.entityId===before.id);assert.deepEqual(e.properties.filter(p=>['u','v','w','position.x','position.y','position.z','couleur.r','couleur.g','couleur.b'].includes(p.spec.key)),before.properties)}
- assert.equal(final.dirty,initial.dirty);mark('View changes and selection do not modify native coordinates, aiming vectors or project dirty state');
+ assert.equal(final.dirty,initial.dirty);mark('View changes and selection do not modify native coordinates, aiming vectors, stored colours or project dirty state');
  if(process.env.ISIMPA_QA_THEATRE){await open(path.resolve(process.env.ISIMPA_QA_THEATRE));await wait(`!!document.querySelector('[data-testid="project-volume"]')`);await b.click('[aria-label="Home view"]');await sleep(600);await shot('07-theatre-markers');mark('Existing theatre opens with stored colour settings, identities and captured studies retained under the refined display palette')}
  assert.deepEqual(b.errors,[]);mark('No uncaught browser errors');proof.passed=true;
 }catch(error){proof.passed=false;proof.error=String(error);await shot('failure');throw error}

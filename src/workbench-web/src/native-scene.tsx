@@ -213,7 +213,9 @@ export function NativeScene({ client, project, onPick, overlay, onReady, onConte
             ctx.font='26px '+(display.labelFont||'system-ui');
             ctx.fillStyle = presentation.label;
             ctx.fillText(text, 4, 32);
-            const texture = new THREE.CanvasTexture(canvas), label = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, depthTest: false }));
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.colorSpace=THREE.SRGBColorSpace;
+            const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, depthTest: false }));
             label.position.copy(object.position).add(new THREE.Vector3(r * 2, 0, r * 3));
             label.scale.set(radius*25*(display.labelScale||1),radius*5*(display.labelScale||1),1);
             label.userData.entityId = e.ref.entityId;

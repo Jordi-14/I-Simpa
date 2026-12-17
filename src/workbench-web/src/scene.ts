@@ -407,7 +407,7 @@ export class SceneEngine {
         }
         this.sectionDrawing=group;this.scene.add(group);
     }
-    private label(text: string, color = '#456076') { const canvas = document.createElement('canvas'); canvas.width = 192; canvas.height = 64; const ctx = canvas.getContext('2d')!; ctx.fillStyle = color; ctx.font = '600 40px -apple-system, BlinkMacSystemFont, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 96, 32); const texture = new THREE.CanvasTexture(canvas); const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, depthTest: false, transparent: true, sizeAttenuation: false })); sprite.scale.set(.078, .026, 1); sprite.renderOrder = 50; return sprite; }
+    private label(text: string, color = '#456076') { const canvas = document.createElement('canvas'); canvas.width = 192; canvas.height = 64; const ctx = canvas.getContext('2d')!; ctx.fillStyle = color; ctx.font = '600 40px -apple-system, BlinkMacSystemFont, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 96, 32); const texture = new THREE.CanvasTexture(canvas); texture.colorSpace=THREE.SRGBColorSpace; const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, depthTest: false, transparent: true, sizeAttenuation: false })); sprite.scale.set(.078, .026, 1); sprite.renderOrder = 50; return sprite; }
     private makeObject(e: Entity) {
         const group = new THREE.Group();
         const color = e.kind === 'surface' ? surfaceColor(e, this.project!, this.options.colorBy) : e.kind === 'source' ? actorMarkerPresentation('source').fill : e.kind === 'mapping' ? '#4397be' : e.kind === 'receiver' ? actorMarkerPresentation('receiver').fill : '#9b8dba';
