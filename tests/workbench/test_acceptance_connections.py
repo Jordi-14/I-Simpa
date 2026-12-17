@@ -80,13 +80,21 @@ class FinalInvariants(unittest.TestCase):
     p=call(s,'workspace.apply',{'action':'repair-target','ids':[r['ref']['entityId']],'name':''},p['context']);saved=call(s,'project.save',{},p['context']);self.assertTrue(saved['asset']['bytes']>0)
    finally:s.close()
  def test_geometry_can_be_imported_into_a_blank_document(self):
-  import hashlib
   from isimpa_workbench.native_geometry_tools import export_geometry
   with tempfile.TemporaryDirectory() as folder:
-   s=NativeService(Path(folder),ROOT/'build/legacy/src/spps/spps')
+   service=NativeService(Path(folder),ROOT/'build/legacy/src/spps/spps')
    try:
-    p=create(s);data=export_geometry(s.documents[p['context']['documentId']],'mat.ply');p=call(s,'project.new',{'name':'Blank import','geometry':'empty'});a=s.upload('room.mat.ply',data);call(s,'workspace.query',{'area':'geometry-preview','assetId':a['assetId'],'format':'ply'},p['context']);p=call(s,'workspace.apply',{'action':'geometry-import','assetId':a['assetId'],'format':'ply','sourceSha256':hashlib.sha256(data).hexdigest()},p['context']);self.assertEqual(p['geometry']['triangles']['shape'][0],12)
-   finally:s.close()
+    project=create(service)
+    data=export_geometry(service.documents[project['context']['documentId']],'mat.ply')
+    project=call(service,'project.new',{'name':'Blank import','geometry':'empty'})
+    asset=service.upload('room.mat.ply',data)
+    preview=call(service,'workspace.query',{'area':'geometry-preview','assetId':asset['assetId'],'format':'ply'},project['context'])['geometryRevision']
+    project=call(service,'workspace.apply',{
+     'action':'geometry-import','assetId':asset['assetId'],'format':'ply','sourceSha256':preview['sourceSha256'],
+     'geometryReview':{'previewId':preview['previewId'],'decisions':[],'acknowledgeRemoved':False}
+    },project['context'])
+    self.assertEqual(project['geometry']['triangles']['shape'][0],12)
+   finally:service.close()
 
 class DerivedTables(unittest.TestCase):
  def test_editable_copy_is_atomic_and_keeps_raw_engine_bytes(self):

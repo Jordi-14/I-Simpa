@@ -110,7 +110,7 @@ class PortableDesktopTests(unittest.TestCase):
 
     def test_02_shared_model_is_rendered(self):
         self.wait("document.querySelectorAll('canvas[data-isimpa-navigation=true]').length>0")
-        self.assertTrue(self.js("document.querySelector('[data-native-category=Surfaces]')?.getAttribute('aria-disabled') === 'false'"))
+        self.wait("document.querySelector('[data-native-category=Surfaces]')?.getAttribute('aria-disabled') === 'false'")
         output = ROOT / 'build/portable-host-review'
         output.mkdir(parents=True, exist_ok=True)
         self.host.window.grab().save(str(output / 'native-shared-model.png'))

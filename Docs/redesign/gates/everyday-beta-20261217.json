@@ -120,6 +120,44 @@
       "packagedFreshMeshSpps": true,
       "exactSaveReopen": true,
       "artifact": "shared-desktop-ubuntu-24.04"
+    },
+    "latestIntelPackage": {
+      "passed": true,
+      "package": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-cad-qualified/I-Simpa Alpha.app",
+      "backendModule": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-cad-qualified/I-Simpa Alpha.app/Contents/Resources/service/isimpa_workbench/__init__.py",
+      "pythonBasePrefix": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-cad-qualified/I-Simpa Alpha.app/Contents/Resources/runtime/Python.framework/Versions/3.14",
+      "freshMeshing": true,
+      "runId": "3701beed-211f-407f-b947-d14e8d4d559a",
+      "datasets": 2,
+      "exactResultBuffersAfterReopen": true,
+      "materialAssignmentAfterReopen": true,
+      "stableEntityIdentities": true,
+      "savedStudy": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/cad-qualified-package-check/session/exports/.assets/5829c858bdec962eae2876692fa71fc3e13866a38770be9014f97937ee8895d4.isimpa",
+      "sourceCommit": "9270dfd8d2d9e665547a6b5bd62d5c2f85bf394f"
+    },
+    "latestIntelKeyboardAttempt": {
+      "state": "blocked",
+      "reason": "Local display locked. NSApp.keyWindow was unavailable for synthetic keyboard input. Earlier 12-check native window runs passed.",
+      "artifact": "build/cad-qualified-native-host/native-host-checks.json",
+      "displayLockObserved": true
+    },
+    "arm64": {
+      "state": "passed",
+      "sourceCommit": "8ee658e1ac720e87103f7d092d791d5c67108caf",
+      "runId": 49993734948,
+      "jobId": 154103298959,
+      "nativeUiChecks": 12,
+      "packagedFreshMeshSpps": true,
+      "exactSaveReopen": true,
+      "artifact": "shared-desktop-apple-silicon"
+    },
+    "broadLinuxRegression": {
+      "tests": 365,
+      "passed": 364,
+      "failed": 1,
+      "reason": "The blank-document import test retained the old Apply invocation. It has been updated to submit the staged review token. The corrected focused test passes.",
+      "focusedLog": "build/cad-blank-import-current-contract.log",
+      "finalRerun": "pending"
     }
   },
   "pending": [
