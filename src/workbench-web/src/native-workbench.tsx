@@ -552,6 +552,7 @@ export function NativeWorkbench({ onExit }: { onExit: () => void }) {
     };
   }, [activeJobIds]);
   const open = async (assetId: string) => {
+    setMessage("Opening project…");
     await accept(
       await client.command<ProjectSnapshot>("project.open", { assetId }),
     );
@@ -561,7 +562,7 @@ export function NativeWorkbench({ onExit }: { onExit: () => void }) {
     setJobs(state.jobs);
     setJob("");
     setMessage(
-      "Opened original safely. Save creates a separate .isimpa study.",
+      "Project opened.",
     );
   };
   const pick = (id: string, intent: SelectionIntent) => {
