@@ -14,11 +14,12 @@ export function NativeModelChecks({client, project, onProject, onSelect, onHighl
 }) {
  const [checks, setChecks] = useState<ModelChecks | null>(null), [error, setError] = useState(''), [busy, setBusy] = useState(false);
  const [methods, setMethods] = useState<MethodCapability[]>([]);
+ const [spaceNames, setSpaceNames] = useState<Record<string,string>>({});
  const [filter, setFilter] = useState<'all' | 'error' | 'warning'>('all');
  useEffect(() => {
   let live = true; setChecks(null); setError('');
-  Promise.all([client.command<WorkspaceReport>('workspace.query', {area: 'model-checks'}, project.context), client.command<MethodCapability[]>('engine.list', {}, project.context)])
-   .then(([report, capabilities]) => {if (live) {setChecks(report.modelChecks || null); setMethods(capabilities)}})
+  Promise.all([client.command<WorkspaceReport>('workspace.query', {area: 'model-checks'}, project.context), client.command<MethodCapability[]>('engine.list', {}, project.context), client.command<WorkspaceReport>('workspace.query', {area: 'spaces'}, project.context)])
+   .then(([report, capabilities, spaces]) => {if (live) {setChecks(report.modelChecks || null); setMethods(capabilities); setSpaceNames(Object.fromEntries(spaces.rows.map(s => [s.id,s.label])))}})
    .catch(e => {if (live) setError(String(e))});
   return () => {live = false};
  }, [client, project.context.documentId, project.context.revision]);
@@ -58,8 +59,8 @@ export function NativeModelChecks({client, project, onProject, onSelect, onHighl
    <details className="native-boundary-roles"><summary>Air spaces and solid boundaries · {checks.boundaries.length}</summary>
     <p className="micro">Nested closed boundaries default to solid obstacles. Choose enclosed air for a separate room or cavity. Changes affect room estimates and future meshes; Undo restores the previous role.</p>
     <div className="native-boundary-head" aria-hidden="true"><span>Boundary</span><span>Shell volume</span><span>Role</span></div>
-    {checks.boundaries.map(boundary => <div className="native-boundary-row" key={boundary.id}>
-     <Button disabled={busy || locked} onClick={() => void locate({id: boundary.id, code: 'boundary', severity: 'warning', message: '', entityIds: boundary.entityIds, edgesM: []})}>{project.entities.find(e => e.ref.entityId === boundary.entityIds[0])?.label || 'Closed boundary'}</Button>
+    {checks.boundaries.map((boundary,index) => <div className="native-boundary-row" key={boundary.id}>
+     <Button disabled={busy || locked} onClick={() => void locate({id: boundary.id, code: 'boundary', severity: 'warning', message: '', entityIds: boundary.entityIds, edgesM: []})}>{spaceNames[boundary.id] || 'Solid obstacle ' + (index + 1)}</Button>
      <span>{boundary.shellVolumeM3.toLocaleString('en-GB', {maximumFractionDigits: 3})} m³</span>
      <label className="field"><span className="sr-only">Boundary role</span><select aria-label={'Boundary role ' + boundary.id} value={boundary.override} disabled={busy || locked || project.readOnly} onChange={e => void setRole(boundary.id, e.target.value)}>
       <option value="auto">Automatic · {boundary.role === 'air' ? 'air' : 'solid'}</option><option value="air">Enclosed air</option><option value="solid">Solid obstacle</option>
