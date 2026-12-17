@@ -26,13 +26,27 @@ Build a committed-source Intel bundle in a fresh output directory:
 
 ```sh
 build/workbench-env/bin/python scripts/build_desktop_alpha.py \
-  --build-number 20261217.10 \
-  --output 'build/desktop-local-beta/I-Simpa Beta Candidate.app'
-codesign --verify --deep --strict 'build/desktop-local-beta/I-Simpa Beta Candidate.app'
+  --channel beta --build-number 20261217.15 \
+  --output 'build/desktop-local-beta/I-Simpa Beta.app'
+codesign --verify --deep --strict 'build/desktop-local-beta/I-Simpa Beta.app'
 python3 scripts/check_packaged_workbench.py \
-  --app 'build/desktop-local-beta/I-Simpa Beta Candidate.app' \
+  --app 'build/desktop-local-beta/I-Simpa Beta.app' \
   --output build/packaged-native-verification
 ```
+
+Create a new installer output and exercise its read-only mounted runtime:
+
+```sh
+build/workbench-env/bin/python scripts/package_beta.py \
+  --app 'build/desktop-local-beta/I-Simpa Beta.app' \
+  --output build/beta-installer
+```
+
+The installer recipe refuses to overwrite an existing evidence folder.
+It audits every bundled file and native dependency, then runs fresh TetGen/SPPS,
+exact result save/reopen and a libsimpa utility from the mounted copy. It writes
+`package.json` and `SHA256SUMS`. This is a local installed-runtime check, with
+clean-machine, Developer-ID/notarization and physical acceptance still separate.
 
 The bundle includes its interpreter, geometry libraries, libsimpa and fresh SPPS/TetGen/classical engines. `bundle-manifest.json` records its source commit, Python dependency versions, requirements hash, frontend hash and native library hashes. The local signature is ad-hoc; no notarization or production qualification is implied. Do not use `--allow-dirty` for a release.
 
