@@ -601,9 +601,10 @@ export function NativeWorkbench({ onExit }: { onExit: () => void }) {
       setMaterial(assigned(p));
     });
   };
-  const pickMany = (ids: string[], intent: SelectionIntent) => {
-    if (!project || busy || !draftGuard()) return;
-    void act(async () => {
+  const pickMany = async (ids: string[], intent: SelectionIntent) => {
+    if (!project || busy || !draftGuard()) return false;
+    let selected = false;
+    await act(async () => {
       const old = project.selection.map((r) => r.entityId),
         next =
           intent === "replace"
@@ -635,7 +636,9 @@ export function NativeWorkbench({ onExit }: { onExit: () => void }) {
       };
       setProject(p);
       setMaterial(assigned(p));
+      selected = true;
     });
+    return selected;
   };
   const configure = async () => {
     if (!project || !cap) throw Error("Open a native project");
@@ -2769,12 +2772,14 @@ export function NativeWorkbench({ onExit }: { onExit: () => void }) {
       {modelChecks && project && (
         <NativeModelChecks
           onProject={accept}
+          locked={busy}
           onHighlight={setModelIssueEdges}
           client={client}
           project={project}
-          onSelect={(ids) => {
-            pickMany(ids, "replace");
-            setTimeout(() => fitNativeSelection.current?.(ids), 80);
+          onSelect={async (ids) => {
+            const selected = await pickMany(ids, "replace");
+            if (selected) setTimeout(() => fitNativeSelection.current?.(ids), 80);
+            return selected;
           }}
           onClose={() => setModelChecks(false)}
         />

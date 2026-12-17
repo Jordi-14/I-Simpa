@@ -33,7 +33,7 @@ try:
   time.sleep(.1)
  else:raise TimeoutError('Owned browser startup')
  (OUT/'process.json').write_text(json.dumps({'base':match.group(),'cdpPort':int((profile/'DevToolsActivePort').read_text().splitlines()[0])}))
- subprocess.run(['node','--experimental-websocket','qa/dependable-beta-browser.mjs'],cwd=ROOT/'src/workbench-web',check=True,stdout=(OUT/'checks.log').open('w'),stderr=subprocess.STDOUT,timeout=300)
+ subprocess.run(['node','--experimental-websocket','qa/dependable-beta-browser.mjs',*(['--theatre']if '--theatre'in sys.argv else [])],cwd=ROOT/'src/workbench-web',check=True,stdout=(OUT/'checks.log').open('w'),stderr=subprocess.STDOUT,timeout=600)
 finally:
  for process in(chrome,server):
   if process and process.poll()is None:
