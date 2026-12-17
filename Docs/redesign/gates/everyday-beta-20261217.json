@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "state": "in_progress",
+  "state": "implemented_automated_qualified",
   "issue": "https://github.com/Jordi-14/I-Simpa/issues/11",
   "decisions": [
     "0062-reviewed-cad-revisions",
@@ -29,7 +29,13 @@
       "elapsedSeconds": 14.83,
       "log": "build/portable-native-network-final.log"
     },
-    "frontend": "TypeScript and production build passed",
+    "frontend": {
+      "state": "passed",
+      "productionBuild": true,
+      "logicSuites": 23,
+      "runId": 49995487440,
+      "jobId": 154109172539
+    },
     "autocad": {
       "version": "AutoCAD 2026 for Mac 25.1.119.325",
       "state": "passed",
@@ -103,9 +109,9 @@
     },
     "windows": {
       "state": "passed",
-      "sourceCommit": "9445402105c748f2cd5ce4313eb1414e147d90cc",
-      "runId": 49991271468,
-      "jobId": 154095245359,
+      "sourceCommit": "bc7291025ef4d98c89fbf1ad460d3876c655e865",
+      "runId": 49995487427,
+      "jobId": 154109009026,
       "nativeUiChecks": 7,
       "packagedFreshMeshSpps": true,
       "exactSaveReopen": true,
@@ -113,9 +119,9 @@
     },
     "linux": {
       "state": "passed",
-      "sourceCommit": "9445402105c748f2cd5ce4313eb1414e147d90cc",
-      "runId": 49991271468,
-      "jobId": 154095245315,
+      "sourceCommit": "bc7291025ef4d98c89fbf1ad460d3876c655e865",
+      "runId": 49995487427,
+      "jobId": 154109008583,
       "nativeUiChecks": 7,
       "packagedFreshMeshSpps": true,
       "exactSaveReopen": true,
@@ -143,32 +149,75 @@
     },
     "arm64": {
       "state": "passed",
-      "sourceCommit": "8ee658e1ac720e87103f7d092d791d5c67108caf",
-      "runId": 49993734948,
-      "jobId": 154103298959,
+      "sourceCommit": "bc7291025ef4d98c89fbf1ad460d3876c655e865",
+      "runId": 49995487427,
+      "jobId": 154109009047,
       "nativeUiChecks": 12,
       "packagedFreshMeshSpps": true,
       "exactSaveReopen": true,
       "artifact": "shared-desktop-apple-silicon"
     },
     "broadLinuxRegression": {
+      "state": "passed",
       "tests": 365,
-      "passed": 364,
-      "failed": 1,
-      "reason": "The blank-document import test retained the old Apply invocation. It has been updated to submit the staged review token. The corrected focused test passes.",
-      "focusedLog": "build/cad-blank-import-current-contract.log",
-      "finalRerun": "pending"
+      "sourceCommit": "bc7291025ef4d98c89fbf1ad460d3876c655e865",
+      "runId": 49995487440,
+      "jobId": 154109172908,
+      "nativeCppGroups": 9,
+      "elapsedSeconds": 409.271
+    },
+    "broadIntelRegression": {
+      "state": "passed",
+      "tests": 365,
+      "elapsedSeconds": 1108.579,
+      "sourceCommit": "bc7291025ef4d98c89fbf1ad460d3876c655e865",
+      "runId": 49995487440,
+      "jobId": 154109173063,
+      "nativeCppGroups": 9
     }
   },
   "pending": [
-    "Final CI package and native-window execution on Windows, Linux and native Apple Silicon",
     "Physical mouse/trackpad and multiple-monitor transitions on each target host",
-    "Clean-machine installation, accessibility and representative-user acceptance"
+    "Clean-machine installation, accessibility and representative-user acceptance",
+    "Existing small-solid/air-space classification finding"
   ],
   "knownLimitations": [
     "The theatre run uses 10,000 particles and one 1 kHz band to exercise the workflow. It does not establish sampling convergence for a 150 mm treatment change.",
     "The comparison retains 53 unmatched or unavailable reference observations and reports them explicitly.",
     "Classification of small nested closed components as solid treatments or air spaces remains in the earlier A07 findings."
   ],
-  "demo": "build/cad-revision-20261217/Example Theatre CAD demo.html"
+  "demo": "build/cad-revision-20261217/Example Theatre CAD demo.html",
+  "formalAcceptance": "pending physical, accessibility, clean-machine and representative-user acceptance",
+  "qualifiedApplicationCommit": "bc7291025ef4d98c89fbf1ad460d3876c655e865",
+  "applicationTrees": {
+    "python": "73d17a3275ff4fa28d881fa4922392b29bec22a7",
+    "frontend": "c3c4bb2a1b4f2cb210fa5b6b88ad88279a35d1ae",
+    "desktop": "42a575f3366e7ac1772a36e7d75b0abeb5fcda70"
+  },
+  "artifacts": [
+    {
+      "name": "shared-desktop-windows-2022",
+      "id": 17088543434,
+      "bytes": 320965570,
+      "sha256": "1e98eca63eed1d8e7cce34a542168ff87097c9924e13e2d67596a6b6e6ac3847"
+    },
+    {
+      "name": "shared-desktop-ubuntu-24.04",
+      "id": 17088462974,
+      "bytes": 364036495,
+      "sha256": "c079202c5fcb949acf8e41e89b9187508c9692c00ccf59e79da75caad8baa37f"
+    },
+    {
+      "name": "shared-desktop-apple-silicon",
+      "id": 17088299086,
+      "bytes": 91203973,
+      "sha256": "b876d849ace8b148eebca19dc0d2b9455bd6ca87088773229c00fd5f5929acc9"
+    }
+  ],
+  "localPreview": {
+    "url": "http://127.0.0.1:4194/?native=1",
+    "project": "Example Theatre CAD study",
+    "identities": 695,
+    "savedComparisons": 1
+  }
 }
