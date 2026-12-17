@@ -49,7 +49,12 @@ def object_findings(doc, parts, source_ids=None, receiver_ids=None):
             if not raw:
                 continue
             points = json.loads(raw)
-            points += [[sum(p[k] for p in points)/len(points) for k in range(3)]]
+            from .native_planar import polygon
+            from .mapping_polygon import world
+            holes = json.loads(node.get('{urn:isimpa:workbench:1}mapping_holes', '[]'))
+            domain, frame = polygon(points, holes)
+            witness = domain.representative_point()
+            points.append(world([witness.x, witness.y], frame))
         else:
             points = [[float(entity.properties['position.'+a].value) for a in 'xyz']]
         if not parts or any(not in_air(p, parts, boundary=kind != EntityKind.SOURCE) for p in points):

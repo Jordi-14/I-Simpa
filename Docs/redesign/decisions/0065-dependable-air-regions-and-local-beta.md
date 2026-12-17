@@ -59,7 +59,7 @@ materials and acoustic objects outside detected air or inside solids. Other
 preparation check. No automatic repair is inferred from a clean first check.
 
 Placement validation runs for every mesh-based calculation, with its selected
-source and receiver scope. Global Model checks inspect Model-active objects;
+source and receiver scope. Polygon checks use a point inside the actual domain, including exclusion holes. Concave regions retain their valid enclosed-air placement. Global Model checks inspect Model-active objects;
 excluding an object from a particular run remains supported. Free-field direct
 methods retain their own enclosure-independent requirements.
 

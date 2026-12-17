@@ -293,6 +293,10 @@ try:
     command("minimize-main")
     time.sleep(0.3)
     assert command("info")["mainMiniaturized"]
+    # Native focus represents the user's click in the detached window. WebKit
+    # can mark an unfocused/occluded page hidden after minimizing the key window.
+    command("activate", child=True)
+    wait_child('document.visibilityState === "visible"', timeout=30)
     child_js(
         """const e=document.querySelector('[aria-label="Model view"]');e.value="top";e.dispatchEvent(new Event("change",{bubbles:true}));return true"""
     )

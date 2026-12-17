@@ -148,6 +148,21 @@ class AirRegions(unittest.TestCase):
             self.assertEqual(retained(d,'space-names',{}),{})
 
 
+    def test_concave_mapping_uses_a_point_inside_its_domain(self):
+        plan = [[0,0],[10,0],[10,2],[2,2],[2,10],[0,10]]
+        polygons = [{'name':'Floor','points':[[x,y,0] for x,y in plan[::-1]]},
+                    {'name':'Ceiling','points':[[x,y,3] for x,y in plan]}]
+        for i,(a,b) in enumerate(zip(plan,plan[1:]+plan[:1])):
+            polygons.append({'name':'Wall '+str(i),'points':[[*a,0],[*b,0],[*b,3],[*a,3]]})
+        d = new_project(self.folder,'Concave room')
+        install_geometry(d,polygons)
+        create_entities(d,'source',[{'name':'Source','positionM':[1,1,1.5]}])
+        create_entities(d,'surface_receiver',[{'name':'Concave mapping',
+            'polygonM':[[.5,.5,1.2],[9,.5,1.2],[1.5,1.5,1.2],[.5,9,1.2]],'spacingM':1}])
+        findings = checks(d)['modelChecks']['findings']
+        self.assertFalse(any(f['code']=='receiver_outside_air' for f in findings))
+        validate_enclosure(d)
+
     def test_close_parallel_panels_are_not_reported_as_overlaps(self):
         from isimpa_workbench.legacy_geometry import Geometry, GeometryFace
         from isimpa_workbench.native_model_checks import overlaps
