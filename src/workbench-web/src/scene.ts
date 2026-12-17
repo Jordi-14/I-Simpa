@@ -1,3 +1,4 @@
+import {createActorMarker,setActorMarkerState,updateActorMarker} from './actor-markers';
 import{bitmapUrl}from'./view-image';
 import {XrayTransparency} from './xray-transparency';
 import {surfacePresentation} from './surface-presentation';
@@ -249,7 +250,7 @@ export class SceneEngine {
     };
     private resize() { const w = this.host.clientWidth, h = this.host.clientHeight; if (w < 1 || h < 1)
         return; this.renderer.setPixelRatio(Math.min(this.renderer.domElement.ownerDocument.defaultView?.devicePixelRatio || 1, 2)); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.updateProjection(); this.diagnosticMaterial?.resolution.set(w,h); this.requestRender(); }
-    private renderScene(){try{if(!this.xrayTransparency.render(this.scene,this.camera))this.renderer.render(this.scene,this.camera);if(this.xrayErrorReported){this.xrayErrorReported=false;this.cb.error('')}}catch(error){if(!this.xrayErrorReported){this.xrayErrorReported=true;this.cb.error(error instanceof Error?error.message:String(error))}this.renderer.render(this.scene,this.camera)}}
+    private renderScene(){this.camera.updateMatrixWorld(true);this.scene.updateMatrixWorld(true);this.scene.traverse(object=>{if(object.userData.actorMarker)updateActorMarker(object,this.camera,this.host.clientHeight)});try{if(!this.xrayTransparency.render(this.scene,this.camera))this.renderer.render(this.scene,this.camera);if(this.xrayErrorReported){this.xrayErrorReported=false;this.cb.error('')}}catch(error){if(!this.xrayErrorReported){this.xrayErrorReported=true;this.cb.error(error instanceof Error?error.message:String(error))}this.renderer.render(this.scene,this.camera)}}
     private animate = () => {
         this.frame = 0;
         if (this.disposed) return;
@@ -410,6 +411,20 @@ export class SceneEngine {
     private makeObject(e: Entity) {
         const group = new THREE.Group();
         const color = e.kind === 'surface' ? surfaceColor(e, this.project!, this.options.colorBy) : e.kind === 'source' ? '#d59b46' : e.kind === 'mapping' ? '#4397be' : e.kind === 'receiver' ? '#4f88b9' : '#9b8dba';
+        if (e.kind === 'source' || e.kind === 'receiver') {
+            const rotation = new THREE.Euler(...e.rotation.map(rad) as Vec3);
+            const direction = e.kind === 'source' ? [0,1,0] : receiverDirection(e, this.project!)?.map(v=>v);
+            const localDirection = direction ? (e.kind === 'source' ? direction : new THREE.Vector3(...direction as Vec3).applyQuaternion(new THREE.Quaternion().setFromEuler(rotation).invert()).toArray()) : null;
+            const marker = createActorMarker(e.kind, color, localDirection, e.id, this.selected.includes(e.id), this.options.showAim);
+            marker.traverse(part=>{if((part as THREE.Mesh).isMesh)this.pickable.push(part as THREE.Mesh)});
+            group.add(marker);
+            const label=this.label(e.kind==='source'?'S'+String(this.project!.entities.filter(x=>x.kind==='source').findIndex(x=>x.id===e.id)+1).padStart(2,'0'):e.name.replace('Receiver ','R'),color);
+            label.position.z=.45;label.userData.pointLabel=true;group.add(label);
+            const stem=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-e.position[2]).applyQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(...e.rotation.map(rad) as Vec3,e.kind==='source'?'ZXY':'XYZ')).invert())]),new THREE.LineDashedMaterial({color:'#8299aa',dashSize:.08,gapSize:.06,transparent:true,opacity:.45}));
+            stem.computeLineDistances();stem.userData.actorPositionStem=true;group.add(stem);
+            if(e.kind==='source'){const up=new THREE.ArrowHelper(new THREE.Vector3(0,0,1),new THREE.Vector3(),.85,0x438bb5,.15,.08);up.userData.actorLegacyAim=true;group.add(up)}
+            return group;
+        }
         let geometry: THREE.BufferGeometry;
         if (e.kind === 'surface' || e.kind === 'mapping') {
             const w = e.size?.[0] || 1, h = e.size?.[1] || 1;
@@ -447,7 +462,7 @@ export class SceneEngine {
             if(e.zoneHull?.length){const vertices=e.zoneHull.flatMap(points=>faceTriangles(points).flatMap(tri=>tri.flatMap(i=>points[i])));geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geometry.computeVertexNormals();}else geometry = new THREE.BoxGeometry(...(e.size || [1, 1, 1]));
         }
         else
-            geometry = e.kind === 'receiver' ? new THREE.SphereGeometry(Math.max(.09, Math.max(...(this.project?.dimensions || [8, 6, 3])) * .0055), 16, 12) : new THREE.SphereGeometry(Math.max(.13, Math.max(...(this.project?.dimensions || [8, 6, 3])) * .008), 20, 16);
+            geometry = new THREE.SphereGeometry(.1, 16, 12);
         // Demonstration symbols only: do not add physical faces or duplicate fitting interactions.
         if(e.id==='equipment-field'&&e.kind==='volume'&&!e.binding&&!e.zoneHull){
             for(const x of [-2.5,0,2.5])for(const y of [-.9,.9]){
@@ -456,7 +471,6 @@ export class SceneEngine {
             }
             const label=this.label('Equipment area · schematic','#526e76');label.position.set(0,0,(e.size?.[2]||3)/2+.35);group.add(label);
         }
-        if(e.kind==='receiver'&&e.receiver&&this.options.showAim&&this.project){const direction=receiverDirection(e,this.project);if(direction){const arrow=new THREE.ArrowHelper(new THREE.Vector3(...direction).applyQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(...e.rotation.map(v=>v*Math.PI/180) as Vec3)).invert()),new THREE.Vector3(),Math.max(.35,Math.max(...this.project.dimensions)*.025),0x526fa0);group.add(arrow);}}
         if (e.kind === 'mapping') { const points=new THREE.Points(new THREE.BufferGeometry().setFromPoints((e.samplingPoints||[]).map(p=>new THREE.Vector3(...p))),new THREE.PointsMaterial({color:'#258db6',size:.06,transparent:true,opacity:.65,depthTest:false}));points.renderOrder=15;group.add(points); }
         const material = new THREE.MeshStandardMaterial({ color, roughness: .85, metalness: 0, side: THREE.DoubleSide, transparent: true });
         const mesh = new THREE.Mesh(geometry, material);mesh.userData.xraySurface=e.kind==='surface';
@@ -468,28 +482,6 @@ export class SceneEngine {
             edges.userData.edge = true;
             group.add(edges);
         }
-        else {
-            const label = this.label(e.kind === 'source' ? 'S' + String((this.project?.entities.filter(x => x.kind === 'source').findIndex(x => x.id === e.id) || 0) + 1).padStart(2, '0') : e.name.replace('Receiver ', 'R'), e.kind === 'source' ? '#956529' : this.options.dark ? '#c9dfef' : '#466d8e');
-            label.position.z = .35;
-            label.userData.pointLabel = true;
-            group.add(label);
-            const stalkGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, -e.position[2]), new THREE.Vector3(0, 0, 0)]);
-            group.add(new THREE.Line(stalkGeo, new THREE.LineDashedMaterial({ color: '#8299aa', dashSize: .08, gapSize: .06, transparent: true, opacity: .45 })));
-            (group.children.at(-1) as THREE.Line).computeLineDistances();
-            if (e.kind === 'source' && this.options.showAim) {
-                const aimGeo = new THREE.ConeGeometry(.65, 2, 20, 1, true);
-                aimGeo.rotateZ(Math.PI);
-                aimGeo.translate(0, 1, 0);
-                const aim = new THREE.Mesh(aimGeo, new THREE.MeshBasicMaterial({ color: '#dfa752', transparent: true, opacity: .12, side: THREE.DoubleSide, depthWrite: false }));
-                aim.userData.aim = true;
-                group.add(aim);
-                const arrow = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 2, 0xc99339, .25, .14);
-                arrow.name='Source aiming';
-                group.add(arrow);
-                const up=new THREE.ArrowHelper(new THREE.Vector3(0,0,1),new THREE.Vector3(),.85,0x438bb5,.15,.08);
-                up.name='Source up';group.add(up);
-            }
-        }
         return group;
     }
     private updateHighlights() {
@@ -499,8 +491,8 @@ export class SceneEngine {
             const group = this.groups.get(e.id)!;
             const selected = this.selected.includes(e.id), hovered = this.hovered === e.id;
             group.visible = (e.visible || selected)&&(!['source','receiver'].includes(e.kind)||this.kept(new THREE.Vector3(...e.position)));
-            group.traverse(child => { if ((child as THREE.Points).isPoints) { ((child as THREE.Points).material as THREE.PointsMaterial).opacity = e.enabled ? .65 : .12; } if (child.userData.pointLabel)
-                child.visible = e.kind === 'source' || selected || hovered; if ((child as THREE.Mesh).isMesh && child.userData.pick) {
+            group.traverse(child => { if(child.userData.actorMarker)setActorMarkerState(child,selected,this.options.showAim,e.enabled); if(child.userData.actorPositionStem)child.visible=selected; if(child.userData.actorLegacyAim)child.visible=selected||this.options.showAim; if ((child as THREE.Points).isPoints) { ((child as THREE.Points).material as THREE.PointsMaterial).opacity = e.enabled ? .65 : .12; } if (child.userData.pointLabel)
+                child.visible = e.kind === 'source' || selected || hovered; if ((child as THREE.Mesh).isMesh && child.userData.pick && !child.userData.actorPart) {
                 child.userData.xrayEnabled=e.kind==='surface'&&this.options.style==='xray';
                 const material = (child as THREE.Mesh).material as THREE.MeshStandardMaterial;
                 material.color.set(child.userData.base);

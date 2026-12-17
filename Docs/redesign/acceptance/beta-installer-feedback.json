@@ -1,0 +1,8 @@
+{
+  "candidateBuild": "20261217.15",
+  "reportedBy": "owner",
+  "report": "I've tested the installer and works well",
+  "installerReportedWorking": true,
+  "scope": "Successful installer use reported by the owner. No separate clean-machine, other-platform, physical multi-monitor or full accessibility acceptance is inferred.",
+  "followup": "Directional source and receiver markers, issue #22"
+}

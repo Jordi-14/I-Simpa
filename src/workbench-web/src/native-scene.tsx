@@ -1,3 +1,4 @@
+import {createActorMarker,markerWorldUnitsPerPixel} from './actor-markers';
 import {desktop} from './desktop-bridge';
 import {nativePickOrder,type NativePickHit} from './native-picking';
 import { t } from './native-i18n';
@@ -190,14 +191,12 @@ export function NativeScene({ client, project, onPick, overlay, onReady, onConte
             if (xyz.some(v => !Number.isFinite(v)))
                 continue;
             const rgb = ['r', 'g', 'b'].map(c => value('couleur.' + c)), colour = rgb.every(v => typeof v === 'number') ? '#' + new THREE.Color().setRGB(Number(rgb[0]) / 255, Number(rgb[1]) / 255, Number(rgb[2]) / 255, THREE.SRGBColorSpace).getHexString() : e.ref.kind === 'source' ? '#bc7a2c' : '#288a72', r = radius * (selected ? 1.7 : 1);
-            const object = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8), new THREE.MeshBasicMaterial({ color: selected ? '#247cc0' : colour, depthTest: false }));
-            object.position.set(...xyz as [
-                number,
-                number,
-                number
-            ]);
-            object.userData.entityId = e.ref.entityId;
-            object.renderOrder = 20;
+            const direction = ['u','v','w'].map(k=>Number(value(k)));
+            const object = ['source','point_receiver'].includes(e.ref.kind)
+                ? createActorMarker(e.ref.kind==='source'?'source':'receiver',colour,direction,e.ref.entityId,selected,!!display.showAim)
+                : new THREE.Mesh(new THREE.SphereGeometry(r,12,8),new THREE.MeshBasicMaterial({color:selected?'#247cc0':colour,depthTest:false}));
+            object.position.set(...xyz as [number,number,number]);
+            object.userData.entityId=e.ref.entityId;
             group.add(object);
             if (value('showlabel') === false)
                 continue;
@@ -206,32 +205,26 @@ export function NativeScene({ client, project, onPick, overlay, onReady, onConte
             canvas.height = 48;
             const ctx = canvas.getContext('2d')!;
             ctx.font='26px '+(display.labelFont||'system-ui');
+            const text=e.label.slice(0,18);
+            canvas.width=Math.ceil(ctx.measureText(text).width)+8;
+            ctx.font='26px '+(display.labelFont||'system-ui');
             ctx.fillStyle = colour;
-            ctx.fillText(e.label.slice(0, 18), 4, 32);
+            ctx.fillText(text, 4, 32);
             const texture = new THREE.CanvasTexture(canvas), label = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, depthTest: false }));
             label.position.copy(object.position).add(new THREE.Vector3(r * 2, 0, r * 3));
             label.scale.set(radius*25*(display.labelScale||1),radius*5*(display.labelScale||1),1);
             label.userData.entityId = e.ref.entityId;
-            label.renderOrder = 21;
+            label.frustumCulled=false;
+            label.renderOrder = 35;
+            label.onBeforeRender=(_renderer,_scene,camera)=>{
+                const unit=markerWorldUnitsPerPixel(camera,object.getWorldPosition(new THREE.Vector3()),engine.renderer.domElement.clientHeight);
+                const size=display.labelScale||1;
+                label.scale.set(unit*canvas.width/2*size,unit*24*size,1);
+                label.position.copy(object.position).add(new THREE.Vector3(unit*(20+canvas.width/4*size),unit*17,0).applyQuaternion(camera.getWorldQuaternion(new THREE.Quaternion())));
+                label.updateMatrixWorld(true);
+            };
             group.add(label);
         }
-        if (display.showAim)
-            for (const e of project.entities.filter(e => e.ref.kind === 'source' || e.ref.kind === 'point_receiver')) {
-                const get = (k: string) => Number(e.properties.find(p => p.spec.key === k)?.value), p = ['x', 'y', 'z'].map(a => get('position.' + a)), d = ['u', 'v', 'w'].map(get), v = new THREE.Vector3(...d as [
-                    number,
-                    number,
-                    number
-                ]);
-                if (p.every(Number.isFinite) && v.length() > 1e-8) {
-                    const arrow = new THREE.ArrowHelper(v.normalize(), new THREE.Vector3(...p as [
-                        number,
-                        number,
-                        number
-                    ]), .7, 0x597c9b, .15, .07);
-                    arrow.userData.entityId = e.ref.entityId;
-                    group.add(arrow);
-                }
-            }
         engine.scene.add(group);
         return () => {
             markers.current = null;

@@ -31,6 +31,19 @@ doc.save_copy(OUT / "Open room.isimpa")
 doc = ProjectDocument.open(valid)
 create_entities(doc, "source", [{"name": "Outside source", "positionM": [20, 2, 1.5]}])
 doc.save_copy(OUT / "Outside source.isimpa")
+if '--markers' in sys.argv:
+    from isimpa_workbench.native_edit import update_entity
+    doc=new_project(OUT/'fixtures','Marker orientation room',[12,9,4])
+    for kind,objects,vectors,colour in [
+        ('source',[{'name':'S1 · East','positionM':[3,3,1.5],'azimuthDeg':-90},{'name':'S2 · Tilted','positionM':[8,3,1.5],'elevationDeg':31}],[[1,0,0],[0,1,.6]],[188,122,44]),
+        ('point_receiver',[{'name':'R1 · West','positionM':[3,6,1.2]},{'name':'R2 · Tilted','positionM':[8,6,1.2]}],[[-1,0,0],[0,-1,.3]],[40,138,114])]:
+        ids=create_entities(doc,kind,objects)
+        for eid,direction in zip(ids,vectors):
+            entity=doc.entity(eid)
+            if kind=='point_receiver':
+                values={'direction_dot.'+axis:float(entity.properties['position.'+axis].value)+direction[i] for i,axis in enumerate('xyz')}
+                update_entity(doc,entity.ref,values)
+    doc.save_copy(OUT/'Marker room.isimpa')
 log = OUT / "service.log"
 server = subprocess.Popen(
     [
@@ -100,7 +113,7 @@ try:
         [
             "node",
             "--experimental-websocket",
-            "qa/dependable-beta-browser.mjs",
+            "qa/actor-marker-browser.mjs" if '--markers' in sys.argv else "qa/dependable-beta-browser.mjs",
             *(["--theatre"] if "--theatre" in sys.argv else []),
         ],
         cwd=ROOT / "src/workbench-web",
