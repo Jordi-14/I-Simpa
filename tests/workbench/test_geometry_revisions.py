@@ -45,6 +45,10 @@ class GeometryRevisionTests(unittest.TestCase):
         answer = correspondence(self.doc,[retessellated])[0]
         self.assertEqual(answer['status'],'unchanged')
         self.assertEqual(answer['previousIds'],[row['entityId']])
+        asset, preview = self.stage([retessellated, *rows[1:]])
+        reply = self.apply(asset, preview)
+        self.assertEqual(reply['status'], 'ok', reply)
+        self.assertEqual(records(self.doc)[0]['trianglesM'], row['trianglesM'])
 
     def test_unchanged_update_retains_actors_materials_and_one_undo(self):
         rows = records(self.doc)

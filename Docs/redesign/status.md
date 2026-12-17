@@ -1,5 +1,7 @@
 # Redesign execution record
 
+**17 December 2026 — everyday beta implementation in progress.** [Decision 0062](decisions/0062-reviewed-cad-revisions.md) connects reviewed geometry updates, correspondence evidence, lineage, dependent references and portable update reports. [Decision 0063](decisions/0063-shared-desktop-hosts.md) adds shared Windows/Linux hosts and a native Apple Silicon build lane. The [dated evidence](gates/everyday-beta-20261217.json) records executed checks and outstanding qualification. A06/A07 now show work in progress. Their formal acceptance and the Beta gates retain the remaining observed-evidence requirements.
+
 **16 December 2026 — complete source integration and Intel Alpha:** the shared
 frontend, Python authority/schema, native changes, regression fixtures and build
 recipes now live in this repository. [Decision 0061](decisions/0061-reproducible-integrated-alpha.md)

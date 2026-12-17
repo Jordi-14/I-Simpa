@@ -97,6 +97,24 @@ def boundary_equivalent(parent, child):
     return old.boundary.hausdorff_distance(new.boundary) <= TOLERANCE and old.symmetric_difference(new).area <= TOLERANCE * max(old.length, new.length)
 
 
+def retained_triangulation(parent, incoming):
+    """Keep conforming seam vertices when a CAD export has the same boundary."""
+    incoming_faces = flattened([incoming])
+    result = []
+    for face in flattened([parent]):
+        points = copy.deepcopy(face['points'])
+        frame = basis(points)
+        normal = cross(frame[1], frame[2])
+        for candidate in incoming_faces:
+            if all(abs(dot(normal, sub(point, frame[0]))) <= TOLERANCE for point in candidate['points']):
+                other = basis(candidate['points'])
+                if dot(normal, cross(other[1], other[2])) < 0:
+                    points.reverse()
+                break
+        result.append(points)
+    return result
+
+
 def acoustic_meaning(doc, eid):
     node = doc.node_for(eid)
     front = node.find("p[@name='idmat']")
@@ -284,6 +302,8 @@ def apply(service, did, doc, args):
     if len(choices) != len(review['decisions']):
         raise ValidationError('Each incoming surface needs a single review decision.')
     old_ids = {row['entityId'] for row in records(doc)}
+    old_rows = {row['entityId']: row for row in records(doc)}
+    incoming_rows = copy.deepcopy(staged['rows'])
     resolved = []
     for answer in staged['plan']['rows']:
         decision = choices.get(answer['index'])
@@ -302,6 +322,11 @@ def apply(service, did, doc, args):
             if decision['propertyParentId'] not in parents:
                 raise ValidationError('Choose inherited settings from one of the reviewed parents.')
             parents = [decision['propertyParentId']] + [eid for eid in parents if eid != decision['propertyParentId']]
+        if len(parents) == 1:
+            previous = old_rows[parents[0]]
+            incoming = incoming_rows[answer['index']]
+            if physical_signature([previous]) == physical_signature([incoming]) or boundary_equivalent(previous, incoming):
+                incoming['trianglesM'] = retained_triangulation(previous, incoming)
         resolved.append({'index': answer['index'], 'previousIds': parents,
                          **({'materialId': decision['materialId']} if decision and decision.get('materialId') else {})})
     used = {eid for row in resolved for eid in row['previousIds']}
@@ -327,7 +352,7 @@ def apply(service, did, doc, args):
     evidence = {'preview': staged['plan'], 'review': review, 'importOptions': staged['options'],
                 'previousContext': staged['context']}
     with doc.commands.transaction('Apply reviewed geometry revision'):
-        report = replace_geometry(doc, copy.deepcopy(staged['rows']), resolved, staged['data'], staged['filename'], overrides, evidence)
+        report = replace_geometry(doc, incoming_rows, resolved, staged['data'], staged['filename'], overrides, evidence)
         if review.get('updateReceivingAreas') and staged['layout']:
             from .cad_layout import apply_layout
             apply_layout(doc, staged['data'], parsed_layout=staged['layout'], review_geometry=True, receivers_only=True)
