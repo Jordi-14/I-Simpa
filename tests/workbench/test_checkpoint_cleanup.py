@@ -57,3 +57,13 @@ class CheckpointCleanup(unittest.TestCase):
             atomic(storage/'checkpoints/latest.json',json.dumps({'schema':2}).encode())
             self.assertTrue(prune_unreferenced(storage)['skipped'])
             self.assertTrue((storage/'checkpoints/objects'/orphan['sha256']).exists())
+
+    def test_collection_does_not_follow_linked_cache_directories(self):
+        with tempfile.TemporaryDirectory() as folder:
+            storage=Path(folder)/'session';cache=storage/'checkpoints';cache.mkdir(parents=True)
+            external=Path(folder)/'external';external.mkdir()
+            original=external/('a'*64);original.write_bytes(b'outside application cache')
+            try:(cache/'objects').symlink_to(external,target_is_directory=True)
+            except OSError:self.skipTest('Creating symlinks is not available on this host')
+            self.assertTrue(prune_unreferenced(storage)['skipped'])
+            self.assertEqual(original.read_bytes(),b'outside application cache')

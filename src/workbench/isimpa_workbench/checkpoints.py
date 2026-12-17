@@ -33,6 +33,9 @@ def prune_unreferenced(storage,protected=()):
  Call under the service command lock, after the new latest record is committed.
  """
  folder=storage/'checkpoints';objects=set();bases=set()
+ directories=[folder,*(folder/n for n in ('history','objects','bases'))]
+ if any(p.is_symlink() or not p.resolve().is_relative_to(storage.resolve()) for p in directories):
+  return {'skipped':True,'removedBytes':0,'removedFiles':0}
  for path in protected:
   path=Path(path)
   if path.parent==folder/'bases':bases.add(path.name)
@@ -42,6 +45,7 @@ def prune_unreferenced(storage,protected=()):
   return value
  try:
   for path in records:
+   if path.is_symlink():raise ValueError('Linked checkpoint record')
    record=json.loads(path.read_text())
    if record['schema']!=1:raise ValueError('Unknown checkpoint schema')
    base=record['base'];extension=base['extension']
