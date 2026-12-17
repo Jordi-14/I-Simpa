@@ -17,7 +17,8 @@ memory, exact repeated result values and full service teardown. Project sessions
 scenario Undo and command idempotency remain available. Disposable capability
 probes discard obsolete revisions and have a 64-entry bound. Checkpoint storage
 collects only internal bases/blobs unreferenced by latest plus the retained nine
-historical recovery records. Every referenced record is parsed and validated
+historical recovery records, also protecting bases referenced by open sessions
+or issued assets. Every referenced record is parsed and validated
 before collection; malformed or future records cancel cleanup. Native captures,
 user projects, exports and uploads are outside collection scope.
 

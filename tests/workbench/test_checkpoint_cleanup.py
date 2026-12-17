@@ -33,6 +33,14 @@ class CheckpointCleanup(unittest.TestCase):
                 self.assertFalse(result['skipped'])
                 self.assertEqual(protected.read_bytes(),b'raw captured evidence')
                 self.assertTrue(stray.exists())
+                # An inactive recovered session or issued asset can still need
+                # an older base after it expires from the recovery dropdown.
+                base=storage/'checkpoints/bases'/('a'*64+'.proj')
+                base.write_bytes(b'open session original')
+                prune_unreferenced(storage,[base])
+                self.assertEqual(base.read_bytes(),b'open session original')
+                prune_unreferenced(storage)
+                self.assertFalse(base.exists())
             finally:service.close()
 
     def test_bad_retained_record_cancels_collection(self):

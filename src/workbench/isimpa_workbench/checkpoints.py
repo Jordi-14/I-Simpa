@@ -25,7 +25,7 @@ def get(storage,ref):
  if len(data)!=ref['bytes'] or sha(data)!=key:raise ValidationError('Checkpoint object integrity mismatch')
  return data
 
-def prune_unreferenced(storage):
+def prune_unreferenced(storage,protected=()):
  """Collect only internal blobs unreachable from the retained checkpoint set.
 
  A malformed record cancels collection: recovery evidence must never be guessed.
@@ -33,6 +33,9 @@ def prune_unreferenced(storage):
  Call under the service command lock, after the new latest record is committed.
  """
  folder=storage/'checkpoints';objects=set();bases=set()
+ for path in protected:
+  path=Path(path)
+  if path.parent==folder/'bases':bases.add(path.name)
  records=[folder/'latest.json',*sorted((folder/'history').glob('*.json'))]
  def key(value):
   if not isinstance(value,str) or len(value)!=64 or any(c not in '0123456789abcdef' for c in value):raise ValueError('Invalid checkpoint blob identity')
@@ -76,7 +79,7 @@ def persist(service,did):
   old=previous.read_bytes();key=sha(old);atomic(folder/'history'/(str(time.time_ns())+'-'+key+'.json'),old)
   for p in sorted((folder/'history').glob('*.json'))[:-9]:p.unlink()
  atomic(previous,data);doc._checkpoint_baseline=baseline
- try:prune_unreferenced(storage)
+ try:prune_unreferenced(storage,[*service.assets.values(),*(d.source_path for d in service.documents.values())])
  except OSError as error:
   warning='Obsolete checkpoint cache could not be cleaned: '+str(error)
   if warning not in service.recovery_warnings:service.recovery_warnings.append(warning)
