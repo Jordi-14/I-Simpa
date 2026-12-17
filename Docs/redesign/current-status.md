@@ -1,7 +1,7 @@
 # Modern workbench implementation status
 
-Updated 17 December 2026 for integration of PRs #12, #14 and the reviewed
-loading/compatibility closeout in PR #17. This overview describes the combined
+Updated 17 December 2026 for the distributable beta in PR #21, following
+integration of PRs #12, #14 and #17. This overview describes the combined
 application; qualification records remain pinned to their tested source revisions.
 
 ## Integrated baseline
@@ -18,10 +18,19 @@ macOS uses AppKit/WKWebView. Windows and Linux use the Qt WebEngine host.
   actionable checks and the locally verified candidate.
 - [PR #17](https://github.com/Jordi-14/I-Simpa/pull/17) adds deferred archived
   result decoding, retained-output verification and controlled upstream comparisons.
-- The latest recorded Intel candidate is **20261217.11**, built from application
-  commit `b1cfb9ff1a2c8b60dc425882219ff6921a804f1a`. Local qualification passes
-  388 backend tests, all 23 frontend suites, 11 browser observations and 12 native
-  window checks. Packaged calculation and exact result save/reopen also pass.
+- [PR #21](https://github.com/Jordi-14/I-Simpa/pull/21) prepares the distributable
+  beta, completes ten legacy round trips, bounds disposable caches and corrects
+  the detached viewport's stretched toolbar.
+- The latest recorded Intel candidate is **20261217.15**, built from application
+  commit `0e77b7073223a1741c6181f559b433092e509d2c`. Local qualification includes
+  104 compatibility regressions, 45 additional reader/recovery/CAD regressions,
+  four final cache-boundary checks, all 23 frontend suites, 11 browser observations
+  and 12 native window checks. These are scoped groups; they do not replace the
+  earlier source-pinned 388-test full-suite record.
+- The checksummed installer executes bundled fresh TetGen/SPPS, exact result
+  save/reopen and a standalone libsimpa utility from its read-only mounted copy.
+  The beta has local ad-hoc signing; clean-machine and physical acceptance remain
+  open. [Beta evidence](gates/distributable-beta-20261217.json)
 
 The candidate and test identities remain pinned to their recorded revisions.
 The [closeout evidence](gates/loading-closeout-20261217.json) and earlier
@@ -49,7 +58,7 @@ using the [build recipe](reproducible-build.md).
 criteria. `complete` requires the package's full criteria and applicable
 prerequisites. Integration gates remain open until their own evidence is present.
 
-The reconciled ledger records **one complete, 40 in progress and 29 pending**
+The reconciled ledger records **one complete, 42 in progress and 27 pending**
 packages. Working execution, analysis, study and packaging packages are tracked
 as `in_progress`. The bounded scientific implementations
 also have `in_progress` records. The 70 package identities, dependency graph,
@@ -58,18 +67,21 @@ release scopes and historical qualification records are retained.
 
 ## Current priorities
 
-1. Continue remaining memory, startup and cleanup qualification. The complete
+1. Complete remaining memory, startup and cleanup qualification. The complete
    29-run study opens in about 13.4 seconds in the backend, 15.2 seconds in the
    browser walkthrough and 12.1 seconds through packaged HTTP intake, compared
    with the earlier approximately 54-second intake. Run decoding happens on
-   inspection (about 1.4 seconds for the first selected run).
+   inspection (about 1.4 seconds for the first selected run). Three complete
+   theatre cycles preserve exact values and collect every closed service;
+   post-warmup RSS differs by about 0.2 MiB. Full saves of the 195 MiB study take
+   about 42 seconds and the live working set remains a performance target.
 2. Extend controlled numerical compatibility coverage. Matched omnidirectional
    SPPS and classical controls match upstream 1.4 exactly. The directed theatre
    difference is reproduced exactly by the established directivity-pole fixes
    alone. The ten-project legacy corpus opens successfully; both exercised
    round trips preserve their checked values and hashes.
 3. Resolve the retained legacy workflow checklist and record human/device
-   acceptance. The [short candidate walkthrough](acceptance/local-beta-20261217.md)
+   acceptance. The [short beta walkthrough](acceptance/distributable-beta.md)
    accompanies the [full inventory](acceptance/human-acceptance.md).
 4. Prepare an upstream architecture/demo package and a reviewable contribution
    sequence. The modern application delivery has its own release boundary in the
@@ -90,7 +102,7 @@ and the repository entries remain disabled under the owner's limited Actions
 budget. The reusable `workflow_call` definitions remain available to their parent
 workflows. [Actions policy](decisions/0064-local-verification-and-actions-budget.md)
 
-Fork PRs #12 and #14 are integrated; PR #17 carries the reviewed closeout. Upstream submission remains an explicit
+Fork PRs #12, #14 and #17 are integrated; PR #21 carries the distributable beta. Upstream submission remains an explicit
 workstream. The next contribution work is an architecture/demo package and
 separable, validated fixes. The upstream review, contribution process and
 maintenance proposal belong in that preparation. [GitHub workflow](github-workflow.md)

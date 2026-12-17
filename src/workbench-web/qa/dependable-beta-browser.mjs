@@ -6,7 +6,7 @@ const out=path.resolve(process.env.ISIMPA_QA_OUT||'../../build/dependable-beta-r
 const processInfo=JSON.parse(await fs.readFile(out+'/process.json','utf8'));
 process.env.ISIMPA_QA_CDP_PORT=String(processInfo.cdpPort);
 const tab=await(await fetch('http://127.0.0.1:'+processInfo.cdpPort+'/json/new?'+processInfo.base+'/?native=1',{method:'PUT'})).json();
-const b=await browser(tab.id);const proof={checks:[],scope:'Isolated Chromium UI, software graphics. File paths injected into the genuine Open control; no OS picker or physical-device qualification.'};
+const b=await browser(tab.id);const proof={checks:[],sourceCommit:processInfo.sourceCommit,frontendSha256:processInfo.frontendSha256,scope:'Isolated Chromium UI, software graphics. File paths injected into the genuine Open control; no OS picker or physical-device qualification.'};
 const wait=(v)=>b.until(v,60000);
 const mark=async text=>{proof.checks.push(text);console.log('PASS '+text);await fs.writeFile(out+'/browser-proof.json',JSON.stringify(proof,null,2))};
 const shot=async name=>{const r=await b.send('Page.captureScreenshot',{format:'png'});await fs.writeFile(out+'/'+name+'.png',Buffer.from(r.data,'base64'))};

@@ -2,7 +2,7 @@
 """Isolated real-frontend model/keyboard review, retaining screenshots locally."""
 
 from pathlib import Path
-import json, os, re, signal, subprocess, sys, time, uuid
+import json, os, re, signal, subprocess, sys, time, uuid, hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src/workbench"), str(ROOT / "tests/workbench")]
@@ -88,6 +88,8 @@ try:
         json.dumps(
             {
                 "base": match.group(),
+                "sourceCommit": subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+                "frontendSha256": hashlib.sha256((ROOT/'src/workbench-web/dist/index.html').read_bytes()).hexdigest(),
                 "cdpPort": int(
                     (profile / "DevToolsActivePort").read_text().splitlines()[0]
                 ),

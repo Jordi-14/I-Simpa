@@ -39,3 +39,9 @@ No A06/A07, scientific or stable-release gate is promoted by packaging alone.
 The [short acceptance guide](../acceptance/distributable-beta.md) focuses human
 testing on ordinary workflows and physical observations. Existing detailed
 legacy acceptance inventories remain in force.
+
+Visual review additionally found a viewport toolbar stretching after its portal
+left the main-window ancestor. The native viewport now retains a column layout;
+prototype canvas grids remain unchanged. The native walkthrough asserts toolbar
+height and absence of a gap. Exact WebGL frames are retained separately because
+WKWebView compositor snapshots can omit accelerated canvas layers.

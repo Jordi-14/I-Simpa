@@ -1,5 +1,7 @@
 # Workbench acceptance
 
+Current Intel beta: [short acceptance guide](distributable-beta.md) and [source-pinned evidence](../gates/distributable-beta-20261217.json).
+
 Updated 17 December 2026. Start with the
 [local beta walkthrough](local-beta-20261217.md) for the recorded candidate and
 [implementation status](../current-status.md) for supported scope.

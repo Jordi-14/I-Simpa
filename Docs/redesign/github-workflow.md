@@ -1,6 +1,6 @@
 # GitHub delivery workflow
 
-Updated 17 December 2026 after PRs #12 and #14 merged into the fork's `main`.
+Updated 17 December 2026 after PRs #12, #14 and #17 merged into the fork's `main`.
 The active source includes the frontend, Python services, schemas, tests and build
 recipes. [Implementation status](current-status.md)
 
@@ -33,8 +33,12 @@ use a chosen workflow when its scope warrants the cost.
   and shared hosts as `67de1e1`.
 - [PR #14](https://github.com/Jordi-14/I-Simpa/pull/14) was retargeted to `main` and
   merged the locally verified air-region candidate as `ac90c80`.
-- Loading/compatibility closeout is the active follow-up. Its implementation and
-  verification reach `main` through its own review.
+- [PR #17](https://github.com/Jordi-14/I-Simpa/pull/17) merged loading/compatibility
+  closeout as `98dce79`.
+- The [Distributable beta milestone](https://github.com/Jordi-14/I-Simpa/milestone/1)
+  tracks compatibility #18, resources #19 and packaging/acceptance #20.
+  [PR #21](https://github.com/Jordi-14/I-Simpa/pull/21) carries the locally verified
+  implementation and its source-pinned package. Physical acceptance stays open.
 
 Issues #11 and #13 retain their remaining human/platform acceptance items after
 these implementation merges. An issue closes when its own deliverable is met.

@@ -8,6 +8,7 @@ import html
 import json
 from pathlib import Path
 import re
+import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -24,6 +25,11 @@ def main():
     final_resources=read('resources-final-small/resources.json');assert final_resources['passed']
     package=read('installer/package.json');browser=read('browser/browser-proof.json');native=read('native-ui/native-host-checks.json')
     assert all(r['passed'] for r in (corpus,resources,package,browser,native))
+    frontend_sha=package['bundledFileHashes']['Contents/Resources/frontend/index.html']
+    assert native['packageManifest']['sourceCommit']==package['sourceCommit']
+    assert native['packageManifest']['frontendSha256']==browser['frontendSha256']==frontend_sha
+    def python_tree(commit):return subprocess.check_output(['git','rev-parse',commit+':src/workbench'],cwd=ROOT,text=True).strip()
+    assert python_tree(final_resources['sourceCommit'])==python_tree(package['sourceCommit'])
     assert len(corpus['projects'])==10 and all(p['originalUnchanged'] and p['roundtrip']['passed'] for p in corpus['projects'])
     assert len(resources['cycles'])>=3 and all(c['serviceCollected'] for c in resources['cycles'])
     tests=[]
@@ -34,6 +40,7 @@ def main():
     frontend=json.loads((ROOT/'build/workbench-verification.json').read_text())
     assert frontend['passed'] and len(frontend['frontend']['contracts'])==23
     gate=dict(date=str(date.today()),state='locally_verified_beta',milestone='https://github.com/Jordi-14/I-Simpa/milestone/1',pullRequest='https://github.com/Jordi-14/I-Simpa/pull/21',candidate={k:package[k] for k in ('build','sourceCommit','architecture','minimumMacOS','signing')},
+        sourcePythonTree=python_tree(package['sourceCommit']),frontendSha256=frontend_sha,
         compatibility=dict(projects=10,roundtrips=10,originalsUnchanged=True,exactGeometryBuffers=True,retainedNonDocumentMembers=sum(p['roundtrip']['exactRetainedMembers'] for p in corpus['projects']),historicalReportMembers=sum(p['historicalReportMembers'] for p in corpus['projects']),scope=corpus['scope']),
         regressions=tests,frontendLogicSuites=23,frontendBuild=True,
         resources=resources,finalSourceTeardown=final_resources,
@@ -41,8 +48,8 @@ def main():
         auditedBundledFiles=len(package['bundledFileHashes']),packageEvidenceSha256=sha(out/'installer/package.json'),
         readOnlyInstalledRuntime=package['readOnlyInstallerRuntime'],
         browser=dict(passed=True,checks=len(browser['checks']),scope=browser.get('scope','Isolated Chromium, synthetic scaling; physical-device acceptance separate.'),theatreOpenMilliseconds=browser['theatreOpenMilliseconds']),
-        nativeHost=dict(passed=True,checks=len(native['checks']),scope=native['scope']),
-        extensionLanes=[dict(lane='Standalone libsimpa utilities',status='locally_verified',evidence='Bundled interpreter loads native vec3 and checks its length from the read-only mounted installer.'),dict(lane='Versioned application API tools/hooks',status='locally_verified_subset',evidence='Native workspace and ApplicationHooks regressions; imported code remains untrusted until explicitly enabled in each session.'),dict(lane='Legacy GUI-toolkit extensions',status='unavailable_in_modern_host',evidence='Opaque project content is preserved; no automatic wxPython extension execution or toolkit compatibility is claimed.')],
+        nativeHost=dict(passed=True,checks=len(native['checks']),scope=native['scope'],viewportLayout=native['detachedViewportLayout']),
+        extensionLanes=[dict(lane='Standalone libsimpa utilities',status='locally_verified_smoke',evidence='Bundled interpreter loads native vec3 and checks its length from the read-only mounted installer.'),dict(lane='Versioned application API tools/hooks',status='locally_verified_subset',evidence='Native workspace and ApplicationHooks regressions; imported code remains untrusted until explicitly enabled in each session.'),dict(lane='Legacy GUI-toolkit extensions',status='unavailable_in_modern_host',evidence='Opaque project content is preserved; no automatic wxPython extension execution or toolkit compatibility is claimed.')],
         platforms=[dict(platform='macOS Intel',state='locally_verified',revision=package['sourceCommit']),dict(platform='macOS Apple Silicon',state='not_run_this_revision'),dict(platform='Windows',state='not_run_this_revision'),dict(platform='Linux',state='not_run_this_revision')],
         hostedActionsRuns=0,productionQualified=False,humanAccepted=False,
         pending=['Physical trackpad/mouse and monitor unplug/replug acceptance','Another clean compatible machine and screen-reader/representative-user acceptance','Developer-ID signing and notarization','Selected current-revision cross-platform qualification and remaining full legacy/scientific acceptance'],

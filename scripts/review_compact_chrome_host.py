@@ -36,6 +36,8 @@ def snapshot(name):
 proof = dict(
     checks=[],
     scope="Isolated AppKit/WKWebView synthetic UI smoke with the exact packaged resources; physical devices, other platforms and clean-machine acceptance remain separate.",
+    package=str(APP.resolve()),
+    packageManifest=json.loads((APP/'Contents/Resources/bundle-manifest.json').read_text()),
 )
 
 
@@ -272,6 +274,8 @@ try:
     wait_child(
         'document.querySelector("[data-native-ready]")?.getAttribute("data-native-ready")==="true"'
     )
+    # Match the user's click before awaiting child-owned animation frames.
+    command("activate", child=True)
     child_js(
         'Array.from(document.querySelectorAll("button")).find(e=>e.textContent.trim()==="Display").click();return true'
     )
