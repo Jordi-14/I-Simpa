@@ -114,6 +114,12 @@ def projection(service,run_id):
    if 'response'in source['processing']:p['complexResponseHash']=hashlib.sha256(json.dumps(source['processing']['response']).encode()).hexdigest()
    out[('Sources',source['id'])]=(source['name'],dict(processing=p,positionM=source['positionM'],emissionDelayS=source['emissionDelayS']))
  for n in cfg.findall('condition_atmospherique'):out[('Environment','conditions')]=('Atmosphere',_properties(n))
+ preparation=j['directory']/'preparation.json'
+ if preparation.is_file():
+  raw=preparation.read_bytes();expected=[a['sha256'] for a in j['dto']['capture']['artifacts'] if a['name']=='preparation.json']
+  if len(expected)!=1 or hashlib.sha256(raw).hexdigest()!=expected[0]:raise ProtocolError('Captured air-region preparation integrity is unavailable or changed.')
+  recorded=json.loads(raw)
+  out[('Geometry','air-regions')]=('Air regions and solid obstacles',{'policy':recorded.get('airRegionPolicy','legacy-filled-shells'),'regions':recorded.get('airRegions',[])})
  out[('Geometry','room')]=('Room geometry',j['dto']['capture']['geometryHash']);j['_input_projection']=out;return out
 
 def changes(service,a,b):

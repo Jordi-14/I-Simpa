@@ -18,11 +18,12 @@ def report(title,columns=(),rows=(),notices=(),asset=None,geometry=None):
  return {'title':title,'columns':list(columns),'rows':[{'id':str(i),'label':str(label),'kind':str(kind),'values':list(values)} for i,label,kind,values in rows],'notices':list(notices),'asset':asset,'geometry':geometry}
 
 def retained(doc,name,default):
- data=doc.archive_members().get(doc.base_prefix+'workbench/settings/'+name+'.json')
+ try:data=doc.working_member('workbench/settings/'+name+'.json')
+ except KeyError:return default
  return json.loads(data) if data else default
 
 def store(doc,name,value,title='Store study settings'):
- if name not in ('groups','views','selection-sets','preferences','catalog','parameter-studies','tools','space-names','postprocessing','plots','surface-derivations','standalone-mesh','registered-tools','group-colors','coherent-direct','direct-view','coherent-early','early-view','preferred-result'):raise ValidationError('Unknown settings area')
+ if name not in ('groups','views','selection-sets','preferences','catalog','parameter-studies','tools','space-names','boundary-roles','postprocessing','plots','surface-derivations','standalone-mesh','registered-tools','group-colors','coherent-direct','direct-view','coherent-early','early-view','preferred-result'):raise ValidationError('Unknown settings area')
  if name=='groups':
   from .authoring import group_name
   if not isinstance(value,list):raise ValidationError('Groups must be a list')
@@ -161,9 +162,16 @@ def query(service,args,did,doc):
  if area=='project-overview':
   from .native_project_overview import overview
   return overview(doc,args.get('id'))
+ if area=='model-checks':
+  from .native_model_checks import checks
+  return checks(doc)
+ if area=='boundary-roles':
+  from .native_air import classify
+  g,shells=classify(doc)
+  return report('Closed boundaries',['Role','Override','Shell volume · m³','Parent','Surfaces'],[(s['id'], next((doc.entity(g.faces[i].entity_id).label for i in sorted(s['shellFaces']) if g.faces[i].entity_id),s['id']),'closed_boundary',[s['role'],s['override'],s['shellVolume'],s['parent'],json.dumps(sorted({g.faces[i].entity_id for i in s['shellFaces'] if g.faces[i].entity_id}))]) for s in shells],['Nested closed boundaries default to solid obstacles. Choose enclosed air for a separate room or cavity. This changes air volume and future mesh preparation, not the physical faces or past results.'])
  if area=='spaces':
   from .native_room import spaces
-  g,parts=spaces(doc);return report('Detected enclosed spaces',['Name','Air volume · m³','Boundary · m²'],[(s['id'],s['name'],'space',[s['name'],s['volume'],s['area']]) for s in parts],['Only closed connected boundary components create detected spaces; an authored volume marker alone does not close an opening.'])
+  g,parts=spaces(doc);return report('Detected enclosed spaces',['Name','Air volume · m³','Boundary · m²'],[(s['id'],s['name'],'space',[s['name'],s['volume'],s['area']]) for s in parts],['Spaces are enclosed air regions. Solid obstacles are excluded; their exposed boundaries remain acoustic surfaces. Volume markers do not close openings.'])
  if area=='geometry':
   rs=records(doc);diag=geometry_diagnostics(flattened(rs)) if rs else {};rows=[(r['entityId'],r['name'],'surface',[r['name'],r['layer'],len(r['trianglesM']),r['handle']]) for r in rs]
   return report('Geometry',['Name','Group','Triangles','CAD identity'],rows,[json.dumps(diag)])
@@ -459,6 +467,9 @@ print(json.dumps({'status':status,'output':output.getvalue()[-48000:],'commands'
    else:
     from .native_libraries import import_materials
     import_materials(doc,path.read_bytes(),fmt,path.name)
+ elif action=='boundary-role':
+  from .native_air import set_role
+  set_role(doc,ids[0],args['name'])
  elif action=='rename-space':
   from .native_room import spaces
   if ids[0] not in {p['id'] for p in spaces(doc)[1]}:raise ValidationError('The enclosed space no longer exists; recalculate geometry first')

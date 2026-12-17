@@ -11,7 +11,8 @@ def physical_enclosure(doc, geometry=None):
  """
  g,parts=spaces(doc,geometry)
  # Unenclosed planar sheets are panels, not leaking room shells.
- remaining=set(range(len(g.faces)))-set().union(*(p['faces'] for p in parts));edges=defaultdict(set)
+ from .native_air import classify
+ remaining=set(range(len(g.faces)))-set().union(*(p['shellFaces'] for p in classify(doc,g)[1]));edges=defaultdict(set)
  for i in remaining:
   ps=[tuple(round(v,6) for v in g.vertices[j]) for j in g.faces[i].vertices]
   for a,b in zip(ps,ps[1:]+ps[:1]):edges[tuple(sorted((a,b)))].add(i)
@@ -45,21 +46,14 @@ def overview(doc, space_id=None):
   return report('Space boundary',['Surface'],[(eid,doc.entity(eid).label,'surface',[doc.entity(eid).label]) for eid in ids])
  dimensions=[max((p[k] for p in g.vertices),default=0)-min((p[k] for p in g.vertices),default=0) for k in range(3)]
  count=sum(e.ref.kind in (EntityKind.SURFACE,EntityKind.SOURCE,EntityKind.POINT_RECEIVER,EntityKind.SURFACE_RECEIVER,EntityKind.FITTING_ZONE,EntityKind.VOLUME) for e in doc.entities())
- floor_area=0.
- for part in parts:
-  signed=0.;projected=[]
-  for i in part['faces']:
-   a,b,c=[g.vertices[j] for j in g.faces[i].vertices];signed+=sum(a[k]*(b[(k+1)%3]*c[(k+2)%3]-b[(k+2)%3]*c[(k+1)%3]) for k in range(3))/6
-   projected.append(((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))/2)
-  part['floorArea']=sum(abs(v) for v in projected if v*(1 if signed>=0 else -1)<-1e-8);floor_area+=part['floorArea']
+ floor_area=sum(part['floorArea'] for part in parts)
  rows=[('floor-area','Floor area · plan projection · m²','area',[floor_area if parts else None]),('status','Boundary','status',[status]),('dimensions','Dimensions · m','dimensions',dimensions),('total','Enclosed volume · m³','volume',[sum(p['volume'] for p in parts) if parts else None]),('area','Enclosing surface area · m²','area',[sum(p['area'] for p in parts) if parts else None]),('objects','Objects','count',[count])]
  rows.extend((eid,doc.entity(eid).label,'issue',['Open or invalid boundary']) for eid in sorted(issue_ids))
  from .native_topology import diagnostics
  rows.extend((eid,doc.entity(eid).label,'topology_issue',[message]) for eid,message in diagnostics(g))
  rows.extend((p['id'],p['name'],'space',[p['name'],p['volume'],p['area'],p['floorArea']]) for p in parts)
- enclosed=[[[g.vertices[j] for j in g.faces[i].vertices] for i in p['faces']] for p in parts]
- from .native_regions import contains
+ from .native_air import point_space
  for e in doc.entities(EntityKind.POINT_RECEIVER):
-  point=[float(e.properties['position.'+a].value) for a in 'xyz'];inside=next((p['id'] for p,boundary in zip(parts,enclosed) if contains(point,boundary)),None)
+  point=[float(e.properties['position.'+a].value) for a in 'xyz'];part=point_space(point,parts);inside=part['id'] if part else None
   rows.append((e.ref.entity_id,e.label,'point_receiver',[inside]))
  return report('Project overview',['Value','Volume · m³','Boundary · m²'],rows,['Geometry updates automatically. Absorption and reverberation estimates refresh explicitly in Room Properties.'])

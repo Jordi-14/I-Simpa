@@ -1081,6 +1081,11 @@
               "type": "null"
             }
           ]
+        },
+        "airRegionRoleHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64
         }
       },
       "required": [
@@ -5226,7 +5231,9 @@
                     "spaces",
                     "postprocess",
                     "mesh-log",
-                    "project-overview"
+                    "project-overview",
+                    "model-checks",
+                    "boundary-roles"
                   ]
                 },
                 "id": {
@@ -5402,7 +5409,8 @@
                     "calculation-scope",
                     "direct-view",
                     "early-settings",
-                    "early-view"
+                    "early-view",
+                    "boundary-role"
                   ]
                 },
                 "ids": {
@@ -10214,6 +10222,9 @@
         },
         "geometryRevision": {
           "$ref": "#/$defs/GeometryRevision"
+        },
+        "modelChecks": {
+          "$ref": "#/$defs/ModelChecks"
         }
       },
       "required": [
@@ -11347,6 +11358,155 @@
         "acknowledgeRemoved"
       ],
       "additionalProperties": false
+    },
+    "ModelFinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "code",
+        "severity",
+        "message",
+        "entityIds",
+        "edgesM"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "code": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "entityIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 20000
+        },
+        "edgesM": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "$ref": "#/$defs/Vec3"
+            }
+          }
+        }
+      }
+    },
+    "ClosedBoundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "override",
+        "shellVolumeM3",
+        "parentId",
+        "entityIds"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "role": {
+          "enum": [
+            "air",
+            "solid"
+          ]
+        },
+        "override": {
+          "enum": [
+            "auto",
+            "air",
+            "solid"
+          ]
+        },
+        "shellVolumeM3": {
+          "type": "number",
+          "minimum": 0
+        },
+        "parentId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "entityIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 20000
+        }
+      }
+    },
+    "ModelChecks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "boundaryStatus",
+        "spaceCount",
+        "airVolumeM3",
+        "findings",
+        "boundaries",
+        "retiredBoundaryRoleIds"
+      ],
+      "properties": {
+        "boundaryStatus": {
+          "enum": [
+            "empty",
+            "open",
+            "closed"
+          ]
+        },
+        "spaceCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "airVolumeM3": {
+          "type": "number",
+          "minimum": 0
+        },
+        "findings": {
+          "type": "array",
+          "maxItems": 200000,
+          "items": {
+            "$ref": "#/$defs/ModelFinding"
+          }
+        },
+        "boundaries": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/ClosedBoundary"
+          }
+        },
+        "retiredBoundaryRoleIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 20000
+        }
+      }
     }
   },
   "oneOf": [

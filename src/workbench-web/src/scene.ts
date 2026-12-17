@@ -199,19 +199,23 @@ export class SceneEngine {
         this.view(view);
         this.requestRender();
     }
+    private syncDocumentOwner() {
+        const document = this.renderer.domElement.ownerDocument;
+        const owner = document.defaultView || window;
+        if (owner === this.frameOwner && document === this.visibilityDocument) return;
+        this.frameOwner.cancelAnimationFrame(this.frame); this.frame = 0;
+        this.frameOwner.removeEventListener('blur', this.navigationBlur);
+        this.frameOwner.removeEventListener('resize', this.ownerResized);
+        this.visibilityDocument.removeEventListener('visibilitychange', this.requestRender);
+        this.frameOwner = owner; this.visibilityDocument = document;
+        owner.addEventListener('blur', this.navigationBlur);
+        owner.addEventListener('resize', this.ownerResized);
+        document.addEventListener('visibilitychange', this.requestRender);
+        this.navigationBlur(); this.observeHost();
+    }
     private panelMoved = () => {
         if (this.disposed) return;
-        const owner = this.renderer.domElement.ownerDocument.defaultView || window;
-        if (owner !== this.frameOwner) {
-            this.frameOwner.cancelAnimationFrame(this.frame); this.frame = 0;
-            this.frameOwner.removeEventListener('blur',this.navigationBlur);this.frameOwner.removeEventListener('resize',this.ownerResized);
-            this.frameOwner = owner;owner.addEventListener('blur',this.navigationBlur);owner.addEventListener('resize',this.ownerResized);this.navigationBlur();
-            this.visibilityDocument.removeEventListener('visibilitychange', this.requestRender);
-            this.visibilityDocument = this.renderer.domElement.ownerDocument;
-            this.visibilityDocument.addEventListener('visibilitychange', this.requestRender);
-            this.observeHost();
-        }
-        this.resize(); this.requestRender();
+        this.syncDocumentOwner(); this.resize(); this.requestRender();
     };
     private observeHost() {
         this.resizeObserver.disconnect(); this.intersectionObserver?.disconnect();
@@ -237,6 +241,7 @@ export class SceneEngine {
     /** Scene owners call this after mutating an existing object's appearance. */
     requestRender = () => {
         if (this.disposed) return;
+        this.syncDocumentOwner();
         this.renderRequested = true;
         if (this.frame || !this.contextAvailable || this.visibilityDocument.hidden || !this.intersectsViewport || !this.host.clientWidth || !this.host.clientHeight) return;
         this.frameOwner = this.renderer.domElement.ownerDocument.defaultView || window;
@@ -247,6 +252,8 @@ export class SceneEngine {
     private renderScene(){try{if(!this.xrayTransparency.render(this.scene,this.camera))this.renderer.render(this.scene,this.camera);if(this.xrayErrorReported){this.xrayErrorReported=false;this.cb.error('')}}catch(error){if(!this.xrayErrorReported){this.xrayErrorReported=true;this.cb.error(error instanceof Error?error.message:String(error))}this.renderer.render(this.scene,this.camera)}}
     private animate = () => {
         this.frame = 0;
+        if (this.disposed) return;
+        this.syncDocumentOwner();
         if (this.disposed || !this.contextAvailable || this.visibilityDocument.hidden || !this.intersectsViewport || !this.host.clientWidth || !this.host.clientHeight) return;
         const changed = this.orbit.update();
         if (this.renderRequested || changed) {

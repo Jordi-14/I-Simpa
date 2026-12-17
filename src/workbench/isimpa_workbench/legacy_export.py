@@ -6,6 +6,11 @@ from .mapping_polygon import cover_rectangle
 WB='{'+NS+'}'
 def compatibility(doc):
  blockers=[];warnings=[]
+ from .native_workspace import retained
+ if retained(doc,'boundary-roles',{}):blockers.append('Explicit air/solid boundary roles require .isimpa; the legacy application cannot retain their air-domain meaning.')
+ else:
+  from .native_air import classify
+  if any(s['role']=='solid' for s in classify(doc)[1]):blockers.append('Solid-obstacle air domains require .isimpa; legacy preparation could fill their interior as air.')
  material_keys={material.native_key for material in doc.materials()}
  for surface in doc.entities(EntityKind.SURFACE):
   material=doc.node_for(surface.ref.entity_id).find("p[@name='idmat']")

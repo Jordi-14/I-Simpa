@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-17",
+  "state": "implemented_locally_verified",
+  "issue": "https://github.com/Jordi-14/I-Simpa/issues/13",
+  "pullRequest": "https://github.com/Jordi-14/I-Simpa/pull/14",
+  "prerequisitePullRequest": "https://github.com/Jordi-14/I-Simpa/pull/12",
+  "decisions": [
+    "0064-local-verification-and-actions-budget",
+    "0065-dependable-air-regions-and-local-beta"
+  ],
+  "candidate": {
+    "build": "20261217.10",
+    "platform": "Intel macOS",
+    "path": "build/dependable-beta-candidate-10/I-Simpa Beta Candidate.app",
+    "sourceCommit": "ab3f31e073fe0ac4f5674c38a9ed637a0a3fe548",
+    "frontendSha256": "1703d7750ef9ca4aedac31caebe1fbebb3a661ba1a3e807d20146fc7af5a7ee3",
+    "pythonTree": "8f0a8c5b72af7d012f3bb36de1540daead2fb181",
+    "frontendTree": "769399a2106fcd693c5a54f96b0e4965a8a8d412",
+    "desktopTree": "42a575f3366e7ac1772a36e7d75b0abeb5fcda70",
+    "nativeSigning": "local ad-hoc"
+  },
+  "checks": {
+    "backend": {
+      "state": "passed",
+      "log": "build/dependable-beta-full-backend-concave.log",
+      "sourceCommit": "ab3f31e073fe0ac4f5674c38a9ed637a0a3fe548",
+      "tests": 383,
+      "elapsedSeconds": 1037.333
+    },
+    "earlierBackend": {
+      "tests": 382,
+      "elapsedSeconds": 1086.092,
+      "state": "passed",
+      "sourceCommit": "83f20b60fbf90cb080eecba8dac604212e9d355f",
+      "log": "build/dependable-beta-full-backend-final.log"
+    },
+    "focusedConcave": {
+      "tests": 26,
+      "state": "passed",
+      "elapsedSeconds": 47.761,
+      "log": "build/dependable-beta-concave-regressions.log"
+    },
+    "frontend": {
+      "build": "passed",
+      "logicSuites": 23,
+      "log": "build/dependable-beta-frontend-owner-contracts.log"
+    },
+    "nativeCpp": {
+      "groups": 9,
+      "state": "passed",
+      "elapsedSeconds": 2.68,
+      "log": "build/dependable-beta-native-kernel-tests.log"
+    },
+    "browser": {
+      "passed": true,
+      "checks": [
+        "Project Properties shows air volume with the closed reflector excluded",
+        "Check model exposes both closed boundaries and their automatic roles",
+        "Boundary-role editing applies through the UI and project Undo restores it",
+        "Keyboard Redo restores the separate enclosed-air interpretation",
+        "Check model retains keyboard focus and fits a 900-pixel-wide window",
+        "Open-edge Locate selects and frames original surfaces, with exact gap edges retained",
+        "Invalid placement is discoverable and Locate opens the selected source properties",
+        "Actual theatre has one air region and seven solid components in the finished UI",
+        "Saved refined SPPS maps and receiver responses open in the accepted Results workspace",
+        "No uncaught browser errors"
+      ],
+      "scope": "Isolated Chromium UI with local source authority and actual captured theatre data. File paths supplied to the Open control.",
+      "artifact": "build/dependable-beta-review/browser-proof.json"
+    },
+    "nativeHost": {
+      "passed": true,
+      "checks": 12,
+      "physicalScreens": 1,
+      "beforeMinimize": {
+        "caption": "Front",
+        "height": 728,
+        "visibility": "visible",
+        "width": 1700
+      },
+      "afterMinimize": {
+        "caption": "Top",
+        "height": 728,
+        "visibility": "visible",
+        "width": 1700
+      },
+      "artifact": "build/dependable-beta-native-ui-10/native-host-checks.json"
+    },
+    "packagedTheatre": {
+      "passed": true,
+      "packageSourceCommit": "ab3f31e073fe0ac4f5674c38a9ed637a0a3fe548",
+      "backendModule": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/dependable-beta-candidate-10/I-Simpa Beta Candidate.app/Contents/Resources/service/isimpa_workbench/__init__.py",
+      "runId": "454d388c-405d-47e4-9191-8088df78e576",
+      "referenceRunId": "288e3f0a-44b8-4f0b-81ff-5a1cf8b1aae1",
+      "particles": 160000,
+      "seed": 101,
+      "durationS": 2.5,
+      "samples": 6629,
+      "exactSampleValues": true,
+      "maximumLevelDifferenceDb": 0.0,
+      "controlToleranceDb": 0.02,
+      "sourceUnchanged": true
+    },
+    "recovery": {
+      "checks": [
+        "Actual baseline SPPS completed before the fault",
+        "Killed only the owned backend while actual SPPS was active",
+        "Recovered unsaved coordinates, all identities and the unchanged saved baseline",
+        "Recovered run reached an observed terminal state; any continuing captured process was cancelled",
+        "A fresh calculation succeeded after recovery"
+      ],
+      "scope": "Abrupt loss of an isolated Python backend during actual SPPS. This does not substitute for physical host/device acceptance.",
+      "faultRunId": "cbd61f34-6d86-43b9-a212-057df2d2ffcb",
+      "nativePid": 24570,
+      "observedNativeExecution": true,
+      "recoveredRunState": "running",
+      "finalRecoveredRunState": "cancelled",
+      "passed": true,
+      "savedBaselineUnchanged": true,
+      "allIdentitiesRetained": true,
+      "unsavedInputRecovered": true
+    },
+    "preservation": {
+      "identitiesRetained": 695,
+      "allMaterialAssignmentsRetained": true,
+      "historicalReportFilesRetained": 1372,
+      "historicalReportBytesExact": true,
+      "sourceSha256": "957f3cb49343c24f4130fbe9abe96a6c39ae45227dd185251587008588b3527f",
+      "candidateSha256": "39c2562441853f50872b8f397d62a3aa8e4983eeefe576331cc6f485f7e50601",
+      "protectedOriginalSha256": "181bdff5be22eed7c2781ffc7aaa5657cf6b0d529a1d49d7d75d1070a9b96ad9"
+    },
+    "performance": {
+      "oldSettingsLookup": {
+        "medianSeconds": 0.13195930949996182,
+        "maxSeconds": 0.14795089899962477,
+        "iterations": 12
+      },
+      "directSettingsLookup": {
+        "medianSeconds": 1.5040999642224051e-05,
+        "maxSeconds": 0.00011109900060546352,
+        "iterations": 12
+      },
+      "spaceClassificationSeconds": 0.29436525300025096,
+      "cachedClassificationSeconds": 0.03255621800053632,
+      "openDocumentSeconds": 3.6601299419999123,
+      "triangles": 1582,
+      "entities": 695,
+      "spaceCount": 1,
+      "airVolumeM3": 3671.9205488975017,
+      "scope": "Local source document and settings microbenchmark. Does not include full historical-result decoding, UI loading or disk save latency."
+    }
+  },
+  "theatre": {
+    "refinementRuns": 18,
+    "longWindowControls": 2,
+    "particles": [
+      10000,
+      40000,
+      160000
+    ],
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "bandHz": 1000,
+    "durationS": 2.5,
+    "longDurationS": 5,
+    "receiverSamplingProfiles": [
+      "legacy-cover-grid-clipped-v2"
+    ],
+    "samplingOutcome": "not_converged_at_tested_counts",
+    "maximumWindowControlLevelChangeDb": 0.09268963379303585,
+    "sourceUnchanged": true,
+    "candidateStudy": {
+      "savedStudy": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/dependable-beta-theatre/Example Theatre beta candidate.isimpa",
+      "sha256": "39c2562441853f50872b8f397d62a3aa8e4983eeefe576331cc6f485f7e50601",
+      "bytes": 204433132,
+      "comparisons": 2,
+      "reports": 1,
+      "reportSha256": "05258f28550b37c1a3b6a4db23e7ff95af7b07070fbe3fb1699718b065fadc78",
+      "referenceRunId": "288e3f0a-44b8-4f0b-81ff-5a1cf8b1aae1",
+      "alternativeRunId": "e75e212d-4847-4fe1-bbcb-b31a73fe7a6d"
+    },
+    "qualificationReport": "build/dependable-beta-theatre/Example Theatre beta qualification.html",
+    "qualificationReportSha256": "7fb8c2178910f9d59eae37a40836643ea4e36f70f66a4394ccf3e786ca7cbcde",
+    "comparisonReport": "build/dependable-beta-theatre/Example Theatre beta comparison.html",
+    "rawRecord": "build/dependable-beta-theatre/qualification.json"
+  },
+  "preview": {
+    "pid": 55426,
+    "url": "http://127.0.0.1:4196/?native=1",
+    "appSourceCommit": "ab3f31e073fe0ac4f5674c38a9ed637a0a3fe548",
+    "build": "20261217.10",
+    "project": "Example Theatre CAD study",
+    "objects": 695,
+    "scenarios": 2,
+    "openSeconds": 53.90882026700001,
+    "sourceSha256": "56c67f49e7e4052b7b97aff355719de2e424907d5667ed86e1eb72c3d70f9777",
+    "jobs": 29,
+    "comparisons": 2,
+    "reports": 1,
+    "dirty": false,
+    "healthy": true
+  },
+  "humanAcceptance": "Docs/redesign/acceptance/local-beta-20261217.md",
+  "hostedActionsRuns": 0,
+  "pending": [
+    "Representative-user acceptance, including the retained full legacy inventory",
+    "Physical mouse/trackpad and multiple-monitor transitions across supported hosts",
+    "Clean-machine installation, accessibility assessment and final delivery signing",
+    "Reduce the approximately 54-second cold open of the complete 29-run study",
+    "Higher sampling before interpreting the small reflector treatment difference",
+    "Review the retained theatre normals warning"
+  ],
+  "priorAttempts": [
+    {
+      "artifact": "build/dependable-beta-full-backend.log",
+      "outcome": "Stopped after correcting a test fixture that had welded its two supposedly distinct panels. Final focused check uses retained distinct coordinates."
+    },
+    {
+      "artifact": "build/dependable-beta-native-ui-8/native-host-checks.json",
+      "outcome": "Synthetic view change occurred after WebKit marked the detached document hidden. The final walkthrough activates the native child window and verifies a rendered Front-to-Top change."
+    },
+    {
+      "artifact": "build/dependable-beta-review/checks.log",
+      "outcome": "Earlier UI findings corrected wire edge arrays, successful selection before framing, compact dialog sizing and Space labels."
+    },
+    {
+      "artifact": "build/dependable-beta-native-ui-9/native-host-checks.json",
+      "outcome": "Front baseline was rendered. After the main window was minimized, WebKit reported the detached page hidden. The final walkthrough activates the native detached window and verifies visible Front-to-Top rendering."
+    }
+  ],
+  "scope": "Local candidate qualification. The application preserves versioned air/solid semantics and historical captures. Sampling diagnostics retain their measured limits.",
+  "sourceNotes": {
+    "applicationCommit": "ab3f31e",
+    "formattedToolsAndTests": "build/dependable-beta-format-check.json",
+    "formattingPreservesSyntaxTrees": true
+  }
+}
