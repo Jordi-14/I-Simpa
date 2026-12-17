@@ -63,7 +63,7 @@
       "historicalReportMembers": 1,
       "nativeRunCatalogEntries": 0,
       "nativeMethodAvailable": false,
-      "nativeMethodReason": "Encombrement 1: fitting boundary must be closed and manifold",
+      "nativeMethodReason": "Close the active physical enclosure before calculating or generating a tetrahedral mesh. Review open boundary surfaces: ceiling_ro, floor, fitting, door_room1, diff_wall. Fitting regions and volume markers do not close room openings.",
       "roundtrip": {
         "passed": true,
         "exactEntityProperties": true,
@@ -88,7 +88,7 @@
       "historicalReportMembers": 86,
       "nativeRunCatalogEntries": 0,
       "nativeMethodAvailable": false,
-      "nativeMethodReason": "Fitting zone 1: fitting boundary must be closed and manifold",
+      "nativeMethodReason": "Close the active physical enclosure before calculating or generating a tetrahedral mesh. Review open boundary surfaces: door_room1, ext_walls, door_room2, trans_ro01, diff_wall. Fitting regions and volume markers do not close room openings.",
       "roundtrip": "not_run",
       "originalUnchanged": true
     },
