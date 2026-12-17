@@ -99,6 +99,7 @@ def bundle(service,did):
  return members
 
 def after_command(service,op,result):
+ if op=='project.open':return result # Open already returns the registered study snapshot.
  if not isinstance(result,dict) or 'context' not in result or 'entities' not in result or 'geometry' not in result:return result
  did=result['context']['documentId'];study=ensure(service,did);revision=max(service.revisions[d] for d in study.scenarios)
  for d in study.scenarios:service.revisions[d]=revision

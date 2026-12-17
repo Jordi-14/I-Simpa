@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {browser,sleep} from './browser.mjs';
-const out=path.resolve('../../build/dependable-beta-review');
+const out=path.resolve(process.env.ISIMPA_QA_OUT||'../../build/dependable-beta-review');
 const processInfo=JSON.parse(await fs.readFile(out+'/process.json','utf8'));
 process.env.ISIMPA_QA_CDP_PORT=String(processInfo.cdpPort);
 const tab=await(await fetch('http://127.0.0.1:'+processInfo.cdpPort+'/json/new?'+processInfo.base+'/?native=1',{method:'PUT'})).json();
@@ -54,20 +54,30 @@ try{
  await open('Outside source.isimpa');await pressText('Check model');await wait(`!!document.querySelector('[data-finding-code="source_outside_air"]')`);await wait(`!document.querySelector('[data-finding-code="source_outside_air"] button')?.disabled`);await b.click('[data-finding-code="source_outside_air"] button');await wait(`document.querySelector('[aria-label="Native edit name"]')?.value==='Outside source'`);await shot('05-located-outside-source');await mark('Invalid placement is discoverable and Locate opens the selected source properties');
  if(process.argv.includes('--theatre')){
   await b.send('Emulation.setDeviceMetricsOverride',{width:1600,height:1000,deviceScaleFactor:1,mobile:false});
-  const theatre=path.resolve('../../build/dependable-beta-theatre/Example Theatre beta study.isimpa');
+  const theatre=path.resolve(process.env.ISIMPA_QA_THEATRE||'../../build/dependable-beta-theatre/Example Theatre beta study.isimpa');
+  const openedAt=Date.now();
   await open(theatre);
+  proof.theatreOpenMilliseconds=Date.now()-openedAt;
   await wait(`Math.abs(Number(document.querySelector('[data-testid="project-volume"]')?.textContent.replace(/[^0-9.]/g,''))-3671.92)<.02`);
   await pressText('Check model');await wait(`!!document.querySelector('.native-check-summary')`);await b.click('.native-boundary-roles summary');
   assert.equal(await b.evaluate(`document.querySelectorAll('.native-boundary-row select').length`),8);
   await shot('06-theatre-air-regions');await b.key('Escape');await mark('Actual theatre has one air region and seven solid components in the finished UI');
   await b.click('[data-native-workspace="results"]');await wait(`!!document.querySelector('[aria-label="Native captured run"]')`);
-  const study=JSON.parse(await fs.readFile(path.resolve('../../build/dependable-beta-theatre/qualification.json'),'utf8'));
-  const reference=study.cases.find(c=>study.scenarioNames[c.scenarioId]==='Baseline'&&c.particles===160000&&c.seed===101);
+  const captured=await state();
+  const baselineId=captured.project.study.scenarios.find(s=>s.name==='Baseline').id;
+  const reference=captured.jobs.find(j=>{const values=Object.fromEntries(j.capture.request.methods[0].settings.map(s=>[s.key,s.value]));return j.capture.context.scenarioId===baselineId&&Number(values.nbparticules)===160000&&Number(values.random_seed)===101&&Number(values.duree_simulation)===2.5});
+  assert.ok(reference,'The worked study must retain its high-count baseline run');
   await b.select('[aria-label="Native captured run"]',reference.runId);await wait(`!!document.querySelector('[data-native-output="surface_samples"]')`);await b.click('[data-native-output="surface_samples"]');
   await wait(`document.querySelectorAll('.native-map-frame svg polygon').length>100`);await shot('07-theatre-actual-spl');
   await b.click('[data-native-output="point"]');await wait(`!!document.querySelector('.native-metric-cards')`);await shot('08-theatre-actual-response');
   await mark('Saved refined SPPS maps and receiver responses open in the accepted Results workspace');
  }
+ await b.send('Emulation.setDeviceMetricsOverride',{width:1200,height:850,deviceScaleFactor:2,mobile:false});
+ await b.evaluate('document.documentElement.style.zoom="1.25"');
+ await sleep(250);
+ assert.equal(await b.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+2'),true);
+ await mark('Workbench remains within the viewport at 125% CSS scaling and simulated high DPI');
+ await b.evaluate('document.documentElement.style.zoom="1"');
  assert.deepEqual(b.errors,[]);await mark('No uncaught browser errors');
  proof.passed=true;
 }catch(error){proof.passed=false;proof.error=String(error);await shot('failure');throw error}

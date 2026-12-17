@@ -3,6 +3,7 @@ import copy
 import json
 from pathlib import Path
 import subprocess
+import time
 import xml.etree.ElementTree as ET
 
 from .contracts import ArtifactRecord, RunSnapshot, JobState, ProcessStage, ValidationError
@@ -131,6 +132,7 @@ def recover(service):
             j={'dto':dto,'directory':directory,'snapshot':snapshot,'method':dto['capture']['effectiveMethods'][0],
                'receiverMap':mapping['point_receivers'],'receivers':receivers}
             service.jobs[run_id]=j
+            saved_dataset_ids = list(dto['datasetIds'])
             dto['progress']=native_progress(directory,dto.get('progress'));dto['datasetIds']=[]
             state=json.loads((directory/'job.json').read_text())
             # The runner can exit successfully while output adoption fails.
@@ -141,9 +143,19 @@ def recover(service):
             if (dto['state']=='succeeded' or dto['state']=='interrupted' and dto.get('failureCode')=='exit_status_unverified') and (directory/'outputs.json').is_file():
                 j['restoring']=True
                 try:
-                    service.read_results(j);dto['datasetIds']=j['readyIds'];dto['progress']=1. if dto['state']=='succeeded' else native_progress(directory,dto.get('progress'))
+                    from .native_dataset_store import verify_retained_outputs
+                    verify_retained_outputs(directory)
+                    if saved_dataset_ids:
+                        j['results_pending'] = True
+                        dto['datasetIds'] = saved_dataset_ids
+                    else:
+                        service.read_results(j)
+                        dto['datasetIds'] = j['readyIds']
                 except (ValidationError,ProtocolError,OSError,ValueError) as error:
-                    dto['state']='failed';dto['failureCode']='reader_invalid';dto['message']='Result adoption failed during recovery: '+str(error);dto['datasetIds']=[]
+                    dto['state']='failed';dto['failureCode']='reader_invalid'
+                    dto['message']='Result adoption failed during recovery: '+str(error)
+                    dto['datasetIds']=[]
+                dto['progress'] = 1. if dto['state']=='succeeded' else native_progress(directory,dto.get('progress'))
                 j['imported']=True
             elif dto['state'] in ('cancelled','failed','interrupted'):
                 j['imported']=True
@@ -158,6 +170,15 @@ def recover(service):
                     process=json.loads(path.read_text());status_path=directory/'logs'/process['statusFile']
                     try:status=json.loads(status_path.read_text())
                     except (OSError,ValueError):status={}
+                    if not status:
+                        deadline = time.monotonic() + 1.0
+                        while not status and time.monotonic() < deadline:
+                            time.sleep(.02)
+                            try:status=json.loads(status_path.read_text())
+                            except (OSError,ValueError):pass
+                        if status:
+                            observed_processes=subprocess.run(['ps','-ax','-o','pid=,command='],capture_output=True,text=True,timeout=5)
+                            processes=[(int(p[0]),p[1]) for line in observed_processes.stdout.splitlines() if len(p:=line.strip().split(maxsplit=1))==2]
                     if status.get('nonce')==process['nonce'] and type(status.get('returnCode')) is int:
                         service.supervisor.adopt_completed(snapshot,status['returnCode']);attached=True;break
                     observed=next((command for pid,command in processes if pid==process['pid'] and runner_command_matches(snapshot,process,status,command,processes)),None)

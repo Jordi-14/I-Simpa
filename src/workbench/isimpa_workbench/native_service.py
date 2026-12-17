@@ -61,7 +61,8 @@ class NativeService:
         self.active_document_id = None
         self.storage_state = {}
         self.jobs = {}
-        self.datasets = {}
+        from .native_dataset_store import DatasetStore
+        self.datasets = DatasetStore(self)
         self.receipts = {}
         self.events = []
         self.sequence = 0
@@ -143,6 +144,7 @@ class NativeService:
         for jid,job in list(self.jobs.items()):
             if job['dto']['runId']!=run_id:continue
             self.job(jid)
+            self.ensure_results(job)
             owner=self.document_for_capture(job['dto']['capture'],did)
             from .native_derived_maps import refresh
             ids=refresh(self,self.documents[owner],job) if owner else job['dto']['datasetIds']
@@ -395,7 +397,12 @@ class NativeService:
                 if c['op'] in MUTATIONS or c['op'] in ('project.open','project.cad_import','material.assign','property.set','entity.update','material.clone','method.configure','project.undo','project.redo','project.save_copy'):
                     current=result['context']['documentId'] if 'context' in result else c.get('context',{}).get('documentId')
                     self._persist_document(current)
-                    if isinstance(result,dict) and 'entities' in result and current:result=self.snapshot(current)
+                    if isinstance(result,dict) and 'entities' in result and current:
+                        if c['op']=='project.open':
+                            result['storageState']=self.storage_state.get(current,'session_only')
+                            result['warnings'] += [w for w in self.recovery_warnings if w not in result['warnings']]
+                        else:
+                            result=self.snapshot(current)
                 reply = {k: c[k] for k in ['protocol', 'requestId', 'sessionId', 'op']} | {'kind': 'reply', 'status': 'ok', 'result': result}
                 validate(reply, 'Reply')
             except Exception as error:
@@ -715,6 +722,21 @@ class NativeService:
             self._persist_job(j)
         return copy.deepcopy(dto)
 
+    def ensure_results(self, job):
+        """Decode one archived run atomically when its data is requested."""
+        with self.lock:
+            if not job.get('results_pending'):
+                return
+            if job.get('results_loading'):
+                raise ProtocolError('Captured results are already loading', code='conflict')
+            job['results_loading'] = True
+            try:
+                self.read_results(job)
+                job['dto']['datasetIds'] = job['readyIds']
+                job['results_pending'] = False
+            finally:
+                job.pop('results_loading', None)
+
     def read_results(self, j):
         # Multi-component readers publish atomically. A later corrupt path or
         # map must not leave earlier components queryable as a partial success.
@@ -970,6 +992,12 @@ class NativeService:
                     target.write_bytes(data)
             j = {'dto': dto, 'directory': directory, 'method': item['method'], 'receiverMap': item['receiverMap'], 'receivers': item['receivers'], 'imported': True, 'restoring': True}
             if dto['state']=='succeeded' or dto.get('failureCode')=='exit_status_unverified' and dto.get('datasetIds'):
-                self.read_results(j);dto['datasetIds']=j['readyIds']
+                from .native_dataset_store import verify_retained_outputs
+                verify_retained_outputs(directory)
+                if dto['datasetIds']:
+                    j['results_pending'] = True
+                else:
+                    self.read_results(j)
+                    dto['datasetIds'] = j['readyIds']
             else:j['readyIds']=[];dto['datasetIds']=[]
             self.jobs[jid] = j

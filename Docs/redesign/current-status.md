@@ -1,8 +1,8 @@
 # Modern workbench implementation status
 
-Updated 17 December 2026 after integration of PRs #12 and #14 into the fork's
-`main`. This overview describes the committed application. Loading and
-compatibility closeout is the active follow-up on a separate development branch.
+Updated 17 December 2026 for integration of PRs #12, #14 and the reviewed
+loading/compatibility closeout in PR #17. This overview describes the combined
+application; qualification records remain pinned to their tested source revisions.
 
 ## Integrated baseline
 
@@ -16,14 +16,15 @@ macOS uses AppKit/WKWebView. Windows and Linux use the Qt WebEngine host.
 - [PR #14](https://github.com/Jordi-14/I-Simpa/pull/14) merged as
   `ac90c80bbde7dd490e0d9dfebd5d4d51f7aeea0d` with enclosed-air/solid roles,
   actionable checks and the locally verified candidate.
-- The latest recorded Intel candidate is **20261217.10**, built from application
-  commit `ab3f31e073fe0ac4f5674c38a9ed637a0a3fe548`. Its final local qualification
-  passes 383 backend tests, 23 frontend suites, nine native test groups,
-  ten browser checks and 12 native window checks. A packaged recalculation
-  reproduces all 6,629 retained theatre values exactly.
+- [PR #17](https://github.com/Jordi-14/I-Simpa/pull/17) adds deferred archived
+  result decoding, retained-output verification and controlled upstream comparisons.
+- The latest recorded Intel candidate is **20261217.11**, built from application
+  commit `b1cfb9ff1a2c8b60dc425882219ff6921a804f1a`. Local qualification passes
+  388 backend tests, all 23 frontend suites, 11 browser observations and 12 native
+  window checks. Packaged calculation and exact result save/reopen also pass.
 
 The candidate and test identities remain pinned to their recorded revisions.
-The [local evidence](gates/dependable-beta-20261217.json) and earlier
+The [closeout evidence](gates/loading-closeout-20261217.json) and earlier
 [desktop-platform evidence](gates/everyday-beta-20261217.json) identify the
 checks and artifacts belonging to each revision. Generated apps, studies and
 screenshots are local build outputs. A clean checkout creates its own outputs
@@ -57,12 +58,16 @@ release scopes and historical qualification records are retained.
 
 ## Current priorities
 
-1. Finish loading and compatibility closeout. The recorded candidate takes about
-   54 seconds to open the complete 29-run study. Profile that baseline and verify
-   improvements through the ordinary Open and Results routes.
-2. Compare stock and redesigned calculations with matched geometry, mesh,
-   settings, seed and measurement definitions. Existing packaged/source and
-   retained-native controls establish their specific recorded comparisons.
+1. Continue remaining memory, startup and cleanup qualification. The complete
+   29-run study opens in about 13.4 seconds in the backend, 15.2 seconds in the
+   browser walkthrough and 12.1 seconds through packaged HTTP intake, compared
+   with the earlier approximately 54-second intake. Run decoding happens on
+   inspection (about 1.4 seconds for the first selected run).
+2. Extend controlled numerical compatibility coverage. Matched omnidirectional
+   SPPS and classical controls match upstream 1.4 exactly. The directed theatre
+   difference is reproduced exactly by the established directivity-pole fixes
+   alone. The ten-project legacy corpus opens successfully; both exercised
+   round trips preserve their checked values and hashes.
 3. Resolve the retained legacy workflow checklist and record human/device
    acceptance. The [short candidate walkthrough](acceptance/local-beta-20261217.md)
    accompanies the [full inventory](acceptance/human-acceptance.md).
@@ -75,7 +80,8 @@ exploratory 0.5 dB checks describe the theatre study's sampling quality. Further
 sampling is relevant to the small reflector-effect interpretation. The owner
 accepted expected SPPS variability as ordinary method behaviour. Product
 regression checks compare the effective inputs, estimators and supported outputs.
-The dedicated stock-versus-new theatre comparison remains part of closeout.
+The controlled stock-versus-new evidence and its limits are recorded in the
+[closeout gate](gates/loading-closeout-20261217.json).
 
 ## Verification and publication
 
@@ -84,7 +90,7 @@ and the repository entries remain disabled under the owner's limited Actions
 budget. The reusable `workflow_call` definitions remain available to their parent
 workflows. [Actions policy](decisions/0064-local-verification-and-actions-budget.md)
 
-Fork PRs #12 and #14 are integrated. Upstream submission remains an explicit
+Fork PRs #12 and #14 are integrated; PR #17 carries the reviewed closeout. Upstream submission remains an explicit
 workstream. The next contribution work is an architecture/demo package and
 separable, validated fixes. The upstream review, contribution process and
 maintenance proposal belong in that preparation. [GitHub workflow](github-workflow.md)

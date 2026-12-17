@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-17",
+  "state": "locally_verified",
+  "issue": "https://github.com/Jordi-14/I-Simpa/issues/15",
+  "prerequisitePR": "https://github.com/Jordi-14/I-Simpa/pull/14",
+  "candidate": {
+    "build": "20261217.11",
+    "path": "build/loading-closeout-candidate/I-Simpa Beta Candidate.app",
+    "sourceCommit": "b1cfb9ff1a2c8b60dc425882219ff6921a804f1a",
+    "pythonTree": "0ce4e6c9c14ec1497a893d3ad1f0b9a780ee5b51",
+    "frontendSha256": "293d6678e64ae1bca6681c9974f9797546e58753daf2e29106229ca989420999"
+  },
+  "performance": {
+    "openSeconds": 13.444457077000152,
+    "decodedRunsDuringOpen": 0,
+    "registeredRuns": 29,
+    "entities": 695,
+    "frozenInput": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/loading-closeout-final-timing/frozen-input/80b91769-5ad7-44d3-b564-6130d66800b1",
+    "firstRunDecodeSeconds": 1.425507693000327,
+    "decodedRunsAfterInspection": 1,
+    "selectedRunId": "80b91769-5ad7-44d3-b564-6130d66800b1",
+    "selectedDatasets": 53,
+    "cachedRunQuerySeconds": 0.17069287200047256,
+    "sourceSha256": "39c2562441853f50872b8f397d62a3aa8e4983eeefe576331cc6f485f7e50601",
+    "sourceUnchanged": true,
+    "passed": true,
+    "profileOverheadIncluded": false
+  },
+  "browser": {
+    "checks": [
+      "Project Properties shows air volume with the closed reflector excluded",
+      "Check model exposes both closed boundaries and their automatic roles",
+      "Boundary-role editing applies through the UI and project Undo restores it",
+      "Keyboard Redo restores the separate enclosed-air interpretation",
+      "Check model retains keyboard focus and fits a 900-pixel-wide window",
+      "Open-edge Locate selects and frames original surfaces, with exact gap edges retained",
+      "Invalid placement is discoverable and Locate opens the selected source properties",
+      "Actual theatre has one air region and seven solid components in the finished UI",
+      "Saved refined SPPS maps and receiver responses open in the accepted Results workspace",
+      "Workbench remains within the viewport at 125% CSS scaling and simulated high DPI",
+      "No uncaught browser errors"
+    ],
+    "scope": "Isolated Chromium UI, software graphics. File paths injected into the genuine Open control; no OS picker or physical-device qualification.",
+    "theatreOpenMilliseconds": 15240,
+    "passed": true,
+    "errors": []
+  },
+  "numericalCompatibility": {
+    "upstreamCommit": "929a5c8e5f590b189f29155faeff8670f3699479",
+    "tag": "v1.4.0_snapshot_14_01_2026",
+    "stableControls": [
+      {
+        "name": "Omnidirectional SPPS, upstream/current",
+        "byteIdentical": true
+      },
+      {
+        "name": "Classical tables, upstream/current",
+        "byteIdentical": true
+      },
+      {
+        "name": "Directed SPPS, upstream plus pole corrections/current",
+        "byteIdentical": true
+      },
+      {
+        "name": "Current dense/sparse frequency representation",
+        "byteIdentical": true
+      }
+    ],
+    "directedDifferenceAttributedTo": "Existing directivity-pole interpolation/parser corrections. Upstream with only those corrections reproduces the current outputs.",
+    "rawDirectedComparison": "build/loading-upstream-comparison/observed-comparison.json",
+    "diagnosticVariants": "build/loading-reference-diagnostics/diagnosis.json",
+    "scope": "Native kernel comparison with matching frozen inputs and meshes, compiled locally with pinned dependencies."
+  },
+  "nativeHost": {
+    "passed": true,
+    "checks": 12,
+    "physicalScreens": 1,
+    "artifact": "build/loading-closeout-native-ui/native-host-checks.json"
+  },
+  "package": {
+    "passed": true,
+    "package": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/loading-closeout-candidate/I-Simpa Beta Candidate.app",
+    "backendModule": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/loading-closeout-candidate/I-Simpa Beta Candidate.app/Contents/Resources/service/isimpa_workbench/__init__.py",
+    "pythonBasePrefix": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/loading-closeout-candidate/I-Simpa Beta Candidate.app/Contents/Resources/runtime/Python.framework/Versions/3.14",
+    "freshMeshing": true,
+    "runId": "a72347ad-4e6f-40b0-a6e2-ca2d2e762cfe",
+    "datasets": 2,
+    "exactResultBuffersAfterReopen": true,
+    "materialAssignmentAfterReopen": true,
+    "stableEntityIdentities": true,
+    "savedStudy": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/loading-closeout-package-check/session/exports/.assets/29da181201da3a8e6ff9db2546895f31d79ba6471d85f9457888eaed915eae3e.isimpa",
+    "sourceCommit": "b1cfb9ff1a2c8b60dc425882219ff6921a804f1a"
+  },
+  "backend": {
+    "passed": true,
+    "tests": 388,
+    "elapsedSeconds": 1085.164,
+    "log": "build/loading-closeout-full-backend.log"
+  },
+  "frontend": {
+    "build": "passed",
+    "logicSuites": 23,
+    "log": "build/loading-closeout-frontend-contracts.log"
+  },
+  "legacyCorpus": {
+    "projects": 10,
+    "passed": true,
+    "roundtrips": 2,
+    "originalsUnchanged": true
+  },
+  "hostedActionsRuns": 0,
+  "review": "build/loading-closeout-review/Loading and compatibility review.html",
+  "acceptance": "Docs/redesign/acceptance/loading-closeout-20261217.md",
+  "migrationNotes": "Docs/redesign/acceptance/loading-migration-notes.md",
+  "pending": [
+    "Physical extra-monitor and input-device observations",
+    "Clean-machine installation and delivery signing",
+    "Screen-reader and representative-user acceptance"
+  ],
+  "attempts": [
+    {
+      "artifact": "build/loading-results-regressions.log",
+      "finding": "Initial deferred recovery needed eager identity discovery for a completed run with no saved dataset IDs. Retained output checksums remain verified before deferred parsing."
+    },
+    {
+      "artifact": "build/loading-upstream-comparison/observed-comparison.json",
+      "finding": "The old byte-identity assertion exposed the known directed-source pole corrections. Diagnostic variants attribute and reproduce the difference."
+    }
+  ],
+  "pullRequest": "https://github.com/Jordi-14/I-Simpa/pull/17",
+  "preview": {
+    "url": "http://127.0.0.1:4198/?native=1",
+    "pid": 18168,
+    "build": "20261217.11",
+    "sourceCommit": "b1cfb9ff1a2c8b60dc425882219ff6921a804f1a",
+    "project": "Example Theatre CAD study",
+    "identities": 695,
+    "openSeconds": 12.051923847999205,
+    "comparisons": 2,
+    "reports": 1
+  },
+  "localReviewSha256": "153aee42a3a21d955d11348e414eff874772f1ccc7d54ce660b05797cc93d3f9",
+  "legacySourceAudit": {
+    "propertyFactoryDefinitions": 9,
+    "localizedBandSumCommands": 1,
+    "unknownCommandIdentities": 0,
+    "artifact": "Docs/redesign/reviews/loading-closeout-registration-review.json"
+  }
+}
