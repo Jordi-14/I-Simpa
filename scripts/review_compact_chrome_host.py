@@ -120,6 +120,24 @@ def source_x():
     )
 
 
+def open_project_and_wait(path):
+    deadline = time.monotonic() + 180
+    while not command("info")["ready"]:
+        if time.monotonic() >= deadline:
+            raise TimeoutError("Native frontend initialization")
+        time.sleep(.1)
+    before = state().get("project")
+    previous_id = before["context"]["documentId"] if before else None
+    command("open-file", path=str(path))
+    while time.monotonic() < deadline:
+        current = state().get("project")
+        if current and current["context"]["documentId"] != previous_id and js("return !window.__isimpaDesktopState().busy"):
+            wait('document.querySelector("[data-native-ready]")?.getAttribute("data-native-ready")==="true"')
+            return
+        time.sleep(.1)
+    raise TimeoutError("Native project open did not finish")
+
+
 def open_source_window():
     click('[aria-label="Open Source editor in a separate window"]')
     deadline = time.monotonic() + 30
@@ -140,11 +158,7 @@ try:
     )
     fixture = ROOT / "tests/workbench/fixtures/projects/acceptance.isimpa"
     proof["fixture"] = {"path":str(fixture.relative_to(ROOT)),"sha256":hashlib.sha256(fixture.read_bytes()).hexdigest()}
-    command("open-file", path=str(fixture))
-    wait(
-        '!window.__isimpaDesktopState().busy&&document.querySelector("[data-native-ready]")?.getAttribute("data-native-ready")==="true"',
-        timeout=180,
-    )
+    open_project_and_wait(fixture)
     wait('document.querySelector(".native-workbench")?.dataset.nativeMenus==="ready"')
     source_id = next(entity["ref"]["entityId"] for entity in state()["project"]["entities"] if entity["ref"]["kind"] == "source")
     assert not js(
@@ -337,8 +351,7 @@ try:
         start_new_session=True,
     )
     wait('document.readyState==="complete"&&!!window.__isimpaDesktopState', timeout=120)
-    command("open-file", path=str(destination))
-    wait("!window.__isimpaDesktopState().busy", timeout=180)
+    open_project_and_wait(destination)
     deadline = time.monotonic() + 60
     while time.monotonic() < deadline:
         after = [
