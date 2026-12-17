@@ -28,6 +28,8 @@ def regions(doc):
   if e.ref.kind not in (EntityKind.FITTING_ZONE,EntityKind.VOLUME):continue
   if e.properties.get('useforcalculation') and e.properties['useforcalculation'].value is False:continue
   n=doc.node_for(e.ref.entity_id);members=[];triangles=[]
+  if n.get('{urn:isimpa:workbench:1}geometry_reference_unresolved'):
+   raise ValidationError(e.label+': review the geometry binding before preparing the mesh')
   if n.get('{urn:isimpa:workbench:1}region_triangles'):triangles=json.loads(n.get('{urn:isimpa:workbench:1}region_triangles'))
   elif n.get('eid')=='56':
    def pos(key):return [float(e.properties[key+'.'+a].value) for a in 'xyz']

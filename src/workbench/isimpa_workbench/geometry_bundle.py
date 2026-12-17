@@ -54,4 +54,9 @@ def intake(data,format,units='m',*,member=None,up='z',origin=(0,0,0),reverse=Fal
             row['points'].reverse()
             if 'trianglesM' in row:row['trianglesM']=[list(reversed(t)) for t in row['trianglesM']]
             if row.get('appearance',{}).get('uvTriangles'):row['appearance']['uvTriangles']=[list(reversed(t)) for t in row['appearance']['uvTriangles']]
+    if rows and rows[0].get('cadLayout'):
+        for area in rows[0]['cadLayout']['areas']:
+            area['points'] = [convert(point) for point in area['points']]
+            if reverse:
+                area['points'].reverse()
     return rows

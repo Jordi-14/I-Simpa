@@ -1,0 +1,100 @@
+name: Shared desktop hosts
+on:
+  pull_request:
+    paths: ['src/workbench/**', 'src/workbench-web/**', 'src/desktop/**', 'scripts/**', 'tests/desktop/**', 'requirements/**', '.github/workflows/workbench-desktop.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: workbench-desktop-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+jobs:
+  portable:
+    name: Shared native UI and packaged calculation (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    env:
+      PYTHONNOUSERSITE: '1'
+      QTWEBENGINE_CHROMIUM_FLAGS: --use-angle=swiftshader --enable-unsafe-swiftshader
+      CPM_SOURCE_CACHE: ${{ github.workspace }}/build/deps
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14.4'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .node-version
+      - name: Linux display dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb libegl1 libopengl0 libxcb-cursor0 libxkbcommon-x11-0 libpulse0
+      - run: python -m pip install cmake==4.4.4 ninja==1.13.2 swig==4.5.1
+      - name: Build native engines on Linux
+        if: runner.os == 'Linux'
+        run: python scripts/bootstrap_workbench.py --jobs 2
+      - name: Build native engines on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          & 'C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\Launch-VsDevShell.ps1' -Arch amd64 -HostArch amd64
+          python scripts/bootstrap_workbench.py --jobs 2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install locked optional desktop runtime
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then task_python=build/workbench-env/Scripts/python.exe; else task_python=build/workbench-env/bin/python; fi
+          "$task_python" -m pip install --require-hashes --only-binary=:all: -r requirements/desktop-qt.txt
+      - run: npm ci --ignore-scripts && npm run build
+        working-directory: src/workbench-web
+      - name: Native shared-frontend UI test on Linux
+        if: runner.os == 'Linux'
+        run: xvfb-run -a build/workbench-env/bin/python tests/desktop/test_portable_host.py
+      - name: Native shared-frontend UI test on Windows
+        if: runner.os == 'Windows'
+        run: build/workbench-env/Scripts/python.exe tests/desktop/test_portable_host.py
+      - name: Build and verify the self-contained runtime
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then task_python=build/workbench-env/Scripts/python.exe; else task_python=build/workbench-env/bin/python; fi
+          "$task_python" scripts/build_portable_desktop.py
+          "$task_python" scripts/check_packaged_workbench.py --app build/portable-desktop/dist/I-Simpa --output build/portable-package-check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: shared-desktop-${{ matrix.os }}
+          path: |
+            build/portable-desktop/dist/**
+            build/portable-host-review/**
+            build/portable-package-check/verification.json
+  apple-silicon:
+    name: Native Apple Silicon AppKit package
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      PYTHONNOUSERSITE: '1'
+      CPM_SOURCE_CACHE: ${{ github.workspace }}/build/deps
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14.4'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .node-version
+      - run: python -m pip install cmake==4.4.4 ninja==1.13.2 swig==4.5.1
+      - run: python scripts/bootstrap_workbench.py --jobs 2
+      - run: npm ci --ignore-scripts && npm run build
+        working-directory: src/workbench-web
+      - run: build/workbench-env/bin/python scripts/build_desktop_alpha.py --build-number 20261217.1 --output 'build/desktop-arm64/I-Simpa Alpha.app'
+      - run: build/workbench-env/bin/python scripts/check_packaged_workbench.py --app 'build/desktop-arm64/I-Simpa Alpha.app' --output build/arm64-package-check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: shared-desktop-apple-silicon
+          path: |
+            build/desktop-arm64/**
+            build/arm64-package-check/verification.json

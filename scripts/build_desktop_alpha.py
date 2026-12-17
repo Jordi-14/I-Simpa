@@ -11,17 +11,18 @@ def macho(p):
  except OSError:return False
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,default=ROOT/'build/desktop-alpha/I-Simpa Alpha.app');p.add_argument('--frontend',type=Path,default=ROOT/'src/workbench-web/dist/index.html');p.add_argument('--build-number',required=True);p.add_argument('--native-build',type=Path,default=ROOT/'build/legacy');p.add_argument('--allow-dirty',action='store_true',help='Development builds only; release builds require committed source');a=p.parse_args();out=a.output.absolute();identifier='org.isimpa.workbench.desktop-alpha'
- if sys.version_info[:3] != (3,14,4) or sys.platform != 'darwin' or platform.machine() != 'x86_64':
-  raise RuntimeError('The qualified Intel release recipe requires CPython 3.14.4 on macOS x86_64')
+ if sys.version_info[:3] != (3,14,4) or sys.platform != 'darwin' or platform.machine() not in ('x86_64','arm64'):
+  raise RuntimeError('The macOS release recipe requires CPython 3.14.4 on Intel or Apple Silicon')
  commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
  dirty=bool(subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain'],text=True).strip())
  if dirty and not a.allow_dirty:raise RuntimeError('Commit the source first, or use --allow-dirty for an explicitly unqualified development build')
  if not a.frontend.is_file():raise RuntimeError('Build src/workbench-web before packaging')
  package_inputs={}
- for name,expected in [('numpy','2.3.2'),('shapely','2.1.2')]:
+ for name,module,expected in [('numpy','numpy','2.3.2'),('shapely','shapely','2.1.2'),('ezdxf','ezdxf','1.4.5'),('fonttools','fontTools','4.69.1'),('pyparsing','pyparsing','3.3.4'),('typing_extensions','typing_extensions','4.16.0')]:
   distribution=metadata.distribution(name)
   if distribution.version != expected:raise RuntimeError(f'{name} must be {expected}; install requirements/workbench.txt in an isolated environment')
-  package=Path(util.find_spec(name).origin).parent
+  spec=util.find_spec(module)
+  package=Path(spec.origin).parent if spec.submodule_search_locations else Path(spec.origin)
   metadata_file=next(f for f in distribution.files if f.name=='METADATA' and f.parent.name.endswith('.dist-info'))
   package_inputs[name]=(package,Path(distribution.locate_file(metadata_file.parent)))
  if out.exists():
@@ -30,7 +31,7 @@ def main():
   if not (out/'.desktop-build-in-progress').exists() and plistlib.loads((out/'Contents/Info.plist').read_bytes()).get('CFBundleIdentifier')!=identifier:raise ValueError('Refusing to replace another application')
   shutil.rmtree(out)
  res=out/'Contents/Resources';exe=out/'Contents/MacOS';exe.mkdir(parents=True);res.mkdir();(out/'.desktop-build-in-progress').write_text(identifier)
- run('xcrun','swiftc','-swift-version','5','-target','x86_64-apple-macosx15.0',ROOT/'src/desktop/macos/Main.swift','-o',exe/'I-Simpa','-framework','Cocoa','-framework','WebKit')
+ run('xcrun','swiftc','-swift-version','5','-target',platform.machine()+'-apple-macosx15.0',ROOT/'src/desktop/macos/Main.swift','-o',exe/'I-Simpa','-framework','Cocoa','-framework','WebKit')
  version=Path(sys.base_prefix).resolve();runtime=res/'runtime/Python.framework/Versions/3.14'
  shutil.copytree(version,runtime,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','site-packages','test','tests','idlelib','Headers','Frameworks','_tkinter*','_test*'))
  (runtime/'lib/python3.14/site-packages').mkdir(exist_ok=True)
@@ -46,7 +47,9 @@ def main():
  shutil.copy2(ROOT/'src/tetgen/LICENSE',res/'third-party/TetGen-LICENSE')
  deps=res/'python-deps';deps.mkdir()
  for package,dist_info in package_inputs.values():
-  for directory in (package,dist_info):shutil.copytree(directory,deps/directory.name,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','tests'))
+  for directory in (package,dist_info):
+   if directory.is_dir():shutil.copytree(directory,deps/directory.name,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','tests'))
+   else:shutil.copy2(directory,deps/directory.name)
  for name in ['_libsimpa.so','libsimpa.py']:shutil.copy2(a.native_build/'src/python_bindings'/name,deps/name)
  for folder,name in [('spps','spps'),('tetgen','tetgen'),('ctr','classicalTheory')]:
   target=res/'engines'/folder/name;target.parent.mkdir(parents=True);shutil.copy2(a.native_build/'src'/folder/name,target)
@@ -83,7 +86,7 @@ def main():
   if f.name=='Python':run('install_name_tool','-id','@rpath/Python',f)
   run('codesign','--force','--sign','-',f)
  run('codesign','--force','--deep','--sign','-',out)
- manifest={'sourceCommit':commit,'sourceClean':not dirty,'pythonVersion':platform.python_version(),'pythonPackages':{n:metadata.version(n) for n in package_inputs},'requirementsSha256':hashlib.sha256((ROOT/'requirements/workbench.txt').read_bytes()).hexdigest(),'architecture':'x86_64','testedTarget':'macOS Intel 26; other hosts not qualified','signing':'ad-hoc; not notarized','frontendSha256':hashlib.sha256((res/'frontend/index.html').read_bytes()).hexdigest(),'files':{str(f.relative_to(out)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(done) if f.parent!=exe}}
+ manifest={'sourceCommit':commit,'sourceClean':not dirty,'pythonVersion':platform.python_version(),'pythonPackages':{n:metadata.version(n) for n in package_inputs},'requirementsSha256':hashlib.sha256((ROOT/'requirements/workbench.txt').read_bytes()).hexdigest(),'architecture':platform.machine(),'testedTarget':'Built on macOS '+platform.machine()+'; see the qualification record for tested hosts','signing':'ad-hoc; not notarized','frontendSha256':hashlib.sha256((res/'frontend/index.html').read_bytes()).hexdigest(),'files':{str(f.relative_to(out)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(done) if f.parent!=exe}}
  (res/'bundle-manifest.json').write_text(json.dumps(manifest,indent=2));shutil.copy2(ROOT/'LICENSE.md',res/'COPYING.md')
  for f in [version/'LICENSE.txt',version/'Resources/English.lproj/License.rtf']:
   if f.exists():shutil.copy2(f,res/f.name)

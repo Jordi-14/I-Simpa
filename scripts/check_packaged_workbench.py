@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify native SPPS/edit/save/reopen using only a packaged Intel runtime."""
+"""Verify native SPPS/edit/save/reopen using only a packaged runtime."""
 import argparse
 import json
 import os
@@ -15,8 +15,10 @@ def driver(resources, output):
     import isimpa_workbench
     from isimpa_workbench.native_service import NativeService
     assert Path(isimpa_workbench.__file__).resolve().is_relative_to(resources)
-    assert Path(sys.base_prefix).resolve()==(resources/'runtime/Python.framework/Versions/3.14').resolve()
-    engine=resources/'engines/spps/spps';mesher=resources/'engines/tetgen/tetgen'
+    runtime=resources/'runtime/Python.framework/Versions/3.14' if (resources/'runtime/Python.framework').exists() else resources/'runtime'
+    assert Path(sys.base_prefix).resolve()==runtime.resolve()
+    suffix='.exe' if os.name=='nt' else ''
+    engine=resources/('engines/spps/spps'+suffix);mesher=resources/('engines/tetgen/tetgen'+suffix)
     service=NativeService(output/'session',engine,mesher)
     def command(op,args,context=None):
         reply=service.command(dict(protocol='isimpa.workbench/1',kind='command',sessionId=service.session_id,requestId=str(uuid.uuid4()),op=op,args=args,**({'context':context} if context else {})))
@@ -59,9 +61,13 @@ def driver(resources, output):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--app',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--driver',action='store_true');args=parser.parse_args()
-    resources=args.app.resolve()/'Contents/Resources';args.output.mkdir(parents=True,exist_ok=True)
+    resources=args.app.resolve()/('Contents/Resources' if args.app.suffix=='.app' else 'resources');args.output.mkdir(parents=True,exist_ok=True)
     if args.driver:return driver(resources,args.output.resolve())
-    env={**os.environ,'PYTHONHOME':str(resources/'runtime/Python.framework/Versions/3.14'),'PYTHONPATH':os.pathsep.join([str(resources/'service'),str(resources/'python-deps')]),'PYTHONNOUSERSITE':'1','PYTHONDONTWRITEBYTECODE':'1'}
+    runtime=resources/'runtime/Python.framework/Versions/3.14' if (resources/'runtime/Python.framework').exists() else resources/'runtime'
+    python=runtime/('python.exe' if os.name=='nt' else 'bin/python3.14')
+    env={**os.environ,'PYTHONHOME':str(runtime),'PYTHONPATH':os.pathsep.join([str(resources/'service'),str(resources/'python-deps')]),'PYTHONNOUSERSITE':'1','PYTHONDONTWRITEBYTECODE':'1'}
     env.pop('ISIMPA_DESKTOP_TOKEN',None)
-    subprocess.run([str(resources/'runtime/Python.framework/Versions/3.14/bin/python3.14'),'-B',str(Path(__file__).resolve()),'--driver','--app',str(args.app.resolve()),'--output',str(args.output.resolve())],env=env,check=True,timeout=180)
+    env['PATH']=str(resources/'engines/lib')+os.pathsep+env.get('PATH','')
+    if os.name!='nt':env['LD_LIBRARY_PATH']=os.pathsep.join([str(runtime/'lib'),str(resources/'engines/lib')])
+    subprocess.run([str(python),'-B',str(Path(__file__).resolve()),'--driver','--app',str(args.app.resolve()),'--output',str(args.output.resolve())],env=env,check=True,timeout=180)
 if __name__=='__main__':main()

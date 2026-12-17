@@ -17,6 +17,7 @@ import subprocess
 import uuid
 import xml.etree.ElementTree as ET
 
+from .model import NS
 from .contracts import ArtifactRecord, EntityKind, JobState, ProcessStage, RunSnapshot, ValidationError
 from .execution import (_export_scalars, _float, _hash, _inside, _material_definition,
                         _method, _now, _relative, _runtime, _safe_label, _value, _write_json, _expected)
@@ -63,6 +64,16 @@ def spectrum(document, entity, bands=None):
 
 
 def export_config(document, method_id='spps', *, source_ids=None, receiver_ids=None):
+    for entity in document.entities():
+        if entity.ref.kind not in (EntityKind.SURFACE_RECEIVER, EntityKind.FITTING_ZONE, EntityKind.VOLUME):
+            continue
+        if entity.ref.kind == EntityKind.SURFACE_RECEIVER and receiver_ids is not None and entity.ref.entity_id not in receiver_ids:
+            continue
+        if any(entity.properties.get(key) and entity.properties[key].value is False for key in ('enabled', 'useforcalculation')):
+            continue
+        if document.node_for(entity.ref.entity_id).get('{'+NS+'}geometry_reference_unresolved'):
+            raise ValidationError(entity.label + ': review the geometry binding before calculating.')
+
     from .native_surface_state import validate_enclosure
     validate_enclosure(document,source_ids)
     if document.read_only:

@@ -35,15 +35,12 @@ def main(root: Path):
     owner_lock=None
     if a.ready_file:
         if not desktop_key:raise ValueError('A desktop bootstrap requires host authorization')
-        import fcntl
-        a.storage.mkdir(parents=True,exist_ok=True)
-        owner_lock=(a.storage/'.desktop-owner.lock').open('a')
-        try:fcntl.flock(owner_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        except BlockingIOError:raise RuntimeError('Another desktop service already owns this workspace')
+        from .desktop_lock import acquire
+        owner_lock = acquire(a.storage)
     service = NativeService(a.storage, a.engine, a.mesher,resume=True)
     desktop=DesktopFiles(service)
     token = secrets.token_urlsafe(32)
-    backend_files=[*sorted(Path(__file__).parent.glob('*.py')),Path(__file__).parent/'schemas/workbench-wire-v1.schema.json',a.engine,a.mesher,a.engine.parent.parent/'ctr/classicalTheory']
+    backend_files=[*sorted(Path(__file__).parent.glob('*.py')),Path(__file__).parent/'schemas/workbench-wire-v1.schema.json',a.engine,a.mesher,a.engine.parent.parent/('ctr/classicalTheory.exe' if os.name=='nt' else 'ctr/classicalTheory')]
     backend_sha=__import__('hashlib').sha256(b''.join(p.read_bytes() for p in backend_files if p.is_file())).hexdigest()
     frontend_sha=__import__('hashlib').sha256(a.frontend.read_bytes()).hexdigest()
     schema_sha=__import__('hashlib').sha256(files('isimpa_workbench').joinpath('schemas/workbench-wire-v1.schema.json').read_bytes()).hexdigest()

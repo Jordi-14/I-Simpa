@@ -117,9 +117,10 @@ def atomic_copy(source,destination,validate=False,before_replace=None):
         if before_replace:before_replace()
         if destination.exists():os.chmod(temp,destination.stat().st_mode & 0o777)
         os.replace(temp,destination)
-        directory=os.open(destination.parent,os.O_RDONLY)
-        try:os.fsync(directory)
-        finally:os.close(directory)
+        if os.name != 'nt':
+            directory=os.open(destination.parent,os.O_RDONLY)
+            try:os.fsync(directory)
+            finally:os.close(directory)
     finally:
         if os.path.exists(temp):os.unlink(temp)
 

@@ -20,7 +20,10 @@ def decode(data,format,units='m'):
   units=declared_units(data) if units=='from_file' else units
   if units not in SCALE:raise ValidationError('Select the drawing units')
   layout=parse_layout(data,units)
-  for r in layout['boundaries']:add(r['points'],r['layer'],r.get('handle'),True)
+  for r in layout['boundaries']:
+   add(r['points'],r['layer'],r.get('handle'),bool(r.get('sourceModelId')))
+   records[-1].update(name=r['name'],sourceModelId=r.get('sourceModelId',''),intakeNotes=layout.get('skipped',{}))
+  if records:records[0]['cadLayout']=layout
   # parse_layout already returns metres.
   units='m'
  elif format=='stl':
@@ -220,7 +223,7 @@ def records(doc):
  result={}
  for face in g.faces:
   eid=face.entity_id;n=doc.node_for(eid);ps=[list(g.vertices[i]) for i in face.vertices]
-  if eid not in result:result[eid]={'name':doc.entity(eid).label,'layer':n.get(WB+'group_path',''),'handle':n.get(WB+'cad_handle',''),'entityId':eid,'persistent':bool(n.get(WB+'cad_handle')),'points':ps,'trianglesM':[]}
+  if eid not in result:result[eid]={'name':doc.entity(eid).label,'layer':n.get(WB+'group_path',''),'handle':n.get(WB+'cad_handle',''),'entityId':eid,'persistent':bool(n.get(WB+'cad_source_model')),'sourceModelId':n.get(WB+'cad_source_model',''),'points':ps,'trianglesM':[]}
   result[eid]['trianglesM'].append(ps)
   if n.get(WB+'appearance'):result[eid]['appearance']=json.loads(n.get(WB+'appearance'))
  return list(result.values())
@@ -237,7 +240,7 @@ def match(doc,new):
   answers.append({'index':i,'status':'matched' if len(candidates)==1 else 'ambiguous' if candidates else 'new','previousIds':candidates if len(candidates)==1 else [],'candidates':candidates})
  return answers
 
-def replace_geometry(doc,new,matches=None,reference=None,reference_name=None):
+def replace_geometry(doc,new,matches=None,reference=None,reference_name=None,reference_overrides=None,revision_evidence=None):
  old=records(doc);old_groups=defaultdict(list)
  for r in old:old_groups[r['entityId']].append(r)
  choices={r['index']:r for r in (matches or [])};resolved=[]
@@ -254,12 +257,12 @@ def replace_geometry(doc,new,matches=None,reference=None,reference_name=None):
  from .native_planar import triangulate as planar_triangles
  for row in polys:row['trianglesM']=[tri for p in row.get('trianglesM',[row['points']]) for tri in ([p] if len(p)==3 else planar_triangles(p))]
  from .native_rebinding import prepare
- binding_pairs=prepare(doc,polys,resolved,old_groups)
+ binding_pairs=prepare(doc,polys,resolved,old_groups,reference_overrides)
  mesh,groups=mesh_groups(polys)
  for i,(r,c) in enumerate(zip(polys,resolved)):
   parents=c['previousIds'];n=copy.deepcopy(doc.node_for(parents[0])) if parents else ET.Element('gr',name=label(r['name'].replace('/',' · ').replace('\\',' · ').replace(':','-')[:200]),eid='5')
   if not parents:ET.SubElement(n,'p',name='idmat',eid='24',value='0',label='Material')
-  n.set('name',label(r['name'].replace('/',' · ').replace('\\',' · ').replace(':','-')[:200]));n.set(WB+'entity_id',r['entityId']);n.set(WB+'group_path',r.get('layer',''));n.set(WB+'cad_handle',r.get('handle','') if r.get('persistent') else '');n.set(WB+'parents',json.dumps(parents));n.set('facesFile',f'workbench/geometry/{token}-{i}.finfo');n.attrib.pop('pointer',None)
+  n.set('name',n.get('name') if parents else label(r['name'].replace('/',' · ').replace('\\',' · ').replace(':','-')[:200]));n.set(WB+'entity_id',r['entityId']);n.set(WB+'group_path',n.get(WB+'group_path','') if parents else r.get('layer',''));n.set(WB+'cad_layer',r.get('layer',''));n.set(WB+'cad_handle',r.get('handle',''));n.set(WB+'cad_source_model',r.get('sourceModelId',''));n.set(WB+'parents',json.dumps(parents));n.set('facesFile',f'workbench/geometry/{token}-{i}.finfo');n.attrib.pop('pointer',None)
   appearance=copy.deepcopy(r.get('appearance',{}))
   if appearance:
    texture=appearance.pop('textureData',None)
@@ -270,28 +273,60 @@ def replace_geometry(doc,new,matches=None,reference=None,reference_name=None):
    n.set(WB+'appearance',json.dumps(appearance,allow_nan=False))
   else:n.attrib.pop(WB+'appearance',None)
   if c.get('materialId'):n.find("p[@name='idmat']").set('value',doc.entity(c['materialId']).native_key)
-  if not n.get('wxid'):fresh(n);n.set(WB+'entity_id',r['entityId'])
+  if not parents or r['entityId']!=parents[0]:fresh(n);n.set(WB+'entity_id',r['entityId'])
   ts=groups[i][1];assets[doc.base_prefix+n.get('facesFile')]=struct.pack('<I',len(ts))+b''.join(struct.pack('<ii',i,j) for j in range(len(ts)));items.append(n)
  modelname=f'workbench/geometry/{token}.bin';assets[doc.base_prefix+modelname]=mesh
  if reference:assets[doc.base_prefix+'workbench/geometry-originals/'+hashlib.sha256(reference).hexdigest()+'/'+(reference_name or 'geometry.source')]=reference
- report={'parents':resolved,'removed':[eid for eid in old_groups if eid not in uses],'sourceHash':hashlib.sha256(reference or b'').hexdigest()};assets[doc.base_prefix+f'workbench/geometry-revisions/{token}.json']=json.dumps(report).encode()
+ report={'version':1,'previousGeometry':[{'entityId':r['entityId'],'xml':ET.tostring(doc.node_for(r['entityId']),encoding='unicode'),'trianglesM':r['trianglesM']} for r in old],'surfaces':[{'index':i,'entityId':r['entityId'],'parents':resolved[i]['previousIds']} for i,r in enumerate(polys)],'parents':resolved,'removed':[eid for eid in old_groups if eid not in uses],'sourceHash':hashlib.sha256(reference or b'').hexdigest()};report['review']=revision_evidence;assets[doc.base_prefix+f'workbench/geometry-revisions/{token}.json']=json.dumps(report).encode()
+ assets[doc.base_prefix+f'workbench/geometry-revisions/{token}-before.bin']=mesh_groups(old)[0] if old else b''
  reference_changes=[]
  for n,newpairs in binding_pairs:
   target=f'workbench/geometry/{token}-reference-{len(reference_changes)}.finfo';assets[doc.base_prefix+target]=struct.pack('<I',len(newpairs))+b''.join(struct.pack('<ii',*p) for p in newpairs);reference_changes.append((n,n.get('facesFile'),target))
- container=doc.root.find('Scene/donnees/sgroupes');before=list(container);url=next(n for n in doc.root.iter() if n.get('name')=='urlmodel');oldurl=url.get('textValue');beforeassets=doc._extension_assets.copy();selection=doc.selection.items
+ reference_markers=[]
+ for owner in dict.fromkeys(owner for owner,_ in (reference_overrides or {}).values()):
+  decisions=[decision for candidate,decision in (reference_overrides or {}).values() if candidate is owner]
+  unresolved=any(decision['mode']=='unresolved' for decision in decisions)
+  if owner.get(WB+'geometry_reference_unresolved'):
+   unresolved=unresolved or any(not pairs for node,pairs in binding_pairs if node in set(owner.iter('gr')))
+  reference_markers.append((owner,owner.get(WB+'geometry_reference_unresolved'),unresolved))
+ # Selection sets follow explicit lineage. Retired IDs remain visible as missing.
+ aliases={parent:[r['entityId'] for r,c in zip(polys,resolved) if parent in c['previousIds']] for parent in old_groups}
+ sets_member=doc.base_prefix+'workbench/settings/selection-sets.json'
+ previous_sets=doc.archive_members().get(sets_member)
+ if previous_sets:
+  sets=json.loads(previous_sets)
+  for item in sets:item['ids']=list(dict.fromkeys(child for eid in item['ids'] for child in aliases.get(eid,[eid]) or [eid]))
+  assets[sets_member]=json.dumps(sets,ensure_ascii=False,allow_nan=False).encode()
+ registry=(doc._nodes.copy(),doc._node_ids.copy(),doc._parents.copy())
+ previous_geometry=doc._geometry
+ container=doc.root.find('Scene/donnees/sgroupes');before=list(container);url=next(n for n in doc.root.iter() if n.get('name')=='urlmodel');oldurl=url.get('textValue');previous_revision=doc.root.get(WB+'geometry_revision');beforeassets=doc._extension_assets.copy();selection=doc.selection.items
  def apply():
   for n in list(container):container.remove(n);unregister(doc,n)
   for n in items:container.append(n);register(doc,n,container)
   doc._extension_assets.update(assets)
   for n,before_path,after_path in reference_changes:n.set('facesFile',after_path)
-  url.set('textValue',modelname);doc._geometry=None;doc.selection.set([])
+  for owner,_,unresolved in reference_markers:
+   if unresolved:owner.set(WB+'geometry_reference_unresolved',token)
+   else:owner.attrib.pop(WB+'geometry_reference_unresolved',None)
+  doc.root.set(WB+'geometry_revision',f'workbench/geometry-revisions/{token}.json')
+  url.set('textValue',modelname);doc._geometry=None;doc.selection.set([doc.entity(eid).ref for eid in dict.fromkeys(child for ref in selection for child in aliases.get(ref.entity_id,[ref.entity_id])) if eid in doc._nodes])
  def undo():
-  for n in list(container):container.remove(n);unregister(doc,n)
-  for n in before:container.append(n);register(doc,n,container)
+  container[:]=before
+  doc._nodes=registry[0].copy();doc._node_ids=registry[1].copy();doc._parents=registry[2].copy()
   doc._extension_assets=beforeassets.copy()
   for n,before_path,after_path in reference_changes:n.set('facesFile',before_path)
-  url.set('textValue',oldurl);doc._geometry=None;doc.selection.set(selection)
- doc.commands.execute(EditCommand('Apply reviewed geometry revision',apply,undo));return report
+  for owner,value,_ in reference_markers:
+   if value is None:owner.attrib.pop(WB+'geometry_reference_unresolved',None)
+   else:owner.set(WB+'geometry_reference_unresolved',value)
+  if previous_revision is None:doc.root.attrib.pop(WB+'geometry_revision',None)
+  else:doc.root.set(WB+'geometry_revision',previous_revision)
+  url.set('textValue',oldurl);doc._geometry=previous_geometry;doc.selection.set(selection)
+ def atomic_apply():
+  try:apply()
+  except BaseException:
+   undo()
+   raise
+ doc.commands.execute(EditCommand('Apply reviewed geometry revision',atomic_apply,undo));return report
 
 def export_geometry(doc,format,ids=()):
  rows=flattened([r for r in records(doc) if not ids or r['entityId'] in ids]);points=[p for r in rows for p in r['points']];unique=list(dict.fromkeys(tuple(p) for p in points));lookup={p:i for i,p in enumerate(unique)};tris=[[lookup[tuple(p)] for p in r['points']] for r in rows];groups=list(dict.fromkeys(r['entityId'] for r in rows));group_index={g:i for i,g in enumerate(groups)};fmt=format.lower()

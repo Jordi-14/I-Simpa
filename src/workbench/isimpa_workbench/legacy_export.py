@@ -6,6 +6,7 @@ from .mapping_polygon import cover_rectangle
 WB='{'+NS+'}'
 def compatibility(doc):
  blockers=[];warnings=[]
+ if any(n.get(WB+'geometry_reference_unresolved') for n in doc.root.iter()):blockers.append('Unresolved geometry bindings require review before legacy export.')
  study=getattr(doc,'_native_study',None)
  if study and (len(study.scenarios)>1 or study.comparisons or study.reports):blockers.append('A multi-scenario comparison study requires .isimpa; the legacy profile cannot retain its scenarios/reports.')
  if any(n.get(WB+'region_triangles') for n in doc.root.iter()):blockers.append('Detached or transformed region geometry requires .isimpa; the legacy application cannot retain its independent boundary definition.')

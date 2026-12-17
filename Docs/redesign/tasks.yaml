@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "integration_branch": "redesign/1.4",
+  "integration_branch": "feat/11-reviewed-cad-revisions",
   "tasks": [
     {
       "id": "A01",
@@ -361,7 +361,7 @@
     {
       "id": "A07",
       "title": "Validate design readiness and record the reviewed design baseline",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "A02",
         "A03"
@@ -405,12 +405,18 @@
           "kind": "polygon_sampler_v1",
           "artifact": "Docs/redesign/gates/polygon-sampling-20261215.json",
           "result": "Implemented versioned passive polygon-cell SPPS measurement, explicit migration, true area normalization, physical-row/drawing ownership, provenance and persistence. Scoped analytical/native/UI and full Laboratori comparison/reopen evidence; original files and old captures retained. Other scientific/platform/human gates remain open."
+        },
+        {
+          "date": "2026-12-17",
+          "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
+          "kind": "evidence_reconciliation",
+          "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
         }
       ],
       "limitations": [
         "No design-readiness pass or user acceptance is claimed."
       ],
-      "next_action": "Review the current feature-preservation candidate and its native/HTML gap ledger; collect representative stock-UI/user observations and DES-06/08/09 acceptance. Keep all unbound capabilities in their task scope; no removal or readiness pass is inferred.",
+      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
       "specification": "Docs/redesign/gates/design-readiness.md",
       "related_specifications": [
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
@@ -523,7 +529,7 @@
     {
       "id": "A06",
       "title": "Qualify and record desktop hosting and stack integration",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "A05"
       ],
@@ -539,12 +545,18 @@
           "kind": "intel_desktop_alpha",
           "artifact": "Docs/redesign/gates/desktop-alpha-20261214.json",
           "result": "Local Intel AppKit/WKWebView alpha, bundled runtime/engines, file/window/input/recovery paths and real-project controls implemented. Other lanes/physical/clean-machine/production qualification remain pending."
+        },
+        {
+          "date": "2026-12-17",
+          "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
+          "kind": "evidence_reconciliation",
+          "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
         }
       ],
       "limitations": [
         "Accepted language direction is not a hosting, performance or packaging pass."
       ],
-      "next_action": "Collect native human/physical/clean-machine acceptance for the Intel alpha and qualify Windows, Linux and native arm64; no platform or capability removal.",
+      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
       "related_specifications": [
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
         "Docs/redesign/gates/platform-qualification.md",
@@ -584,10 +596,16 @@
           "kind": "native_feature_connections",
           "artifact": "Docs/redesign/gates/native-feature-connections.json",
           "result": "Implemented native specialist commands, broader input editing, geometry exchange/revision, fitting-region SPPS, classical theory, historical readers/recorded playback and Python/libsimpa utilities. Scoped evidence and remaining gaps are explicit; no full checklist/A07/scientific/platform completion or feature removal."
+        },
+        {
+          "date": "2026-12-17",
+          "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
+          "kind": "evidence_reconciliation",
+          "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
         }
       ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
       "related_specifications": [
         "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
@@ -619,10 +637,16 @@
           "date": "2026-12-02",
           "artifact": "Docs/redesign/gates/native-authoring.json",
           "result": "Bounded local native authoring: new/initial-DXF projects, actual actor/import commands, fresh SPPS/results, schema-1 .isimpa save/reopen and delta recovery. Current Laboratori preserves inputs/geometry, exact original, 885 raw report members, seven runs and 359 decoded datasets. Browser/native evidence is scoped; A07/A06, full COMP/scientific/platform gates remain open; no production state promotion."
+        },
+        {
+          "date": "2026-12-17",
+          "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
+          "kind": "evidence_reconciliation",
+          "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
         }
       ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
       "related_specifications": [
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -663,10 +687,16 @@
           "kind": "bounded_native_study_integration",
           "artifact": "Docs/redesign/gates/native-studies.json",
           "result": "Independent native scenarios, captured 2D/3D patch inspection, real map/response/metric comparisons, changed inputs, self-contained reports and complete .isimpa reopen demonstrated. Exact evidence and exclusions in gate record; production/scientific/A07/A06/platform qualification not promoted."
+        },
+        {
+          "date": "2026-12-17",
+          "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
+          "kind": "evidence_reconciliation",
+          "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
         }
       ],
       "limitations": [],
-      "next_action": "Use the implemented schema-1 .isimpa reader/writer and checkpoints as bounded evidence; qualify the broader corpus, interruption/error cases and stock-GUI/platform COMP promises after A07/A06.",
+      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
       "related_specifications": [
         "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -705,9 +735,16 @@
       "integrated_prerequisite_commits": [],
       "owned_modules": [],
       "acceptance_criteria": "See plan.md section for B1-04",
-      "validation": [],
+      "validation": [
+        {
+          "date": "2026-12-17",
+          "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
+          "kind": "evidence_reconciliation",
+          "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
+        }
+      ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
       "workstream": "application",
       "work_mode": "production_integration",
       "related_specifications": [
@@ -732,9 +769,16 @@
       "integrated_prerequisite_commits": [],
       "owned_modules": [],
       "acceptance_criteria": "See plan.md section for B1-05",
-      "validation": [],
+      "validation": [
+        {
+          "date": "2026-12-17",
+          "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
+          "kind": "evidence_reconciliation",
+          "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
+        }
+      ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
       "workstream": "application",
       "work_mode": "production_integration",
       "related_specifications": [
@@ -763,9 +807,16 @@
       "integrated_prerequisite_commits": [],
       "owned_modules": [],
       "acceptance_criteria": "See plan.md section for B2-01",
-      "validation": [],
+      "validation": [
+        {
+          "date": "2026-12-17",
+          "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
+          "kind": "evidence_reconciliation",
+          "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
+        }
+      ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
       "related_specifications": [
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md"
@@ -808,10 +859,16 @@
           "kind": "native_feature_connections",
           "artifact": "Docs/redesign/gates/native-feature-connections.json",
           "result": "Implemented native specialist commands, broader input editing, geometry exchange/revision, fitting-region SPPS, classical theory, historical readers/recorded playback and Python/libsimpa utilities. Scoped evidence and remaining gaps are explicit; no full checklist/A07/scientific/platform completion or feature removal."
+        },
+        {
+          "date": "2026-12-17",
+          "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
+          "kind": "evidence_reconciliation",
+          "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
         }
       ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
       "related_specifications": [
         "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -864,10 +921,16 @@
           "kind": "native_feature_connections",
           "artifact": "Docs/redesign/gates/native-feature-connections.json",
           "result": "Implemented native specialist commands, broader input editing, geometry exchange/revision, fitting-region SPPS, classical theory, historical readers/recorded playback and Python/libsimpa utilities. Scoped evidence and remaining gaps are explicit; no full checklist/A07/scientific/platform completion or feature removal."
+        },
+        {
+          "date": "2026-12-17",
+          "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
+          "kind": "evidence_reconciliation",
+          "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
         }
       ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
       "related_specifications": [
         "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -912,10 +975,16 @@
           "kind": "native_feature_connections",
           "artifact": "Docs/redesign/gates/native-feature-connections.json",
           "result": "Implemented native specialist commands, broader input editing, geometry exchange/revision, fitting-region SPPS, classical theory, historical readers/recorded playback and Python/libsimpa utilities. Scoped evidence and remaining gaps are explicit; no full checklist/A07/scientific/platform completion or feature removal."
+        },
+        {
+          "date": "2026-12-17",
+          "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
+          "kind": "evidence_reconciliation",
+          "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
         }
       ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
       "workstream": "application",
       "work_mode": "production_integration",
       "related_specifications": [
@@ -961,13 +1030,19 @@
           "kind": "native_feature_connections",
           "artifact": "Docs/redesign/gates/native-feature-connections.json",
           "result": "Implemented native specialist commands, broader input editing, geometry exchange/revision, fitting-region SPPS, classical theory, historical readers/recorded playback and Python/libsimpa utilities. Scoped evidence and remaining gaps are explicit; no full checklist/A07/scientific/platform completion or feature removal."
+        },
+        {
+          "date": "2026-12-17",
+          "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
+          "kind": "evidence_reconciliation",
+          "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
         }
       ],
       "limitations": [
         "CAD update implementation and exporter qualification are pending; neither prototype establishes a supported round trip.",
         "Stable source IDs depend on the actual CAD/exporter path; unresolved correspondence must not inherit properties silently."
       ],
-      "next_action": "Extend initial acoustic-DXF intake to reviewed revised-geometry reconciliation under Decision 0001; preserve identity/conflict/undo and historical captures.",
+      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
       "specification": "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
       "acceptance_checks": [
         "CAD-01",
@@ -1022,11 +1097,18 @@
       "integrated_prerequisite_commits": [],
       "owned_modules": [],
       "acceptance_criteria": "See plan.md Beta 2 gate and Decision 0001 CAD-01 through CAD-14 at the geometry-update boundary. CAD-13 requires archived evidence preservation here; later production run/report bindings are checked at B3/B5 gates. Record pass/fail/not-run evidence for a real external-CAD revision workflow. Direct DXF import/update is required under Decision 0001 DXF-01 through DXF-06; B2-02 owns parsing/preview, B2-05 revision preservation and B2-06 integration qualification.",
-      "validation": [],
+      "validation": [
+        {
+          "date": "2026-12-17",
+          "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
+          "kind": "evidence_reconciliation",
+          "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
+        }
+      ],
       "limitations": [
         "Later production run, comparison and report-regeneration checks remain owned by B3/B5 gates; they are not reverse prerequisites for Beta 2."
       ],
-      "next_action": "Integrate all existing Beta 2 prerequisites, then qualify model preparation and the external-CAD update preservation cases; do not mark unrun production bindings as passed.",
+      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
       "specification": "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
       "acceptance_checks": [
         "CAD-01",

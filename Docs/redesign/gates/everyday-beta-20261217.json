@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-17",
+  "state": "in_progress",
+  "issue": "https://github.com/Jordi-14/I-Simpa/issues/11",
+  "decisions": [
+    "0062-reviewed-cad-revisions",
+    "0063-shared-desktop-hosts"
+  ],
+  "checks": {
+    "cadRegression": "43 executed checks passed. An invalid test module name in the invocation is retained in the log and corrected in the next focused invocation.",
+    "portableHost": {
+      "host": "Intel macOS, Qt 6.12.1, normal graphics",
+      "checks": 7,
+      "state": "passed",
+      "elapsedSeconds": 17.695,
+      "log": "build/portable-host-tests-hardware.log"
+    },
+    "frontend": "TypeScript and production build passed",
+    "autocad": {
+      "version": "AutoCAD 2026 for Mac 25.1.119.325",
+      "state": "in_progress",
+      "exports": "ASCII DXF 2018 AC1032, precision 16"
+    }
+  },
+  "pending": [
+    "Example Theatre reviewed update, real run, comparison and reopen demonstration",
+    "CI package execution on Windows, Linux and native Apple Silicon",
+    "Physical devices, physical multiscreen, clean-install and user acceptance"
+  ]
+}
