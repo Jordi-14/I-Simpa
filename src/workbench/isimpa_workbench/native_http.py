@@ -2,6 +2,7 @@ from __future__ import annotations
 import argparse
 from importlib.resources import files
 import json
+import os
 from pathlib import Path
 import secrets
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -19,16 +20,16 @@ def browser_port(value):
     return port
 
 def main(root: Path):
+    executable_suffix = '.exe' if os.name == 'nt' else ''
     p = argparse.ArgumentParser()
     p.add_argument('--port', type=browser_port, default=4188)
     p.add_argument('--storage', type=Path, default=root / 'build/native-web/session')
-    p.add_argument('--engine', type=Path, default=root / 'build/legacy/src/spps/spps')
-    p.add_argument('--mesher', type=Path, default=root / 'build/legacy/src/tetgen/tetgen')
+    p.add_argument('--engine', type=Path, default=root / ('build/legacy/src/spps/spps' + executable_suffix))
+    p.add_argument('--mesher', type=Path, default=root / ('build/legacy/src/tetgen/tetgen' + executable_suffix))
     p.add_argument('--frontend', type=Path, default=root / 'src/workbench-web/dist/index.html')
     p.add_argument('--ready-file',type=Path)
     p.add_argument('--host-pipe',action='store_true')
     a = p.parse_args()
-    import os
     desktop_key=os.environ.get('ISIMPA_DESKTOP_TOKEN')
     from .desktop import DesktopFiles
 

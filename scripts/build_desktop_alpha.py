@@ -38,6 +38,12 @@ def main():
  run('xcrun','swiftc','-swift-version','5','-target',platform.machine()+'-apple-macosx15.0',ROOT/'src/desktop/macos/Main.swift','-o',exe/'I-Simpa','-framework','Cocoa','-framework','WebKit')
  version=Path(sys.base_prefix).resolve();runtime=res/'runtime/Python.framework/Versions/3.14'
  shutil.copytree(version,runtime,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','site-packages','test','tests','idlelib','Headers','Frameworks','_CodeSignature','*.o','*.a','_tkinter*','_test*'))
+ # Some official Python installers link their CA file into site-packages.
+ # Preserve the selected trust bundle when that build-only folder is omitted.
+ certificate=version/'etc/openssl/cert.pem'
+ if certificate.is_file():
+  destination=runtime/'etc/openssl/cert.pem';destination.parent.mkdir(parents=True,exist_ok=True)
+  destination.unlink(missing_ok=True);shutil.copyfile(certificate,destination)
  (runtime/'lib/python3.14/site-packages').mkdir(exist_ok=True)
  (res/'runtime/Python.framework/Versions/Current').symlink_to('3.14')
  for name in ['Python','Resources']:(res/'runtime/Python.framework'/name).symlink_to('Versions/Current/'+name)
@@ -93,7 +99,7 @@ def main():
   run('codesign','--force','--deep','--sign','-',bundle)
  run('codesign','--force','--deep','--sign','-',res/'runtime/Python.framework')
  run('codesign','--force','--deep','--sign','-',out)
- manifest={'sourceCommit':commit,'sourceClean':not dirty,'pythonVersion':platform.python_version(),'pythonPackages':{n:metadata.version(n) for n in package_inputs},'requirementsSha256':hashlib.sha256((ROOT/'requirements/workbench.txt').read_bytes()).hexdigest(),'architecture':platform.machine(),'testedTarget':'Built on macOS '+platform.machine()+'; see the qualification record for tested hosts','signing':'ad-hoc; not notarized','frontendSha256':hashlib.sha256((res/'frontend/index.html').read_bytes()).hexdigest(),'files':{str(f.relative_to(out)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(done) if f.parent!=exe}}
+ manifest={'sourceCommit':commit,'sourceClean':not dirty,'pythonVersion':platform.python_version(),'pythonPackages':{n:metadata.version(n) for n in package_inputs},'requirementsSha256':hashlib.sha256((ROOT/'requirements/workbench.txt').read_bytes()).hexdigest(),'architecture':platform.machine(),'testedTarget':'Built on macOS '+platform.machine()+'; see the qualification record for tested hosts','signing':'ad-hoc; not notarized','runtimeCertificateSha256':hashlib.sha256((runtime/'etc/openssl/cert.pem').read_bytes()).hexdigest() if (runtime/'etc/openssl/cert.pem').is_file() else None,'frontendSha256':hashlib.sha256((res/'frontend/index.html').read_bytes()).hexdigest(),'files':{str(f.relative_to(out)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(done) if f.parent!=exe}}
  (res/'bundle-manifest.json').write_text(json.dumps(manifest,indent=2));shutil.copy2(ROOT/'LICENSE.md',res/'COPYING.md')
  for f in [version/'LICENSE.txt',version/'Resources/English.lproj/License.rtf']:
   if f.exists():shutil.copy2(f,res/f.name)

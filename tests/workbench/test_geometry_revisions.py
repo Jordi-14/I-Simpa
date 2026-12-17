@@ -129,6 +129,7 @@ class GeometryRevisionTests(unittest.TestCase):
         replace_geometry(self.doc, [*children, *rows[1:]], [{'index': i, 'previousIds': [rows[0]['entityId']]} for i in range(2)])
         parents = records(self.doc)[:2]
         self.doc.node_for(parents[1]['entityId']).set('{urn:isimpa:workbench:1}custom_acoustic_property', 'preserve me')
+        self.doc.node_for(parents[1]['entityId']).find("p[@name='idmat']").set('value', self.doc.materials()[1].native_key)
         self.project = call(self.service, 'project.get', {}, self.project['context'])
         asset, preview = self.stage(rows)
         merged = preview['rows'][0]
@@ -220,3 +221,35 @@ class GeometryRevisionTests(unittest.TestCase):
         row = records(self.doc)[0]
         answers = correspondence(self.doc, [row, copy.deepcopy(row)])
         self.assertTrue(all(answer['status'] == 'ambiguous' and answer['needsReview'] for answer in answers))
+
+    def test_new_faces_remain_unassigned_until_a_material_is_chosen(self):
+        rows = records(self.doc)
+        panel = copy.deepcopy(rows[0])
+        panel['name'] = 'New panel'
+        panel['handle'] = ''
+        panel['trianglesM'] = [[[value + .1 if axis == 2 else value for axis, value in enumerate(point)] for point in triangle] for triangle in panel['trianglesM']]
+        panel['points'] = panel['trianglesM'][0]
+        asset, preview = self.stage([*rows, panel])
+        reply = self.apply(asset, preview)
+        self.assertEqual(reply['status'], 'ok', reply)
+        new = next(entity for entity in reply['result']['entities'] if entity['label'] == 'New panel')
+        value = next(value for value in new['properties'] if value['spec']['key'] == 'idmat')
+        self.assertEqual(value['state'], 'missing')
+        self.assertIsNone(value['value'])
+        from isimpa_workbench.legacy_export import compatibility
+        self.assertTrue(any('New panel' in reason for reason in compatibility(self.doc)['blockers']))
+
+    def test_manual_correspondence_changes_can_rebind_an_initially_unchanged_receiver(self):
+        rows = records(self.doc)
+        self.project = call(self.service, 'workspace.apply', {'action': 'create-scene-receiver', 'ids': [rows[0]['entityId']], 'name': 'Bound receiver'}, self.project['context'])
+        asset, preview = self.stage(rows)
+        self.assertEqual(preview['rows'][0]['status'], 'unchanged')
+        self.assertEqual(len(preview['references']), 1)
+        material = self.doc.materials()[0]
+        decision = {'index': 0, 'previousIds': [], 'confirmed': True, 'materialId': material.ref.entity_id}
+        binding = {'id': preview['references'][0]['id'], 'mode': 'rebind', 'incomingIndexes': [0]}
+        reply = self.apply(asset, preview, [decision], acknowledge=True, references=[binding])
+        self.assertEqual(reply['status'], 'ok', reply)
+        receiver = next(entity for entity in reply['result']['entities'] if entity['label'] == 'Bound receiver')
+        self.assertNotIn(rows[0]['entityId'], receiver['boundSurfaceIds'])
+        self.assertEqual(len(receiver['boundSurfaceIds']), 1)

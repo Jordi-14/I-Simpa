@@ -198,7 +198,9 @@ def export_config(document, method_id='spps', *, source_ids=None, receiver_ids=N
     for f in geometry.faces:
         prop = document.node_for(f.entity_id).find("p[@name='idmat']") if f.entity_id else None
         mid = _value(prop) if prop is not None else '0'
-        if mid not in materials: raise ValidationError('A surface material is unresolved: '+mid)
+        if mid not in materials:
+            name = document.entity(f.entity_id).label if f.entity_id else 'Surface'
+            raise ValidationError(name + ': assign a material before calculating.')
         assignments.append(int(mid)); used.add(mid)
     mat = ET.SubElement(root, 'surface_absorption_enum')
     for mid in sorted(used):

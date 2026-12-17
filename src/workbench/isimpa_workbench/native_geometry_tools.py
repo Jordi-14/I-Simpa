@@ -261,7 +261,7 @@ def replace_geometry(doc,new,matches=None,reference=None,reference_name=None,ref
  mesh,groups=mesh_groups(polys)
  for i,(r,c) in enumerate(zip(polys,resolved)):
   parents=c['previousIds'];n=copy.deepcopy(doc.node_for(parents[0])) if parents else ET.Element('gr',name=label(r['name'].replace('/',' · ').replace('\\',' · ').replace(':','-')[:200]),eid='5')
-  if not parents:ET.SubElement(n,'p',name='idmat',eid='24',value='0',label='Material')
+  if not parents:ET.SubElement(n,'p',name='idmat',eid='24',value='-1',label='Material')
   n.set('name',n.get('name') if parents else label(r['name'].replace('/',' · ').replace('\\',' · ').replace(':','-')[:200]));n.set(WB+'entity_id',r['entityId']);n.set(WB+'group_path',n.get(WB+'group_path','') if parents else r.get('layer',''));n.set(WB+'cad_layer',r.get('layer',''));n.set(WB+'cad_handle',r.get('handle',''));n.set(WB+'cad_source_model',r.get('sourceModelId',''));n.set(WB+'parents',json.dumps(parents));n.set('facesFile',f'workbench/geometry/{token}-{i}.finfo');n.attrib.pop('pointer',None)
   appearance=copy.deepcopy(r.get('appearance',{}))
   if appearance:

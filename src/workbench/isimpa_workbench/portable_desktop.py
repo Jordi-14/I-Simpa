@@ -1,5 +1,4 @@
 """Shared web workbench in native Qt windows for Windows and Linux."""
-from concurrent.futures import ThreadPoolExecutor
 import argparse
 import base64
 import json
@@ -89,6 +88,7 @@ def create_host(application, base, token, storage):
     from PySide6.QtWebEngineCore import (QWebEnginePage, QWebEngineProfile, QWebEngineScript,
                                         QWebEngineSettings, QWebEngineUrlRequestInterceptor)
     from PySide6.QtWebChannel import QWebChannel
+    from PySide6.QtNetwork import QNetworkAccessManager, QNetworkRequest, QNetworkReply
 
     class Interceptor(QWebEngineUrlRequestInterceptor):
         def interceptRequest(self, info):
@@ -184,8 +184,6 @@ def create_host(application, base, token, storage):
             self.close()
 
     class Host(QObject):
-        completed = Signal(object, str, bool, object)
-
         def __init__(self):
             super().__init__()
             self.settings = QSettings(str(storage / 'window-settings.ini'), QSettings.IniFormat)
@@ -193,8 +191,7 @@ def create_host(application, base, token, storage):
             self.profile.setPersistentStoragePath(str(storage / 'web-profile'))
             self.interceptor = Interceptor(self.profile)
             self.profile.setUrlRequestInterceptor(self.interceptor)
-            self.executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix='desktop-files')
-            self.completed.connect(self.deliver)
+            self.network = QNetworkAccessManager(self)
             self.windows = []
             self.launch_file = None
             self.tickets = {}
@@ -306,18 +303,27 @@ def create_host(application, base, token, storage):
                 raise ValueError(json.load(error).get('error', str(error))) from error
 
         def async_api(self, bridge, identifier, action, args, wrap=None):
-            def run():
+            request = QNetworkRequest(QUrl(base + '/api/v1/desktop/' + action))
+            request.setRawHeader(b'X-Isimpa-Desktop-Token', token.encode())
+            request.setRawHeader(b'Content-Type', b'application/json')
+            request.setTransferTimeout(120000)
+            response = self.network.post(request, QByteArray(json.dumps(args).encode()))
+            def complete():
                 try:
-                    value = self.api(action, args)
-                    self.completed.emit(bridge, identifier, True, wrap(value) if wrap else value)
-                except Exception as error:
-                    self.completed.emit(bridge, identifier, False, str(error))
-            self.executor.submit(run)
-
-        @Slot(object, str, bool, object)
-        def deliver(self, bridge, identifier, ok, value):
-            if bridge is not None:
-                bridge.reply.emit(identifier, ok, json.dumps(value))
+                    payload = bytes(response.readAll())
+                    if response.error() != QNetworkReply.NoError:
+                        message = json.loads(payload).get('error') if payload else response.errorString()
+                        raise ValueError(message)
+                    value = json.loads(payload)
+                    bridge.reply.emit(identifier, True, json.dumps(wrap(value) if wrap else value))
+                except (ValueError, RuntimeError) as error:
+                    try:
+                        bridge.reply.emit(identifier, False, json.dumps(str(error)))
+                    except RuntimeError:
+                        pass  # The requesting page may have closed.
+                finally:
+                    response.deleteLater()
+            response.finished.connect(complete)
 
         def action(self, command):
             active = application.activeWindow()
@@ -488,5 +494,4 @@ def create_host(application, base, token, storage):
     host.window.view.setUrl(QUrl(base + '/?native=1'))
     application.screenAdded.connect(host.recover_windows)
     application.screenRemoved.connect(host.recover_windows)
-    application.aboutToQuit.connect(lambda: host.executor.shutdown(wait=True))
     return host

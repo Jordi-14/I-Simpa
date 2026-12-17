@@ -28,7 +28,7 @@ export function NativeGeometryRevision({report, project, client, review, onChang
     const statuses = [...new Set(revision.rows.filter(row => row.status !== 'unchanged').map(row => row.status))];
     const [filter, setFilter] = useState(statuses.length > 1 ? 'changes' : statuses[0] || 'all');
     const [showReceivers, setShowReceivers] = useState(false);
-    const display: NativeDisplayOptions = {style: 'xray', colorBy: 'material', grid: true, tool: 'select', filter: 'all', chooseBehind: false,
+    const display: NativeDisplayOptions = {style: 'xray', colorBy: 'group', grid: true, tool: 'select', filter: 'all', chooseBehind: false,
         hiddenIds: showReceivers ? [] : project.entities.filter(entity => entity.ref.kind === 'surface_receiver').map(entity => entity.ref.entityId)};
     const [beforeEngine, setBeforeEngine] = useState<SceneEngine | null>(null);
     const [afterEngine, setAfterEngine] = useState<SceneEngine | null>(null);
@@ -50,7 +50,7 @@ export function NativeGeometryRevision({report, project, client, review, onChang
                 const prior = project.entities.find(entity => entity.ref.entityId === value.previousIds[0]);
                 return {...(prior || {nativeScope: 'face_group' as const, parentId: null, properties: []}),
                     ref: report.geometry!.surfaces[index].entity,
-                    label: value.name, groupPath: value.group};
+                    label: value.name, groupPath: prior?.groupPath || value.group};
             })],
         selection: report.geometry?.surfaces[selected] ? [report.geometry.surfaces[selected].entity] : []
     }), [project, report, selected]);
@@ -75,6 +75,10 @@ export function NativeGeometryRevision({report, project, client, review, onChang
     }, [beforeEngine, afterEngine]);
     const unresolved = revision.rows.filter(value => value.needsReview && !review.decisions.some(item => item.index === value.index && item.confirmed));
     const retired = retiredSurfaces(revision, review, project);
+    const parentsFor = (index: number) => review.decisions.find(value => value.index === index)?.previousIds || revision.rows[index].previousIds;
+    const verifiedParents = new Set(revision.rows.filter(value => value.status === 'unchanged'
+        && JSON.stringify(parentsFor(value.index)) === JSON.stringify(value.previousIds)).flatMap(value => value.previousIds));
+    const affectedReferences = revision.references.filter(reference => reference.previousIds.some(id => !verifiedParents.has(id)));
     return <section className="geometry-revision" aria-label="Reviewed geometry update">
         <details><summary>Import details</summary>{report.notices.filter(value => !value.startsWith('Source SHA-256:')).map(value => <p key={value}>{value}</p>)}</details>
         <div className="geometry-revision-summary">
@@ -129,17 +133,23 @@ export function NativeGeometryRevision({report, project, client, review, onChang
             {retired.map(value => <div key={value.ref.entityId}>{value.label}</div>)}
             <label className="check"><input aria-label="Acknowledge retired surfaces" type="checkbox" checked={review.acknowledgeRemoved} onChange={event => onChange({...review, acknowledgeRemoved: event.target.checked})}/>Reviewed retirement of unmatched surfaces</label>
         </details>}
-        {revision.references.length > 0 && <details open><summary>Geometry-dependent receivers and regions</summary>
-            {revision.references.map(reference => {
+        {affectedReferences.length > 0 && <details open><summary>Geometry-dependent receivers and regions</summary>
+            {affectedReferences.map(reference => {
                 const choice = review.references?.find(value => value.id === reference.id);
-                return <label className="field" key={reference.id}>{reference.name}<select aria-label={'Revision binding ' + reference.id} value={choice?.mode || 'automatic'} onChange={event => onChange({...review, references: [
+                const incomingIndexes = revision.rows.filter(value => parentsFor(value.index).some(id => reference.previousIds.includes(id))).map(value => value.index);
+                return <div key={reference.id}><label className="field">{reference.name}<select aria-label={'Revision binding ' + reference.id} value={choice?.mode || 'automatic'} onChange={event => onChange({...review, references: [
                     ...(review.references || []).filter(value => value.id !== reference.id),
-                    ...(event.target.value === 'automatic' ? [] : [{id: reference.id, mode: event.target.value as 'rebind' | 'unresolved', incomingIndexes: reference.incomingIndexes}])
+                    ...(event.target.value === 'automatic' ? [] : [{id: reference.id, mode: event.target.value as 'rebind' | 'unresolved', incomingIndexes}])
                 ]})}>
                     <option value="automatic">Preserve verified membership</option>
                     <option value="rebind">Bind to displayed parent replacements</option>
                     <option value="unresolved">Keep definition unresolved · review before calculation</option>
-                </select></label>;
+                </select></label>
+                {choice?.mode === 'rebind' && <label className="field">Replacement surfaces<select multiple aria-label={'Replacement surfaces for ' + reference.id} value={choice.incomingIndexes.map(String)} onChange={event => onChange({...review, references: [
+                    ...(review.references || []).filter(value => value.id !== reference.id),
+                    {...choice, incomingIndexes: Array.from(event.target.selectedOptions, option => Number(option.value))}
+                ]})}>{revision.rows.map(value => <option key={value.index} value={value.index}>{value.name}</option>)}</select></label>}
+                </div>;
             })}
         </details>}
         {revision.receivingAreas.length > 0 && <details open><summary>{revision.receivingAreas.length} CAD receiving areas</summary>

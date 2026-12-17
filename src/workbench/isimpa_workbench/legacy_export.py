@@ -6,6 +6,10 @@ from .mapping_polygon import cover_rectangle
 WB='{'+NS+'}'
 def compatibility(doc):
  blockers=[];warnings=[]
+ material_keys={material.native_key for material in doc.materials()}
+ for surface in doc.entities(EntityKind.SURFACE):
+  material=doc.node_for(surface.ref.entity_id).find("p[@name='idmat']")
+  if material is None or material.get('value') not in material_keys:blockers.append(surface.label+': assign a material before legacy export.')
  if any(n.get(WB+'geometry_reference_unresolved') for n in doc.root.iter()):blockers.append('Unresolved geometry bindings require review before legacy export.')
  study=getattr(doc,'_native_study',None)
  if study and (len(study.scenarios)>1 or study.comparisons or study.reports):blockers.append('A multi-scenario comparison study requires .isimpa; the legacy profile cannot retain its scenarios/reports.')

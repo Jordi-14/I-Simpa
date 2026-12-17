@@ -45,7 +45,8 @@ def group_match(document,layout):
  result={};warnings=[]
  for entity in document.entities(EntityKind.SURFACE):
   node=document.node_for(entity.ref.entity_id);handle=node.get(WB+'cad_handle')
-  if handle in boundaries:result[entity.ref.entity_id]=boundaries[handle];continue
+  if handle in boundaries and layout.get('sourceModelId') and node.get(WB+'cad_source_model')==layout['sourceModelId']:
+   result[entity.ref.entity_id]=boundaries[handle];continue
   # Conservative geometry matching; ambiguous layers remain unmatched.
   points=[geometry.vertices[i] for i in owned.get(entity.ref.entity_id,[])];candidates=[]
   for face,b,normal,poly in prepared:

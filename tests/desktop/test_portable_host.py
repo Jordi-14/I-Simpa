@@ -142,7 +142,6 @@ class PortableDesktopTests(unittest.TestCase):
             cls.host.window.approved_close = True
             cls.host.window.close()
             cls.application.processEvents()
-            cls.host.executor.shutdown(wait=True)
         if hasattr(cls, 'server'):
             cls.server.stdin.close()
             try:
@@ -151,6 +150,9 @@ class PortableDesktopTests(unittest.TestCase):
                 cls.server.terminate()
                 cls.server.wait(timeout=10)
         cls.log.close()
+        evidence = ROOT / 'build/portable-host-review'
+        evidence.mkdir(parents=True, exist_ok=True)
+        (evidence / 'service.log').write_text((cls.directory / 'service.log').read_text(errors='replace'))
         from PySide6.QtCore import QCoreApplication, QEvent
         cls.host.profile.deleteLater()
         QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)

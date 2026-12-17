@@ -222,9 +222,6 @@ def reference_review(doc, answers):
     from .legacy_geometry import read_face_group
     geometry = doc.geometry()
     faces = {(face.group_index, face.face_index): face for face in geometry.faces}
-    changed = {parent for answer in answers if answer['status'] != 'unchanged' for parent in answer['previousIds']}
-    retained = {parent for answer in answers for parent in answer['previousIds']}
-    changed.update(face.entity_id for face in geometry.faces if face.entity_id not in retained)
     results = []
     nodes = {}
     for node in doc.root.iter('gr'):
@@ -238,8 +235,6 @@ def reference_review(doc, answers):
         owner_id = doc._node_ids[owner]
         pairs = read_face_group(doc.working_member(node.get('facesFile')))
         parents = {faces[pair].entity_id for pair in pairs if pair in faces}
-        if not parents.intersection(changed):
-            continue
         key = str(node.get('wxid') or owner_id + '-' + str(len(results)))
         indices = [answer['index'] for answer in answers if parents.intersection(answer['previousIds'])]
         results.append({'id': key, 'ownerId': owner_id, 'name': doc.entity(owner_id).label,
@@ -316,8 +311,11 @@ def apply(service, did, doc, args):
             raise ValidationError('Choose a material for the reviewed assignment.')
         meanings = [acoustic_meaning(doc, eid) for eid in parents]
         conflict = len({json.dumps(value, sort_keys=True) for value in meanings}) > 1
-        if conflict and (not decision or not decision.get('propertyParentId') or not decision.get('materialId')):
-            raise ValidationError('Merged surfaces have different acoustic settings. Choose the inherited settings and material explicitly.')
+        if conflict and (not decision or not decision.get('propertyParentId')):
+            raise ValidationError('Merged surfaces have different acoustic settings. Choose which prior surface supplies the inherited settings.')
+        material_conflict = len({value['material'] for value in meanings}) > 1
+        if material_conflict and (not decision or not decision.get('materialId')):
+            raise ValidationError('Merged surfaces have different materials. Choose the material explicitly.')
         if decision and decision.get('propertyParentId'):
             if decision['propertyParentId'] not in parents:
                 raise ValidationError('Choose inherited settings from one of the reviewed parents.')
