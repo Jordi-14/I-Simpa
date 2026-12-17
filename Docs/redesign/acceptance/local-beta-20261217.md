@@ -1,11 +1,10 @@
 # Local beta candidate acceptance
 
 This short walkthrough reviews the new air-region and model-check workflow.
-It supplements the retained full legacy acceptance inventory; it does not mark
-all 246 cases or other operating systems accepted. Use separate supplied study
-copies. The automated evidence records which steps the agent exercised.
+The retained legacy inventory and other operating systems keep their own
+acceptance criteria. Use the supplied study copies. The automated evidence records which steps the agent exercised.
 
-1. Open the versioned local candidate and `Review room.isimpa` from
+1. Quit older previews, then open the supplied local candidate and `Review room.isimpa` from
    `build/dependable-beta-review`. With nothing selected, Properties should show
    about **239.2 m³**. The room is 240 m³ and its solid reflector occupies 0.8 m³.
 2. Open **Check model**. Expand **Air spaces and solid boundaries**. There should
@@ -33,6 +32,8 @@ copies. The automated evidence records which steps the agent exercised.
    checks, Tab should stay within the open dialog, and project Undo/Redo should
    work after leaving an input. Detach Properties, edit a source in the separate
    window and verify that the main selection and values remain synchronized.
+   Detach the 3D viewport, minimize the main window, click the detached window
+   and switch between Front and Top. The visible model should redraw.
 8. On your actual displays, move detached panels to a second monitor, disconnect
    it and verify recovery onto an available display. Save, quit, reopen and check
    the project. This physical test and your acceptance observations remain yours
@@ -40,6 +41,5 @@ copies. The automated evidence records which steps the agent exercised.
 
 The agent's isolated crash test kills only its own Python backend during a real
 SPPS run, then checks recovered unsaved inputs, original file protection, run
-state and a fresh successful calculation. Do not reproduce an abrupt crash in
-your personal study. Normal Save/Cancel/close behaviour is appropriate for this
+state and a fresh successful calculation. Use normal Save/Cancel/close behaviour on the supplied copies for this
 human walkthrough.

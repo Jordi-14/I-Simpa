@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "integration_branch": "feat/11-reviewed-cad-revisions",
+  "integration_branch": "feat/dependable-local-beta",
   "tasks": [
     {
       "id": "A01",
@@ -223,6 +223,11 @@
           "kind": "polygon_sampler_v1",
           "artifact": "Docs/redesign/gates/polygon-sampling-20261215.json",
           "result": "Implemented versioned passive polygon-cell SPPS measurement, explicit migration, true area normalization, physical-row/drawing ownership, provenance and persistence. Scoped analytical/native/UI and full Laboratori comparison/reopen evidence; original files and old captures retained. Other scientific/platform/human gates remain open."
+        },
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         }
       ],
       "limitations": [
@@ -411,12 +416,17 @@
           "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
           "kind": "evidence_reconciliation",
           "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
+        },
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         }
       ],
       "limitations": [
         "No design-readiness pass or user acceptance is claimed."
       ],
-      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
+      "next_action": "Review the local beta acceptance protocol and remaining items in the dated gate. Retain the package-specific physical, human, platform and scientific acceptance criteria.",
       "specification": "Docs/redesign/gates/design-readiness.md",
       "related_specifications": [
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
@@ -493,6 +503,11 @@
           "kind": "polygon_sampler_v1",
           "artifact": "Docs/redesign/gates/polygon-sampling-20261215.json",
           "result": "Implemented versioned passive polygon-cell SPPS measurement, explicit migration, true area normalization, physical-row/drawing ownership, provenance and persistence. Scoped analytical/native/UI and full Laboratori comparison/reopen evidence; original files and old captures retained. Other scientific/platform/human gates remain open."
+        },
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         }
       ],
       "limitations": [
@@ -551,12 +566,17 @@
           "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
           "kind": "evidence_reconciliation",
           "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
+        },
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         }
       ],
       "limitations": [
         "Accepted language direction is not a hosting, performance or packaging pass."
       ],
-      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
+      "next_action": "Review the local beta acceptance protocol and remaining items in the dated gate. Retain the package-specific physical, human, platform and scientific acceptance criteria.",
       "related_specifications": [
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
         "Docs/redesign/gates/platform-qualification.md",
@@ -693,10 +713,15 @@
           "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
           "kind": "evidence_reconciliation",
           "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
+        },
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         }
       ],
       "limitations": [],
-      "next_action": "Finish the remaining acceptance criteria using the implemented native paths and the everyday beta evidence. Retain all unrun hardware, accessibility, exporter and user-review cases.",
+      "next_action": "Review the local beta acceptance protocol and remaining items in the dated gate. Retain the package-specific physical, human, platform and scientific acceptance criteria.",
       "related_specifications": [
         "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -813,10 +838,15 @@
           "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
           "kind": "evidence_reconciliation",
           "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
+        },
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         }
       ],
       "limitations": [],
-      "next_action": "Finish the remaining acceptance criteria using the implemented native paths and the everyday beta evidence. Retain all unrun hardware, accessibility, exporter and user-review cases.",
+      "next_action": "Review the local beta acceptance protocol and remaining items in the dated gate. Retain the package-specific physical, human, platform and scientific acceptance criteria.",
       "related_specifications": [
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md"
@@ -865,10 +895,15 @@
           "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
           "kind": "evidence_reconciliation",
           "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
+        },
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         }
       ],
       "limitations": [],
-      "next_action": "Finish the remaining acceptance criteria using the implemented native paths and the everyday beta evidence. Retain all unrun hardware, accessibility, exporter and user-review cases.",
+      "next_action": "Review the local beta acceptance protocol and remaining items in the dated gate. Retain the package-specific physical, human, platform and scientific acceptance criteria.",
       "related_specifications": [
         "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -1036,13 +1071,18 @@
           "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
           "kind": "evidence_reconciliation",
           "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
+        },
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         }
       ],
       "limitations": [
         "CAD update implementation and exporter qualification are pending; neither prototype establishes a supported round trip.",
         "Stable source IDs depend on the actual CAD/exporter path; unresolved correspondence must not inherit properties silently."
       ],
-      "next_action": "Finish the remaining acceptance criteria using the implemented native paths and the everyday beta evidence. Retain all unrun hardware, accessibility, exporter and user-review cases.",
+      "next_action": "Review the local beta acceptance protocol and remaining items in the dated gate. Retain the package-specific physical, human, platform and scientific acceptance criteria.",
       "specification": "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
       "acceptance_checks": [
         "CAD-01",
@@ -1103,12 +1143,17 @@
           "artifact": "Docs/redesign/gates/everyday-beta-20261217.json",
           "kind": "evidence_reconciliation",
           "result": "Implemented subsets and their executed checks are recorded for the reviewed CAD workflow and shared native hosts. Formal completion retains the remaining platform, physical, accessibility, corpus and human acceptance requirements."
+        },
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         }
       ],
       "limitations": [
         "Later production run, comparison and report-regeneration checks remain owned by B3/B5 gates; they are not reverse prerequisites for Beta 2."
       ],
-      "next_action": "Complete the remaining acceptance items listed in the everyday beta evidence register and qualify this package against its own acceptance criteria.",
+      "next_action": "Review the local beta acceptance protocol and remaining items in the dated gate. Retain the package-specific physical, human, platform and scientific acceptance criteria.",
       "specification": "Docs/redesign/decisions/0001-cad-roundtrip-and-geometry-updates.md",
       "acceptance_checks": [
         "CAD-01",
@@ -1167,6 +1212,11 @@
           "kind": "native_feature_connections",
           "artifact": "Docs/redesign/gates/native-feature-connections.json",
           "result": "Implemented native specialist commands, broader input editing, geometry exchange/revision, fitting-region SPPS, classical theory, historical readers/recorded playback and Python/libsimpa utilities. Scoped evidence and remaining gaps are explicit; no full checklist/A07/scientific/platform completion or feature removal."
+        },
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         }
       ],
       "limitations": [],
@@ -1260,6 +1310,11 @@
           "date": "2026-12-02",
           "artifact": "Docs/redesign/gates/native-calculation-scope.json",
           "result": "Calculation-only native actor subsets and output preparation, combined-source semantics, persisted scope, visible progress, responsive labels and verified runner/queued recovery. Real SPPS/browser evidence; no task-state or qualification promotion."
+        },
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         }
       ],
       "limitations": [
@@ -1491,6 +1546,11 @@
           "kind": "native_feature_connections",
           "artifact": "Docs/redesign/gates/native-feature-connections.json",
           "result": "Implemented native specialist commands, broader input editing, geometry exchange/revision, fitting-region SPPS, classical theory, historical readers/recorded playback and Python/libsimpa utilities. Scoped evidence and remaining gaps are explicit; no full checklist/A07/scientific/platform completion or feature removal."
+        },
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         }
       ],
       "limitations": [],
@@ -1879,9 +1939,15 @@
       "integrated_prerequisite_commits": [],
       "owned_modules": [],
       "acceptance_criteria": "See plan.md section for B6-01 Required lanes: Windows, macOS Intel x86_64, macOS Apple Silicon native arm64 and Linux; apply the platform qualification matrix and record pass/fail/not-run evidence within this task scope.",
-      "validation": [],
+      "validation": [
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        }
+      ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Reduce the approximately 54-second initial open of the complete 29-run study and qualify remaining memory, interaction and cleanup workloads.",
       "related_specifications": [
         "Docs/redesign/gates/platform-qualification.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md"
@@ -1985,7 +2051,13 @@
       "integrated_prerequisite_commits": [],
       "owned_modules": [],
       "acceptance_criteria": "See plan.md section for B6-04 Required lanes: Windows, macOS Intel x86_64, macOS Apple Silicon native arm64 and Linux; apply the platform qualification matrix and record pass/fail/not-run evidence within this task scope. Approved 2026-12-02: Package .isimpa file associations, Open/Save filters and format guidance, plus the explicitly capability-versioned SPPS fork; retain legacy .proj import/export naming.",
-      "validation": [],
+      "validation": [
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
+        }
+      ],
       "limitations": [],
       "next_action": "Reconcile dependencies and verify real bindings before completion",
       "related_specifications": [
@@ -2512,6 +2584,11 @@
           "kind": "coherent_first_order_v1",
           "artifact": "Docs/redesign/gates/first-order-reflections-20261216.json",
           "result": "Bounded first-order conventional specular workflow implemented and tested: physical patch unions, two-leg visibility, declared complex/approximate boundary response, captured paths, component maps/transfers, shared comparisons/reports/persistence, independent PRA and actual-theatre Trimesh references, packaged runtime and native WKWebView smoke. Full task/platform/scientific prerequisites remain open."
+        },
+        {
+          "kind": "local_beta_qualification",
+          "artifact": "Docs/redesign/gates/dependable-beta-20261217.json",
+          "result": "Bounded local evidence covers air/solid roles, selected-input preflight, exact preservation, actual SPPS refinement, UI and packaged runtime checks. Physical/user, wider platform, scientific and performance limits are recorded in the gate."
         }
       ],
       "limitations": [
