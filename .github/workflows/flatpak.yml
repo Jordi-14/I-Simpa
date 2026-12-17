@@ -1,7 +1,5 @@
 on:
-  push:
-    branches: [main]
-  pull_request:
+  # Legacy packaging is an occasional explicit qualification run.
   workflow_dispatch:
 name: Legacy Flatpak packaging
 jobs:

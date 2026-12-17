@@ -853,7 +853,7 @@ class ProjectDocument:
                 for name, data in members.items():
                     info = self._infos.get(name)
                     archive.writestr(info if info is not None else name, data)
-            with staging.open("rb") as stream:
+            with staging.open("r+b") as stream:
                 os.fsync(stream.fileno())
             with zipfile.ZipFile(staging) as archive:
                 if archive.testzip() is not None or set(archive.namelist()) != set(members):

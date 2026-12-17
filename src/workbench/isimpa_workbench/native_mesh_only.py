@@ -28,7 +28,7 @@ def prepare(service,doc):
     if quality<1:raise ValidationError('Mesh radius-edge ratio must be at least one')
     directory=service.storage/'meshes'/str(uuid.uuid4());directory.mkdir(parents=True);getattr(service,'mesh_diagnostics',{}).update({doc.project_id:directory})
     if not hasattr(service,'mesh_diagnostics'):service.mesh_diagnostics={doc.project_id:directory}
-    mesher=directory/'tetgen';shutil.copy2(service.mesher,mesher)
+    mesher=directory/service.mesher.name;shutil.copy2(service.mesher,mesher)
     args=[str(mesher),'-pq'+str(quality),'-A','-n','-f']
     if option('ismaxvol','0')=='1':
         volume=float(option('maxvol','100'))

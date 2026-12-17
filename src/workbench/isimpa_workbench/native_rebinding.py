@@ -6,7 +6,7 @@ from .mapping_polygon import basis, local, cross, sub, dot
 from .native_planar import geometry_library, triangles
 
 
-def prepare(doc, rows, choices, old_groups):
+def prepare(doc, rows, choices, old_groups, overrides=None):
     engine = geometry_library()
     if not old_groups:
         if any(n.get('pointer') for n in doc.root.iter('gr')):raise ValidationError('Rebind the existing regions before replacing missing scene geometry')
@@ -15,7 +15,7 @@ def prepare(doc, rows, choices, old_groups):
     faces = {(f.group_index, f.face_index): f for f in old.faces}
     references = []
     for node in doc.root.iter('gr'):
-        if not node.get('pointer'):
+        if not node.get('pointer') or node in (overrides or {}):
             continue
         pairs = read_face_group(doc.working_member(node.get('facesFile')))
         if any(p not in faces for p in pairs):
@@ -24,7 +24,7 @@ def prepare(doc, rows, choices, old_groups):
         counts = Counter(f.entity_id for f in selected)
         full = {eid for eid, count in counts.items() if count == sum(len(r.get('trianglesM', [r['points']])) for r in old_groups[eid])}
         references.append((node, counts, full, [(f.entity_id, [old.vertices[v] for v in f.vertices]) for f in selected]))
-    if not references:
+    if not references and not overrides:
         return []
 
     def region(reference, row_index, frame):
@@ -91,4 +91,9 @@ def prepare(doc, rows, choices, old_groups):
         if reference[1] and not matches:
             raise ValidationError('A referenced region lost all of its faces; explicitly rebind it before applying this revision')
         results.append((reference[0], matches))
+    for node, (_, decision) in (overrides or {}).items():
+        pairs = []
+        if decision['mode'] == 'rebind':
+            pairs = [(index, triangle) for index in decision['incomingIndexes'] for triangle in range(len(rows[index]['trianglesM']))]
+        results.append((node, pairs))
     return results

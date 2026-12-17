@@ -2,11 +2,12 @@
 """Native compact-shell and multiwindow/multiscreen verification."""
 
 from pathlib import Path
-import json, os, plistlib, subprocess, sys, time, uuid
+import json, os, plistlib, subprocess, sys, time, uuid, platform, hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "build/compact-chrome-20261216"
-APP = ROOT / "build/desktop-compact-alpha/I-Simpa Alpha.app"
+OUT = Path(os.environ.get("ISIMPA_QA_OUT", ROOT / "build/compact-chrome-20261216"))
+OUT.mkdir(parents=True,exist_ok=True)
+APP = Path(os.environ.get("ISIMPA_QA_APP", ROOT / "build/desktop-compact-alpha/I-Simpa Alpha.app"))
 QA = OUT / "Compact Qualification.app"
 CHANNEL = OUT / "host-controls"
 os.environ["ISIMPA_QA_CHANNEL"] = str(CHANNEL)
@@ -62,7 +63,7 @@ subprocess.run(
         "-swift-version",
         "5",
         "-target",
-        "x86_64-apple-macosx15.0",
+        platform.machine() + "-apple-macosx15.0",
         str(ROOT / "src/desktop/macos/Main.swift"),
         "-o",
         str(QA / "Contents/MacOS/I-Simpa"),
@@ -119,6 +120,24 @@ def source_x():
     )
 
 
+def open_project_and_wait(path):
+    deadline = time.monotonic() + 180
+    while not command("info")["ready"]:
+        if time.monotonic() >= deadline:
+            raise TimeoutError("Native frontend initialization")
+        time.sleep(.1)
+    before = state().get("project")
+    previous_id = before["context"]["documentId"] if before else None
+    command("open-file", path=str(path))
+    while time.monotonic() < deadline:
+        current = state().get("project")
+        if current and current["context"]["documentId"] != previous_id and js("return !window.__isimpaDesktopState().busy"):
+            wait('document.querySelector("[data-native-ready]")?.getAttribute("data-native-ready")==="true"')
+            return
+        time.sleep(.1)
+    raise TimeoutError("Native project open did not finish")
+
+
 def open_source_window():
     click('[aria-label="Open Source editor in a separate window"]')
     deadline = time.monotonic() + 30
@@ -137,14 +156,11 @@ try:
     js(
         "window.__qaErrors=[];window.addEventListener('error',e=>window.__qaErrors.push(String(e.message)));return true"
     )
-    q = json.loads((ROOT / "build/first-order-20261216/qualification.json").read_text())
-    source_id = q["sourceId"]
-    command("open-file", path=q["study"])
-    wait(
-        '!window.__isimpaDesktopState().busy&&document.querySelector("[data-native-ready]")?.getAttribute("data-native-ready")==="true"',
-        timeout=180,
-    )
+    fixture = ROOT / "tests/workbench/fixtures/projects/acceptance.isimpa"
+    proof["fixture"] = {"path":str(fixture.relative_to(ROOT)),"sha256":hashlib.sha256(fixture.read_bytes()).hexdigest()}
+    open_project_and_wait(fixture)
     wait('document.querySelector(".native-workbench")?.dataset.nativeMenus==="ready"')
+    source_id = next(entity["ref"]["entityId"] for entity in state()["project"]["entities"] if entity["ref"]["kind"] == "source")
     assert not js(
         "return !!document.querySelector('[aria-label=\"Application menu\"]')"
     )
@@ -335,8 +351,7 @@ try:
         start_new_session=True,
     )
     wait('document.readyState==="complete"&&!!window.__isimpaDesktopState', timeout=120)
-    command("open-file", path=str(destination))
-    wait("!window.__isimpaDesktopState().busy", timeout=180)
+    open_project_and_wait(destination)
     deadline = time.monotonic() + 60
     while time.monotonic() < deadline:
         after = [
@@ -352,6 +367,7 @@ try:
     proof["savedPanel"] = before[0]
     assert after[0]["frame"] == before[0]["frame"]
     mark("Named detached panel and its native frame restore after app restart")
+    wait("!window.__isimpaDesktopState().busy&&window.__isimpaDesktopState().drafts===0",timeout=180)
     command("close", replies=[1])
     p.wait(timeout=30)
     assert p.returncode == 0
@@ -361,6 +377,9 @@ except BaseException as e:
     try:
         proof["browserErrors"] = js("return window.__qaErrors||[]")
         proof["failureWindows"] = command("info")
+        proof["failureState"] = js("return window.__isimpaDesktopState?.()")
+        proof["alerts"] = command("alerts")
+        print(json.dumps({key:proof[key] for key in ("failureState","alerts")}),flush=True)
     except Exception:
         pass
     proof.update(passed=False, error=str(e))

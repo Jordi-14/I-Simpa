@@ -2259,6 +2259,7 @@ export function NativeWorkbench({ onExit }: { onExit: () => void }) {
             ) : entity ? (
               <NativeInputEditor
                 onSurfaceState={() => openSpecialist("geometry-protection")}
+                onBinding={() => openSpecialist("scene-binding")}
                 entity={entity}
                 busy={busy}
                 onPolygon={

@@ -51,7 +51,7 @@ class NativeService:
         self.storage = storage.resolve()
         self.storage.mkdir(parents=True, exist_ok=True)
         self.engine = engine.resolve()
-        self.mesher = (mesher or self.engine.parent.parent / "tetgen" / "tetgen").resolve()
+        self.mesher = (mesher or self.engine.parent.parent / "tetgen" / ("tetgen.exe" if self.engine.suffix.lower() == ".exe" else "tetgen")).resolve()
         self.session_id = identity()
         self.lock = threading.RLock()
         self.assets = {}
@@ -228,7 +228,8 @@ class NativeService:
             if e.ref.kind==EntityKind.SURFACE:
                 props.append({'spec':{'key':'geometry.editable','label':'Geometry editing enabled','valueType':'boolean','unit':None,'minimum':None,'maximum':None,'readOnly':True,'required':False,'choices':[]},'value':node.get('{'+NS+'}geometry_editable')=='1','state':'known','provenance':self.provenance(notes=['Explicit surface-protection state; physical edits use validated geometry commands.'])})
                 props.append({'spec':{'key':'geometry.enabled','label':'Acoustic surface enabled','valueType':'boolean','unit':None,'minimum':None,'maximum':None,'readOnly':True,'required':False,'choices':[]},'value':node.get('{'+NS+'}surface_enabled')!='0','state':'known','provenance':self.provenance(notes=['Independent of viewport visibility; inactive faces are omitted only from calculation preparation.'])})
-            extra={} 
+            extra={}
+            if node.get('{'+NS+'}geometry_reference_unresolved'):extra['geometryBindingUnresolved']=True
             if e.ref.kind==EntityKind.POINT_RECEIVER:extra['orientationTargetId']=node.get('{'+NS+'}orientation_target') or None
             if e.ref.kind==EntityKind.SOURCE:
                 from .source_processing import processing

@@ -7,11 +7,12 @@ name = "isimpa-workbench"
 version = "1.4.0a0"
 description = "Native I-Simpa workbench integration candidate"
 requires-python = ">=3.11"
-dependencies = ["numpy==2.3.2", "shapely==2.1.2"]
+dependencies = ["numpy==2.3.2", "shapely==2.1.2", "ezdxf==1.4.5", "certifi==2026.11.20"]
 license = "GPL-3.0-or-later"
 
 [project.optional-dependencies]
 gui = ["PySide6-Essentials>=6.8,<7"]
+desktop = ["PySide6==6.12.1"]
 
 [project.scripts]
 isimpa-workbench = "isimpa_workbench.__main__:main"

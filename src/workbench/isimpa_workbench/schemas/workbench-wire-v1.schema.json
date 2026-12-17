@@ -732,6 +732,9 @@
               "type": "null"
             }
           ]
+        },
+        "geometryBindingUnresolved": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -5539,6 +5542,9 @@
                 },
                 "reverseWinding": {
                   "type": "boolean"
+                },
+                "geometryReview": {
+                  "$ref": "#/$defs/GeometryReview"
                 }
               },
               "required": [
@@ -10205,6 +10211,9 @@
               }
             }
           }
+        },
+        "geometryRevision": {
+          "$ref": "#/$defs/GeometryRevision"
         }
       },
       "required": [
@@ -11042,6 +11051,300 @@
       },
       "required": [
         "model"
+      ],
+      "additionalProperties": false
+    },
+    "GeometryRevisionRow": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "unchanged",
+            "changed",
+            "new",
+            "ambiguous",
+            "split",
+            "merge"
+          ]
+        },
+        "previousIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 20000
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 20000
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "needsReview": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "index",
+        "name",
+        "group",
+        "status",
+        "previousIds",
+        "candidates",
+        "evidence",
+        "needsReview"
+      ],
+      "additionalProperties": false
+    },
+    "GeometryRevision": {
+      "type": "object",
+      "properties": {
+        "previewId": {
+          "$ref": "#/$defs/Id"
+        },
+        "sourceSha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GeometryRevisionRow"
+          },
+          "maxItems": 20000
+        },
+        "removed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/Id"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 20000
+        },
+        "documentRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "filename": {
+          "type": "string"
+        },
+        "toleranceM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/Id"
+              },
+              "ownerId": {
+                "$ref": "#/$defs/Id"
+              },
+              "name": {
+                "type": "string"
+              },
+              "previousIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "maxItems": 20000
+              },
+              "incomingIndexes": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "maxItems": 20000
+              }
+            },
+            "required": [
+              "id",
+              "ownerId",
+              "name",
+              "previousIds",
+              "incomingIndexes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 20000
+        },
+        "receivingAreas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "group": {
+                "type": "string"
+              },
+              "handle": {
+                "type": "string"
+              },
+              "pointsM": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Vec3"
+                }
+              },
+              "existingId": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "status": {
+                "enum": [
+                  "new",
+                  "unchanged",
+                  "changed"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "group",
+              "handle",
+              "pointsM",
+              "existingId",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "previewId",
+        "sourceSha256",
+        "rows",
+        "removed",
+        "documentRevision",
+        "filename",
+        "toleranceM",
+        "references",
+        "receivingAreas"
+      ],
+      "additionalProperties": false
+    },
+    "GeometryReview": {
+      "type": "object",
+      "properties": {
+        "previewId": {
+          "$ref": "#/$defs/Id"
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "previousIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                },
+                "maxItems": 20000
+              },
+              "materialId": {
+                "$ref": "#/$defs/Id"
+              },
+              "propertyParentId": {
+                "$ref": "#/$defs/Id"
+              },
+              "confirmed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "index",
+              "previousIds",
+              "confirmed"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 20000
+        },
+        "acknowledgeRemoved": {
+          "type": "boolean"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/Id"
+              },
+              "mode": {
+                "enum": [
+                  "rebind",
+                  "unresolved"
+                ]
+              },
+              "incomingIndexes": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "maxItems": 20000
+              }
+            },
+            "required": [
+              "id",
+              "mode",
+              "incomingIndexes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 20000
+        },
+        "updateReceivingAreas": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "previewId",
+        "decisions",
+        "acknowledgeRemoved"
       ],
       "additionalProperties": false
     }

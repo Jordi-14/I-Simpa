@@ -4,24 +4,29 @@ from pathlib import Path
 import argparse,hashlib,json,os,plistlib,shutil,subprocess,sys,platform
 from importlib import metadata, util
 ROOT=Path(__file__).resolve().parents[1]
-def run(*args):subprocess.run(list(map(str,args)),check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+def run(*args):
+ result=subprocess.run(list(map(str,args)),stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+ if result.returncode:
+  sys.stderr.write(result.stdout.decode(errors='replace')+result.stderr.decode(errors='replace'))
+  result.check_returncode()
 def macho(p):
- if p.suffix=='.a':return False
+ if p.suffix in ('.o','.a'):return False
  try:return p.open('rb').read(4) in (b'\xcf\xfa\xed\xfe',b'\xfe\xed\xfa\xcf',b'\xca\xfe\xba\xbe',b'\xbe\xba\xfe\xca')
  except OSError:return False
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,default=ROOT/'build/desktop-alpha/I-Simpa Alpha.app');p.add_argument('--frontend',type=Path,default=ROOT/'src/workbench-web/dist/index.html');p.add_argument('--build-number',required=True);p.add_argument('--native-build',type=Path,default=ROOT/'build/legacy');p.add_argument('--allow-dirty',action='store_true',help='Development builds only; release builds require committed source');a=p.parse_args();out=a.output.absolute();identifier='org.isimpa.workbench.desktop-alpha'
- if sys.version_info[:3] != (3,14,4) or sys.platform != 'darwin' or platform.machine() != 'x86_64':
-  raise RuntimeError('The qualified Intel release recipe requires CPython 3.14.4 on macOS x86_64')
+ if sys.version_info[:3] != (3,14,4) or sys.platform != 'darwin' or platform.machine() not in ('x86_64','arm64'):
+  raise RuntimeError('The macOS release recipe requires CPython 3.14.4 on Intel or Apple Silicon')
  commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
  dirty=bool(subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain'],text=True).strip())
  if dirty and not a.allow_dirty:raise RuntimeError('Commit the source first, or use --allow-dirty for an explicitly unqualified development build')
  if not a.frontend.is_file():raise RuntimeError('Build src/workbench-web before packaging')
  package_inputs={}
- for name,expected in [('numpy','2.3.2'),('shapely','2.1.2')]:
+ for name,module,expected in [('numpy','numpy','2.3.2'),('shapely','shapely','2.1.2'),('ezdxf','ezdxf','1.4.5'),('fonttools','fontTools','4.69.1'),('pyparsing','pyparsing','3.3.4'),('typing_extensions','typing_extensions','4.16.0'),('certifi','certifi','2026.11.20')]:
   distribution=metadata.distribution(name)
   if distribution.version != expected:raise RuntimeError(f'{name} must be {expected}; install requirements/workbench.txt in an isolated environment')
-  package=Path(util.find_spec(name).origin).parent
+  spec=util.find_spec(module)
+  package=Path(spec.origin).parent if spec.submodule_search_locations else Path(spec.origin)
   metadata_file=next(f for f in distribution.files if f.name=='METADATA' and f.parent.name.endswith('.dist-info'))
   package_inputs[name]=(package,Path(distribution.locate_file(metadata_file.parent)))
  if out.exists():
@@ -30,9 +35,13 @@ def main():
   if not (out/'.desktop-build-in-progress').exists() and plistlib.loads((out/'Contents/Info.plist').read_bytes()).get('CFBundleIdentifier')!=identifier:raise ValueError('Refusing to replace another application')
   shutil.rmtree(out)
  res=out/'Contents/Resources';exe=out/'Contents/MacOS';exe.mkdir(parents=True);res.mkdir();(out/'.desktop-build-in-progress').write_text(identifier)
- run('xcrun','swiftc','-swift-version','5','-target','x86_64-apple-macosx15.0',ROOT/'src/desktop/macos/Main.swift','-o',exe/'I-Simpa','-framework','Cocoa','-framework','WebKit')
+ run('xcrun','swiftc','-swift-version','5','-target',platform.machine()+'-apple-macosx15.0',ROOT/'src/desktop/macos/Main.swift','-o',exe/'I-Simpa','-framework','Cocoa','-framework','WebKit')
  version=Path(sys.base_prefix).resolve();runtime=res/'runtime/Python.framework/Versions/3.14'
- shutil.copytree(version,runtime,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','site-packages','test','tests','idlelib','Headers','Frameworks','_tkinter*','_test*'))
+ shutil.copytree(version,runtime,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','site-packages','test','tests','idlelib','Headers','Frameworks','_CodeSignature','*.o','*.a','_tkinter*','_test*'))
+ # Replace the installer's optional site-packages link with the pinned CA data.
+ import certifi
+ destination=runtime/'etc/openssl/cert.pem';destination.parent.mkdir(parents=True,exist_ok=True)
+ destination.unlink(missing_ok=True);shutil.copyfile(certifi.where(),destination)
  (runtime/'lib/python3.14/site-packages').mkdir(exist_ok=True)
  (res/'runtime/Python.framework/Versions/Current').symlink_to('3.14')
  for name in ['Python','Resources']:(res/'runtime/Python.framework'/name).symlink_to('Versions/Current/'+name)
@@ -46,7 +55,9 @@ def main():
  shutil.copy2(ROOT/'src/tetgen/LICENSE',res/'third-party/TetGen-LICENSE')
  deps=res/'python-deps';deps.mkdir()
  for package,dist_info in package_inputs.values():
-  for directory in (package,dist_info):shutil.copytree(directory,deps/directory.name,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','tests'))
+  for directory in (package,dist_info):
+   if directory.is_dir():shutil.copytree(directory,deps/directory.name,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','tests'))
+   else:shutil.copy2(directory,deps/directory.name)
  for name in ['_libsimpa.so','libsimpa.py']:shutil.copy2(a.native_build/'src/python_bindings'/name,deps/name)
  for folder,name in [('spps','spps'),('tetgen','tetgen'),('ctr','classicalTheory')]:
   target=res/'engines'/folder/name;target.parent.mkdir(parents=True);shutil.copy2(a.native_build/'src'/folder/name,target)
@@ -82,12 +93,23 @@ def main():
   # Python's own framework ID is harmless but must not claim the source install.
   if f.name=='Python':run('install_name_tool','-id','@rpath/Python',f)
   run('codesign','--force','--sign','-',f)
+ for bundle in sorted(runtime.rglob('*.app'),key=lambda p:len(p.parts),reverse=True):
+  run('codesign','--force','--deep','--sign','-',bundle)
+ run('codesign','--force','--deep','--sign','-',res/'runtime/Python.framework')
  run('codesign','--force','--deep','--sign','-',out)
- manifest={'sourceCommit':commit,'sourceClean':not dirty,'pythonVersion':platform.python_version(),'pythonPackages':{n:metadata.version(n) for n in package_inputs},'requirementsSha256':hashlib.sha256((ROOT/'requirements/workbench.txt').read_bytes()).hexdigest(),'architecture':'x86_64','testedTarget':'macOS Intel 26; other hosts not qualified','signing':'ad-hoc; not notarized','frontendSha256':hashlib.sha256((res/'frontend/index.html').read_bytes()).hexdigest(),'files':{str(f.relative_to(out)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(done) if f.parent!=exe}}
+ manifest={'sourceCommit':commit,'sourceClean':not dirty,'pythonVersion':platform.python_version(),'pythonPackages':{n:metadata.version(n) for n in package_inputs},'requirementsSha256':hashlib.sha256((ROOT/'requirements/workbench.txt').read_bytes()).hexdigest(),'architecture':platform.machine(),'testedTarget':'Built on macOS '+platform.machine()+'; see the qualification record for tested hosts','signing':'ad-hoc; not notarized','runtimeCertificateSha256':hashlib.sha256((runtime/'etc/openssl/cert.pem').read_bytes()).hexdigest() if (runtime/'etc/openssl/cert.pem').is_file() else None,'frontendSha256':hashlib.sha256((res/'frontend/index.html').read_bytes()).hexdigest(),'files':{str(f.relative_to(out)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(done) if f.parent!=exe}}
  (res/'bundle-manifest.json').write_text(json.dumps(manifest,indent=2));shutil.copy2(ROOT/'LICENSE.md',res/'COPYING.md')
  for f in [version/'LICENSE.txt',version/'Resources/English.lproj/License.rtf']:
   if f.exists():shutil.copy2(f,res/f.name)
  (out/'.desktop-build-in-progress').unlink(missing_ok=True)
- run('codesign','--force','--deep','--sign','-',out);run('codesign','--verify','--deep','--strict',out)
+ run('codesign','--force','--deep','--sign','-',out)
+ broken=[str(p.relative_to(out))+' -> '+str(p.readlink()) for p in out.rglob('*') if p.is_symlink() and not p.exists()]
+ if broken:raise RuntimeError('Dangling bundle symlinks: '+json.dumps(broken))
+ try:run('codesign','--verify','--deep','--strict','--verbose=4',out)
+ except subprocess.CalledProcessError:
+  for bundle in [*runtime.rglob('*.app'),res/'runtime/Python.framework']:
+   result=subprocess.run(['codesign','--verify','--strict','--verbose=4',str(bundle)],capture_output=True,text=True)
+   sys.stderr.write(str(bundle)+'\n'+result.stdout+result.stderr)
+  raise
  print(out)
 if __name__=='__main__':main()

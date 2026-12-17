@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-17",
+  "state": "implemented_automated_qualified",
+  "issue": "https://github.com/Jordi-14/I-Simpa/issues/11",
+  "decisions": [
+    "0062-reviewed-cad-revisions",
+    "0063-shared-desktop-hosts"
+  ],
+  "checks": {
+    "cadRegression": {
+      "state": "passed",
+      "tests": 26,
+      "elapsedSeconds": 84.837,
+      "log": "build/cad-focused-final.log",
+      "additionalWorkspaceChecks": 17,
+      "workspaceLog": "build/cad-revision-verification.log",
+      "invocationCorrection": "A nonexistent test module was removed from the later focused invocation. All 43 actual tests in the earlier invocation passed.",
+      "latestGeometryTests": {
+        "tests": 15,
+        "passed": true,
+        "elapsedSeconds": 92.537,
+        "log": "build/cad-revision-complete-regressions.log"
+      }
+    },
+    "portableHost": {
+      "host": "Intel macOS, Qt 6.12.1, normal graphics",
+      "checks": 7,
+      "state": "passed",
+      "elapsedSeconds": 14.83,
+      "log": "build/portable-native-network-final.log"
+    },
+    "frontend": {
+      "state": "passed",
+      "productionBuild": true,
+      "logicSuites": 23,
+      "runId": 49995487440,
+      "jobId": 154109172539
+    },
+    "autocad": {
+      "version": "AutoCAD 2026 for Mac 25.1.119.325",
+      "state": "passed",
+      "exports": "ASCII DXF 2018 AC1032, precision 16",
+      "drawingFormat": "ASCII AC1032 / 2018, precision 16",
+      "initialReview": "25 orientation decisions while establishing a CAD drawing from the existing study. Existing triangulation and shared seams are retained.",
+      "revision": "AutoCAD MOVE of all six faces of reflector F575 by -0.15 m in Z",
+      "sourceModelId": "e1fd5c6c-f537-5cbb-8323-2c97c4176336",
+      "files": {
+        "example-autocad-baseline.dxf": "0cb3baae8bb4810b57792a699af28905e534354537e0123d240c860bfefbf07d",
+        "example-autocad-revised-final.dxf": "746387a8b0a29effa38c96c7c52727a947afb58c445d0cc368892755cbc25dbe"
+      },
+      "tool": "AutoCAD Core Console for Mac W.119.M.325"
+    },
+    "cadTheatre": {
+      "sourceCommit": "0130e1a9293b8fd4e14adfac2fbb6553c27b2a79",
+      "baselineStudy": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/cad-revision-20261217/Example Theatre CAD baseline.isimpa",
+      "initialCadReview": {
+        "unchanged": 590,
+        "changed": 25
+      },
+      "initialOrientationDecisions": 25,
+      "identitiesRetained": 695,
+      "historicalReportMembersPreserved": 885,
+      "allMaterialAssignmentsPreserved": true,
+      "baselineRunId": "e75bde2e-f2d6-405d-9a18-e579ab41ef1b",
+      "baselineRun": "succeeded",
+      "protectedSourceSha256": "181bdff5be22eed7c2781ffc7aaa5657cf6b0d529a1d49d7d75d1070a9b96ad9"
+    },
+    "cadBrowser": {
+      "checks": [
+        "Opened the calculated CAD baseline through File Open",
+        "Reviewed six moved reflector faces in linked current and incoming 3D views",
+        "Applied the update through the UI and retained every object identity",
+        "Calculated the revised theatre through Calculate with visible native progress",
+        "Compared compatible captured maps at shared frequency and colour limits",
+        "Saved and reopened both scenarios, their runs and the comparison definition",
+        "No uncaught browser errors during the complete review"
+      ],
+      "frontendSha256": "bfee68d87e207f1e122f6919bc06185a34d37d7946ccb07936a9010aa859f50b",
+      "backendSha256": "1b575f37446a22dacbfae8784b238f6e9a27a6ccc0e5c9253253d9c8ad249e83",
+      "revisedRunId": "ab3371ea-1c3c-47ac-8c20-e42d30039b31",
+      "matchedSamples": 6569,
+      "savedStudy": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/cad-revision-20261217/Example Theatre CAD comparison.isimpa",
+      "savedSha256": "957f3cb49343c24f4130fbe9abe96a6c39ae45227dd185251587008588b3527f"
+    },
+    "intelAppKit": {
+      "checks": 12,
+      "state": "passed",
+      "artifact": "build/everyday-final-native-host/native-host-checks.json",
+      "physicalScreens": 1
+    },
+    "intelPackage": {
+      "passed": true,
+      "package": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-everyday-final/I-Simpa Alpha.app",
+      "backendModule": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-everyday-final/I-Simpa Alpha.app/Contents/Resources/service/isimpa_workbench/__init__.py",
+      "pythonBasePrefix": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-everyday-final/I-Simpa Alpha.app/Contents/Resources/runtime/Python.framework/Versions/3.14",
+      "freshMeshing": true,
+      "runId": "47519b49-444c-4a91-8c71-df0e0810899a",
+      "datasets": 2,
+      "exactResultBuffersAfterReopen": true,
+      "materialAssignmentAfterReopen": true,
+      "stableEntityIdentities": true,
+      "savedStudy": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/everyday-final-package-check/session/exports/.assets/5ab6742d37f6ddb5f6dc91fe82993513d127a3f1032a3766dc11dfe9a9275045.isimpa",
+      "sourceCommit": "cee28420dcc3e93977aafa9fff77111abddaa7ef"
+    },
+    "wireNewlineIdentity": {
+      "tests": 20,
+      "passed": true,
+      "log": "build/wire-newline-regressions.log"
+    },
+    "windows": {
+      "state": "passed",
+      "sourceCommit": "bc7291025ef4d98c89fbf1ad460d3876c655e865",
+      "runId": 49995487427,
+      "jobId": 154109009026,
+      "nativeUiChecks": 7,
+      "packagedFreshMeshSpps": true,
+      "exactSaveReopen": true,
+      "artifact": "shared-desktop-windows-2022"
+    },
+    "linux": {
+      "state": "passed",
+      "sourceCommit": "bc7291025ef4d98c89fbf1ad460d3876c655e865",
+      "runId": 49995487427,
+      "jobId": 154109008583,
+      "nativeUiChecks": 7,
+      "packagedFreshMeshSpps": true,
+      "exactSaveReopen": true,
+      "artifact": "shared-desktop-ubuntu-24.04"
+    },
+    "latestIntelPackage": {
+      "passed": true,
+      "package": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-cad-qualified/I-Simpa Alpha.app",
+      "backendModule": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-cad-qualified/I-Simpa Alpha.app/Contents/Resources/service/isimpa_workbench/__init__.py",
+      "pythonBasePrefix": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/desktop-cad-qualified/I-Simpa Alpha.app/Contents/Resources/runtime/Python.framework/Versions/3.14",
+      "freshMeshing": true,
+      "runId": "3701beed-211f-407f-b947-d14e8d4d559a",
+      "datasets": 2,
+      "exactResultBuffersAfterReopen": true,
+      "materialAssignmentAfterReopen": true,
+      "stableEntityIdentities": true,
+      "savedStudy": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/cad-qualified-package-check/session/exports/.assets/5829c858bdec962eae2876692fa71fc3e13866a38770be9014f97937ee8895d4.isimpa",
+      "sourceCommit": "9270dfd8d2d9e665547a6b5bd62d5c2f85bf394f"
+    },
+    "latestIntelKeyboardAttempt": {
+      "state": "blocked",
+      "reason": "Local display locked. NSApp.keyWindow was unavailable for synthetic keyboard input. Earlier 12-check native window runs passed.",
+      "artifact": "build/cad-qualified-native-host/native-host-checks.json",
+      "displayLockObserved": true
+    },
+    "arm64": {
+      "state": "passed",
+      "sourceCommit": "bc7291025ef4d98c89fbf1ad460d3876c655e865",
+      "runId": 49995487427,
+      "jobId": 154109009047,
+      "nativeUiChecks": 12,
+      "packagedFreshMeshSpps": true,
+      "exactSaveReopen": true,
+      "artifact": "shared-desktop-apple-silicon"
+    },
+    "broadLinuxRegression": {
+      "state": "passed",
+      "tests": 365,
+      "sourceCommit": "bc7291025ef4d98c89fbf1ad460d3876c655e865",
+      "runId": 49995487440,
+      "jobId": 154109172908,
+      "nativeCppGroups": 9,
+      "elapsedSeconds": 409.271
+    },
+    "broadIntelRegression": {
+      "state": "passed",
+      "tests": 365,
+      "elapsedSeconds": 1108.579,
+      "sourceCommit": "bc7291025ef4d98c89fbf1ad460d3876c655e865",
+      "runId": 49995487440,
+      "jobId": 154109173063,
+      "nativeCppGroups": 9
+    }
+  },
+  "pending": [
+    "Physical mouse/trackpad and multiple-monitor transitions on each target host",
+    "Clean-machine installation, accessibility and representative-user acceptance",
+    "Existing small-solid/air-space classification finding"
+  ],
+  "knownLimitations": [
+    "The theatre run uses 10,000 particles and one 1 kHz band to exercise the workflow. It does not establish sampling convergence for a 150 mm treatment change.",
+    "The comparison retains 53 unmatched or unavailable reference observations and reports them explicitly.",
+    "Classification of small nested closed components as solid treatments or air spaces remains in the earlier A07 findings."
+  ],
+  "demo": "build/cad-revision-20261217/Example Theatre CAD demo.html",
+  "formalAcceptance": "pending physical, accessibility, clean-machine and representative-user acceptance",
+  "qualifiedApplicationCommit": "bc7291025ef4d98c89fbf1ad460d3876c655e865",
+  "applicationTrees": {
+    "python": "73d17a3275ff4fa28d881fa4922392b29bec22a7",
+    "frontend": "c3c4bb2a1b4f2cb210fa5b6b88ad88279a35d1ae",
+    "desktop": "42a575f3366e7ac1772a36e7d75b0abeb5fcda70"
+  },
+  "artifacts": [
+    {
+      "name": "shared-desktop-windows-2022",
+      "id": 17088543434,
+      "bytes": 320965570,
+      "sha256": "1e98eca63eed1d8e7cce34a542168ff87097c9924e13e2d67596a6b6e6ac3847"
+    },
+    {
+      "name": "shared-desktop-ubuntu-24.04",
+      "id": 17088462974,
+      "bytes": 364036495,
+      "sha256": "c079202c5fcb949acf8e41e89b9187508c9692c00ccf59e79da75caad8baa37f"
+    },
+    {
+      "name": "shared-desktop-apple-silicon",
+      "id": 17088299086,
+      "bytes": 91203973,
+      "sha256": "b876d849ace8b148eebca19dc0d2b9455bd6ca87088773229c00fd5f5929acc9"
+    }
+  ],
+  "localPreview": {
+    "url": "http://127.0.0.1:4194/?native=1",
+    "project": "Example Theatre CAD study",
+    "identities": 695,
+    "savedComparisons": 1
+  }
+}

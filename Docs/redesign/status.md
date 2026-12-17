@@ -1,5 +1,9 @@
 # Redesign execution record
 
+**17 December 2026 — limited GitHub Actions usage.** [Decision 0064](decisions/0064-local-verification-and-actions-budget.md) makes routine verification local and all five hosted entry workflows manual-only, including legacy packaging. Existing repository workflow entries are disabled while the manual-only configuration awaits merge. No hosted run is used to validate this policy change. Previously recorded cross-platform evidence remains tied to its exact qualified application commit.
+
+**17 December 2026 — reviewed CAD revisions and shared desktop hosts implemented.** [Decision 0062](decisions/0062-reviewed-cad-revisions.md) connects staged geometry review, identities, lineage, dependent bindings, prior geometry and persisted reports. [Decision 0063](decisions/0063-shared-desktop-hosts.md) connects the accepted frontend to Windows/Linux native windows and Intel/Apple Silicon AppKit packages. Both complete backend suites pass 365 tests and nine native C++ groups. The frontend build and 23 logic suites pass. All desktop lanes complete their native-window and packaged calculation/persistence checks. The real AutoCAD theatre demonstration retains 695 identities, every assignment and 885 historical report files through update, calculation, comparison and reopen. The [dated evidence](gates/everyday-beta-20261217.json) records exact commits, source trees, artifacts, tests, earlier failed attempts and scope. A06/A07 and Beta integration gates retain physical, clean-machine, accessibility, human acceptance and the existing small-solid/air-space classification requirement.
+
 **16 December 2026 — complete source integration and Intel Alpha:** the shared
 frontend, Python authority/schema, native changes, regression fixtures and build
 recipes now live in this repository. [Decision 0061](decisions/0061-reproducible-integrated-alpha.md)

@@ -2,6 +2,7 @@ from __future__ import annotations
 import argparse
 from importlib.resources import files
 import json
+import os
 from pathlib import Path
 import secrets
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -19,34 +20,37 @@ def browser_port(value):
     return port
 
 def main(root: Path):
+    executable_suffix = '.exe' if os.name == 'nt' else ''
     p = argparse.ArgumentParser()
     p.add_argument('--port', type=browser_port, default=4188)
     p.add_argument('--storage', type=Path, default=root / 'build/native-web/session')
-    p.add_argument('--engine', type=Path, default=root / 'build/legacy/src/spps/spps')
-    p.add_argument('--mesher', type=Path, default=root / 'build/legacy/src/tetgen/tetgen')
+    p.add_argument('--engine', type=Path, default=root / ('build/legacy/src/spps/spps' + executable_suffix))
+    p.add_argument('--mesher', type=Path, default=root / ('build/legacy/src/tetgen/tetgen' + executable_suffix))
     p.add_argument('--frontend', type=Path, default=root / 'src/workbench-web/dist/index.html')
     p.add_argument('--ready-file',type=Path)
     p.add_argument('--host-pipe',action='store_true')
     a = p.parse_args()
-    import os
+    # Initialize numerical DLLs on the owning thread before HTTP workers start.
+    # Windows can otherwise block during a first NumPy import in a request thread.
+    import numpy
+    from .native_planar import geometry_library
+    geometry_library()
     desktop_key=os.environ.get('ISIMPA_DESKTOP_TOKEN')
     from .desktop import DesktopFiles
 
     owner_lock=None
     if a.ready_file:
         if not desktop_key:raise ValueError('A desktop bootstrap requires host authorization')
-        import fcntl
-        a.storage.mkdir(parents=True,exist_ok=True)
-        owner_lock=(a.storage/'.desktop-owner.lock').open('a')
-        try:fcntl.flock(owner_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        except BlockingIOError:raise RuntimeError('Another desktop service already owns this workspace')
+        from .desktop_lock import acquire
+        owner_lock = acquire(a.storage)
     service = NativeService(a.storage, a.engine, a.mesher,resume=True)
     desktop=DesktopFiles(service)
     token = secrets.token_urlsafe(32)
-    backend_files=[*sorted(Path(__file__).parent.glob('*.py')),Path(__file__).parent/'schemas/workbench-wire-v1.schema.json',a.engine,a.mesher,a.engine.parent.parent/'ctr/classicalTheory']
+    backend_files=[*sorted(Path(__file__).parent.glob('*.py')),Path(__file__).parent/'schemas/workbench-wire-v1.schema.json',a.engine,a.mesher,a.engine.parent.parent/('ctr/classicalTheory.exe' if os.name=='nt' else 'ctr/classicalTheory')]
     backend_sha=__import__('hashlib').sha256(b''.join(p.read_bytes() for p in backend_files if p.is_file())).hexdigest()
     frontend_sha=__import__('hashlib').sha256(a.frontend.read_bytes()).hexdigest()
-    schema_sha=__import__('hashlib').sha256(files('isimpa_workbench').joinpath('schemas/workbench-wire-v1.schema.json').read_bytes()).hexdigest()
+    from .wire_contract import schema_fingerprint
+    schema_sha=schema_fingerprint(files('isimpa_workbench').joinpath('schemas/workbench-wire-v1.schema.json').read_bytes())
 
     class Handler(BaseHTTPRequestHandler):
 

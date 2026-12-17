@@ -168,12 +168,21 @@ def query(service,args,did,doc):
   rs=records(doc);diag=geometry_diagnostics(flattened(rs)) if rs else {};rows=[(r['entityId'],r['name'],'surface',[r['name'],r['layer'],len(r['trianglesM']),r['handle']]) for r in rs]
   return report('Geometry',['Name','Group','Triangles','CAD identity'],rows,[json.dumps(diag)])
  if area=='geometry-preview':
-  asset=service.assets[args['assetId']];data=asset.read_bytes();rs=intake(data,args.get('format',asset.suffix),args);answers=match(doc,rs);sha=hashlib.sha256(data).hexdigest()
+  asset=service.assets[args['assetId']];data=asset.read_bytes();rs=intake(data,args.get('format',asset.suffix),args)
+  from .geometry_revision import preview as stage_revision
+  staged=stage_revision(service,did,doc,rs,data,asset.name,args);answers=staged['rows'];sha=staged['sourceSha256']
   from .native_geometry_tools import mesh_groups
   from .legacy_geometry import read_scene_mesh
-  mesh,_=mesh_groups(rs);g=read_scene_mesh(mesh);vs=g.vertices;ts=[f.vertices for f in g.faces];preview={'geometryHash':sha,'frameId':'native-world','unit':'m','axes':'right_handed_z_up','positions':service.buffer(struct.pack('<'+'d'*len(vs)*3,*(x for p in vs for x in p)),'float64',[len(vs),3]),'triangles':service.buffer(struct.pack('<'+'I'*len(ts)*3,*(x for t in ts for x in t)),'uint32',[len(ts),3]),'surfaces':[]}
+  mesh,_=mesh_groups(rs);g=read_scene_mesh(mesh);vs=g.vertices;ts=[f.vertices for f in g.faces];preview={'geometryHash':hashlib.sha256(mesh).hexdigest(),'frameId':'native-world','unit':'m','axes':'right_handed_z_up','positions':service.buffer(struct.pack('<'+'d'*len(vs)*3,*(x for p in vs for x in p)),'float64',[len(vs),3]),'triangles':service.buffer(struct.pack('<'+'I'*len(ts)*3,*(x for t in ts for x in t)),'uint32',[len(ts),3]),'surfaces':[]}
+  cursor=0
+  for index,group in enumerate(g.groups):
+   count=len(group.faces)
+   preview['surfaces'].append({'entity':{'projectId':doc.project_id,'scenarioId':doc.scenario_id,'entityId':staged['previewId']+'-'+str(index),'kind':'surface'},'firstTriangle':cursor,'triangleCount':count})
+   cursor+=count
   matched={eid for a in answers for eid in a['previousIds']};removed=[e.label for e in doc.entities(EntityKind.SURFACE) if e.ref.entity_id not in matched]
-  return report('Geometry revision preview',['Status','Layer','Source identity','Previous IDs','Candidates'],[(str(i),r['name'],'surface',[a['status'],r.get('layer',''),r.get('handle',''),json.dumps(a['previousIds']),json.dumps(a['candidates'])]) for i,(r,a) in enumerate(zip(rs,answers))],['Source SHA-256: '+sha,'Dimensions: '+' × '.join(f'{max(p[k] for p in vs)-min(p[k] for p in vs):.6g}' for k in range(3))+' m. Bounds: '+str([min(p[k] for p in vs) for k in range(3)])+' to '+str([max(p[k] for p in vs) for k in range(3)]),'Potentially removed/unmatched surfaces: '+', '.join(removed),'Applying requires the same source hash and current project revision. Ambiguous parents and conflicting merged materials require explicit review. Non-DXF row numbers are not persistent identities.'],geometry=preview)
+  value=report('Geometry revision preview',['Status','Layer','Source identity','Previous IDs','Candidates'],[(str(i),r['name'],'surface',[a['status'],r.get('layer',''),r.get('handle',''),json.dumps(a['previousIds']),json.dumps(a['candidates'])]) for i,(r,a) in enumerate(zip(rs,answers))],['Source SHA-256: '+sha,*['Skipped drawing entities · '+str(count)+' '+kind for kind,count in rs[0].get('intakeNotes',{}).items()],'Dimensions: '+' × '.join(f'{max(p[k] for p in vs)-min(p[k] for p in vs):.6g}' for k in range(3))+' m. Bounds: '+str([min(p[k] for p in vs) for k in range(3)])+' to '+str([max(p[k] for p in vs) for k in range(3)])],geometry=preview)
+  value['geometryRevision']=staged
+  return value
  if area=='geometry-export':
   fmt=args.get('format','ply');return report('Export scene',notices=['Geometry exports are not complete studies. Use .isimpa to preserve acoustic libraries, actors, independent region definitions, scenarios and runs.']+(['STL/NFF/ASC do not preserve project grouping or acoustic material recipes.'] if fmt in ('stl','nff','asc') else []),asset=asset_bytes(service,export_geometry(doc,fmt,ids),'scene.'+fmt))
  if area in ('libraries','library-export'):
@@ -348,9 +357,9 @@ def apply(service,args,did,doc):
  elif action in ('geometry-import','geometry-update'):
   path=service.assets[args['assetId']];data=path.read_bytes()
   if hashlib.sha256(data).hexdigest()!=args.get('sourceSha256'):raise ValidationError('Preview the same source file before applying')
-  rs=intake(data,args.get('format',path.suffix),args)
   if action=='geometry-import' and records(doc):raise ValidationError('Use Update geometry to replace an existing scene')
-  replace_geometry(doc,rs,args.get('matches'),data,path.name)
+  from .geometry_revision import apply as apply_revision
+  apply_revision(service,did,doc,args)
  elif action in ('translate','rotate'):
   from .native_transforms import transform
   transform(doc,action,ids,args.get('vectorM',[0,0,0]),args.get('angleDeg',0),args.get('axis',[0,0,1]))
@@ -482,6 +491,7 @@ print(json.dumps({'status':status,'output':output.getvalue()[-48000:],'commands'
    if any(count!=2 for count in edges.values()):raise ValidationError('A region binding must form a closed manifold boundary')
    point=[target.properties['position.'+a].value for a in 'xyz']
    if not contains(point,triangles):raise ValidationError('Set the region inside point within the chosen boundary before rebinding')
+  unresolved=n.get(WB+'geometry_reference_unresolved')
   independent=n.get(WB+'region_triangles')
   path='workbench/bindings/'+str(uuid.uuid4())+'.finfo';data=struct.pack('<I',len(faces))+b''.join(struct.pack('<ii',f.group_index,f.face_index) for f in faces);gr=ET.Element('gr',name='Bound surfaces',eid='5',pointer='1',facesFile=path);allocator(doc)(gr,False);old=list(n);key=doc.base_prefix+path
   def apply_binding():
@@ -490,6 +500,7 @@ print(json.dumps({'status':status,'output':output.getvalue()[-48000:],'commands'
    attrs=dict(n.attrib);nodes=doc._nodes.copy();node_ids=doc._node_ids.copy();parents=doc._parents.copy();previous_asset=doc._extension_assets.get(key)
    try:
     n.attrib.pop(WB+'region_triangles',None)
+    n.attrib.pop(WB+'geometry_reference_unresolved',None)
     for child in list(n):
      if child.tag=='gr':n.remove(child);unregister(doc,child)
     n.append(gr);register(doc,gr,n);doc._extension_assets[key]=data
@@ -500,6 +511,7 @@ print(json.dumps({'status':status,'output':output.getvalue()[-48000:],'commands'
     else:doc._extension_assets[key]=previous_asset
     raise
   def undo_binding():
+   if unresolved is not None:n.set(WB+'geometry_reference_unresolved',unresolved)
    if independent is not None:n.set(WB+'region_triangles',independent)
    n.remove(gr);unregister(doc,gr)
    for i,child in enumerate(old):

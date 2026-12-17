@@ -104,3 +104,11 @@ class WireContracts(unittest.TestCase):
         with self.assertRaises(ProtocolError):validate(self.f['job'],'Job')
 
 if __name__=='__main__':unittest.main()
+
+
+class SchemaTextIdentityTests(unittest.TestCase):
+    def test_windows_and_posix_schema_text_have_the_same_identity(self):
+        from isimpa_workbench.wire_contract import schema_fingerprint
+        raw = (Path(__file__).resolve().parents[2] / 'src/workbench/isimpa_workbench/schemas/workbench-wire-v1.schema.json').read_bytes().replace(b'\r\n', b'\n')
+        self.assertEqual(schema_fingerprint(raw), schema_fingerprint(raw.replace(b'\n', b'\r\n')))
+        self.assertNotEqual(schema_fingerprint(raw), schema_fingerprint(raw.replace(b'"isimpa.workbench/1"', b'"isimpa.workbench/2"')))

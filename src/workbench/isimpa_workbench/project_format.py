@@ -8,7 +8,7 @@ import hashlib,json,os,tempfile,zipfile
 from .contracts import ValidationError
 FORMAT='org.isimpa.project'
 VERSION=1
-SUPPORTED=frozenset({'first-order-specular-v1','source-processing-v1','coherent-direct-v1','polygon-sampling-v1','native-document-v1','captured-runs-v1','cad-lineage-v1','receiving-polygons-v1','legacy-grid-clipping-v2','receiving-holes-v1','surface-activation-v1','detached-regions-v1','native-appearance-v1','method-instances-v1','orientation-modes-v1','python-tools-v1','derived-tables-v1','calculation-scope-v1','native-study-v1'})
+SUPPORTED=frozenset({'reviewed-cad-revisions-v1','first-order-specular-v1','source-processing-v1','coherent-direct-v1','polygon-sampling-v1','native-document-v1','captured-runs-v1','cad-lineage-v1','receiving-polygons-v1','legacy-grid-clipping-v2','receiving-holes-v1','surface-activation-v1','detached-regions-v1','native-appearance-v1','method-instances-v1','orientation-modes-v1','python-tools-v1','derived-tables-v1','calculation-scope-v1','native-study-v1'})
 MAX_TOTAL=2*1024**3
 MAX_MEMBER=512*1024**2
 
@@ -41,6 +41,7 @@ def encode(members,document_member,project_id,scenario_id,name,originals=(),mani
  if b'region_triangles' in xml:features.append('detached-regions-v1')
  if b'surface_enabled' in xml:features.append('surface-activation-v1')
  if b'mapping_holes' in xml:features.append('receiving-holes-v1')
+ if b'geometry_revision' in xml:features.append('reviewed-cad-revisions-v1')
  if b'cad_handle' in xml:features.append('cad-lineage-v1')
  if b'mapping_polygon' in xml:features+=['receiving-polygons-v1','legacy-grid-clipping-v2']
  if any(b'spps-polygon-area-v1' in data for name,data in members.items() if name.lower().endswith('.xml')):features.append('polygon-sampling-v1')
@@ -108,7 +109,7 @@ def write(path,members,document_member,project_id,scenario_id,name,originals=(),
  try:
   with zipfile.ZipFile(staging,'w',zipfile.ZIP_DEFLATED,allowZip64=True) as z:
    for k,v in payload.items():z.writestr(k,v)
-  with staging.open('rb') as f:os.fsync(f.fileno())
+  with staging.open('r+b') as f:os.fsync(f.fileno())
   with zipfile.ZipFile(staging) as z:
    if z.testzip():raise ValidationError('Saved project failed CRC validation')
    checked={n:z.read(n) for n in z.namelist()};decode(checked)
