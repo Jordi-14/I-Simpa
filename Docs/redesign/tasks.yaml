@@ -431,6 +431,11 @@
           "kind": "local_loading_compatibility_closeout",
           "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
           "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
+        },
+        {
+          "kind": "distributable_beta_local_qualification",
+          "artifact": "Docs/redesign/gates/distributable-beta-20261217.json",
+          "result": "Ten legacy save/reopen cases, sustained exact theatre inspection and teardown, bounded disposable caches, final installed TetGen/SPPS/libsimpa and guarded native-window/browser evidence. Physical, clean-machine, other-platform, extension and full release criteria stay explicit."
         }
       ],
       "limitations": [
@@ -591,6 +596,11 @@
           "kind": "local_loading_compatibility_closeout",
           "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
           "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
+        },
+        {
+          "kind": "distributable_beta_local_qualification",
+          "artifact": "Docs/redesign/gates/distributable-beta-20261217.json",
+          "result": "Ten legacy save/reopen cases, sustained exact theatre inspection and teardown, bounded disposable caches, final installed TetGen/SPPS/libsimpa and guarded native-window/browser evidence. Physical, clean-machine, other-platform, extension and full release criteria stay explicit."
         }
       ],
       "limitations": [
@@ -2059,10 +2069,15 @@
           "kind": "local_loading_compatibility_closeout",
           "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
           "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
+        },
+        {
+          "kind": "distributable_beta_local_qualification",
+          "artifact": "Docs/redesign/gates/distributable-beta-20261217.json",
+          "result": "Ten legacy save/reopen cases, sustained exact theatre inspection and teardown, bounded disposable caches, final installed TetGen/SPPS/libsimpa and guarded native-window/browser evidence. Physical, clean-machine, other-platform, extension and full release criteria stay explicit."
         }
       ],
       "limitations": [],
-      "next_action": "Continue remaining memory and startup workloads from the measured 12\u201315-second complete-study intake, with archived decoding performed on inspection.",
+      "next_action": "Reduce the large-study working set and approximately 42-second full 195 MiB study save; retain exact captures, bounded disposable caches and measured stable post-warmup teardown.",
       "related_specifications": [
         "Docs/redesign/gates/platform-qualification.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md"
@@ -2137,10 +2152,15 @@
           "kind": "local_loading_compatibility_closeout",
           "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
           "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
+        },
+        {
+          "kind": "distributable_beta_local_qualification",
+          "artifact": "Docs/redesign/gates/distributable-beta-20261217.json",
+          "result": "Ten legacy save/reopen cases, sustained exact theatre inspection and teardown, bounded disposable caches, final installed TetGen/SPPS/libsimpa and guarded native-window/browser evidence. Physical, clean-machine, other-platform, extension and full release criteria stay explicit."
         }
       ],
       "limitations": [],
-      "next_action": "Complete the declared project, migration, historical-result and extension compatibility corpus.",
+      "next_action": "Extend the ten-project full roundtrip evidence to the remaining provider/result/extension inventory and required platform lanes; preserve explicit unavailable legacy toolkit status.",
       "related_specifications": [
         "Docs/redesign/gates/platform-qualification.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -2197,10 +2217,15 @@
           "kind": "local_loading_compatibility_closeout",
           "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
           "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
+        },
+        {
+          "kind": "distributable_beta_local_qualification",
+          "artifact": "Docs/redesign/gates/distributable-beta-20261217.json",
+          "result": "Ten legacy save/reopen cases, sustained exact theatre inspection and teardown, bounded disposable caches, final installed TetGen/SPPS/libsimpa and guarded native-window/browser evidence. Physical, clean-machine, other-platform, extension and full release criteria stay explicit."
         }
       ],
       "limitations": [],
-      "next_action": "Qualify later revisions on each supported lane at selected checkpoints, including clean installation and distribution signing/documentation.",
+      "next_action": "Complete clean-machine, Developer-ID/notarized distribution and selected current-revision other-platform acceptance from the checksummed Intel beta.",
       "related_specifications": [
         "Docs/redesign/decisions/0002-production-language-and-application-boundaries.md",
         "Docs/redesign/gates/platform-qualification.md",
@@ -2242,7 +2267,7 @@
     {
       "id": "R01",
       "title": "Release stabilization and final parity audit",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "B6-05"
       ],
@@ -2257,10 +2282,15 @@
           "kind": "local_loading_compatibility_closeout",
           "artifact": "Docs/redesign/gates/loading-closeout-20261217.json",
           "result": "Archived result decoding is deferred with exact dataset/save/reopen checks, retained output verification and controlled upstream/current kernel comparisons. Legacy corpus and desktop observations retain their explicit scope."
+        },
+        {
+          "kind": "distributable_beta_local_qualification",
+          "artifact": "Docs/redesign/gates/distributable-beta-20261217.json",
+          "result": "Ten legacy save/reopen cases, sustained exact theatre inspection and teardown, bounded disposable caches, final installed TetGen/SPPS/libsimpa and guarded native-window/browser evidence. Physical, clean-machine, other-platform, extension and full release criteria stay explicit."
         }
       ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Finish remaining production parity and extension cases plus physical/human acceptance; retain the reviewed frontend and explicit unsupported states.",
       "workstream": "application",
       "work_mode": "production_integration",
       "related_specifications": [
@@ -2285,7 +2315,7 @@
     {
       "id": "R02",
       "title": "Release-candidate packages and evidence",
-      "state": "pending",
+      "state": "in_progress",
       "dependencies": [
         "R01"
       ],
@@ -2295,9 +2325,15 @@
       "integrated_prerequisite_commits": [],
       "owned_modules": [],
       "acceptance_criteria": "See plan.md section for R02 Required lanes: Windows, macOS Intel x86_64, macOS Apple Silicon native arm64 and Linux; apply the platform qualification matrix and record pass/fail/not-run evidence within this task scope.",
-      "validation": [],
+      "validation": [
+        {
+          "kind": "distributable_beta_local_qualification",
+          "artifact": "Docs/redesign/gates/distributable-beta-20261217.json",
+          "result": "Ten legacy save/reopen cases, sustained exact theatre inspection and teardown, bounded disposable caches, final installed TetGen/SPPS/libsimpa and guarded native-window/browser evidence. Physical, clean-machine, other-platform, extension and full release criteria stay explicit."
+        }
+      ],
       "limitations": [],
-      "next_action": "Reconcile dependencies and verify real bindings before completion",
+      "next_action": "Qualify the remaining release-candidate prerequisites, selected platform packages, clean installation and signing. The local Intel beta and mounted-runtime evidence are available.",
       "related_specifications": [
         "Docs/redesign/gates/platform-qualification.md",
         "Docs/redesign/decisions/0003-web-first-design-and-legacy-compatibility.md",
@@ -3663,7 +3699,7 @@
     "real_legacy_project_integration",
     "desktop_and_release_qualification"
   ],
-  "current_focus": "Close loading/compatibility and remaining legacy acceptance against the integrated native candidate; prepare upstream architecture and contribution evidence.",
+  "current_focus": "Accept the distributable Intel beta, complete physical/clean-machine and selected platform checks, and retain full feature-preservation requirements.",
   "release_milestones": {
     "Q0": {
       "requires": [

@@ -300,6 +300,14 @@
   row-gap: 4px;
   align-content: flex-start;
 }
+
+/* A native viewport owns a toolbar and its own split-view grid. Keep that
+   column layout when its portal leaves the main workbench for another window.
+   Prototype viewports containing only canvases retain their existing grid. */
+.dockable-viewport:has(> .responsive-viewport-toolbar) {
+  display: flex;
+  flex-direction: column;
+}
 .responsive-viewport-toolbar .view-buttons {
   height: 29px;
   flex-shrink: 0;

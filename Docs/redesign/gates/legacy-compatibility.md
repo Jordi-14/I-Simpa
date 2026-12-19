@@ -1,5 +1,27 @@
 # Legacy-project, result and extension compatibility
 
+## Current local beta observations — 17 December 2026
+
+The [distributable beta record](distributable-beta-20261217.json) extends the
+earlier bounded evidence. Its source-pinned local observations are separate from
+the full production/platform requirements in the historical matrix below.
+
+| Cases | Local beta checks | Scope still separate |
+| --- | --- | --- |
+| `COMP-01–04` | All ten corpus archives open and save/reopen with exact entity properties, geometry buffers and 575 retained non-document members, including 413 historical report members. Original hashes are unchanged. | Additional exporter/provider variants and stock-GUI resaves |
+| `COMP-05` | Historical tables/maps/paths, typed reader errors, captured provenance, deferred dataset identities and exact result buffers have regression checks. | Remaining quantity/version corpus and scientific qualification |
+| `COMP-06/09` | Unknown XML, namespace declarations, opaque assets/container metadata, unsupported schemas and required features have preservation/rejection tests. | External extension-package variants |
+| `COMP-07/08` | Native path/save guards, external file changes, corrupt input, interrupted replacement, retained checkpoints and recovery have regression checks. | Current-revision other-platform filesystem and clean-machine observations |
+| `COMP-10` | Bundled standalone libsimpa utility smoke; versioned application tools/hooks and session-only trust are exercised. Legacy wxPython toolkit extensions are explicitly unavailable in the modern host; opaque data is retained. | Wider third-party extension inventory and toolkit migration |
+| `COMP-11` | Current inputs reach fresh bundled TetGen/SPPS and real tables/maps/responses; exact result save/reopen passes. Earlier controlled upstream comparisons retain their source identity. | Wider scientific and stochastic qualification |
+| `COMP-12` | Reviewed CAD correspondence, split/merge, receiver bindings, unmatched inputs, Undo and saved update reports have regression checks. | Further CAD/exporter variants and human acceptance |
+
+The generated migration report records its container transition; it is not
+treated as an unchanged original raw asset. Read-only mounted-installer checks
+prove use of the bundled runtime on the tested Mac, not another clean machine.
+
+## Full compatibility requirements and historical evidence
+
 Updated 2026-12-02 (Europe/Madrid). Requirements reconciled; production
 qualification pending. Owner: integration/fixtures with the owning feature task.
 

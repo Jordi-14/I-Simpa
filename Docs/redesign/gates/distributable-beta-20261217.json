@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-17",
+  "state": "locally_verified_beta",
+  "milestone": "https://github.com/Jordi-14/I-Simpa/milestone/1",
+  "pullRequest": "https://github.com/Jordi-14/I-Simpa/pull/21",
+  "candidate": {
+    "build": "20261217.15",
+    "sourceCommit": "0e77b7073223a1741c6181f559b433092e509d2c",
+    "architecture": "x86_64",
+    "minimumMacOS": "26.0",
+    "signing": "ad-hoc; not notarized"
+  },
+  "sourcePythonTree": "3337422142e446c6e991644ce43e721e48ac6d98",
+  "frontendSha256": "a0e3a65b639ddb4eaed91c9c62d7d5e1166439517c3a6d5048880564f71255e1",
+  "compatibility": {
+    "projects": 10,
+    "roundtrips": 10,
+    "originalsUnchanged": true,
+    "exactGeometryBuffers": true,
+    "retainedNonDocumentMembers": 575,
+    "historicalReportMembers": 413,
+    "scope": "Open and roundtrip all legacy corpus projects without launching solvers. Exact readable inputs, geometry buffers and retained non-document members. Full historical-reader, extension-host and scientific parity have separate checks."
+  },
+  "regressions": [
+    {
+      "log": "build/beta-compatibility-tests.log",
+      "tests": 104,
+      "elapsedSeconds": 286.55,
+      "sha256": "19e7204d6e5b7f904e55ce9434883c4275f37e0a80bb2374b2215c505ccae50c"
+    },
+    {
+      "log": "build/beta-remaining-tests.log",
+      "tests": 45,
+      "elapsedSeconds": 191.116,
+      "sha256": "b4db485257499084ebd018edcb4b5a40648245f33af503550cd545ca5b225585"
+    },
+    {
+      "log": "build/beta-cleanup-final.log",
+      "tests": 4,
+      "elapsedSeconds": 17.269,
+      "sha256": "182848eaef9b908a93defbf8afff910f5b82f2b0c2a1421092f4c539b4e29ef9"
+    }
+  ],
+  "frontendLogicSuites": 23,
+  "frontendBuild": true,
+  "resources": {
+    "sourceSha256": "39c2562441853f50872b8f397d62a3aa8e4983eeefe576331cc6f485f7e50601",
+    "sourceCommit": "420c580b47286eafb27af5a4112768ee05a6ec00",
+    "platform": "macOS-26.5.1-x86_64-i386-64bit-Mach-O",
+    "pythonVersion": "3.14.4",
+    "cycles": [
+      {
+        "decodedRunsOnOpen": 0,
+        "exactRepeatedInspections": 53,
+        "comparisonInspected": true,
+        "reportExported": true,
+        "timingsSeconds": {
+          "open": 12.571458323000115,
+          "firstInspection": 1.4916481130003376,
+          "comparison": 12.88273955600016,
+          "report": 0.03761663600016618,
+          "save": 41.67770104800002,
+          "reopen": 8.315168399998583
+        },
+        "rssBeforeClose": 1205907456,
+        "retainedOpenDocuments": 4,
+        "buffers": 297,
+        "bufferBytes": 977069,
+        "capabilityProbes": 0,
+        "receipts": 3,
+        "jobs": 29,
+        "serviceCollected": true,
+        "rssAfterClose": 168861696
+      },
+      {
+        "decodedRunsOnOpen": 0,
+        "exactRepeatedInspections": 53,
+        "comparisonInspected": true,
+        "reportExported": true,
+        "timingsSeconds": {
+          "open": 11.659221591999085,
+          "firstInspection": 1.4577440209995984,
+          "comparison": 13.394664031999127,
+          "report": 0.025966736999180284,
+          "save": 41.70587947999957,
+          "reopen": 8.146172373000809
+        },
+        "rssBeforeClose": 1742262272,
+        "retainedOpenDocuments": 4,
+        "buffers": 297,
+        "bufferBytes": 977069,
+        "capabilityProbes": 0,
+        "receipts": 3,
+        "jobs": 29,
+        "serviceCollected": true,
+        "rssAfterClose": 286216192
+      },
+      {
+        "decodedRunsOnOpen": 0,
+        "exactRepeatedInspections": 53,
+        "comparisonInspected": true,
+        "reportExported": true,
+        "timingsSeconds": {
+          "open": 11.638026136999542,
+          "firstInspection": 1.448123886999383,
+          "comparison": 13.628225087999454,
+          "report": 0.025093591000768356,
+          "save": 42.05381322100038,
+          "reopen": 8.287956015999953
+        },
+        "rssBeforeClose": 1734242304,
+        "retainedOpenDocuments": 4,
+        "buffers": 297,
+        "bufferBytes": 977069,
+        "capabilityProbes": 0,
+        "receipts": 3,
+        "jobs": 29,
+        "serviceCollected": true,
+        "rssAfterClose": 286003200
+      }
+    ],
+    "scope": "Same-process serial open/inspection/comparison/report/save/reopen and service shutdown. RSS includes allocator retention, excludes host/WebKit. Open sessions and idempotent command receipts are intentionally retained until shutdown. No user storage is deleted.",
+    "passed": true,
+    "postWarmupRetainedGrowthBytes": 212992,
+    "retainedGrowthBudgetBytes": 134217728,
+    "originalUnchanged": true
+  },
+  "finalSourceTeardown": {
+    "sourceSha256": "98dab0eeccf94da4d5ee024561bf784564022108a95e2cc45ee3a4cd511a481a",
+    "sourceCommit": "4f52a67255e010f070950269cccd3af9c5619b65",
+    "platform": "macOS-26.5.1-x86_64-i386-64bit-Mach-O",
+    "pythonVersion": "3.14.4",
+    "cycles": [
+      {
+        "decodedRunsOnOpen": 0,
+        "exactRepeatedInspections": 5,
+        "timingsSeconds": {
+          "open": 1.5556223020012112,
+          "firstInspection": 0.6304637569992337,
+          "save": 0.9486043640008575,
+          "reopen": 0.8304581190004683
+        },
+        "rssBeforeClose": 111583232,
+        "retainedOpenDocuments": 2,
+        "buffers": 20,
+        "bufferBytes": 83976,
+        "capabilityProbes": 0,
+        "receipts": 3,
+        "jobs": 3,
+        "serviceCollected": true,
+        "rssAfterClose": 71442432
+      },
+      {
+        "decodedRunsOnOpen": 0,
+        "exactRepeatedInspections": 5,
+        "timingsSeconds": {
+          "open": 1.101666264999949,
+          "firstInspection": 0.4545969859991601,
+          "save": 0.9249510230001761,
+          "reopen": 0.7450342910015024
+        },
+        "rssBeforeClose": 114417664,
+        "retainedOpenDocuments": 2,
+        "buffers": 20,
+        "bufferBytes": 83976,
+        "capabilityProbes": 0,
+        "receipts": 3,
+        "jobs": 3,
+        "serviceCollected": true,
+        "rssAfterClose": 81465344
+      },
+      {
+        "decodedRunsOnOpen": 0,
+        "exactRepeatedInspections": 5,
+        "timingsSeconds": {
+          "open": 0.9254982790007489,
+          "firstInspection": 0.4751383069997246,
+          "save": 0.9031234390004101,
+          "reopen": 0.7203746450013568
+        },
+        "rssBeforeClose": 115220480,
+        "retainedOpenDocuments": 2,
+        "buffers": 20,
+        "bufferBytes": 83976,
+        "capabilityProbes": 0,
+        "receipts": 3,
+        "jobs": 3,
+        "serviceCollected": true,
+        "rssAfterClose": 83963904
+      },
+      {
+        "decodedRunsOnOpen": 0,
+        "exactRepeatedInspections": 5,
+        "timingsSeconds": {
+          "open": 1.038858521000293,
+          "firstInspection": 0.4902536629997485,
+          "save": 0.947769349999362,
+          "reopen": 0.8947556319999421
+        },
+        "rssBeforeClose": 118226944,
+        "retainedOpenDocuments": 2,
+        "buffers": 20,
+        "bufferBytes": 83976,
+        "capabilityProbes": 0,
+        "receipts": 3,
+        "jobs": 3,
+        "serviceCollected": true,
+        "rssAfterClose": 87011328
+      }
+    ],
+    "scope": "Same-process serial open/inspection/comparison/report/save/reopen and service shutdown. RSS includes allocator retention, excludes host/WebKit. Open sessions and idempotent command receipts are intentionally retained until shutdown. No user storage is deleted.",
+    "passed": true,
+    "postWarmupRetainedGrowthBytes": 5545984,
+    "retainedGrowthBudgetBytes": 134217728,
+    "originalUnchanged": true
+  },
+  "installer": {
+    "installer": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/distributable-beta/installer/I-Simpa-Beta.dmg",
+    "installerSha256": "cee2f471081bf835c16076c40da37432c40d87b1c81fc00b0821169b45eeb6ce",
+    "installerBytes": 126359934,
+    "strictSignatureVerified": true,
+    "shippingQAChannel": false,
+    "auditedNativeObjects": 127,
+    "bundledLibsimpaUtility": true
+  },
+  "auditedBundledFiles": 4452,
+  "packageEvidenceSha256": "7a8c222c0663643953fcf8c425ecb950efbf59c7dc5e38407a21ec2e64fd826e",
+  "readOnlyInstalledRuntime": {
+    "passed": true,
+    "package": "/private/var/folders/mn/gbnzcz652qj19y64by4l350c0000gn/T/isimpa-beta-install-polv4mdd/I-Simpa Beta.app",
+    "backendModule": "/private/var/folders/mn/gbnzcz652qj19y64by4l350c0000gn/T/isimpa-beta-install-polv4mdd/I-Simpa Beta.app/Contents/Resources/service/isimpa_workbench/__init__.py",
+    "pythonBasePrefix": "/private/var/folders/mn/gbnzcz652qj19y64by4l350c0000gn/T/isimpa-beta-install-polv4mdd/I-Simpa Beta.app/Contents/Resources/runtime/Python.framework/Versions/3.14",
+    "freshMeshing": true,
+    "runId": "70113cdc-8e8f-4e0d-8bb0-1c038e5bf0f6",
+    "datasets": 2,
+    "exactResultBuffersAfterReopen": true,
+    "materialAssignmentAfterReopen": true,
+    "stableEntityIdentities": true,
+    "savedStudy": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/distributable-beta/installer/installed-runtime/session/exports/.assets/6b0cd71cd8d3717083de561b8376bf022d799c60012427f1de6d421e3a399d97.isimpa",
+    "sourceCommit": "0e77b7073223a1741c6181f559b433092e509d2c"
+  },
+  "browser": {
+    "passed": true,
+    "checks": 11,
+    "scope": "Isolated Chromium UI, software graphics. File paths injected into the genuine Open control; no OS picker or physical-device qualification.",
+    "theatreOpenMilliseconds": 15552
+  },
+  "nativeHost": {
+    "passed": true,
+    "checks": 12,
+    "scope": "Isolated AppKit/WKWebView synthetic UI smoke with the exact packaged resources; physical devices, other platforms and clean-machine acceptance remain separate.",
+    "viewportLayout": {
+      "canvasHeight": 527,
+      "canvasTop": 73,
+      "canvasWidth": 850,
+      "toolbarBottom": 73,
+      "toolbarHeight": 38
+    }
+  },
+  "extensionLanes": [
+    {
+      "lane": "Standalone libsimpa utilities",
+      "status": "locally_verified_smoke",
+      "evidence": "Bundled interpreter loads native vec3 and checks its length from the read-only mounted installer."
+    },
+    {
+      "lane": "Versioned application API tools/hooks",
+      "status": "locally_verified_subset",
+      "evidence": "Native workspace and ApplicationHooks regressions; imported code remains untrusted until explicitly enabled in each session."
+    },
+    {
+      "lane": "Legacy GUI-toolkit extensions",
+      "status": "unavailable_in_modern_host",
+      "evidence": "Opaque project content is preserved; no automatic wxPython extension execution or toolkit compatibility is claimed."
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "macOS Intel",
+      "state": "locally_verified",
+      "revision": "0e77b7073223a1741c6181f559b433092e509d2c"
+    },
+    {
+      "platform": "macOS Apple Silicon",
+      "state": "not_run_this_revision"
+    },
+    {
+      "platform": "Windows",
+      "state": "not_run_this_revision"
+    },
+    {
+      "platform": "Linux",
+      "state": "not_run_this_revision"
+    }
+  ],
+  "hostedActionsRuns": 0,
+  "productionQualified": false,
+  "humanAccepted": false,
+  "pending": [
+    "Physical trackpad/mouse and monitor unplug/replug acceptance",
+    "Another clean compatible machine and screen-reader/representative-user acceptance",
+    "Developer-ID signing and notarization",
+    "Selected current-revision cross-platform qualification and remaining full legacy/scientific acceptance"
+  ],
+  "attempts": [
+    {
+      "artifact": "build/beta-installer.log",
+      "finding": "Canonical /private/var aliases normalized in the mounted-path audit."
+    },
+    {
+      "artifact": "build/distributable-beta/native-ui-wk-snapshots/native-host-checks.json",
+      "finding": "Visual review exposed a stretched detached toolbar; the portal now retains its column layout and the native test asserts its height/gap. Exact GPU frames are saved separately from WebKit compositor snapshots."
+    }
+  ],
+  "acceptance": "Docs/redesign/acceptance/distributable-beta.md",
+  "review": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/distributable-beta/review.html",
+  "reviewSha256": "c1d8b100fb9808207ed462d747f38326405c7dc51bdc60df5a2ccf0a7015d602"
+}

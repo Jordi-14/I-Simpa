@@ -2,7 +2,7 @@
 """Native compact-shell and multiwindow/multiscreen verification."""
 
 from pathlib import Path
-import json, os, plistlib, subprocess, sys, time, uuid, platform, hashlib
+import json, os, plistlib, subprocess, sys, time, uuid, platform, hashlib, base64
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(os.environ.get("ISIMPA_QA_OUT", ROOT / "build/compact-chrome-20261216"))
@@ -36,6 +36,8 @@ def snapshot(name):
 proof = dict(
     checks=[],
     scope="Isolated AppKit/WKWebView synthetic UI smoke with the exact packaged resources; physical devices, other platforms and clean-machine acceptance remain separate.",
+    package=str(APP.resolve()),
+    packageManifest=json.loads((APP/'Contents/Resources/bundle-manifest.json').read_text()),
 )
 
 
@@ -272,6 +274,8 @@ try:
     wait_child(
         'document.querySelector("[data-native-ready]")?.getAttribute("data-native-ready")==="true"'
     )
+    # Match the user's click before awaiting child-owned animation frames.
+    command("activate", child=True)
     child_js(
         'Array.from(document.querySelectorAll("button")).find(e=>e.textContent.trim()==="Display").click();return true'
     )
@@ -289,6 +293,13 @@ try:
     previous_image = child_js(
         'return document.querySelector("canvas[data-isimpa-navigation]").toDataURL()'
     )
+    # WKWebView.takeSnapshot omits accelerated canvas layers on some macOS
+    # versions. Retain the actual GPU frame separately rather than presenting
+    # an empty compositor snapshot as proof of the model's appearance.
+    (OUT / 'native-detached-frame-front.png').write_bytes(base64.b64decode(previous_image.split(',',1)[1]))
+    proof['detachedViewportLayout'] = child_js('''const t=document.querySelector('.viewport-toolbar').getBoundingClientRect(),c=document.querySelector('canvas[data-isimpa-navigation]').getBoundingClientRect();return {toolbarHeight:t.height,toolbarBottom:t.bottom,canvasTop:c.top,canvasWidth:c.width,canvasHeight:c.height}''')
+    assert proof['detachedViewportLayout']['toolbarHeight'] < 100,'Detached toolbar is stretching into the model area'
+    assert abs(proof['detachedViewportLayout']['canvasTop']-proof['detachedViewportLayout']['toolbarBottom']) < 2,'Blank gap between detached toolbar and canvas'
     proof["detachedRenderBeforeMinimize"] = child_js('return {visibility:document.visibilityState,caption:document.querySelector(".cube-caption")?.textContent,width:document.querySelector("canvas[data-isimpa-navigation]").width,height:document.querySelector("canvas[data-isimpa-navigation]").height}')
     command("minimize-main")
     time.sleep(0.3)
@@ -316,6 +327,8 @@ try:
         )
         != previous_image
     ), "Detached viewport did not render Front → Top while the main window was minimized"
+    frame=child_js('return document.querySelector("canvas[data-isimpa-navigation]").toDataURL()')
+    (OUT / 'native-detached-frame-top.png').write_bytes(base64.b64decode(frame.split(',',1)[1]))
     command("restore-main")
     mark("Detached 3D rendering continues while the main window is minimized")
 
