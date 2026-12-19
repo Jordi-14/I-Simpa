@@ -1,6 +1,6 @@
 # Modern workbench implementation status
 
-Updated 17 December 2026 for the distributable beta in PR #21, following
+Updated 18 December 2026 for the marker palette follow-up in PR #23, following
 integration of PRs #12, #14 and #17. This overview describes the combined
 application; qualification records remain pinned to their tested source revisions.
 
@@ -21,7 +21,14 @@ macOS uses AppKit/WKWebView. Windows and Linux use the Qt WebEngine host.
 - [PR #21](https://github.com/Jordi-14/I-Simpa/pull/21) prepares the distributable
   beta, completes ten legacy round trips, bounds disposable caches and corrects
   the detached viewport's stretched toolbar.
-- The latest recorded Intel candidate is **20261217.15**, built from application
+- [PR #23](https://github.com/Jordi-14/I-Simpa/pull/23) adds anchored directional
+  source/receiver symbols and a quieter amber/blue-green palette. The latest
+  local Intel beta is **20261218.2**, from source
+  `b18b4d82f46fc3fcf12bce588136021f0810b01d` (see its manifest for the exact identity).
+  Its scoped build, 16 viewport/marker contracts, actual browser colour/picking,
+  native-window and installed persistence checks pass.
+  [Palette evidence](gates/actor-palette-20261218.json)
+- The broader distributable-beta baseline is **20261217.15**, built from application
   commit `0e77b7073223a1741c6181f559b433092e509d2c`. Local qualification includes
   104 compatibility regressions, 45 additional reader/recovery/CAD regressions,
   four final cache-boundary checks, all 23 frontend suites, 11 browser observations

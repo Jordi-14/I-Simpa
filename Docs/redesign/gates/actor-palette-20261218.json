@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-18",
+  "state": "locally_verified",
+  "pullRequest": "https://github.com/Jordi-14/I-Simpa/pull/23",
+  "candidate": {
+    "build": "20261218.2",
+    "sourceCommit": "b18b4d82f46fc3fcf12bce588136021f0810b01d",
+    "frontendSha256": "af538b59df87bdef4d38adccaee48a9b8cb8334735575a80d098d363983d97bd"
+  },
+  "palette": {
+    "source": {
+      "fill": "#b0824d",
+      "label": "#775b3c"
+    },
+    "receiver": {
+      "fill": "#56878b",
+      "label": "#3d646a"
+    }
+  },
+  "displayOnly": true,
+  "storedColourValuesUnchanged": true,
+  "nativeAcousticInputsChanged": false,
+  "markerContracts": {
+    "passed": 16,
+    "checks": [
+      "Rendering copies only the selected source triangles and leaves native inputs untouched",
+      "Each logical surface has its own bounds for correct depth sorting",
+      "Hard corners retain per-face normals rather than averaging across surfaces",
+      "Reference X-ray, shaded and wireframe depth/opacity policies are shared",
+      "Known native materials use the reference display palette; unknown names remain neutral",
+      "Legacy red/green defaults use the single muted amber/blue-green presentation with darker labels",
+      "Explicit custom colour fills and input objects stay unchanged; labels use a quieter ink tone",
+      "Native and reference-view default palettes resolve identically",
+      "Existing dark views retain legible labels without changing the muted symbol fills",
+      "Source horn and receiver nose follow axial, vertical and oblique directions without moving the acoustic anchor; all marker meshes pick the same actor",
+      "Exact position stays solid above the translucent single-sided shell; selection uses a separate ring and reveals aiming without replacing the object colour",
+      "Marker screen size is stable across perspective depth, orthographic zoom and viewport resolution",
+      "Selection ring faces the camera independently of actor orientation and parent rotation",
+      "Missing or zero aiming vectors never acquire an invented horn direction",
+      "Hidden and extended aiming guides cannot create ghost selection targets",
+      "Invalid native surface spans reject instead of drawing invented geometry"
+    ]
+  },
+  "typescriptAndBuild": "passed",
+  "browser": {
+    "passed": true,
+    "checks": [
+      "Darker label inks render correctly without colour-space washout",
+      "Actual source anchor pixels select exactly one correct actor",
+      "Actual point_receiver anchor pixels select exactly one correct actor",
+      "Perspective/orthographic, top/front and right-drag orbit render the anchored directional symbols",
+      "View changes and selection do not modify native coordinates, aiming vectors, stored colours or project dirty state",
+      "Existing theatre opens with stored colour settings, identities and captured studies retained under the refined display palette",
+      "No uncaught browser errors"
+    ],
+    "labelPixels": [
+      340,
+      329
+    ],
+    "artifact": "build/actor-palette-final-review/actor-marker-proof.json"
+  },
+  "nativeHost": {
+    "passed": true,
+    "checks": 12,
+    "viewportLayout": {
+      "canvasHeight": 527,
+      "canvasTop": 73,
+      "canvasWidth": 850,
+      "toolbarBottom": 73,
+      "toolbarHeight": 38
+    },
+    "scope": "Isolated AppKit/WKWebView synthetic UI smoke with the exact packaged resources; physical devices, other platforms and clean-machine acceptance remain separate."
+  },
+  "package": {
+    "passed": true,
+    "sourceCommit": "b18b4d82f46fc3fcf12bce588136021f0810b01d",
+    "installer": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/actor-palette-final-installer/I-Simpa-Beta.dmg",
+    "installerSha256": "ae715af61614849567e72061e42bf147b053458e68c85f585a972efa48ac71cb",
+    "freshMeshing": true,
+    "exactResultBuffersAfterReopen": true,
+    "signing": "ad-hoc; not notarized"
+  },
+  "scope": "Refined presentation of legacy actor colour defaults; other custom fills preserved. Labels use correctly tagged sRGB canvas textures. Existing broader physical, clean-machine and platform qualification states remain unchanged.",
+  "hostedActionsRuns": 0,
+  "review": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/actor-palette-final-review/review.html",
+  "reviewSha256": "6723b9c5d190bb103b183d576208da7bf0d344ee3879c4145a7341678859d617"
+}

@@ -1,0 +1,706 @@
+{
+  "date": "2026-12-17",
+  "state": "locally_verified",
+  "issue": "https://github.com/Jordi-14/I-Simpa/issues/22",
+  "prerequisitePR": "https://github.com/Jordi-14/I-Simpa/pull/21",
+  "candidate": {
+    "build": "20261217.16",
+    "sourceCommit": "aeab488ef312ffbbe4684f0c825bb5d4977776d8",
+    "frontendSha256": "70ec605049c3683a0e808e0873dc6a50fb945bac3c710a77b56422c38f17edf3"
+  },
+  "displayOnly": true,
+  "nativeInputSchemaChanged": false,
+  "markerContracts": {
+    "passed": 12,
+    "checks": [
+      "Rendering copies only the selected source triangles and leaves native inputs untouched",
+      "Each logical surface has its own bounds for correct depth sorting",
+      "Hard corners retain per-face normals rather than averaging across surfaces",
+      "Reference X-ray, shaded and wireframe depth/opacity policies are shared",
+      "Known native materials use the reference display palette; unknown names remain neutral",
+      "Source horn and receiver nose follow axial, vertical and oblique directions without moving the acoustic anchor; all marker meshes pick the same actor",
+      "Exact position stays solid above the translucent single-sided shell; selection uses a separate ring and reveals aiming without replacing the object colour",
+      "Marker screen size is stable across perspective depth, orthographic zoom and viewport resolution",
+      "Selection ring faces the camera independently of actor orientation and parent rotation",
+      "Missing or zero aiming vectors never acquire an invented horn direction",
+      "Hidden and extended aiming guides cannot create ghost selection targets",
+      "Invalid native surface spans reject instead of drawing invented geometry"
+    ]
+  },
+  "frontendLogicSuites": 23,
+  "frontendBuild": true,
+  "browser": {
+    "checks": [
+      "Actual source anchor pixels select exactly one correct actor",
+      "Actual point_receiver anchor pixels select exactly one correct actor",
+      "Perspective/orthographic, top/front and right-drag orbit render the anchored directional symbols",
+      "View changes and selection do not modify native coordinates, aiming vectors or project dirty state",
+      "Existing theatre opens with original marker colours, identities and captured studies retained",
+      "No uncaught browser errors"
+    ],
+    "sourceCommit": "aeab488ef312ffbbe4684f0c825bb5d4977776d8",
+    "frontendSha256": "70ec605049c3683a0e808e0873dc6a50fb945bac3c710a77b56422c38f17edf3",
+    "actorInputs": [
+      {
+        "id": "741965bd-3b1a-4e73-b738-998a0129eee0",
+        "kind": "point_receiver",
+        "name": "R1 \u00b7 West",
+        "properties": [
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "position.x",
+              "label": "x",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": "m",
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 3
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "position.y",
+              "label": "y",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": "m",
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 6
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "position.z",
+              "label": "z",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": "m",
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 1.2
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "w",
+              "label": "Direction Z",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": null,
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 0
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "v",
+              "label": "Direction Y",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": null,
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 0
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "u",
+              "label": "Direction X",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": null,
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": -1
+          }
+        ]
+      },
+      {
+        "id": "caaf664f-3bdf-46f9-b092-1beda826f029",
+        "kind": "point_receiver",
+        "name": "R2 \u00b7 Tilted",
+        "properties": [
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "position.x",
+              "label": "x",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": "m",
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 8
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "position.y",
+              "label": "y",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": "m",
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 6
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "position.z",
+              "label": "z",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": "m",
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 1.2
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "w",
+              "label": "Direction Z",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": null,
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 0.28734788556634544
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "v",
+              "label": "Direction Y",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": null,
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": -0.9578262852211513
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "u",
+              "label": "Direction X",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": null,
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "id": "7db1cc31-a8dd-4f51-be99-b471678bc35f",
+        "kind": "source",
+        "name": "S1 \u00b7 East",
+        "properties": [
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "position.x",
+              "label": "x",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": "m",
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 3
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "position.y",
+              "label": "y",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": "m",
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 3
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "position.z",
+              "label": "z",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": "m",
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 1.5
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "w",
+              "label": "Direction Z",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": true,
+              "required": false,
+              "unit": null,
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 0
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "v",
+              "label": "Direction Y",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": true,
+              "required": false,
+              "unit": null,
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 6.123233995736766e-17
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "u",
+              "label": "Direction X",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": true,
+              "required": false,
+              "unit": null,
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "b851450b-4a67-462a-ba70-033df2d17be8",
+        "kind": "source",
+        "name": "S2 \u00b7 Tilted",
+        "properties": [
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "position.x",
+              "label": "x",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": "m",
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 8
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "position.y",
+              "label": "y",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": "m",
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 3
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "position.z",
+              "label": "z",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": false,
+              "required": false,
+              "unit": "m",
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 1.5
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "w",
+              "label": "Direction Z",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": true,
+              "required": false,
+              "unit": null,
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 0.5150380749100542
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "v",
+              "label": "Direction Y",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": true,
+              "required": false,
+              "unit": null,
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 0.8571673007021123
+          },
+          {
+            "provenance": {
+              "artifactHashes": [],
+              "notes": [
+                "project"
+              ],
+              "origin": "imported",
+              "producer": "I-Simpa native web adapter",
+              "producerVersion": "1"
+            },
+            "spec": {
+              "choices": [],
+              "key": "u",
+              "label": "Direction X",
+              "maximum": null,
+              "minimum": null,
+              "readOnly": true,
+              "required": false,
+              "unit": null,
+              "valueType": "number"
+            },
+            "state": "known",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "sourceClick": {
+      "x": 592.5,
+      "y": 527.5
+    },
+    "point_receiverClick": {
+      "x": 592.5,
+      "y": 371
+    },
+    "passed": true,
+    "errors": []
+  },
+  "nativeHost": {
+    "passed": true,
+    "checks": 12,
+    "viewportLayout": {
+      "canvasHeight": 527,
+      "canvasTop": 73,
+      "canvasWidth": 850,
+      "toolbarBottom": 73,
+      "toolbarHeight": 38
+    },
+    "scope": "Isolated AppKit/WKWebView synthetic UI smoke with the exact packaged resources; physical devices, other platforms and clean-machine acceptance remain separate."
+  },
+  "packagedRuntime": {
+    "passed": true,
+    "freshMeshing": true,
+    "exactResultBuffersAfterReopen": true,
+    "sourceCommit": "aeab488ef312ffbbe4684f0c825bb5d4977776d8"
+  },
+  "installer": {
+    "path": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/actor-markers-installer/I-Simpa-Beta.dmg",
+    "sha256": "75135a3d8c6a388b79c15e05852a0535db69f31f7b82186fc3c32c783f9f9786",
+    "bytes": 129250486,
+    "signing": "ad-hoc; not notarized"
+  },
+  "ownerInstallerFeedback": {
+    "candidateBuild": "20261217.15",
+    "reportedBy": "owner",
+    "report": "I've tested the installer and works well",
+    "installerReportedWorking": true,
+    "scope": "Successful installer use reported by the owner. No separate clean-machine, other-platform, physical multi-monitor or full accessibility acceptance is inferred.",
+    "followup": "Directional source and receiver markers, issue #22"
+  },
+  "hostedActionsRuns": 0,
+  "review": "/Users/jordialbaredafortuny/Desktop/iSimpa/I-Simpa/build/actor-markers-shipping-review/review.html",
+  "scope": "Shared 3D source/point-receiver symbols, including orthographic and detached native views. Positions, input vectors, project dirty state and packaged native persistence remain unchanged. Other physical/platform acceptance retains its existing scope.",
+  "attempts": [
+    {
+      "log": "build/actor-markers-browser.log",
+      "finding": "The fixture now uses supported creation angles and receiver target-point edits rather than writing derived/read-only fields."
+    },
+    {
+      "log": "build/actor-markers-final-review.log",
+      "finding": "Browser readiness is checked through its visible status; native-host-only debug state is not assumed to exist."
+    }
+  ],
+  "reviewSha256": "85a6eaf05518c079cdc9948e5090555bb04aac514886116d4d73431e0ef6d412"
+}
